@@ -498,7 +498,7 @@ Two pull requests, stacked.
    refusal under `graph:`, the fixtures and the docs. It ships this proposal.
 2. **`tool/vector`, `feat(vector):`.** The domain, the removal of `graph embed`
    and `graph.embed`, the `graph search --mode` change, the publish step, the
-   status row, the docs section and the demo video. It sets this proposal's
+   status row and the docs section. It sets this proposal's
    Status to Implemented.
 
 ## Acceptance checklist
@@ -540,6 +540,5 @@ Two pull requests, stacked.
 - The graph pages and the glossary's `vector-sidecar` entry name
   `manni vector build`, and journeys D13 and M18 name the new commands.
 - `src/graph/CLAUDE.md` and the root `CLAUDE.md` describe `src/vector/`.
-- The demo video's script, captions and sources are in `media/`, and the PR
-  carries the MP4 and the dogfood output.
+- The PR carries the dogfood output.
 - This proposal's Status reads Implemented, with both PR numbers.
