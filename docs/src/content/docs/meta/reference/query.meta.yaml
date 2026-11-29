@@ -239,8 +239,8 @@ docs/src/content/docs/meta/reference/query.mdx:
       lines: 935-938
       integrity: sha256-efc3d1d9ae88dcd299d8fb25efa451613e229ac93c819bb1a5121bab04c94725
     - generated-by: Claude Opus 5
-      lines: 939-942
-      integrity: sha256-b2e49257135ab016d6411c18e8d70f603dc400e27395a23e1dd75dcedc57f44f
+      lines: 942
+      integrity: sha256-5e9a503f66a832b11fcf66d1208db0df0daa2a302c8bf5422ad20416dc253d33
     - generated-by: Claude Fable 5.1
       lines: 943-949
       integrity: sha256-40205c79aa6c3c4da0b5945edeabb138d1061cf2be835b0bffde4ebd2b9daa21

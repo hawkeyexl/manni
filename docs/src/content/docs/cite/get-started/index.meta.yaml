@@ -327,8 +327,11 @@ docs/src/content/docs/cite/get-started/index.mdx:
       lines: 546-589
       integrity: sha256-bd64802b4bd2ced829e5e22cc3a214eb9989036d422415c91996ba4818ab40c5
     - generated-by: Claude Fable 5.1
-      lines: 591-596
-      integrity: sha256-ee7c2db2e76ce488c11983c55bc1c68a8fd2154e5d699b047bea4a2591493026
+      lines: 591
+      integrity: sha256-fb36f216469ae8e94f197cf3ba3352e365cd00ee22940923885e4c3ff8aee052
+    - generated-by: Claude Fable 5.1
+      lines: 593-596
+      integrity: sha256-64200a89c17198a6272a6cbf18b5d6234bb86fe00f69216afcfe382f4acc8159
   owner:
     - "@hawkeyexl"
   created: 2026-09-12

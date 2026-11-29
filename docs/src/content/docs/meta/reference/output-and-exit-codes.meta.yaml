@@ -500,8 +500,8 @@ docs/src/content/docs/meta/reference/output-and-exit-codes.mdx:
       lines: 900-901
       integrity: sha256-fe15c10a4188dc1b45c6d91e589b45df3a9dd5f481bee16cfe2d31eb33bf0d46
     - generated-by: Claude Fable 5.1
-      lines: 902-911
-      integrity: sha256-0cb2e1946d3c11b11c664b88f83fc358c701aed19c76de6ff4efaa6070a6141f
+      lines: 902-910
+      integrity: sha256-a9b01c7629225471e51866be0f61ffbd2e8d8a459d43da768770e8c22463e017
     - generated-by: Claude Opus 4.8
       lines: 912
       integrity: sha256-93705946081ed34d379190b4b2daf68fb1693334ed0e1af78ff3d0d0a7a09a46
