@@ -39,7 +39,7 @@ action: appraise
 risks: read-only
 concepts:
   - metadata
-last-updated: 2026-10-23
+last-updated: 2026-11-29
 ---
 
 import { Aside, CardGrid, LinkCard } from '@astrojs/starlight/components';
@@ -328,6 +328,6 @@ Three kinds of row say the strategy is wrong.
     local build, exposed as `npx @hawkeyexl/manni` via `npm link`
     (see .github/workflows/docs-as-tests.yml). Run with `npx doc-detective`.
     Config: .doc-detective.json. */}
-{/* test {"testId":"strategy-traffic","description":"traffic.sql joins a page-views export to the strategy records."} */}
+{/* test {"testId":"strategy-traffic","description":"traffic.sql joins a page-views export to the strategy records.","runOn":[{"platforms":["linux","mac"]}]} */}
 {/* step {"description":"The committed SQL over the traffic fixture prints the unplanned page, M1's traffic and the unmatched URL, in views order.","runShell":{"command":"npx @hawkeyexl/manni meta query -c test/fixtures/strategy/traffic/manni.config.yaml --query \"$(cat docs/content-strategy/traffic.sql)\" --param \"views:=$(cat test/fixtures/strategy/traffic/views.json)\"","exitCodes":[0],"stdio":"/unplanned +docs\\/src\\/content\\/docs\\/index\\.md[\\s\\S]*journey +m1 +Set up +2 +2 +70 +0\\.4[\\s\\S]*unmatched +\\/manni\\/gone/"}} */}
 {/* test end */}
