@@ -16,7 +16,6 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, isAbsolute, join, relative, resolve } from "node:path";
 import { buildGraph, type BuildOptions as GraphBuildOptions } from "../../graph/commands/build.js";
 import { writeSearchIndex } from "../../graph/commands/export.js";
-import { loadRunConfig } from "../../graph/core/config.js";
 import { documentBase, parseContexts } from "../../graph/core/discover.js";
 import { STDIN_PATH } from "../../graph/core/iri.js";
 import { parseGraph } from "../../graph/core/load.js";
@@ -288,7 +287,7 @@ export async function runBuild(opts: BuildOptions = {}): Promise<BuildReport> {
   const settings = loadVectorConfig(source, cwd);
   const built = await buildGraph({ ...graphOptions, cwd });
   // The pages are read from where the build labelled them.
-  const config = loadRunConfig(source, cwd);
+  const { config } = built;
   const base = documentBase(config, opts, cwd);
   const outDir = out === undefined ? dirname(built.outPath) : resolve(cwd, out);
   const index = await writeSearchIndex(parseGraph(built.turtle, "the built graph"), base, outDir, {

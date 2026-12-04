@@ -8,7 +8,7 @@ import { dirname, resolve } from "node:path";
 import { GraphError } from "../types.js";
 import { analyzeDoc } from "../core/analyze.js";
 import { ANALYZE_CACHE_DIR, AnalyzeCache } from "../core/analyze-cache.js";
-import { loadRunConfig } from "../core/config.js";
+import { loadRunConfig, type GraphConfig } from "../core/config.js";
 import { deriveGraph, strategyRecords, termConceptCount } from "../core/derive.js";
 import {
   assertInputFormat,
@@ -94,10 +94,12 @@ export interface BuildResult {
 /** The build with its Turtle in hand, before anything is written. */
 export interface BuiltGraph extends BuildResult {
   turtle: string;
+  /** The config the build ran on, so a caller reads the file no second time. */
+  config: GraphConfig;
 }
 
 export async function runBuild(opts: BuildOptions = {}): Promise<BuildResult> {
-  const { turtle, ...result } = await buildGraph(opts);
+  const { turtle, config: _config, ...result } = await buildGraph(opts);
   mkdirSync(dirname(result.outPath), { recursive: true });
   writeFileSync(result.outPath, turtle, "utf8");
   return result;
@@ -138,6 +140,7 @@ export async function buildGraph(opts: BuildOptions = {}): Promise<BuiltGraph> {
         strategyRecords: 0,
         warnings: [],
         turtle: emitTurtle([]),
+        config,
       };
     }
     throw new GraphError(noInputMessage(documentSetPatterns(config, opts), cwd));
@@ -277,5 +280,6 @@ export async function buildGraph(opts: BuildOptions = {}): Promise<BuiltGraph> {
     strategyRecords: strategyRecords(docs, config.baseIri).length,
     warnings,
     turtle,
+    config,
   };
 }

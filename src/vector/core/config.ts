@@ -96,8 +96,10 @@ export function loadVectorConfig(
       ? findConfigFileSync(cwd, CONFIG_FILE)
       : readConfigFileSync(opts.configPath, cwd, CONFIG_FILE);
   if (file === null || !file.wrapped) return parseVectorSection(null, "", false);
-  // `vector:` with nothing under it reads as `null`, as an absent key does,
-  // so presence comes from the document. The loader already parsed it once.
+  // Presence comes from the document, because neither field answers it.
+  // `value` is `null` for a bare `vector:` and for an absent one. `wrapped` is
+  // true for any family file, so one with only `collections:` would count as
+  // set up, and `graph publish` would download a model nobody asked for.
   const doc = parseYaml(file.text) as unknown;
   const declared = doc !== null && typeof doc === "object" && Object.hasOwn(doc, CONFIG_SECTION);
   return parseVectorSection(file.value, file.source, declared);
