@@ -17,7 +17,9 @@ export const DEFAULT_BASE_IRI = "urn:manni:graph:";
 
 /** Normalize a base IRI: a base not ending in `/` or `:` gets a trailing slash. */
 export function resolveBaseIri(base: string | undefined): string {
-  if (!base) return DEFAULT_BASE_IRI;
+  // `parseBaseIri` refuses an empty string in a config. This is also public API,
+  // where an empty base means unset.
+  if (base === undefined || base === "") return DEFAULT_BASE_IRI;
   if (base.endsWith("/") || base.endsWith(":")) return base;
   return `${base}/`;
 }

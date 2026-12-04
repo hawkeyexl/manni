@@ -235,6 +235,19 @@ describe("parseConfig", () => {
     expect(c.out).toBe("graph.ttl");
   });
 
+  // The shared loader reads a file holding any family key as a family file with
+  // an empty section. Text takes the same rule.
+  it.each([
+    "baseIri: https://example.com/id/\n",
+    "collections:\n  - name: site\n    paths: [docs]\n",
+    "tools: {}\n",
+    "providers: {}\n",
+    "encryptionKey: 0123456789abcdef0123456789abcdef\n",
+  ])("reads %j, with no graph: section, as graph's defaults", (text) => {
+    const c = parseConfig(text, "/tmp/manni.config.yaml");
+    expect(c.out).toBe("graph/graph.ttl");
+  });
+
   it("refuses baseIri under graph:", () => {
     expect(() =>
       parseConfig(
