@@ -69,6 +69,19 @@ describe("manni graph init", () => {
   });
 });
 
+describe("manni graph init beside a baseIri the file already sets", () => {
+  it("adds the section alone, with no second baseIri line", () => {
+    const dir = mkdtempSync(join(tmpdir(), "manni-graph-init-base-"));
+    const family = "baseIri: https://docs.example.com/id/\n";
+    writeFileSync(join(dir, "manni.config.yaml"), family);
+
+    expect(run(["init"], dir).status).toBe(0);
+    const text = readFileSync(join(dir, "manni.config.yaml"), "utf8");
+    expect(text.startsWith(`${family}\ngraph:\n`)).toBe(true);
+    expect(text.match(/baseIri:/g)).toHaveLength(1);
+  });
+});
+
 describe("manni graph fill --provider mock (CLI smoke)", () => {
   it("runs offline end-to-end without writing anything", () => {
     const dir = mkdtempSync(join(tmpdir(), "manni-graph-fillcli-"));

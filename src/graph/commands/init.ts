@@ -12,6 +12,7 @@ import { parse as parseYaml } from "yaml";
 import { errorMessage } from "../../shared/errors.js";
 import { writeTextAtomic } from "../../shared/write-file.js";
 import { GraphError } from "../types.js";
+import { BASE_IRI_KEY } from "../../shared/base-iri.js";
 import { CONFIG_SECTION, DEFAULT_CONFIG_FILENAME } from "../core/config.js";
 
 const HEADER = `# manni.config.yaml — shared configuration for the manni family of tools.
@@ -126,12 +127,15 @@ fill:
 #     version: "1.3"         # iiRDS version literal: "1.2" | "1.3"
 `;
 
-/** The starter as a `graph:` section, every line nested one level, after the top-level base IRI. */
-function starterSection(): string {
+/**
+ * The starter as a `graph:` section, every line nested one level. The top-level
+ * base IRI comes before it, unless the file already sets one.
+ */
+function starterSection(hasBaseIri = false): string {
   const body = STARTER.split("\n")
     .map((line) => (line === "" ? "" : `  ${line}`))
     .join("\n");
-  return `${BASE_IRI_STARTER}${CONFIG_SECTION}:\n${body}`;
+  return `${hasBaseIri ? "" : BASE_IRI_STARTER}${CONFIG_SECTION}:\n${body}`;
 }
 
 export async function runInit(cwd = process.cwd()): Promise<string> {
@@ -168,7 +172,7 @@ export async function runInit(cwd = process.cwd()): Promise<string> {
   const blank = text === "" ? "" : "\n";
   await writeTextAtomic(
     path,
-    `${text}${separator}${blank}${starterSection()}`,
+    `${text}${separator}${blank}${starterSection(doc != null && Object.hasOwn(doc, BASE_IRI_KEY))}`,
   );
   return path;
 }
