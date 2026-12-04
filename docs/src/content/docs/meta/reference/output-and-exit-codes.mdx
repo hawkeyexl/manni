@@ -25,7 +25,7 @@ sample-questions:
 graph:
   label: Output formats & exit codes
   type: reference
-last-updated: 2026-11-06
+last-updated: 2026-11-29
 tags:
   - exit-codes
   - output-formats
@@ -964,5 +964,5 @@ instead, so the report stays parseable.
 {/* step {"description":"A clean sarif run still prints the envelope rather than nothing.","runShell":{"command":"manni meta validate test/fixtures/valid.md --format sarif","exitCodes":[0],"stdio":"\"version\": \"2.1.0\""}} */}
 {/* step {"description":"junit counts one test per file, so the tab matches the summary.","runShell":{"command":"manni meta validate test/fixtures/valid.md test/fixtures/bad-timestamp.md --format junit","exitCodes":[1],"stdio":"/<testsuites name=\"manni\" tests=\"2\" failures=\"1\"/"}} */}
 {/* step {"description":"github escapes the % a schema pattern puts in a message, so the annotation is not corrupted.","runShell":{"command":"manni meta validate test/fixtures/percent-hostile.md -s ./test/fixtures/percent-hostile.schema.json --format github","exitCodes":[1],"stdio":"%25$"}} */}
-{/* step {"description":"junit escapes the XML metacharacters a schema pattern puts in a message.","runShell":{"command":"manni meta validate test/fixtures/xml-hostile.md -s ./test/fixtures/xml-hostile.schema.json --format junit","exitCodes":[1],"stdio":"&lt;a href=&quot;x&quot;&gt;"}} */}
+{/* step {"description":"junit escapes the XML metacharacters a schema pattern puts in a message.","runShell":{"command":"manni meta validate test/fixtures/xml-hostile.md -s ./test/fixtures/xml-hostile.schema.json --format junit","exitCodes":[1],"stdio":"/.lt;a href=.quot;x.quot;.gt;/"}} */}
 {/* test end */}

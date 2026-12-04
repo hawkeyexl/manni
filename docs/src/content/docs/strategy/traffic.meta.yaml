@@ -15,8 +15,11 @@ docs/src/content/docs/strategy/traffic.mdx:
       grader: ai
   provenance:
     - generated-by: Claude Opus 5.5
-      lines: 2-290
-      integrity: sha256-2caeafa34205f08f73d924bc5ff7746df629b95d700c6141107d99fef8c1feff
+      lines: 2-287
+      integrity: sha256-9285f3e2f75a4faceaf9eb90bdbf0f141d28175c7a30ab408c2a43286d65a974
+    - generated-by: Claude Opus 5.5
+      lines: 289-290
+      integrity: sha256-dcaeea3d32d89e2c682e8c0fdb9494ee93fd2debb93227778a1aa91b13a2bf3b
   owner:
     - "@hawkeyexl"
   created: 2026-10-23

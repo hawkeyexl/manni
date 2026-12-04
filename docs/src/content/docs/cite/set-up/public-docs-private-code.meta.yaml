@@ -206,8 +206,11 @@ docs/src/content/docs/cite/set-up/public-docs-private-code.mdx:
       lines: 541
       integrity: sha256-222f15c2c9f86af8f7811ed893b82570c195e242b9f33864285d31d1c63ce21a
     - generated-by: Claude Fable 5.1
-      lines: 542-546
-      integrity: sha256-02ae1d8688c8fb90a9aff6b196d12a52a4debd8b762d06da28678a22e4580150
+      lines: 542
+      integrity: sha256-d07ce95d8e11bc8dee478af44b4ff0df045beaf52028fe3cfffd21957510e329
+    - generated-by: Claude Fable 5.1
+      lines: 544-546
+      integrity: sha256-d46417e43761fc3f02454dd9bc3e437938115a371aaab79224b647f71be4590b
     - generated-by: Claude Opus 5.5
       lines: 547-548
       integrity: sha256-2403ba6b499be61d126cd002db287d487c8fb51ad96681552f9d0fecc0880832

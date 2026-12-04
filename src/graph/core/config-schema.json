@@ -15,10 +15,6 @@
       "minLength": 1,
       "description": "The model, within the provider named beside it. A model is carried only to the provider its own level names: a differing --provider or providers.provider takes its own default instead. With no provider here, it goes to whichever provider is in force, which must not be auto, because a model name does not say which provider owns it. Unset (the default) takes the provider's default model from the inference library; manni pins none. --model wins over it. This is not `embed.model`, which is a local embedding model id."
     },
-    "baseIri": {
-      "type": "string",
-      "minLength": 1
-    },
     "out": {
       "type": "string",
       "minLength": 1
@@ -297,48 +293,6 @@
               "type": "integer",
               "minimum": 1,
               "description": "Draft until a page has this many sample questions, reviewed or drafted. Default 3."
-            }
-          }
-        }
-      }
-    },
-    "embed": {
-      "type": "object",
-      "additionalProperties": false,
-      "properties": {
-        "model": {
-          "type": "string",
-          "minLength": 1
-        },
-        "dtype": {
-          "type": "string",
-          "minLength": 1
-        },
-        "out": {
-          "type": "string",
-          "minLength": 1
-        },
-        "cacheDir": {
-          "type": "string",
-          "minLength": 1
-        },
-        "byLanguage": {
-          "type": "object",
-          "additionalProperties": false,
-          "patternProperties": {
-            "^[A-Za-z]{2,3}(-[A-Za-z]{4})?(-([A-Za-z]{2}|[0-9]{3}))?(-([A-Za-z0-9]{5,8}|[0-9][A-Za-z0-9]{3}))*$": {
-              "type": "object",
-              "additionalProperties": false,
-              "properties": {
-                "model": {
-                  "type": "string",
-                  "minLength": 1
-                },
-                "dtype": {
-                  "type": "string",
-                  "minLength": 1
-                }
-              }
             }
           }
         }

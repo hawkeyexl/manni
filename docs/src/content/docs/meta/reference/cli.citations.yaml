@@ -2383,9 +2383,9 @@ docs/src/content/docs/meta/reference/cli.mdx:
         integrity: sha256-c07f8140fd4d829045817b2a220f3a53ecbb75b7bd0bb7a3f716f962a139176e
       source:
         file: src/cli.ts
-        lines: 199
+        lines: 208
         integrity: sha256-f6c79bda32f8010de1827777c8ac4c7ab460ca1cab8482031f39f69d871a4b34
-        commit-sha: 544bb2afeed952d29440ecbcf3628ee4d33eee54
+        commit-sha: 70cbacbf6fe3b5a40676be7785aaf252fc1bfc7d
     - id: validate-stale-stamp-is-a-finding
       claim:
         integrity: sha256-6394575c30227d5060c5478c947e4c95c226c178f20dc4ed30e7fec9397fc7ee
@@ -2435,9 +2435,9 @@ docs/src/content/docs/meta/reference/cli.mdx:
         integrity: sha256-09dfa9041423771459fc0ff5b62e539eae4277f561202b508a8b5a01e93b1f27
       source:
         file: src/shared/config-file.ts
-        lines: 380-382
+        lines: 400-402
         integrity: sha256-93f531b04c37b874a3558be21947d9f2f221e59c8e412fe7206542e70c4c46d8
-        commit-sha: a589e08250dee7efaee7ed0f58df01986fad8d1d
+        commit-sha: 1ba62bd39356e1c1505ad32b4db43b534ba894bc
     - id: validate-config-and-no-config-share-an-option
       claim:
         lines: 83-85

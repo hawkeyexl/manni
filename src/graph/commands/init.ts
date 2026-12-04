@@ -12,17 +12,23 @@ import { parse as parseYaml } from "yaml";
 import { errorMessage } from "../../shared/errors.js";
 import { writeTextAtomic } from "../../shared/write-file.js";
 import { GraphError } from "../types.js";
+import { BASE_IRI_KEY } from "../../shared/base-iri.js";
 import { CONFIG_SECTION, DEFAULT_CONFIG_FILENAME } from "../core/config.js";
 
 const HEADER = `# manni.config.yaml — shared configuration for the manni family of tools.
 # Each tool reads its own top-level key; manni graph reads "graph:".
 `;
 
-const STARTER = `# Base IRI for every minted node. Set this to a namespace you control;
-# without it, IRIs fall back to the urn:manni:graph: placeholder.
+// The base IRI is the family's (proposal 0128), so it is a top-level line,
+// written before the section rather than inside it.
+const BASE_IRI_STARTER = `# Base IRI for every minted node, at the TOP level of this file: every
+# domain that mints node ids starts from it. Set this to a namespace you
+# control; without it, IRIs fall back to the urn:manni:graph: placeholder.
 # baseIri: https://example.com/graph/
 
-# There is no document set here. \`manni graph build\` and \`manni graph fill\` read the
+`;
+
+const STARTER = `# There is no document set here. \`manni graph build\` and \`manni graph fill\` read the
 # paths you name, or the collections declared once for every tool at the TOP
 # level of this file, beside \`graph:\` rather than inside it:
 #
@@ -112,14 +118,6 @@ fill:
   # Send nothing off this machine: only a local model already downloaded.
   offline: false
 
-# Local embeddings for semantic search (\`manni graph embed\`). Needs the optional
-# peer: npm install @huggingface/transformers
-# embed:
-#   model: onnx-community/granite-embedding-small-english-r2-ONNX
-#   dtype: q8            # q8 keeps embedding reproducible across platforms
-#   out: graph              # directory for the per-language vector sidecars
-#   cacheDir: .manni/graph/embed-cache
-
 # Optional enrichment for \`manni graph export iirds\` (the iiRDS package).
 # Absent, a minimal valid package is still produced.
 # export:
@@ -129,12 +127,15 @@ fill:
 #     version: "1.3"         # iiRDS version literal: "1.2" | "1.3"
 `;
 
-/** The starter as a `graph:` section: every line nested one level. */
-function starterSection(): string {
+/**
+ * The starter as a `graph:` section, every line nested one level. The top-level
+ * base IRI comes before it, unless the file already sets one.
+ */
+function starterSection(hasBaseIri = false): string {
   const body = STARTER.split("\n")
     .map((line) => (line === "" ? "" : `  ${line}`))
     .join("\n");
-  return `${CONFIG_SECTION}:\n${body}`;
+  return `${hasBaseIri ? "" : BASE_IRI_STARTER}${CONFIG_SECTION}:\n${body}`;
 }
 
 export async function runInit(cwd = process.cwd()): Promise<string> {
@@ -171,7 +172,7 @@ export async function runInit(cwd = process.cwd()): Promise<string> {
   const blank = text === "" ? "" : "\n";
   await writeTextAtomic(
     path,
-    `${text}${separator}${blank}${starterSection()}`,
+    `${text}${separator}${blank}${starterSection(doc != null && Object.hasOwn(doc, BASE_IRI_KEY))}`,
   );
   return path;
 }

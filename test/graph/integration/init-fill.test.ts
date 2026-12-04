@@ -27,8 +27,10 @@ describe("manni graph init", () => {
     const first = run(["init"], dir);
     expect(first.status).toBe(0);
     expect(existsSync(join(dir, "manni.config.yaml"))).toBe(true);
+    // baseIri is the family's (proposal 0128): a commented top-level line,
+    // before the section rather than inside it.
     expect(readFileSync(join(dir, "manni.config.yaml"), "utf8")).toMatch(
-      /^graph:\n  # Base IRI/m,
+      /^# baseIri: https:\/\/example\.com\/graph\/\n\ngraph:\n/m,
     );
     // The comment names the shapes file `check` falls back to.
     expect(readFileSync(join(dir, "manni.config.yaml"), "utf8")).toContain(
@@ -59,11 +61,24 @@ describe("manni graph init", () => {
     expect(r.status).toBe(0);
     const text = readFileSync(join(dir, "manni.config.yaml"), "utf8");
     expect(text.startsWith(sibling)).toBe(true);
-    expect(text).toMatch(/\ngraph:\n  # Base IRI/);
+    expect(text).toMatch(/\n# baseIri: https:\/\/example\.com\/graph\/\n\ngraph:\n/);
 
     // And the appended section is what the tool then reads.
     writeFileSync(join(dir, "docs.md"), "# Hi\n");
     expect(run(["build", "docs.md", "--out", join(dir, "g.ttl")], dir).status).toBe(0);
+  });
+});
+
+describe("manni graph init beside a baseIri the file already sets", () => {
+  it("adds the section alone, with no second baseIri line", () => {
+    const dir = mkdtempSync(join(tmpdir(), "manni-graph-init-base-"));
+    const family = "baseIri: https://docs.example.com/id/\n";
+    writeFileSync(join(dir, "manni.config.yaml"), family);
+
+    expect(run(["init"], dir).status).toBe(0);
+    const text = readFileSync(join(dir, "manni.config.yaml"), "utf8");
+    expect(text.startsWith(`${family}\ngraph:\n`)).toBe(true);
+    expect(text.match(/baseIri:/g)).toHaveLength(1);
   });
 });
 
