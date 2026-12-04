@@ -4,6 +4,13 @@
 4.13.1. Entries below that version are docmeta releases; the repository
 history is the same one.
 
+# [4.32.0](https://github.com/hawkeyexl/manni/compare/v4.31.0...v4.32.0) (2026-12-04)
+
+
+### Features
+
+* **vector:** build and query embeddings without a graph, with a top-level baseIri ([#291](https://github.com/hawkeyexl/manni/issues/291)) ([f669b5c](https://github.com/hawkeyexl/manni/commit/f669b5ccf1a8740d9a11baf709e1d7c6c127e166))
+
 # [4.31.0](https://github.com/hawkeyexl/manni/compare/v4.30.0...v4.31.0) (2026-11-26)
 
 

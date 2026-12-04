@@ -7,7 +7,7 @@ docs/src/content/docs/meta/reference/configuration.mdx:
         file: src/shared/config-file.ts
         lines: 183-190
         integrity: sha256-bb4b6c6943d646c608223e5290f664b9a5d9204dee09cf3dc5ec0b03439af4a0
-        commit-sha: 1ba62bd39356e1c1505ad32b4db43b534ba894bc
+        commit-sha: f669b5ccf1a8740d9a11baf709e1d7c6c127e166
     - id: config-is-optional
       claim:
         integrity: sha256-7234d3799a1ad9c5c0994fa64878983e5b4745d8255e053ca50fef610cec1c12
@@ -85,7 +85,7 @@ docs/src/content/docs/meta/reference/configuration.mdx:
         file: src/shared/config-file.ts
         lines: 368-370
         integrity: sha256-a41963734fcc992c65efe286967edd84e5ff033633811d28a2c33e81e614df47
-        commit-sha: 1ba62bd39356e1c1505ad32b4db43b534ba894bc
+        commit-sha: f669b5ccf1a8740d9a11baf709e1d7c6c127e166
     - id: external-finding-schema-refs
       claim:
         lines: 81-85
@@ -197,7 +197,7 @@ docs/src/content/docs/meta/reference/configuration.mdx:
         file: src/shared/config-file.ts
         lines: 228-236
         integrity: sha256-6f57c384d5a5a8f84e8747112f0507f2229f11653725cac6c04b850059427be1
-        commit-sha: 1ba62bd39356e1c1505ad32b4db43b534ba894bc
+        commit-sha: f669b5ccf1a8740d9a11baf709e1d7c6c127e166
     - id: collection-flag-is-one-name-per-occurrence
       claim:
         integrity: sha256-ede23d864ad3738dc501e3253eb69f82c1566f10c96196b2947d9c224a8d323d
@@ -1064,7 +1064,7 @@ docs/src/content/docs/meta/reference/configuration.mdx:
         file: src/shared/config-file.ts
         lines: 261-269
         integrity: sha256-809e157217e078367532fcfd8f1b8d139d29e136113242e2784fc9e390983e8d
-        commit-sha: 1ba62bd39356e1c1505ad32b4db43b534ba894bc
+        commit-sha: f669b5ccf1a8740d9a11baf709e1d7c6c127e166
     - id: encryption-key-shape-and-generated-length
       claim:
         lines: 1175
@@ -1091,7 +1091,7 @@ docs/src/content/docs/meta/reference/configuration.mdx:
         file: src/shared/config-file.ts
         lines: 415-417
         integrity: sha256-e0c64b0b36a60809388fef789b68488387a444af239089ac693d9be38ca8a333
-        commit-sha: 1ba62bd39356e1c1505ad32b4db43b534ba894bc
+        commit-sha: f669b5ccf1a8740d9a11baf709e1d7c6c127e166
     - id: encryptionkey-stops-config-discovery
       claim:
         lines: 1181-1183
@@ -1100,7 +1100,7 @@ docs/src/content/docs/meta/reference/configuration.mdx:
         file: src/shared/config-file.ts
         lines: 218-220
         integrity: sha256-f02b1b061de7040599d1723484857e099dc7c606fc60c91f303ee092abead242
-        commit-sha: 1ba62bd39356e1c1505ad32b4db43b534ba894bc
+        commit-sha: f669b5ccf1a8740d9a11baf709e1d7c6c127e166
     - id: malformed-key-refused-by-the-first-run-that-needs-one
       claim:
         integrity: sha256-5711a468882da992eea12035875e9efc8fdc1de49106268ad0362205c8862313
@@ -1192,7 +1192,7 @@ docs/src/content/docs/meta/reference/configuration.mdx:
         file: src/shared/config-file.ts
         lines: 189-190
         integrity: sha256-af94ed52dbb272ac789ea321e4aa9fb971f14cff43bbeceb14f2b9e2c597c806
-        commit-sha: 1ba62bd39356e1c1505ad32b4db43b534ba894bc
+        commit-sha: f669b5ccf1a8740d9a11baf709e1d7c6c127e166
     - id: meta-schemas-key
       claim:
         lines: 1523
@@ -2381,7 +2381,7 @@ docs/src/content/docs/meta/reference/configuration.mdx:
         file: src/shared/config-file.ts
         lines: 192-211
         integrity: sha256-df4a4efb05025669340e07d77a6363d13aed77d732a0ce5f110e73ad566ff61d
-        commit-sha: 8a057c503dcca0527d695a949ccadd164fbe9fb9
+        commit-sha: f669b5ccf1a8740d9a11baf709e1d7c6c127e166
     - id: discovery-walks-cwd-then-parents
       claim:
         integrity: sha256-b12945f576615b1641cc24e16f86af45798335ee5e714e2b47c14ae8c1fc054f
@@ -2389,7 +2389,7 @@ docs/src/content/docs/meta/reference/configuration.mdx:
         file: src/shared/config-file.ts
         lines: 320-331
         integrity: sha256-08b7339eecd11bab16ea0c461055a5e8013a1a82ed1164fc57bcb10afc7ea8d8
-        commit-sha: 1ba62bd39356e1c1505ad32b4db43b534ba894bc
+        commit-sha: f669b5ccf1a8740d9a11baf709e1d7c6c127e166
     - id: family-file-names-and-family-keys
       claim:
         lines: 2715-2727
@@ -2398,7 +2398,7 @@ docs/src/content/docs/meta/reference/configuration.mdx:
         file: src/shared/config-file.ts
         lines: 53-56
         integrity: sha256-05c370bdc7e2c2bc002308c0483e588df77a819e4d3934dc29d3945eab8f6deb
-        commit-sha: 1ba62bd39356e1c1505ad32b4db43b534ba894bc
+        commit-sha: f669b5ccf1a8740d9a11baf709e1d7c6c127e166
     - id: legacy-docmeta-config-whole-document
       claim:
         lines: 2767-2772
@@ -2407,7 +2407,7 @@ docs/src/content/docs/meta/reference/configuration.mdx:
         file: src/shared/config-file.ts
         lines: 363-381
         integrity: sha256-906ce966a07cdd2a57d9b821039375a179677e4bc96d5b1a8199bc4d823b4691
-        commit-sha: 1ba62bd39356e1c1505ad32b4db43b534ba894bc
+        commit-sha: f669b5ccf1a8740d9a11baf709e1d7c6c127e166
     - id: each-warning-is-said-once-on-stderr
       claim:
         integrity: sha256-5a0fa5b8f16b62acf7c91f5676be4e9b0b99a732e1f4d544247e617bf80d9481
@@ -2439,7 +2439,7 @@ docs/src/content/docs/meta/reference/configuration.mdx:
         file: src/shared/config-file.ts
         lines: 380-394
         integrity: sha256-d183d246297887086f4b5c5b7575256ec1f6c1d5e0eb73b5502b0d82fda3e2b3
-        commit-sha: 1ba62bd39356e1c1505ad32b4db43b534ba894bc
+        commit-sha: f669b5ccf1a8740d9a11baf709e1d7c6c127e166
     - id: governing-config-is-announced
       claim:
         integrity: sha256-3b544fbcb4903b372ecb6730e1430664a7fdd3fee32b4031540f6d20088577eb
@@ -2463,7 +2463,7 @@ docs/src/content/docs/meta/reference/configuration.mdx:
         file: src/shared/config-file.ts
         lines: 332-347
         integrity: sha256-a009ea06c5645e352c199a6aee5a02363026c7a6bf8820de33ada95f3070c3be
-        commit-sha: 1ba62bd39356e1c1505ad32b4db43b534ba894bc
+        commit-sha: f669b5ccf1a8740d9a11baf709e1d7c6c127e166
     - id: config-paths-resolve-from-the-config-directory
       claim:
         integrity: sha256-69cbefb23dffd0c927a886b8dee10028fc5e25640d7dca84e4c34daa212ba453

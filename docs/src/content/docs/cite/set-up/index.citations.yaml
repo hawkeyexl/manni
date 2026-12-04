@@ -44,7 +44,7 @@ docs/src/content/docs/cite/set-up/index.mdx:
         file: src/shared/config-file.ts
         lines: 343-345
         integrity: sha256-6e61d546debcdab530dcb1705b1984c709634183b6117f2ab768405eb192577b
-        commit-sha: c2e0c8b6dad48772e4188b0b612c564460b886fd
+        commit-sha: f669b5ccf1a8740d9a11baf709e1d7c6c127e166
     - id: collection-paths-config-relative
       claim:
         lines: 40
@@ -107,7 +107,7 @@ docs/src/content/docs/cite/set-up/index.mdx:
         file: src/shared/config-file.ts
         lines: 201-209
         integrity: sha256-a0977fdaef182d48c35eb7885ef089f697029ed2bfe7ef7dfb4f715266b35a26
-        commit-sha: 1ba62bd39356e1c1505ad32b4db43b534ba894bc
+        commit-sha: f669b5ccf1a8740d9a11baf709e1d7c6c127e166
     - id: root-is-git-root-above-cwd
       claim:
         lines: 57-61

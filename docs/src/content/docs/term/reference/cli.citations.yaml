@@ -95,7 +95,7 @@ docs/src/content/docs/term/reference/cli.mdx:
         file: src/shared/config-file.ts
         lines: 384-389
         integrity: sha256-df01b927ccc74e05bab4e536bbffacb8f056cb5e7c31cbad458ced8ec06de796
-        commit-sha: 1ba62bd39356e1c1505ad32b4db43b534ba894bc
+        commit-sha: f669b5ccf1a8740d9a11baf709e1d7c6c127e166
     - id: no-color-tty
       claim:
         lines: 138
@@ -603,7 +603,7 @@ docs/src/content/docs/term/reference/cli.mdx:
         file: src/shared/config-file.ts
         lines: 400-402
         integrity: sha256-93f531b04c37b874a3558be21947d9f2f221e59c8e412fe7206542e70c4c46d8
-        commit-sha: 1ba62bd39356e1c1505ad32b4db43b534ba894bc
+        commit-sha: f669b5ccf1a8740d9a11baf709e1d7c6c127e166
     - id: err-unknown-check-format
       claim:
         lines: 983

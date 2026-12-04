@@ -8,7 +8,7 @@ docs/src/content/docs/meta/reference/api.mdx:
         file: src/index.ts
         lines: 5-22
         integrity: sha256-81149e5818aba275fd20892e0bebbfd156afc697cf08afbd907086222350bcad
-        commit-sha: 70cbacbf6fe3b5a40676be7785aaf252fc1bfc7d
+        commit-sha: f669b5ccf1a8740d9a11baf709e1d7c6c127e166
     - id: api-namespace-cannot-collide
       claim:
         integrity: sha256-e0357514e8b03e0b6eab0dd59d0bae4d203d732c60be94c3715935295cea6eff

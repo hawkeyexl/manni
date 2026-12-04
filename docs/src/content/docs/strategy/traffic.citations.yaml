@@ -7,7 +7,7 @@ docs/src/content/docs/strategy/traffic.mdx:
         file: manni.config.yaml
         lines: 318-320
         integrity: sha256-9b62e293d17aaa09d4aea6de8e20daeeb3c221799755a9a74a12efcf8e58cb8f
-        commit-sha: 70cbacbf6fe3b5a40676be7785aaf252fc1bfc7d
+        commit-sha: f669b5ccf1a8740d9a11baf709e1d7c6c127e166
     - id: traffic-sql
       claim:
         lines: 41-83
