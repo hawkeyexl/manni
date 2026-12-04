@@ -6,7 +6,7 @@
  * `graph build`, `graph export search` and the old `graph embed` together.
  * The graph goldens are that gate.
  */
-import { appendFileSync, existsSync, mkdtempSync, readdirSync, readFileSync } from "node:fs";
+import { appendFileSync, existsSync, mkdtempSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
@@ -110,6 +110,25 @@ describe("vector build settings", () => {
     expect(second.embedded).toBe(0);
     expect(second.cached).toBe(first.total);
     expect(existsSync(join(corpus, ".vectors"))).toBe(true);
+  });
+
+  it("embeds again over a cache entry that is an array but no vector", async () => {
+    const corpus = detachedCorpus();
+    const cacheDir = join(corpus, ".vectors");
+    appendFileSync(join(corpus, "manni.config.yaml"), "\nvector:\n  model: mock\n  cacheDir: .vectors\n");
+    const clean = tmp("cache-clean");
+    await runBuild({ cwd: corpus, out: clean });
+    const entry = join(cacheDir, readdirSync(cacheDir)[0] ?? "");
+    const vector = JSON.parse(readFileSync(entry, "utf8")) as number[];
+    writeFileSync(entry, JSON.stringify(vector.map(() => null)), "utf8");
+
+    const healed = tmp("cache-healed");
+    const report = await runBuild({ cwd: corpus, out: healed });
+    expect(report.embedded).toBe(1);
+    for (const language of LANGUAGES) {
+      const file = `vectors.${language}.bin`;
+      expect(readFileSync(join(healed, file)).equals(readFileSync(join(clean, file)))).toBe(true);
+    }
   });
 
   it("matches vector.byLanguage keys whatever case they are written in", async () => {

@@ -114,8 +114,11 @@ class VectorCache {
     const file = this.path(key);
     if (!existsSync(file)) return undefined;
     try {
-      const parsed = JSON.parse(readFileSync(file, "utf8")) as number[];
-      return Array.isArray(parsed) ? Float32Array.from(parsed) : undefined;
+      const parsed: unknown = JSON.parse(readFileSync(file, "utf8"));
+      if (!Array.isArray(parsed)) return undefined;
+      // Each element too: `null` would become 0 and text NaN, in a sidecar that
+      // then ranks on them.
+      return parsed.every((n): n is number => typeof n === "number") ? Float32Array.from(parsed) : undefined;
     } catch {
       return undefined; // A corrupt entry is a miss, never a crash.
     }
