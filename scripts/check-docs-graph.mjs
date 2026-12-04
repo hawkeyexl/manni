@@ -31,6 +31,10 @@ const SECTION = "docs/src/content/docs/graph";
 // `baseIri` (proposal 0128), normalized as resolveBaseIri does (a trailing `/`
 // unless it ends `/` or `:`).
 const { baseIri } = parse(await readFile("manni.config.yaml", "utf8"));
+if (typeof baseIri !== "string" || baseIri === "") {
+  console.error("docs:check-graph: manni.config.yaml sets no top-level baseIri. Add one, as the site's node IRIs start with it.");
+  process.exit(2);
+}
 const base = /[/:]$/.test(baseIri) ? baseIri : `${baseIri}/`;
 const DOC_PREFIX = `${base}doc/`;
 
