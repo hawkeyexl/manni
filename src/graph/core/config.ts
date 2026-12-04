@@ -9,6 +9,7 @@ import { parse as parseYaml } from "yaml";
 import { Ajv2020 } from "ajv/dist/2020.js";
 import configSchema from "./config-schema.json" with { type: "json" };
 import {
+  FAMILY_KEYS,
   findConfigFileSync,
   readConfigFileSync,
   type ConfigFileOptions,
@@ -541,9 +542,8 @@ export function parseConfig(text: string, configPath: string): GraphConfig {
     throw new GraphError(`Invalid config in ${configPath}: root must be an object`);
   }
   const doc = raw as Record<string, unknown>;
-  // A top-level `baseIri:` marks a family file, as the shared loader reads it.
-  const wrapped =
-    Object.hasOwn(doc, CONFIG_SECTION) || Object.hasOwn(doc, BASE_IRI_KEY);
+  // Any family key marks a family file, as the shared loader reads it.
+  const wrapped = [CONFIG_SECTION, ...FAMILY_KEYS].some((key) => Object.hasOwn(doc, key));
   const toError = (message: string): Error => new GraphError(message);
   // The family keys, parsed as the shared loader parses them, so a config
   // built from text selects from the same collections, and the same

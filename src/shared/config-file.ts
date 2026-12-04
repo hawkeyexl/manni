@@ -192,7 +192,7 @@ const COLLECTIONS_KEY = "collections";
 const TOOLS_KEY = "tools";
 
 /** The keys that belong to the family, not to any one tool. */
-const FAMILY_KEYS: readonly string[] = [
+export const FAMILY_KEYS: readonly string[] = [
   COLLECTIONS_KEY,
   TOOLS_KEY,
   ENCRYPTION_KEY_FIELD,
