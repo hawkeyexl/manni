@@ -674,9 +674,9 @@ docs/src/content/docs/term/set-up/move-and-hand-off.mdx:
         integrity: sha256-463ba3602f9bc31fc8368e0013ea7024619911a6913c98a678516bd59ad9f94a
       source:
         file: src/term/commands/write.ts
-        lines: 206-208
-        integrity: sha256-90191f921e0d4623cbc4d96fb9e859cce0aa90534e905eed66e51b7681d77c58
-        commit-sha: df75e58da9c2ffb383db63ef9e4f7aeb6c30d0ad
+        lines: 209-212
+        integrity: sha256-c82a10afd8977ccbf0fe2594ab35a257e3045864d478eea8d7eaa5677fb6055a
+        commit-sha: fdee987afd3bc458b52767e6f4b44fe826554a36
     - id: in-place-reader-per-construct
       claim:
         integrity: sha256-463ba3602f9bc31fc8368e0013ea7024619911a6913c98a678516bd59ad9f94a
