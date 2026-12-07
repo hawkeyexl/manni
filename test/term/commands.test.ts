@@ -20,6 +20,7 @@ import { formatChoice } from "../../src/term/commands/run.js";
 import { MAX_EXISTING_FILE_BYTES, applyInPlace, runWrite, writeFormats } from "../../src/term/commands/write.js";
 import { MANIFEST_FORMAT } from "../../src/term/core/load-set.js";
 import { TERM_READERS } from "../../src/term/core/readers/index.js";
+import type { TermSort } from "../../src/term/core/writers/merge.js";
 import { VALE_MARKER } from "../../src/term/core/writers/vale.js";
 import { TermError } from "../../src/term/errors.js";
 import { renderFindingsGithub } from "../../src/term/reporters/github.js";
@@ -513,7 +514,7 @@ describe("write -f", () => {
 
   describe("--sort", () => {
     const SORT_FIXTURE = join(dirname(fileURLToPath(import.meta.url)), "..", "fixtures", "term", "sort-label");
-    const labels = async (sort?: string): Promise<string[]> => {
+    const labels = async (sort?: TermSort): Promise<string[]> => {
       const report = await runWrite({
         cwd: SORT_FIXTURE,
         inputs: ["."],
@@ -542,7 +543,11 @@ describe("write -f", () => {
     });
 
     it("refuses an unknown order, and --sort without -f", async () => {
-      await expect(runWrite({ cwd: SORT_FIXTURE, inputs: ["."], format: "json", out: "x", sort: "alpha" })).rejects.toThrow(
+      // As the CLI would hand it in; dryRun so a regression cannot write into the fixture.
+      const typed = "alpha" as TermSort;
+      await expect(
+        runWrite({ cwd: SORT_FIXTURE, inputs: ["."], format: "json", out: "x.json", sort: typed, dryRun: true }),
+      ).rejects.toThrow(
         new TermError('unknown sort "alpha". Expected label | file.'),
       );
       await expect(runWrite({ cwd: SORT_FIXTURE, inputs: ["."], sort: "label" })).rejects.toThrow(

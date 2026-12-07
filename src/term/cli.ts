@@ -25,6 +25,7 @@ import { runLint } from "./commands/lint.js";
 import { LIST_FORMATS, runList } from "./commands/list.js";
 import { formatChoice, type TermCommandOptions } from "./commands/run.js";
 import { runWrite, writeFormats } from "./commands/write.js";
+import type { TermSort } from "./core/writers/merge.js";
 import { renderListCsv } from "./reporters/csv.js";
 import { renderFindingsGithub } from "./reporters/github.js";
 import { renderFindingsJson, renderFormatsJson, renderGetJson, renderListJson } from "./reporters/json.js";
@@ -305,7 +306,8 @@ export function buildProgram(): Command {
           ...(options.out === undefined ? {} : { out: options.out }),
           ...(options.check === true ? { check: true } : {}),
           ...(options.dryRun === true ? { dryRun: true } : {}),
-          ...(options.sort === undefined ? {} : { sort: options.sort }),
+          // runWrite refuses a value outside TERM_SORTS.
+          ...(options.sort === undefined ? {} : { sort: options.sort as TermSort }),
         });
         print(renderWritePretty(report));
         if (report.wiring !== undefined) process.stderr.write(`${renderValeWiring(report.wiring)}\n`);
