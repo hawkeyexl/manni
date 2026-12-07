@@ -8,6 +8,7 @@ import { existsSync } from "node:fs";
 import { mkdir, mkdtemp, readFile, realpath, rm, symlink, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
 import { afterEach, describe, expect, it } from "vitest";
 import { runCheck } from "../../src/term/commands/check.js";
 import { listFormats } from "../../src/term/commands/formats.js";
@@ -508,6 +509,46 @@ describe("write -f", () => {
     const drift = await runWrite({ cwd, inputs: [], format: "json", out: "build/terms.json", check: true });
     expect(drift.changes).toEqual([{ path: "build/terms.json", action: "change" }]);
     expect(renderWritePretty(drift)).toBe("build/terms.json would change");
+  });
+
+  describe("--sort", () => {
+    const SORT_FIXTURE = join(dirname(fileURLToPath(import.meta.url)), "..", "fixtures", "term", "sort-label");
+    const labels = async (sort?: string): Promise<string[]> => {
+      const report = await runWrite({
+        cwd: SORT_FIXTURE,
+        inputs: ["."],
+        format: "json",
+        out: "terms.json",
+        dryRun: true,
+        ...(sort === undefined ? {} : { sort }),
+      });
+      const written = JSON.parse(report.files[0]?.content ?? "{}") as { terms: { label: string }[] };
+      return written.terms.map((t) => t.label);
+    };
+
+    it("orders a render A-Z by label by default, ignoring case", async () => {
+      expect(await labels()).toEqual(["alpha check", "Connection", "Model Context Protocol", "Trigger", "Trigger event"]);
+      expect(await labels("label")).toEqual(await labels());
+    });
+
+    it("keeps file order under --sort file", async () => {
+      expect(await labels("file")).toEqual([
+        "Connection",
+        "Model Context Protocol",
+        "Trigger event",
+        "Trigger",
+        "alpha check",
+      ]);
+    });
+
+    it("refuses an unknown order, and --sort without -f", async () => {
+      await expect(runWrite({ cwd: SORT_FIXTURE, inputs: ["."], format: "json", out: "x", sort: "alpha" })).rejects.toThrow(
+        new TermError('unknown sort "alpha". Expected label | file.'),
+      );
+      await expect(runWrite({ cwd: SORT_FIXTURE, inputs: ["."], sort: "label" })).rejects.toThrow(
+        new TermError("--sort needs -f <format>."),
+      );
+    });
   });
 
   it("writes nothing under --dry-run", async () => {

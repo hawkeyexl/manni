@@ -6,11 +6,13 @@ ignorecase: true
 nonword: true
 vocab: false
 swap:
+  \B\$schema key\b: \$schema key
+  \B\$schema\b: \$schema
   \bclosed shape\b: "[Cc]losed shape"
   \bclosed shapes\b: "[Cc]losed shapes"
+  \bconcept\b: "[Cc]oncept"
   \bconcept mapping\b: "[Cc]oncept mapping"
   \bconcept scheme\b: "[Cc]oncept scheme"
-  \bconcept\b: "[Cc]oncept"
   \bconfidence\b: "[Cc]onfidence"
   \bcoverage\b: "[Cc]overage"
   \bcurated pointer\b: "[Cc]urated pointer"
@@ -47,11 +49,9 @@ swap:
   \boverrides\b: "[Oo]verrides"
   \bquad\b: "[Qq]uad"
   \bsample question\b: "[Ss]ample question"
-  \B\$schema key\b: \$schema key
-  \B\$schema\b: \$schema
+  \bschema\b: "[Ss]chema"
   \bschema reference\b: "[Ss]chema reference"
   \bschema set\b: "[Ss]chema set"
-  \bschema\b: "[Ss]chema"
   \bsearch index\b: "[Ss]earch index"
   \bsection\b: "[Ss]ection"
   \bseverity\b: "[Ss]everity"

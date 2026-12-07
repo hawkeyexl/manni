@@ -20,6 +20,7 @@ import { MANIFEST_FORMAT, extractInput, tbxInput } from "../core/load-set.js";
 import { TERM_READERS, readerForConstruct } from "../core/readers/index.js";
 import { valeLsConfig, type ValeResolvedConfig } from "../core/vale.js";
 import { TERM_WRITERS } from "../core/writers/index.js";
+import { TERM_SORTS, sortTerms } from "../core/writers/merge.js";
 import { tbxHeaderFiles } from "../core/writers/tbx.js";
 import { TermError } from "../errors.js";
 import {
@@ -49,6 +50,8 @@ export interface WriteOptions extends TermCommandOptions {
   check?: boolean;
   /** `--dry-run`. */
   dryRun?: boolean;
+  /** `--sort <order>`: `label` (the default) or `file`. Needs `format`. */
+  sort?: string;
   /** The writers to render with. Tests hand in their own. */
   writers?: readonly TermWriter[];
   /** `vale ls-config`. Tests hand in a stub. */
@@ -205,7 +208,12 @@ export async function runWrite(opts: WriteOptions): Promise<WriteReport> {
 
   if (opts.format === undefined) {
     if (opts.out !== undefined) throw new TermError("-o needs -f <format>.");
+    if (opts.sort !== undefined) throw new TermError("--sort needs -f <format>.");
     return writeInPlace({ ...opts, cwd, readers }, check, dryRun);
+  }
+  const sort = TERM_SORTS.find((s) => s === (opts.sort ?? "label"));
+  if (sort === undefined) {
+    throw new TermError(`unknown sort "${opts.sort ?? ""}". Expected ${TERM_SORTS.join(" | ")}.`);
   }
 
   const format = formatChoice(opts.format, writeFormats(writers));
@@ -250,7 +258,7 @@ export async function runWrite(opts: WriteOptions): Promise<WriteReport> {
 
   let render;
   try {
-    render = writer.render(set.terms, target, { existing });
+    render = writer.render(sortTerms(set.terms, sort), target, { existing });
   } catch (error) {
     if (error instanceof TermError) throw relativized(error, [...existing.keys(), targetPath], cwd);
     throw error;

@@ -1,0 +1,29 @@
+{
+  "terms": [
+    {
+      "id": "connection",
+      "label": "Connection",
+      "definition": "The Connection term."
+    },
+    {
+      "id": "mcp",
+      "label": "Model Context Protocol",
+      "definition": "The Model Context Protocol term."
+    },
+    {
+      "id": "trigger-event",
+      "label": "Trigger event",
+      "definition": "The Trigger event term."
+    },
+    {
+      "id": "trigger",
+      "label": "Trigger",
+      "definition": "The Trigger term."
+    },
+    {
+      "id": "zeta",
+      "label": "alpha check",
+      "definition": "The alpha check term."
+    }
+  ]
+}

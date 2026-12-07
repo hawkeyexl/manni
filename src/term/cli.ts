@@ -73,6 +73,7 @@ interface WriteCliOptions extends InputCliOptions {
   out?: string;
   check?: boolean;
   dryRun?: boolean;
+  sort?: string;
 }
 
 interface FillCliOptions extends InputCliOptions {
@@ -283,6 +284,7 @@ export function buildProgram(): Command {
     .option("-o, --out <path>", "file or directory to render into; a trailing / means a directory")
     .option("--check", "write nothing; exit 1 when the target differs from the render")
     .option("--dry-run", "write nothing; print what would change")
+    .option("--sort <order>", "entry order for -f: label | file (default: label)")
     .addHelpText(
       "after",
       [
@@ -290,6 +292,7 @@ export function buildProgram(): Command {
         "Examples:",
         "  manni term write                            # each entry back to its source",
         "  manni term write -f json -o build/terms.json",
+        "  manni term write -f markdown -o glossary.md --sort file   # in file order",
         "  manni term write -f vale                    # into Vale's styles directory",
         "  manni term write -f vale --check            # keep the style in step",
       ].join("\n"),
@@ -302,6 +305,7 @@ export function buildProgram(): Command {
           ...(options.out === undefined ? {} : { out: options.out }),
           ...(options.check === true ? { check: true } : {}),
           ...(options.dryRun === true ? { dryRun: true } : {}),
+          ...(options.sort === undefined ? {} : { sort: options.sort }),
         });
         print(renderWritePretty(report));
         if (report.wiring !== undefined) process.stderr.write(`${renderValeWiring(report.wiring)}\n`);

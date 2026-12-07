@@ -441,13 +441,13 @@ docs/src/content/docs/term/reference/cli.mdx:
         commit-sha: 99ba4b5a814756e6128e04857976d798ac6e3560
     - id: write-no-f-in-place
       claim:
-        lines: 593
+        lines: 601
         integrity: sha256-e3fb8d4abe104a87d019ca83bfe87e3b0fdd46548c45553587a9fe54bb5bf7ae
       source:
         file: src/term/commands/write.ts
         lines: 206-209
-        integrity: sha256-16642dd22a0937239fb7a76eb8dc634c64e57c4711ebee5408f95bad10c53e7a
-        commit-sha: df75e58da9c2ffb383db63ef9e4f7aeb6c30d0ad
+        integrity: sha256-eb91c4a17e68ed35ed6762027db5a803ea1568bcc5b9ee5521fbe5a59707aaab
+        commit-sha: 80819b7d4e9b173a40b36bb67fb0c8466df2c648
     - id: write-o-required
       claim:
         lines: 594

@@ -93,7 +93,7 @@ describe("manni term (grammar)", () => {
     expect(term(["formats", "--help"]).stdout).toMatch(/^Usage: manni term formats \[options\]$/m);
     expect(term(["check", "--help"]).stdout).toContain("--baseline");
     const write = term(["write", "--help"]).stdout;
-    for (const flag of ["-o, --out <path>", "--check", "--dry-run"]) expect(write).toContain(flag);
+    for (const flag of ["-o, --out <path>", "--check", "--dry-run", "--sort <order>"]) expect(write).toContain(flag);
   });
 });
 
@@ -344,6 +344,15 @@ describe("manni term (the ladder)", () => {
     const drift = term(["write", "-f", "vale", "-o", "styles/", "--check"]);
     expect(drift.stdout).toBe("styles/Terms/Deprecated.yml would change\n");
     expect(drift.status).toBe(1);
+  });
+
+  it("refuses --sort without -f, and an unknown order, with exit 2", () => {
+    const bare = term(["write", "--sort", "label"]);
+    expect(bare.stderr).toBe("manni: --sort needs -f <format>.\n");
+    expect(bare.status).toBe(2);
+    const unknown = term(["write", "-f", "json", "-o", "x.json", "--sort", "alpha"]);
+    expect(unknown.stderr).toBe('manni: unknown sort "alpha". Expected label | file.\n');
+    expect(unknown.status).toBe(2);
   });
 
   it("13. --dry-run writes nothing", () => {
