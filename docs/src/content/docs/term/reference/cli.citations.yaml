@@ -13,9 +13,9 @@ docs/src/content/docs/term/reference/cli.mdx:
         integrity: sha256-734c0305f55457abaad3625784c00dd96865f9be6d92bc622535a7ed1eedbf17
       source:
         file: src/term/cli.ts
-        lines: 161
+        lines: 163
         integrity: sha256-f6c79bda32f8010de1827777c8ac4c7ab460ca1cab8482031f39f69d871a4b34
-        commit-sha: 544bb2afeed952d29440ecbcf3628ee4d33eee54
+        commit-sha: 721b13eeffb234e8d98e22535be0b8766686c079
     - id: term-no-subcommand-exits-2
       claim:
         integrity: sha256-734c0305f55457abaad3625784c00dd96865f9be6d92bc622535a7ed1eedbf17
@@ -102,9 +102,9 @@ docs/src/content/docs/term/reference/cli.mdx:
         integrity: sha256-e743bec7012d06fcff508f6028dbd02183ca9bc276d2545be18861cda73ff66a
       source:
         file: src/term/cli.ts
-        lines: 103-106
+        lines: 105-108
         integrity: sha256-afd2fdc168835a0482f0e8abac65e38e0317f963a541087cb8be7c4ca2901774
-        commit-sha: b429d35469a6d2e511f3be0b04ed51277e1fb917
+        commit-sha: 721b13eeffb234e8d98e22535be0b8766686c079
     - id: unknown-format-exit-2
       claim:
         lines: 139
@@ -286,9 +286,9 @@ docs/src/content/docs/term/reference/cli.mdx:
         integrity: sha256-6e9e1c35dccd864b34fb8e318db25b568c532b28411008440e70c678f3c05d62
       source:
         file: src/term/cli.ts
-        lines: 153
+        lines: 155
         integrity: sha256-642aa7bc0402e0101838821cd5ed5ee06a261d3134bb836e1a23650376a401d2
-        commit-sha: 544bb2afeed952d29440ecbcf3628ee4d33eee54
+        commit-sha: 721b13eeffb234e8d98e22535be0b8766686c079
     - id: check-exit-failed-count
       claim:
         lines: 446
@@ -368,9 +368,9 @@ docs/src/content/docs/term/reference/cli.mdx:
         integrity: sha256-20c3b6aadefba2c15ec95192bc533bacab7255e091ad470cea045b92c65e6e9a
       source:
         file: src/term/commands/write.ts
-        lines: 181-184
+        lines: 184-187
         integrity: sha256-8a324356e9584330e36b9702cd91f2c30e54c9a9e36a54824f322d18efe5cc75
-        commit-sha: df75e58da9c2ffb383db63ef9e4f7aeb6c30d0ad
+        commit-sha: 721b13eeffb234e8d98e22535be0b8766686c079
     - id: write-nothing-to-write
       claim:
         integrity: sha256-20c3b6aadefba2c15ec95192bc533bacab7255e091ad470cea045b92c65e6e9a
@@ -384,9 +384,9 @@ docs/src/content/docs/term/reference/cli.mdx:
         integrity: sha256-309021c852d3addc9ffe7f8de58114005ef90d1ca9ba38fc9d598f7a9518e40a
       source:
         file: src/term/commands/write.ts
-        lines: 246-247
+        lines: 255-256
         integrity: sha256-cfbc10642a235f8ec70bfece5f062f75b7c57ba689dd42e5908460c6fa65cbfc
-        commit-sha: df75e58da9c2ffb383db63ef9e4f7aeb6c30d0ad
+        commit-sha: 721b13eeffb234e8d98e22535be0b8766686c079
     - id: write-dropped-fields-report
       claim:
         integrity: sha256-309021c852d3addc9ffe7f8de58114005ef90d1ca9ba38fc9d598f7a9518e40a
@@ -400,39 +400,39 @@ docs/src/content/docs/term/reference/cli.mdx:
         integrity: sha256-85d47a5fff45cde79546e7d23c963fea585b648a61a0b2b86bb1616996200554
       source:
         file: src/term/commands/write.ts
-        lines: 223-232
+        lines: 232-241
         integrity: sha256-4463779de919beb3e86757fa3e1944d491a629d01f944ece3b571e3587a192b5
-        commit-sha: df75e58da9c2ffb383db63ef9e4f7aeb6c30d0ad
+        commit-sha: 721b13eeffb234e8d98e22535be0b8766686c079
     - id: write-writes-by-default
       claim:
-        lines: 562
+        lines: 569
         integrity: sha256-c90ebb830c9ab0b1fbe33fd50cf557e548a31d18e22e6d0b99cc54fa7f652df0
       source:
         file: src/term/commands/write.ts
-        lines: 259
+        lines: 268
         integrity: sha256-b75f418aa405e27517c60e61d1e512b6646533c8d1bf6b1d4c092e55bb4ffadd
-        commit-sha: df75e58da9c2ffb383db63ef9e4f7aeb6c30d0ad
+        commit-sha: 721b13eeffb234e8d98e22535be0b8766686c079
     - id: write-stdin-nowhere
       claim:
-        lines: 570
+        lines: 577
         integrity: sha256-156ce5a3267711338f8b90ae5a4f76245a9e139abdddafa5c031c7573a5f9b8b
       source:
         file: src/term/commands/write.ts
-        lines: 347-351
+        lines: 356-360
         integrity: sha256-60e3f8dd67edd9fa34de963118aaa38e154c9036508e62e00122a1ee70f0075c
-        commit-sha: df75e58da9c2ffb383db63ef9e4f7aeb6c30d0ad
+        commit-sha: 721b13eeffb234e8d98e22535be0b8766686c079
     - id: write-check-exit-1
       claim:
-        lines: 586
+        lines: 593
         integrity: sha256-418aa0f339dc7009ccff1006e9c9c24fc990ba3744eff316003906fb32cd8d19
       source:
         file: src/term/cli.ts
-        lines: 308
+        lines: 314
         integrity: sha256-6c93d7529351c9410b26d3c459bb936649605aaf66cfb3cd6e5705925fef1d56
-        commit-sha: 544bb2afeed952d29440ecbcf3628ee4d33eee54
+        commit-sha: 721b13eeffb234e8d98e22535be0b8766686c079
     - id: write-dry-run-notes
       claim:
-        lines: 587
+        lines: 594
         integrity: sha256-c82e22ffac2afb4e24b773ef0654850f936048408ccffd10747d4e2fb4a1ab4b
       source:
         file: src/term/reporters/pretty.ts
@@ -450,16 +450,16 @@ docs/src/content/docs/term/reference/cli.mdx:
         commit-sha: 80819b7d4e9b173a40b36bb67fb0c8466df2c648
     - id: write-o-required
       claim:
-        lines: 594
+        lines: 602
         integrity: sha256-a55e01691b7611a17f6d724bf54795c741f04501fffc33f3a357449678ccb56f
       source:
         file: src/term/commands/write.ts
-        lines: 214-216
+        lines: 223-225
         integrity: sha256-09b6ecc594a9597dfc1b7336ce2a2c8f3b2766c62d1fefd9d571871ce0e3688b
-        commit-sha: df75e58da9c2ffb383db63ef9e4f7aeb6c30d0ad
+        commit-sha: 721b13eeffb234e8d98e22535be0b8766686c079
     - id: write-vale-styles-path
       claim:
-        lines: 596
+        lines: 604
         integrity: sha256-9c2d4c5b9368c6211ba2de0f5155b2c9632da1620cd18735a96beff045529226
       source:
         file: src/term/core/vale.ts
@@ -500,13 +500,13 @@ docs/src/content/docs/term/reference/cli.mdx:
         commit-sha: 99ba4b5a814756e6128e04857976d798ac6e3560
     - id: write-check-exit-drift
       claim:
-        lines: 700
+        lines: 708
         integrity: sha256-1712fa9b58b7ff400ec3183a0787580e8f04a187b67bc084c7bd1fe195772bda
       source:
         file: src/term/cli.ts
-        lines: 308
+        lines: 314
         integrity: sha256-6c93d7529351c9410b26d3c459bb936649605aaf66cfb3cd6e5705925fef1d56
-        commit-sha: 544bb2afeed952d29440ecbcf3628ee4d33eee54
+        commit-sha: 721b13eeffb234e8d98e22535be0b8766686c079
     - id: formats-from-registries
       claim:
         integrity: sha256-676a7db805809e32a9fb9de3be40238cf7bce146ed888b77c37df81355696d5b
@@ -517,7 +517,7 @@ docs/src/content/docs/term/reference/cli.mdx:
         commit-sha: b429d35469a6d2e511f3be0b04ed51277e1fb917
     - id: formats-json-shape
       claim:
-        lines: 928
+        lines: 937
         integrity: sha256-dd7ec2a14f1e9aead7281ec5444da0b84b1972a124779a8fcf3368e4e39e569d
       source:
         file: src/term/reporters/json.ts
@@ -526,7 +526,7 @@ docs/src/content/docs/term/reference/cli.mdx:
         commit-sha: 99ba4b5a814756e6128e04857976d798ac6e3560
     - id: formats-unknown-format-exit-2
       claim:
-        lines: 966
+        lines: 975
         integrity: sha256-917864407488acb425210d72f0a28c217b87c524a86614718a324a99111d77ea
       source:
         file: src/term/commands/run.ts
@@ -543,7 +543,7 @@ docs/src/content/docs/term/reference/cli.mdx:
         commit-sha: e104d8893a42fb936959cae6314e775b8f5a88d7
     - id: err-no-terms
       claim:
-        lines: 976
+        lines: 985
         integrity: sha256-a98520018e4ddbc4549624438ba6d756d8b1c51effd2055e620163b786f3fad2
       source:
         file: src/term/core/load-set.ts
@@ -552,7 +552,7 @@ docs/src/content/docs/term/reference/cli.mdx:
         commit-sha: c72a188d455b54a739b4ef728a55b4adac510f0a
     - id: err-no-files
       claim:
-        lines: 977
+        lines: 986
         integrity: sha256-cb957a22936f44d596f8c90764c57743f210b0c19cdd1cfa61ec31253e0c5047
       source:
         file: src/term/core/load-set.ts
@@ -561,7 +561,7 @@ docs/src/content/docs/term/reference/cli.mdx:
         commit-sha: c72a188d455b54a739b4ef728a55b4adac510f0a
     - id: err-stdin-needs-as
       claim:
-        lines: 978
+        lines: 987
         integrity: sha256-807a4f14ece7d47d7ecffd324a3bdd99dfd2c1a6bf629a9cf4cbed3414f8ef61
       source:
         file: src/term/core/load-set.ts
@@ -570,7 +570,7 @@ docs/src/content/docs/term/reference/cli.mdx:
         commit-sha: c72a188d455b54a739b4ef728a55b4adac510f0a
     - id: err-file-not-found
       claim:
-        lines: 979
+        lines: 988
         integrity: sha256-703a26414f10eff277bb86d02f7f55aa515bc51b1e4540d1911c2f82baa897b6
       source:
         file: src/meta/core/load-files.ts
@@ -579,7 +579,7 @@ docs/src/content/docs/term/reference/cli.mdx:
         commit-sha: 99ba4b5a814756e6128e04857976d798ac6e3560
     - id: err-collection-with-paths
       claim:
-        lines: 980
+        lines: 989
         integrity: sha256-b7eb6487c5654f6845517d89c223cb68471b7e3d9cfa6f49c68bff8aa3f398e6
       source:
         file: src/term/core/config.ts
@@ -588,7 +588,7 @@ docs/src/content/docs/term/reference/cli.mdx:
         commit-sha: b429d35469a6d2e511f3be0b04ed51277e1fb917
     - id: err-unknown-collection
       claim:
-        lines: 981
+        lines: 990
         integrity: sha256-77c400321692e6aeb6a8f221c6e1e97ddb77d30202d40b18b76a1353c982fc02
       source:
         file: src/shared/collections.ts
@@ -597,7 +597,7 @@ docs/src/content/docs/term/reference/cli.mdx:
         commit-sha: bf72da9029a7ad0f3800a37939ab3c91afa944c1
     - id: err-config-not-found
       claim:
-        lines: 982
+        lines: 991
         integrity: sha256-5c57e2422c2952ca7912c7fa007d59bdeb4f66458ef98b84bce68de08811d380
       source:
         file: src/shared/config-file.ts
@@ -606,7 +606,7 @@ docs/src/content/docs/term/reference/cli.mdx:
         commit-sha: f669b5ccf1a8740d9a11baf709e1d7c6c127e166
     - id: err-unknown-check-format
       claim:
-        lines: 983
+        lines: 992
         integrity: sha256-0151a2cdcc221fd78c34a5cdcb017d7b76f7df749497f877b1e9c8164a64fb9c
       source:
         file: src/term/commands/run.ts
@@ -615,7 +615,7 @@ docs/src/content/docs/term/reference/cli.mdx:
         commit-sha: b429d35469a6d2e511f3be0b04ed51277e1fb917
     - id: err-baseline-missing
       claim:
-        lines: 984
+        lines: 993
         integrity: sha256-6e40edd65ab7f2bf310a11e446dba7e58947e483ed40b4c1797656d8d134d70d
       source:
         file: src/term/commands/check.ts
@@ -624,7 +624,7 @@ docs/src/content/docs/term/reference/cli.mdx:
         commit-sha: b429d35469a6d2e511f3be0b04ed51277e1fb917
     - id: err-get-no-term
       claim:
-        lines: 985
+        lines: 994
         integrity: sha256-5d86477dc11b3d0e40e0c9f803cfb5d1cbf4b3293dd1fc163e23b81e91471bbe
       source:
         file: src/term/commands/get.ts
@@ -633,7 +633,7 @@ docs/src/content/docs/term/reference/cli.mdx:
         commit-sha: 99ba4b5a814756e6128e04857976d798ac6e3560
     - id: err-get-did-you-mean
       claim:
-        lines: 986
+        lines: 995
         integrity: sha256-b2bba2ee605f0b3264c093b8aca90bff0aeb918bc4394be6f53994ba053d474c
       source:
         file: src/term/commands/get.ts
@@ -642,16 +642,16 @@ docs/src/content/docs/term/reference/cli.mdx:
         commit-sha: 99ba4b5a814756e6128e04857976d798ac6e3560
     - id: err-write-needs-o
       claim:
-        lines: 988
+        lines: 997
         integrity: sha256-9434c5e6babb190da024bdcae0dc24fb3a17518a111250975484075171ad68d1
       source:
         file: src/term/commands/write.ts
-        lines: 214-216
+        lines: 223-225
         integrity: sha256-09b6ecc594a9597dfc1b7336ce2a2c8f3b2766c62d1fefd9d571871ce0e3688b
-        commit-sha: df75e58da9c2ffb383db63ef9e4f7aeb6c30d0ad
+        commit-sha: 721b13eeffb234e8d98e22535be0b8766686c079
     - id: err-write-file-not-directory
       claim:
-        lines: 989
+        lines: 998
         integrity: sha256-43f246908822f14c3ff3226a6cd369a02bc313b0cc2ff28b51f7e1db55376f51
       source:
         file: src/term/core/writers/render-util.ts
@@ -660,43 +660,43 @@ docs/src/content/docs/term/reference/cli.mdx:
         commit-sha: df75e58da9c2ffb383db63ef9e4f7aeb6c30d0ad
     - id: err-write-o-needs-f
       claim:
-        lines: 1000
+        lines: 1009
         integrity: sha256-d292d61b1c9325c5a1b420f3e8584517291aa3e6b73a1be41aef769c6419b473
       source:
         file: src/term/commands/write.ts
-        lines: 207
+        lines: 210
         integrity: sha256-d1415aef5ae7c16aabdb9e7ef9d8a49ae84e344c46fa2e0b6cd96cd642a8dada
-        commit-sha: df75e58da9c2ffb383db63ef9e4f7aeb6c30d0ad
+        commit-sha: 721b13eeffb234e8d98e22535be0b8766686c079
     - id: err-check-and-dry-run
       claim:
-        lines: 1001
+        lines: 1012
         integrity: sha256-18bd4b14d6a5d0d7f91d057fc007b91a220756765389d4ce311c901d8913ab1d
       source:
         file: src/term/commands/write.ts
-        lines: 204
+        lines: 207
         integrity: sha256-e7b87a335b8180126deac29fb778e270e5e447533d52da923683be123984df07
-        commit-sha: df75e58da9c2ffb383db63ef9e4f7aeb6c30d0ad
+        commit-sha: 721b13eeffb234e8d98e22535be0b8766686c079
     - id: err-write-stdin-nowhere
       claim:
-        lines: 1002
+        lines: 1013
         integrity: sha256-029ea7d73d266c974c6d745ccff0f22b0496e1693b7359f264543cc72433e90c
       source:
         file: src/term/commands/write.ts
-        lines: 349-351
+        lines: 358-360
         integrity: sha256-9ca7212d00c6e5d042dcf147473070bca2adc5d82424206e46fa33d3a4ca0d8f
-        commit-sha: df75e58da9c2ffb383db63ef9e4f7aeb6c30d0ad
+        commit-sha: 721b13eeffb234e8d98e22535be0b8766686c079
     - id: err-write-dfn-in-place
       claim:
-        lines: 1003
+        lines: 1014
         integrity: sha256-7fa4598d9ada2db849342332903cf968e9acda280749719b0f28d123ddabc3b6
       source:
         file: src/term/commands/write.ts
-        lines: 357-363
+        lines: 366-372
         integrity: sha256-b64d2eeadf89d926aa046859ab4aa9ec432cefefdebfb4bfc53410fa391097a3
-        commit-sha: b429d35469a6d2e511f3be0b04ed51277e1fb917
+        commit-sha: 721b13eeffb234e8d98e22535be0b8766686c079
     - id: err-write-vale-not-on-path
       claim:
-        lines: 1007
+        lines: 1018
         integrity: sha256-3039aa62db5036dc94d843799328c705bb6d3a53d732730a7bf8f030cd7b3236
       source:
         file: src/term/core/vale.ts
@@ -705,16 +705,16 @@ docs/src/content/docs/term/reference/cli.mdx:
         commit-sha: 99ba4b5a814756e6128e04857976d798ac6e3560
     - id: err-write-vale-no-config
       claim:
-        lines: 1008
+        lines: 1019
         integrity: sha256-4cce3921c75be9fbc013b8a5a2663f5fa7eb36036282d8e3d7de5c9710cf8309
       source:
         file: src/term/commands/write.ts
-        lines: 227-231
+        lines: 236-240
         integrity: sha256-da6458435a10a9af76a712185a20c38411e0455657c04f742e0c143a5724f308
-        commit-sha: df75e58da9c2ffb383db63ef9e4f7aeb6c30d0ad
+        commit-sha: 721b13eeffb234e8d98e22535be0b8766686c079
     - id: err-write-vale-not-ours
       claim:
-        lines: 1009
+        lines: 1020
         integrity: sha256-156fdfc1937a2a0e401c66714ba0e231f531a039644f66f3b1c05f03bd1d5135
       source:
         file: src/term/core/writers/vale.ts
@@ -723,7 +723,7 @@ docs/src/content/docs/term/reference/cli.mdx:
         commit-sha: e104d8893a42fb936959cae6314e775b8f5a88d7
     - id: err-write-vale-acronym-rule-name
       claim:
-        lines: 1010
+        lines: 1021
         integrity: sha256-8f0ca387c74a63c635f953c1a5192cd7cc90dcb8e22819b8fef5806b8c29117c
       source:
         file: src/term/core/writers/vale.ts
@@ -732,7 +732,7 @@ docs/src/content/docs/term/reference/cli.mdx:
         commit-sha: e104d8893a42fb936959cae6314e775b8f5a88d7
     - id: err-write-vale-acronym-clash
       claim:
-        lines: 1011
+        lines: 1022
         integrity: sha256-754038e00c30c5ff85cb98e32d8584c28713f42288a665490dc7df8f30b9f59e
       source:
         file: src/term/core/writers/vale.ts
@@ -741,7 +741,7 @@ docs/src/content/docs/term/reference/cli.mdx:
         commit-sha: e104d8893a42fb936959cae6314e775b8f5a88d7
     - id: err-lint-vale-not-on-path
       claim:
-        lines: 1012
+        lines: 1023
         integrity: sha256-7a8ec79614c2e7616dedbc045bae999f92b02b6a7109019cecd1fbabee3becac
       source:
         file: src/term/core/vale.ts
@@ -802,16 +802,16 @@ docs/src/content/docs/term/reference/cli.mdx:
         commit-sha: b429d35469a6d2e511f3be0b04ed51277e1fb917
     - id: err-write-unknown-format
       claim:
-        lines: 987
+        lines: 996
         integrity: sha256-5005c3e9fd2b44054ea4d84e83e375c86461721ba85f553e635838b10c7b3381
       source:
         file: src/term/commands/write.ts
-        lines: 211
+        lines: 220
         integrity: sha256-211f1112471a08fc2839a799cc2f5e39a10509340b2e06a2f5f0e19d0a4628b0
-        commit-sha: b429d35469a6d2e511f3be0b04ed51277e1fb917
+        commit-sha: 721b13eeffb234e8d98e22535be0b8766686c079
     - id: fill-offline-runs-only-a-downloaded-model
       claim:
-        lines: 819
+        lines: 828
         integrity: sha256-e025b70972b93eb45b6da941825e74a6cb9deaea16fc57ce1935cd61ae62a98c
       source:
         file: src/term/commands/fill.ts
@@ -820,7 +820,7 @@ docs/src/content/docs/term/reference/cli.mdx:
         commit-sha: b429d35469a6d2e511f3be0b04ed51277e1fb917
     - id: err-fill-crawl-offline-no-model
       claim:
-        lines: 1013
+        lines: 1024
         integrity: sha256-2deda3dee314534cf07ace85dc37735a9421b1bed92ed10f1d96e7ee9febd091
       source:
         file: src/term/commands/fill.ts
@@ -829,7 +829,7 @@ docs/src/content/docs/term/reference/cli.mdx:
         commit-sha: b429d35469a6d2e511f3be0b04ed51277e1fb917
     - id: err-fill-offline-hosted-provider
       claim:
-        lines: 1014
+        lines: 1025
         integrity: sha256-1c901afb04f5d0d1647045a7c155619546fdeab65342d3a46139568739cac4a5
       source:
         file: src/shared/providers.ts
@@ -838,7 +838,7 @@ docs/src/content/docs/term/reference/cli.mdx:
         commit-sha: b429d35469a6d2e511f3be0b04ed51277e1fb917
     - id: fill-offline-no-model-warning
       claim:
-        lines: 892
+        lines: 901
         integrity: sha256-707710d588680c1954b002ce4ec1c2a71572d3e585a888219f29823d19c37a30
       source:
         file: src/term/commands/fill.ts

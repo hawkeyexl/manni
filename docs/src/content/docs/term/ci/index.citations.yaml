@@ -5,18 +5,18 @@ docs/src/content/docs/term/ci/index.mdx:
         integrity: sha256-4991b9422d7c334a027e2fd7c05584202baf4ae479e58ac3466f6319f9b84fc1
       source:
         file: src/term/cli.ts
-        lines: 308
+        lines: 314
         integrity: sha256-6c93d7529351c9410b26d3c459bb936649605aaf66cfb3cd6e5705925fef1d56
-        commit-sha: 544bb2afeed952d29440ecbcf3628ee4d33eee54
+        commit-sha: 721b13eeffb234e8d98e22535be0b8766686c079
     - id: exit-zero-clean
       claim:
         lines: 24
         integrity: sha256-bf4bf44fcc85b716425cb735d41f19a9a44d3c1dec9b1477a4b0dc5073bb7765
       source:
         file: src/term/cli.ts
-        lines: 153
+        lines: 155
         integrity: sha256-642aa7bc0402e0101838821cd5ed5ee06a261d3134bb836e1a23650376a401d2
-        commit-sha: 544bb2afeed952d29440ecbcf3628ee4d33eee54
+        commit-sha: 721b13eeffb234e8d98e22535be0b8766686c079
     - id: exit-two-no-terms
       claim:
         lines: 26
@@ -118,9 +118,9 @@ docs/src/content/docs/term/ci/index.mdx:
         integrity: sha256-70c60d6211778341eb324e58c93e8964ed306a1da67ba341946d7ef0c0a143ed
       source:
         file: src/term/cli.ts
-        lines: 266-270
+        lines: 268-272
         integrity: sha256-16ec9c73536b0f867f0b27a1096bd188d56dd361f1983cd15168834ec743362b
-        commit-sha: 544bb2afeed952d29440ecbcf3628ee4d33eee54
+        commit-sha: 721b13eeffb234e8d98e22535be0b8766686c079
     - id: lint-prose-rule-id
       claim:
         integrity: sha256-70c60d6211778341eb324e58c93e8964ed306a1da67ba341946d7ef0c0a143ed
@@ -152,9 +152,9 @@ docs/src/content/docs/term/ci/index.mdx:
         integrity: sha256-fc7d50ccfd85da9c8a89f5d76e973854679ec97e458e32672aa59a11ab7899a4
       source:
         file: src/term/cli.ts
-        lines: 146
+        lines: 148
         integrity: sha256-b1d76731e86f841f6007d397c2ee26353efb88d6c9ec5ebf192817056dcc3161
-        commit-sha: 544bb2afeed952d29440ecbcf3628ee4d33eee54
+        commit-sha: 721b13eeffb234e8d98e22535be0b8766686c079
     - id: vale-style-terms-dir
       claim:
         lines: 92
@@ -301,6 +301,6 @@ docs/src/content/docs/term/ci/index.mdx:
         integrity: sha256-844fedfb8debb2add340c3288bc6d2beb701be118fc5fcf208b272c36aaaf03a
       source:
         file: src/term/cli.ts
-        lines: 308
+        lines: 314
         integrity: sha256-6c93d7529351c9410b26d3c459bb936649605aaf66cfb3cd6e5705925fef1d56
-        commit-sha: 544bb2afeed952d29440ecbcf3628ee4d33eee54
+        commit-sha: 721b13eeffb234e8d98e22535be0b8766686c079

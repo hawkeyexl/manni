@@ -69,9 +69,9 @@ docs/src/content/docs/term/reference/configuration.mdx:
         integrity: sha256-9c5cab61e3f16882afd2267e1200f1bd9637a91a3c7fb08d64925d17f8e48a07
       source:
         file: src/term/commands/write.ts
-        lines: 223-227
+        lines: 232-236
         integrity: sha256-681ff7c202e8a855eb7b954efdfb12f73da9b311e29982a17c410b9682d44955
-        commit-sha: df75e58da9c2ffb383db63ef9e4f7aeb6c30d0ad
+        commit-sha: 721b13eeffb234e8d98e22535be0b8766686c079
     - id: vale-config-family-key
       claim:
         integrity: sha256-9c5cab61e3f16882afd2267e1200f1bd9637a91a3c7fb08d64925d17f8e48a07
@@ -256,9 +256,9 @@ docs/src/content/docs/term/reference/configuration.mdx:
         integrity: sha256-19bf69bbaca754e83b9842320fc2402a33cccee5e1c8993bc24b9d73c3d3861e
       source:
         file: src/term/cli.ts
-        lines: 153
+        lines: 155
         integrity: sha256-642aa7bc0402e0101838821cd5ed5ee06a261d3134bb836e1a23650376a401d2
-        commit-sha: 544bb2afeed952d29440ecbcf3628ee4d33eee54
+        commit-sha: 721b13eeffb234e8d98e22535be0b8766686c079
     - id: lint-levels-from-vale
       claim:
         integrity: sha256-19bf69bbaca754e83b9842320fc2402a33cccee5e1c8993bc24b9d73c3d3861e
@@ -453,9 +453,9 @@ docs/src/content/docs/term/reference/configuration.mdx:
         integrity: sha256-2e3ff5e0b533e4a07d1536c19f120adb52c52c6b279e168b872870206dcac29d
       source:
         file: src/term/commands/write.ts
-        lines: 218-225
+        lines: 227-234
         integrity: sha256-0e0e859e867ffbe60ea566d9e2ac768be6342502bb77153d688468e4bad9b186
-        commit-sha: df75e58da9c2ffb383db63ef9e4f7aeb6c30d0ad
+        commit-sha: 721b13eeffb234e8d98e22535be0b8766686c079
     - id: no-inputs-no-files-to-read
       claim:
         integrity: sha256-7d0655d425264f026c5f5d326f212ee791e1abffd5be4c9c1888551df0e07087
