@@ -139,7 +139,7 @@ docs/src/content/docs/term/get-started/index.mdx:
         file: src/term/cli.ts
         lines: 155
         integrity: sha256-642aa7bc0402e0101838821cd5ed5ee06a261d3134bb836e1a23650376a401d2
-        commit-sha: 721b13eeffb234e8d98e22535be0b8766686c079
+        commit-sha: 276b34005b90b6fe42135a131e4d40632701c9f6
     - id: bifocal-unused-term-notice
       claim:
         lines: 193-204
@@ -248,7 +248,7 @@ docs/src/content/docs/term/get-started/index.mdx:
         file: src/term/cli.ts
         lines: 155
         integrity: sha256-642aa7bc0402e0101838821cd5ed5ee06a261d3134bb836e1a23650376a401d2
-        commit-sha: 721b13eeffb234e8d98e22535be0b8766686c079
+        commit-sha: 276b34005b90b6fe42135a131e4d40632701c9f6
     - id: check-undefined-term-message
       claim:
         lines: 136-143

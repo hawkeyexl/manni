@@ -49,7 +49,7 @@ docs/src/content/docs/term/fix/index.mdx:
         file: src/term/cli.ts
         lines: 312-314
         integrity: sha256-e84582b17549a50e19531d2aff43de0e1573913f028e2a161064d6e750d61916
-        commit-sha: 721b13eeffb234e8d98e22535be0b8766686c079
+        commit-sha: 276b34005b90b6fe42135a131e4d40632701c9f6
     - id: row-undefined-term
       claim:
         lines: 54
@@ -121,7 +121,7 @@ docs/src/content/docs/term/fix/index.mdx:
         file: src/term/cli.ts
         lines: 314
         integrity: sha256-6c93d7529351c9410b26d3c459bb936649605aaf66cfb3cd6e5705925fef1d56
-        commit-sha: 721b13eeffb234e8d98e22535be0b8766686c079
+        commit-sha: 276b34005b90b6fe42135a131e4d40632701c9f6
     - id: default-severities
       claim:
         integrity: sha256-b76baeb56c77373a9ba95543bafb5adf4ed28fd351a2faf1b797ae0a2b75dad8
@@ -389,7 +389,7 @@ docs/src/content/docs/term/fix/index.mdx:
         file: src/term/cli.ts
         lines: 155
         integrity: sha256-642aa7bc0402e0101838821cd5ed5ee06a261d3134bb836e1a23650376a401d2
-        commit-sha: 721b13eeffb234e8d98e22535be0b8766686c079
+        commit-sha: 276b34005b90b6fe42135a131e4d40632701c9f6
     - id: exit-one-baseline-holds
       claim:
         lines: 455
@@ -407,7 +407,7 @@ docs/src/content/docs/term/fix/index.mdx:
         file: src/term/cli.ts
         lines: 314
         integrity: sha256-6c93d7529351c9410b26d3c459bb936649605aaf66cfb3cd6e5705925fef1d56
-        commit-sha: 721b13eeffb234e8d98e22535be0b8766686c079
+        commit-sha: 276b34005b90b6fe42135a131e4d40632701c9f6
     - id: exit-two-stderr-prefix
       claim:
         lines: 456

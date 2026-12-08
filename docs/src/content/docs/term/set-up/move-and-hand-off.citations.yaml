@@ -236,7 +236,7 @@ docs/src/content/docs/term/set-up/move-and-hand-off.mdx:
         file: src/term/commands/write.ts
         lines: 255-256
         integrity: sha256-cfbc10642a235f8ec70bfece5f062f75b7c57ba689dd42e5908460c6fa65cbfc
-        commit-sha: 721b13eeffb234e8d98e22535be0b8766686c079
+        commit-sha: 276b34005b90b6fe42135a131e4d40632701c9f6
     - id: page-file-named-after-id
       claim:
         lines: 111-112
@@ -280,7 +280,7 @@ docs/src/content/docs/term/set-up/move-and-hand-off.mdx:
         file: src/term/commands/write.ts
         lines: 255-256
         integrity: sha256-cfbc10642a235f8ec70bfece5f062f75b7c57ba689dd42e5908460c6fa65cbfc
-        commit-sha: 721b13eeffb234e8d98e22535be0b8766686c079
+        commit-sha: 276b34005b90b6fe42135a131e4d40632701c9f6
     - id: dropped-report-line
       claim:
         integrity: sha256-0a32cf0ea85816faeff1de5111c0cc984b7161940108ccb63afeb6ac06fc7573
@@ -297,7 +297,7 @@ docs/src/content/docs/term/set-up/move-and-hand-off.mdx:
         file: src/term/commands/write.ts
         lines: 169-174
         integrity: sha256-f2df9eadca48d428274f907b63d97d217ea8e813fffd83a3b9637394c0cd3d1b
-        commit-sha: 721b13eeffb234e8d98e22535be0b8766686c079
+        commit-sha: 276b34005b90b6fe42135a131e4d40632701c9f6
     - id: deflist-holds-label-definition-alts
       claim:
         integrity: sha256-4619e1c87569a7a489bea49e116c3a6fe827c299ed5c9d8a3cf680999d98b6c4
@@ -357,7 +357,7 @@ docs/src/content/docs/term/set-up/move-and-hand-off.mdx:
         file: src/term/commands/write.ts
         lines: 268
         integrity: sha256-b75f418aa405e27517c60e61d1e512b6646533c8d1bf6b1d4c092e55bb4ffadd
-        commit-sha: 721b13eeffb234e8d98e22535be0b8766686c079
+        commit-sha: 276b34005b90b6fe42135a131e4d40632701c9f6
     - id: dry-run-would-be-created
       claim:
         lines: 248
@@ -382,7 +382,7 @@ docs/src/content/docs/term/set-up/move-and-hand-off.mdx:
         file: src/term/cli.ts
         lines: 314
         integrity: sha256-6c93d7529351c9410b26d3c459bb936649605aaf66cfb3cd6e5705925fef1d56
-        commit-sha: 721b13eeffb234e8d98e22535be0b8766686c079
+        commit-sha: 276b34005b90b6fe42135a131e4d40632701c9f6
     - id: render-row-text-constructs
       claim:
         lines: 263
@@ -641,7 +641,7 @@ docs/src/content/docs/term/set-up/move-and-hand-off.mdx:
         file: src/term/commands/write.ts
         lines: 169-174
         integrity: sha256-f2df9eadca48d428274f907b63d97d217ea8e813fffd83a3b9637394c0cd3d1b
-        commit-sha: 721b13eeffb234e8d98e22535be0b8766686c079
+        commit-sha: 276b34005b90b6fe42135a131e4d40632701c9f6
     - id: csv-language-in-header
       claim:
         lines: 476-477
@@ -676,7 +676,7 @@ docs/src/content/docs/term/set-up/move-and-hand-off.mdx:
         file: src/term/commands/write.ts
         lines: 209-212
         integrity: sha256-c82a10afd8977ccbf0fe2594ab35a257e3045864d478eea8d7eaa5677fb6055a
-        commit-sha: fdee987afd3bc458b52767e6f4b44fe826554a36
+        commit-sha: 276b34005b90b6fe42135a131e4d40632701c9f6
     - id: in-place-reader-per-construct
       claim:
         integrity: sha256-463ba3602f9bc31fc8368e0013ea7024619911a6913c98a678516bd59ad9f94a
@@ -684,7 +684,7 @@ docs/src/content/docs/term/set-up/move-and-hand-off.mdx:
         file: src/term/commands/write.ts
         lines: 366-374
         integrity: sha256-b1ddc54f88893d1cf28e33feb6b632dff6b14f2c7a73607a7b4d6fd0feac7368
-        commit-sha: 721b13eeffb234e8d98e22535be0b8766686c079
+        commit-sha: 276b34005b90b6fe42135a131e4d40632701c9f6
     - id: only-differing-entry-rewritten
       claim:
         integrity: sha256-463ba3602f9bc31fc8368e0013ea7024619911a6913c98a678516bd59ad9f94a
@@ -733,7 +733,7 @@ docs/src/content/docs/term/set-up/move-and-hand-off.mdx:
         file: src/term/commands/write.ts
         lines: 366-371
         integrity: sha256-0da98303fff43e5734db86475a37f45bd04f6175cc03daeee03ecfa87258316b
-        commit-sha: 721b13eeffb234e8d98e22535be0b8766686c079
+        commit-sha: 276b34005b90b6fe42135a131e4d40632701c9f6
     - id: nothing-to-write-line
       claim:
         lines: 907

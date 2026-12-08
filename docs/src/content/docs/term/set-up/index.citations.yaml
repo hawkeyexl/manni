@@ -51,7 +51,7 @@ docs/src/content/docs/term/set-up/index.mdx:
         file: src/term/commands/write.ts
         lines: 232-241
         integrity: sha256-4463779de919beb3e86757fa3e1944d491a629d01f944ece3b571e3587a192b5
-        commit-sha: 721b13eeffb234e8d98e22535be0b8766686c079
+        commit-sha: 276b34005b90b6fe42135a131e4d40632701c9f6
     - id: write-vale-summary-lines
       claim:
         lines: 71-76
@@ -78,7 +78,7 @@ docs/src/content/docs/term/set-up/index.mdx:
         file: src/term/commands/write.ts
         lines: 242-251
         integrity: sha256-2a287b58dc6bbb089a314418e64d2b4eb7dd8d63c518f94ccc99df605c2219fd
-        commit-sha: 721b13eeffb234e8d98e22535be0b8766686c079
+        commit-sha: 276b34005b90b6fe42135a131e4d40632701c9f6
     - id: notice-gone-once-wired
       claim:
         lines: 94
@@ -87,7 +87,7 @@ docs/src/content/docs/term/set-up/index.mdx:
         file: src/term/commands/write.ts
         lines: 242
         integrity: sha256-7ef3d5f218e412e0e657e676dc89ce05b71600973bca1c1d209632742ab2dd7d
-        commit-sha: 721b13eeffb234e8d98e22535be0b8766686c079
+        commit-sha: 276b34005b90b6fe42135a131e4d40632701c9f6
     - id: acronym-expansion-satisfies-rule
       claim:
         lines: 127
@@ -226,7 +226,7 @@ docs/src/content/docs/term/set-up/index.mdx:
         file: src/term/commands/write.ts
         lines: 193-197
         integrity: sha256-0801f0b86609b804be1bafe7bf28dee7d8d52a4ad77384e723b7564f0ec183f0
-        commit-sha: 721b13eeffb234e8d98e22535be0b8766686c079
+        commit-sha: 276b34005b90b6fe42135a131e4d40632701c9f6
     - id: no-vocabulary-file
       claim:
         lines: 200-201
@@ -243,7 +243,7 @@ docs/src/content/docs/term/set-up/index.mdx:
         file: src/term/commands/write.ts
         lines: 232-254
         integrity: sha256-de6669f5f9b5575aad577a0dbac0e42370462c52a1d9be37ad54c6c9ab365644
-        commit-sha: 721b13eeffb234e8d98e22535be0b8766686c079
+        commit-sha: 276b34005b90b6fe42135a131e4d40632701c9f6
     - id: lint-temp-file-per-field
       claim:
         integrity: sha256-13205fb830c5306b0ee9350bad6f5b7f1d76a2d1f995b3cd226a8abebccd53ce
@@ -283,7 +283,7 @@ docs/src/content/docs/term/set-up/index.mdx:
         file: src/term/cli.ts
         lines: 155
         integrity: sha256-642aa7bc0402e0101838821cd5ed5ee06a261d3134bb836e1a23650376a401d2
-        commit-sha: 721b13eeffb234e8d98e22535be0b8766686c079
+        commit-sha: 276b34005b90b6fe42135a131e4d40632701c9f6
     - id: abstract-scope-note-file-names
       claim:
         integrity: sha256-4c9c3a0949a83a2f9217f777f2316ba01270ff873bb562d269e37d03654b1042
@@ -317,7 +317,7 @@ docs/src/content/docs/term/set-up/index.mdx:
         file: src/term/commands/write.ts
         lines: 268
         integrity: sha256-b75f418aa405e27517c60e61d1e512b6646533c8d1bf6b1d4c092e55bb4ffadd
-        commit-sha: 721b13eeffb234e8d98e22535be0b8766686c079
+        commit-sha: 276b34005b90b6fe42135a131e4d40632701c9f6
     - id: check-exits-1-on-drift
       claim:
         integrity: sha256-d93355ae93a6155231ece544dc3f0a82d659064a92d5265ca10ea32f695c40c3
@@ -325,7 +325,7 @@ docs/src/content/docs/term/set-up/index.mdx:
         file: src/term/cli.ts
         lines: 314
         integrity: sha256-6c93d7529351c9410b26d3c459bb936649605aaf66cfb3cd6e5705925fef1d56
-        commit-sha: 721b13eeffb234e8d98e22535be0b8766686c079
+        commit-sha: 276b34005b90b6fe42135a131e4d40632701c9f6
     - id: check-would-change-line
       claim:
         lines: 289
@@ -359,7 +359,7 @@ docs/src/content/docs/term/set-up/index.mdx:
         file: src/term/cli.ts
         lines: 314
         integrity: sha256-6c93d7529351c9410b26d3c459bb936649605aaf66cfb3cd6e5705925fef1d56
-        commit-sha: 721b13eeffb234e8d98e22535be0b8766686c079
+        commit-sha: 276b34005b90b6fe42135a131e4d40632701c9f6
     - id: dry-run-names-removed-file
       claim:
         integrity: sha256-780c230b95f1cd816b1ac02ed681acd2bb05a8f43afc74da88fc471c32d12a90
@@ -385,7 +385,7 @@ docs/src/content/docs/term/set-up/index.mdx:
         file: src/term/commands/write.ts
         lines: 232-254
         integrity: sha256-de6669f5f9b5575aad577a0dbac0e42370462c52a1d9be37ad54c6c9ab365644
-        commit-sha: 721b13eeffb234e8d98e22535be0b8766686c079
+        commit-sha: 276b34005b90b6fe42135a131e4d40632701c9f6
     - id: lint-no-prose-skips-vale
       claim:
         lines: 23-24

@@ -4,6 +4,13 @@
 4.13.1. Entries below that version are docmeta releases; the repository
 history is the same one.
 
+# [4.33.0](https://github.com/hawkeyexl/manni/compare/v4.32.0...v4.33.0) (2026-12-08)
+
+
+### Features
+
+* **term:** sort term write output by label ([#310](https://github.com/hawkeyexl/manni/issues/310)) ([276b340](https://github.com/hawkeyexl/manni/commit/276b34005b90b6fe42135a131e4d40632701c9f6)), closes [#309](https://github.com/hawkeyexl/manni/issues/309)
+
 # [4.32.0](https://github.com/hawkeyexl/manni/compare/v4.31.0...v4.32.0) (2026-12-04)
 
 
