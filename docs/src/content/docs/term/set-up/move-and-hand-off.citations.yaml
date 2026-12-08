@@ -234,9 +234,9 @@ docs/src/content/docs/term/set-up/move-and-hand-off.mdx:
         integrity: sha256-723cd715ea34f7427a229ced7af2aad1288e7f40bc6bbbfdd54019792968ffaf
       source:
         file: src/term/commands/write.ts
-        lines: 246-247
+        lines: 255-256
         integrity: sha256-cfbc10642a235f8ec70bfece5f062f75b7c57ba689dd42e5908460c6fa65cbfc
-        commit-sha: df75e58da9c2ffb383db63ef9e4f7aeb6c30d0ad
+        commit-sha: 721b13eeffb234e8d98e22535be0b8766686c079
     - id: page-file-named-after-id
       claim:
         lines: 111-112
@@ -278,9 +278,9 @@ docs/src/content/docs/term/set-up/move-and-hand-off.mdx:
         integrity: sha256-0a32cf0ea85816faeff1de5111c0cc984b7161940108ccb63afeb6ac06fc7573
       source:
         file: src/term/commands/write.ts
-        lines: 246-247
+        lines: 255-256
         integrity: sha256-cfbc10642a235f8ec70bfece5f062f75b7c57ba689dd42e5908460c6fa65cbfc
-        commit-sha: df75e58da9c2ffb383db63ef9e4f7aeb6c30d0ad
+        commit-sha: 721b13eeffb234e8d98e22535be0b8766686c079
     - id: dropped-report-line
       claim:
         integrity: sha256-0a32cf0ea85816faeff1de5111c0cc984b7161940108ccb63afeb6ac06fc7573
@@ -295,9 +295,9 @@ docs/src/content/docs/term/set-up/move-and-hand-off.mdx:
         integrity: sha256-250e66c8678abbb2fdac04657533ba5febbef6f266209069a0c70b7ce98ab6f5
       source:
         file: src/term/commands/write.ts
-        lines: 166-171
+        lines: 169-174
         integrity: sha256-f2df9eadca48d428274f907b63d97d217ea8e813fffd83a3b9637394c0cd3d1b
-        commit-sha: df75e58da9c2ffb383db63ef9e4f7aeb6c30d0ad
+        commit-sha: 721b13eeffb234e8d98e22535be0b8766686c079
     - id: deflist-holds-label-definition-alts
       claim:
         integrity: sha256-4619e1c87569a7a489bea49e116c3a6fe827c299ed5c9d8a3cf680999d98b6c4
@@ -355,9 +355,9 @@ docs/src/content/docs/term/set-up/move-and-hand-off.mdx:
         integrity: sha256-39e55d00093f9087f34a68b710d4eae35c8318cf9a1e059bd655e573fec28fe6
       source:
         file: src/term/commands/write.ts
-        lines: 259
+        lines: 268
         integrity: sha256-b75f418aa405e27517c60e61d1e512b6646533c8d1bf6b1d4c092e55bb4ffadd
-        commit-sha: df75e58da9c2ffb383db63ef9e4f7aeb6c30d0ad
+        commit-sha: 721b13eeffb234e8d98e22535be0b8766686c079
     - id: dry-run-would-be-created
       claim:
         lines: 248
@@ -380,9 +380,9 @@ docs/src/content/docs/term/set-up/move-and-hand-off.mdx:
         integrity: sha256-9111425de3391d556ef02f85b0eadee4e2323961f6fa74a18f04bfa970807b47
       source:
         file: src/term/cli.ts
-        lines: 308
+        lines: 314
         integrity: sha256-6c93d7529351c9410b26d3c459bb936649605aaf66cfb3cd6e5705925fef1d56
-        commit-sha: 544bb2afeed952d29440ecbcf3628ee4d33eee54
+        commit-sha: 721b13eeffb234e8d98e22535be0b8766686c079
     - id: render-row-text-constructs
       claim:
         lines: 263
@@ -639,9 +639,9 @@ docs/src/content/docs/term/set-up/move-and-hand-off.mdx:
         integrity: sha256-f1d863ed661f2a86cde4127488c609cfd822b121b2a802d689fafdb6870b8c20
       source:
         file: src/term/commands/write.ts
-        lines: 166-171
+        lines: 169-174
         integrity: sha256-f2df9eadca48d428274f907b63d97d217ea8e813fffd83a3b9637394c0cd3d1b
-        commit-sha: df75e58da9c2ffb383db63ef9e4f7aeb6c30d0ad
+        commit-sha: 721b13eeffb234e8d98e22535be0b8766686c079
     - id: csv-language-in-header
       claim:
         lines: 476-477
@@ -674,17 +674,17 @@ docs/src/content/docs/term/set-up/move-and-hand-off.mdx:
         integrity: sha256-463ba3602f9bc31fc8368e0013ea7024619911a6913c98a678516bd59ad9f94a
       source:
         file: src/term/commands/write.ts
-        lines: 206-208
-        integrity: sha256-90191f921e0d4623cbc4d96fb9e859cce0aa90534e905eed66e51b7681d77c58
-        commit-sha: df75e58da9c2ffb383db63ef9e4f7aeb6c30d0ad
+        lines: 209-212
+        integrity: sha256-c82a10afd8977ccbf0fe2594ab35a257e3045864d478eea8d7eaa5677fb6055a
+        commit-sha: fdee987afd3bc458b52767e6f4b44fe826554a36
     - id: in-place-reader-per-construct
       claim:
         integrity: sha256-463ba3602f9bc31fc8368e0013ea7024619911a6913c98a678516bd59ad9f94a
       source:
         file: src/term/commands/write.ts
-        lines: 357-365
+        lines: 366-374
         integrity: sha256-b1ddc54f88893d1cf28e33feb6b632dff6b14f2c7a73607a7b4d6fd0feac7368
-        commit-sha: b429d35469a6d2e511f3be0b04ed51277e1fb917
+        commit-sha: 721b13eeffb234e8d98e22535be0b8766686c079
     - id: only-differing-entry-rewritten
       claim:
         integrity: sha256-463ba3602f9bc31fc8368e0013ea7024619911a6913c98a678516bd59ad9f94a
@@ -731,9 +731,9 @@ docs/src/content/docs/term/set-up/move-and-hand-off.mdx:
         integrity: sha256-392cd048f293e090418f39c36551fc0a2d561ace6df67f6435fcfa4a5dcbc034
       source:
         file: src/term/commands/write.ts
-        lines: 357-362
+        lines: 366-371
         integrity: sha256-0da98303fff43e5734db86475a37f45bd04f6175cc03daeee03ecfa87258316b
-        commit-sha: b429d35469a6d2e511f3be0b04ed51277e1fb917
+        commit-sha: 721b13eeffb234e8d98e22535be0b8766686c079
     - id: nothing-to-write-line
       claim:
         lines: 907

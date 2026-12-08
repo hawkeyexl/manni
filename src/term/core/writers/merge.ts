@@ -19,6 +19,24 @@ export function conceptGroups(terms: readonly Term[]): Term[][] {
   return [...groups.values()];
 }
 
+/** `term write --sort`: A–Z by preferred label, or the order the files load. */
+export const TERM_SORTS = ["label", "file"] as const;
+export type TermSort = (typeof TERM_SORTS)[number];
+
+/**
+ * The terms in `sort` order. Under `label`, each id's terms stay together, in
+ * file order, and the id sorts by its first term's label. One collator in the
+ * first term's language, never the machine's, so `--check` agrees everywhere;
+ * `sort` is stable, so file order breaks ties.
+ */
+export function sortTerms(terms: readonly Term[], sort: TermSort): Term[] {
+  if (sort === "file") return [...terms];
+  const collator = new Intl.Collator(terms[0]?.language ?? "und", { sensitivity: "accent" });
+  return conceptGroups(terms)
+    .sort((a, b) => collator.compare(a[0]?.record.label ?? "", b[0]?.record.label ?? ""))
+    .flat();
+}
+
 /**
  * `values` merged field by field: each key takes its first defined value. A
  * key where a later value differs is reported as a conflict on `id`, its

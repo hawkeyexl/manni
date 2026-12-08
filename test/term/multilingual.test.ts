@@ -143,17 +143,18 @@ describe("a multilingual set", () => {
         out: "build/glossary.md",
         dryRun: true,
       });
-      // The loader reads de/ before en/, so de is the first term's language.
+      // The loader reads de/ before en/, so de is the first term's language,
+      // and ids sort by their de label: API, Gleitsichtglas, Kubernetes.
       expect(report.otherLanguages).toEqual({
         written: "de",
         terms: [
           { id: "api", language: "en" },
-          { id: "kubernetes", language: "en" },
           { id: "progressive-lens", language: "en" },
+          { id: "kubernetes", language: "en" },
         ],
       });
       expect(renderWritePretty(report).split("\n")).toContain(
-        "  skipped 3 terms in another language than de: api (en), kubernetes (en), progressive-lens (en)",
+        "  skipped 3 terms in another language than de: api (en), progressive-lens (en), kubernetes (en)",
       );
       const content = report.files[0]?.content ?? "";
       expect(content).toContain("Orchestrierer");
@@ -192,12 +193,27 @@ describe("a multilingual set", () => {
     });
   });
 
+  describe("--sort label", () => {
+    it("sorts ids by their first language's label and keeps each id's languages together", async () => {
+      const report = await runWrite({ cwd: FIXTURE, inputs: ["de", "en"], format: "json", out: "x.json", dryRun: true });
+      const written = JSON.parse(report.files[0]?.content ?? "{}") as { terms: { id: string; language?: string }[] };
+      expect(written.terms.map((t) => `${t.id}/${t.language ?? ""}`)).toEqual([
+        "api/de",
+        "api/en",
+        "progressive-lens/de",
+        "progressive-lens/en",
+        "kubernetes/de",
+        "kubernetes/en",
+      ]);
+    });
+  });
+
   describe("csv", () => {
     it("writes one row per id, each language's columns from its own term", async () => {
       const report = await runWrite({ cwd: FIXTURE, inputs: ["en", "de"], format: "csv", out: "x.csv", dryRun: true });
       const rows = (report.files[0]?.content ?? "").trimEnd().split("\n");
       expect(rows[0]).toMatch(/^ID,Term \[de\],.*,Term \[en\],/);
-      expect(rows.slice(1).map((row) => row.split(",")[0])).toEqual(["api", "kubernetes", "progressive-lens"]);
+      expect(rows.slice(1).map((row) => row.split(",")[0])).toEqual(["api", "progressive-lens", "kubernetes"]);
       expect(rows.find((row) => row.startsWith("api,"))).toBe(
         "api,API,Eine Programmierschnittstelle.,,,,,API,A contract between programs.,,,,,,,,",
       );
