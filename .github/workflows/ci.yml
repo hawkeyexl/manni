@@ -57,16 +57,26 @@ jobs:
         node: [24, 26]
     steps:
       - uses: actions/checkout@v7
+        # A pull request runs only the tests its changes reach, which takes the
+        # base branch's history to diff against.
+        with:
+          fetch-depth: ${{ github.event_name == 'pull_request' && 0 || 1 }}
       - uses: actions/setup-node@v7
         with:
           node-version: ${{ matrix.node }}
           cache: npm
       - run: npm ci
       - run: npm run typecheck
-      # Before `npm test`: the CLI integration suite runs against the built
+      # Before the tests: the CLI integration suite runs against the built
       # dist/cli.js, not the sources.
       - run: npm run build
-      - run: npm test
+      # scripts/lib/select-tests.mjs says what a PR's change selects and why.
+      - if: github.event_name == 'pull_request'
+        run: npm run test:changed -- "origin/$BASE_REF"
+        env:
+          BASE_REF: ${{ github.base_ref }}
+      - if: github.event_name != 'pull_request'
+        run: npm test
 
   # Platform-independent guards. These assert facts about the repository rather
   # than about the runtime, so running them once is running them enough — six

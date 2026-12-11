@@ -57,6 +57,7 @@
     "pretest": "npm run check:deps",
     "test": "vitest run",
     "test:watch": "vitest",
+    "test:changed": "node scripts/test-changed.mjs",
     "test:graph:real": "vitest run --config vitest.graph-real.config.ts",
     "test:term:real": "vitest run --config vitest.term-real.config.ts",
     "test:coverage": "vitest run --coverage",
