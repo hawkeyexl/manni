@@ -21,7 +21,7 @@ const FIXTURE = /^test\/fixtures\//;
  * A path to the built bin or bundle, spelled the ways the tests spell it. A
  * false match only runs one test too many.
  */
-const BUILT_BIN = /dist\/(cli|docmeta|index|runtime)\.js|["']dist["'],\s*["'](cli|docmeta|index|runtime)\.js["']/;
+const BUILT_BIN = /dist\/(cli|docmeta|index|runtime)\.js|["'`]dist["'`],\s*["'`](cli|docmeta|index|runtime)\.js["'`]/;
 
 /**
  * @param {string[]} changed repo-relative paths, forward slashes

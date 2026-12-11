@@ -27,7 +27,8 @@
 # NODE_AUTH_TOKEN: a written-out auth token in .npmrc shadows OIDC and breaks it.
 #
 # Three jobs. `test` runs the suite on every platform and Node version, in
-# three shards each, `release` publishes once every leg passes, and `major-tag` moves `vN` once npm serves the release.
+# three shards each, `release` publishes once every leg passes, and
+# `major-tag` moves `vN` once npm serves the release.
 # They used to be one job, and 4.14.0 finished it 34 seconds inside its
 # 20-minute timeout: nine minutes of `npm test`, then eight and a half of
 # waiting for npm, which now processes a publish asynchronously and recorded

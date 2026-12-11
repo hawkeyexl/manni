@@ -43,6 +43,7 @@ describe("spawnsBuiltBin", () => {
     `join(root, "dist", "cli.js")`,
     `resolve(root, "dist", "docmeta.js")`,
     `new URL("../../../dist/cli.js", import.meta.url)`,
+    "join(root, `dist`, `cli.js`)",
   ])("recognizes %s", (text) => {
     expect(spawnsBuiltBin(text)).toBe(true);
   });

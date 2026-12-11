@@ -9,7 +9,7 @@
  * is shaped the way it is. This file is the git and vitest plumbing around it.
  */
 import { execFileSync, spawnSync } from "node:child_process";
-import { readFileSync, readdirSync } from "node:fs";
+import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 import { selectTests, spawnsBuiltBin } from "./lib/select-tests.mjs";
 
@@ -33,18 +33,23 @@ let files = [];
 if (!selection.all) {
   const listed = vitest("list", "--changed", base, "--filesOnly", "--passWithNoTests");
   if (listed.status !== 0) process.exit(listed.status ?? 2);
+  // `--filesOnly` prints one test file path per line. If a vitest upgrade
+  // changes that, fail toward the whole suite rather than run the wrong set.
   const graphed = lines(listed.stdout).map((f) => f.trim().replaceAll("\\", "/"));
-  files = [...new Set([...graphed, ...selection.alsoRun])];
-  if (files.length === 0) {
-    console.error(`test-changed: no test depends on the ${changed.length} changed file(s); nothing to run`);
-    process.exit(0);
+  if (graphed.some((f) => !f.endsWith(".test.ts") || !existsSync(f))) {
+    console.error("test-changed: unexpected `vitest list --filesOnly` output; running the whole suite");
+  } else {
+    files = [...new Set([...graphed, ...selection.alsoRun])];
+    if (files.length === 0) {
+      console.error(`test-changed: no test depends on the ${changed.length} changed file(s); nothing to run`);
+      process.exit(0);
+    }
+    console.error(`test-changed: running ${files.length} test file(s) for ${changed.length} changed file(s)`);
   }
+} else {
+  console.error("test-changed: a change outside the import graph; running the whole suite");
 }
 
-console.error(
-  selection.all
-    ? `test-changed: a change outside the import graph; running the whole suite`
-    : `test-changed: running ${files.length} test file(s) for ${changed.length} changed file(s)`,
-);
+// An empty `files` runs the whole suite.
 const run = spawnSync("npx", ["vitest", "run", ...files], { stdio: "inherit", shell: process.platform === "win32" });
 process.exit(run.status ?? 2);
