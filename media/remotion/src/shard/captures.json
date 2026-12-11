@@ -1,0 +1,15 @@
+{
+  "ls docs/": "configure.md\ndeploy.md\ninstall.md\n",
+  "all": "3 tests: 3 passed, 0 failed, 0 warnings, 0 skipped\n\nreal\t0m6.763s\nuser\t0m0.031s\nsys\t0m0.000s\n",
+  "shard1": "2 tests: 2 passed, 0 failed, 0 warnings, 0 skipped\n\nreal\t0m5.200s\nuser\t0m0.000s\nsys\t0m0.015s\n",
+  "shard2": "1 test: 1 passed, 0 failed, 0 warnings, 0 skipped\n\nreal\t0m4.896s\nuser\t0m0.000s\nsys\t0m0.031s\n",
+  "shard4": "0 tests: 0 passed, 0 failed, 0 warnings, 0 skipped\n\nreal\t0m4.029s\nuser\t0m0.000s\nsys\t0m0.000s\n",
+  "bad": "manni: --shard takes <index>/<total>, like 2/4, with an index from 1 to the total; got \"5/4\".\n\nreal\t0m1.040s\nuser\t0m0.000s\nsys\t0m0.015s\n",
+  "exits": {
+    "all": "0",
+    "shard1": "0",
+    "shard2": "0",
+    "shard4": "0",
+    "bad": "2"
+  }
+}

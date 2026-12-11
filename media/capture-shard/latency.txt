@@ -1,0 +1,5 @@
+all exit 0 real 0m6.763s
+shard1 exit 0 real 0m5.200s
+shard2 exit 0 real 0m4.896s
+shard4 exit 0 real 0m4.029s
+bad exit 2 real 0m1.040s

@@ -1,0 +1,24 @@
+WEBVTT
+
+NOTE Captions are burned into test-shard-1x1.mp4 (LinkedIn autoplays muted). This sidecar carries the same text for players and for hosts that accept a caption track. Silent video: there is no narration, and the terminal text is in the transcript.
+
+1
+00:00:00.000 --> 00:00:08.867
+One job, every page
+Three pages, one test each. Without --shard, one job runs all three in turn.
+
+2
+00:00:08.867 --> 00:00:18.300
+Shard 1 of 2
+--shard 1/2 runs one slice of the specs: two of the three tests. Exit 0.
+
+3
+00:00:18.300 --> 00:00:27.867
+Shard 2 of 2
+--shard 2/2 runs the one left. Each CI job reports and exits on its own slice.
+
+4
+00:00:27.867 --> 00:00:43.400
+More shards than specs
+A shard with no specs passes, exit 0. A bad value is a usage error, exit 2.
+

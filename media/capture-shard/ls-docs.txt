@@ -1,0 +1,3 @@
+configure.md
+deploy.md
+install.md

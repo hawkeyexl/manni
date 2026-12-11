@@ -1,0 +1,5 @@
+manni: --shard takes <index>/<total>, like 2/4, with an index from 1 to the total; got "5/4".
+
+real	0m1.040s
+user	0m0.000s
+sys	0m0.015s
