@@ -1,0 +1,48 @@
+{
+  "summary": {
+    "specs": {
+      "pass": 0,
+      "fail": 0,
+      "warning": 0,
+      "skipped": 0
+    },
+    "tests": {
+      "pass": 0,
+      "fail": 0,
+      "warning": 0,
+      "skipped": 0
+    },
+    "contexts": {
+      "pass": 0,
+      "fail": 0,
+      "warning": 0,
+      "skipped": 0
+    },
+    "steps": {
+      "pass": 0,
+      "fail": 0,
+      "warning": 0,
+      "skipped": 0
+    }
+  },
+  "startedAt": "2026-12-11T19:12:21.659Z",
+  "environment": {
+    "arch": "x64",
+    "platform": "windows",
+    "docDetectiveVersion": "5.14.0",
+    "nodeVersion": "26.13.1",
+    "osRelease": "10.0.26300"
+  },
+  "durationMs": 0,
+  "specs": [],
+  "shard": {
+    "index": 2,
+    "total": 2,
+    "specs": 0,
+    "runSpecs": 1,
+    "specKeys": [],
+    "specDigests": [],
+    "runKey": "b9ef12b9eabd78fb138ca4418855405c20838e3f768f7d3df9a22d2ebb5e354e",
+    "configKey": "e300ca71669a16fff10e3941754e8d8537a39ca376f275c63a43a3387fd9874d"
+  }
+}

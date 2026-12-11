@@ -45,6 +45,8 @@ export interface RunProceduresOptions {
   allowEmpty?: boolean;
   /** Stream Doc Detective's output to stderr as it runs. */
   progress?: boolean;
+  /** `--shard <index>/<total>`: one slice of the specs, passed to Doc Detective as is. */
+  shard?: string;
   /** Test seam: how Doc Detective is started. */
   spawn?: DocDetectiveSpawn;
 }
@@ -71,6 +73,28 @@ function empty(results: DocDetectiveResults | null = null): ProceduresResult {
 }
 
 const toError = (message: string): Error => new TestError(message);
+
+/** Doc Detective's `--shard` shape, checked here so a typo reads as a usage error rather than a failed run. */
+function checkShard(shard: string): void {
+  const match = /^([1-9][0-9]*)\/([1-9][0-9]*)$/.exec(shard);
+  if (match === null || Number(match[1]) > Number(match[2])) {
+    throw new TestError(
+      `--shard takes <index>/<total>, like 2/4, with an index from 1 to the total; got "${shard}".`,
+    );
+  }
+}
+
+/**
+ * Whether a sharded run's results say this shard got no specs of a run that
+ * has some. Doc Detective 5.14.0 writes `shard: { specs, runSpecs, ... }` on
+ * every sharded run.
+ */
+function emptyShard(results: DocDetectiveResults | null): boolean {
+  const shard = results?.["shard"];
+  if (typeof shard !== "object" || shard === null) return false;
+  const { specs, runSpecs } = shard as Record<string, unknown>;
+  return specs === 0 && typeof runSpecs === "number" && runSpecs > 0;
+}
 
 /** A sibling's `ToolError` (meta's walk, say) reported as this domain's. */
 async function asTestError<T>(work: () => Promise<T>): Promise<T> {
@@ -153,6 +177,7 @@ export async function runProcedures(opts: RunProceduresOptions = {}): Promise<Pr
   const paths = opts.paths ?? [];
   const wanted = opts.collection ?? [];
   const allowEmpty = opts.allowEmpty ?? false;
+  if (opts.shard !== undefined) checkShard(opts.shard);
 
   if (paths.includes(STDIN_TOKEN)) {
     throw new TestError("test procedures reads files; Doc Detective has no stdin. Pass a path.");
@@ -218,6 +243,8 @@ export async function runProcedures(opts: RunProceduresOptions = {}): Promise<Pr
       // and earlier releases write a named file there too.
       "-o",
       join(outDir, "testResults-manni.json"),
+      // Passed here and nowhere else, so the docs' own nested runs are not sharded.
+      ...(opts.shard === undefined ? [] : ["--shard", opts.shard]),
     ];
     const run = await (opts.spawn ?? realSpawn)(args, { cwd, progress: opts.progress ?? false });
     if (run.spawnError !== undefined) throw new TestError(NOT_ON_PATH);
@@ -238,7 +265,7 @@ export async function runProcedures(opts: RunProceduresOptions = {}): Promise<Pr
     const total = tests.pass + tests.fail + tests.warning + tests.skipped;
     // A `null` results file counts as zero tests, so `total` covers it.
     if (total === 0) {
-      if (allowEmpty) return empty(results);
+      if (allowEmpty || emptyShard(results)) return empty(results);
       throw new TestError(
         "Doc Detective found no tests in the inputs. Pass --allow-empty if that is expected.",
       );

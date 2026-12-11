@@ -39,6 +39,7 @@ interface ProceduresCliOptions {
   allowEmpty?: boolean;
   /** `--progress` → true, `--no-progress` → false, neither → undefined (auto). */
   progress?: boolean;
+  shard?: string;
 }
 
 /** What commander hands `tasks`'s action. */
@@ -84,6 +85,7 @@ export function buildProgram(): Command {
     // undefined rather than true.
     .option("--progress", "stream Doc Detective's log to stderr (default: only on a terminal)")
     .option("--no-progress", "never stream Doc Detective's log")
+    .option("--shard <index/total>", "run one slice of the specs, like 2/4, to split a run across machines")
     .option("--no-color", "disable colored output")
     .addHelpText(
       "after",
@@ -94,6 +96,7 @@ export function buildProgram(): Command {
         "  manni test procedures                               # Doc Detective's config input",
         "  manni test procedures --collection site             # a configured collection",
         "  manni test procedures -f github --progress          # in CI",
+        "  manni test procedures --shard 2/4                   # one quarter of the specs",
       ].join("\n"),
     )
     .action(async (paths: string[], options: ProceduresCliOptions, command: Command) => {
@@ -108,6 +111,7 @@ export function buildProgram(): Command {
           configPath: options.config,
           allowEmpty: options.allowEmpty === true,
           progress: options.progress ?? process.stderr.isTTY,
+          ...(options.shard === undefined ? {} : { shard: options.shard }),
         });
         const out =
           format === "json"

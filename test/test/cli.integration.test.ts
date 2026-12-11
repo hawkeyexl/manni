@@ -92,6 +92,10 @@ describe("manni test procedures, usage errors", () => {
       ["test", "procedures", "docs/", "--collection", "site"],
       "manni: --collection selects a configured collection; it cannot be combined with paths.",
     ],
+    [
+      ["test", "procedures", "docs/", "--shard", "5/4"],
+      'manni: --shard takes <index>/<total>, like 2/4, with an index from 1 to the total; got "5/4".',
+    ],
   ])("%j exits 2 with one line", (args, line) => {
     const r = run(args);
     expect(r.code).toBe(2);
