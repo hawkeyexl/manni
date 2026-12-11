@@ -13,9 +13,9 @@ docs/src/content/docs/a11y/get-started/index.mdx:
         integrity: sha256-396e8d96921572f27d6b6f58c61c2222b61b688b7096e5c3c890292aed962853
       source:
         file: package.json
-        lines: 123
+        lines: 124
         integrity: sha256-2bc1fabdeaf608a8ad615756df0b453546c06f0087e2b801a42e967452c50f77
-        commit-sha: ed69abb2ce8e36db63b7ba3a780ed52d37b14783
+        commit-sha: f6861e7fb06de3cdb6cb61d143626ac8e0c13b04
     - id: browser-launch-order
       claim:
         lines: 37-40

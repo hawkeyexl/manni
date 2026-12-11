@@ -657,6 +657,7 @@ not the verdict, not the reasoning, however wrong they read afterwards.
 npm ci              # first thing in a fresh worktree — see the worktree note above
 npm run typecheck   # tsc --noEmit (strict)
 npm test            # vitest run (unit + built-bin CLI integration)
+npm run test:changed  # only the tests a diff against origin/main reaches; what PR CI runs
 npm run build       # tsup -> dist/ (needed before CLI integration tests)
 npm run check:deps  # deps installed here, at locked versions (auto-runs before the three above)
 npm run lint        # eslint, type-aware (strictTypeChecked) over src/ and test/
