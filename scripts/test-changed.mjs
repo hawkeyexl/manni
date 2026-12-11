@@ -36,8 +36,9 @@ if (!selection.all) {
   // `--filesOnly` prints one test file path per line. If a vitest upgrade
   // changes that, fail toward the whole suite rather than run the wrong set.
   const graphed = lines(listed.stdout).map((f) => f.trim().replaceAll("\\", "/"));
-  if (graphed.some((f) => !f.endsWith(".test.ts") || !existsSync(f))) {
-    console.error("test-changed: unexpected `vitest list --filesOnly` output; running the whole suite");
+  const unexpected = graphed.find((f) => !f.endsWith(".test.ts") || !existsSync(f));
+  if (unexpected !== undefined) {
+    console.error(`test-changed: unexpected \`vitest list --filesOnly\` line "${unexpected}"; running the whole suite`);
   } else {
     files = [...new Set([...graphed, ...selection.alsoRun])];
     if (files.length === 0) {
