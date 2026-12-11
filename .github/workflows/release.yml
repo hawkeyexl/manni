@@ -26,8 +26,8 @@
 # new enough npm). Do NOT set setup-node's registry-url or any NPM_TOKEN /
 # NODE_AUTH_TOKEN: a written-out auth token in .npmrc shadows OIDC and breaks it.
 #
-# Three jobs. `test` runs the suite in three shards, `release` publishes once
-# every shard passes, and `major-tag` moves `vN` once npm serves the release.
+# Three jobs. `test` runs the suite on every platform and Node version, in
+# three shards each, `release` publishes once every leg passes, and `major-tag` moves `vN` once npm serves the release.
 # They used to be one job, and 4.14.0 finished it 34 seconds inside its
 # 20-minute timeout: nine minutes of `npm test`, then eight and a half of
 # waiting for npm, which now processes a publish asynchronously and recorded
@@ -50,10 +50,12 @@ permissions:
   id-token: write # OIDC trusted publishing to npm + provenance (public package)
 
 jobs:
-  # The suite, in three shards that run side by side. This is the only run of
-  # it against the merged tree: the `main` ruleset requires no status checks,
-  # so a PR's CI result says nothing about what landed. vitest splits by file,
-  # so the shards are even by count rather than by time.
+  # The suite on every platform and Node version, in three shards each, all
+  # side by side. This is the only run of it against the merged tree: the
+  # `main` ruleset requires no status checks, so a PR's CI result says nothing
+  # about what landed. It is also the only run on Windows and macOS before a
+  # publish, since ci.yml tests a pull request on Linux alone. vitest splits by
+  # file, so the shards are even by count rather than by time.
   test:
     # The same guard as `release`, which explains it. `release` needs this
     # job, so without it the release commit would run the suite for nothing.
@@ -61,7 +63,8 @@ jobs:
     if: >-
       github.event_name != 'push' ||
       !startsWith(github.event.head_commit.message, 'chore(release):')
-    runs-on: ubuntu-latest
+    name: test (${{ matrix.os }}, node ${{ matrix.node }}, shard ${{ matrix.shard }}/3)
+    runs-on: ${{ matrix.os }}
     timeout-minutes: 20
     permissions:
       contents: read
@@ -70,6 +73,9 @@ jobs:
       # red shard blocks the release, so the others have nothing left to say.
       fail-fast: true
       matrix:
+        # The same platforms and runtimes as ci.yml, which says why each is there.
+        os: [ubuntu-latest, windows-latest, macos-latest]
+        node: [24, 26]
         shard: [1, 2, 3]
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -78,12 +84,12 @@ jobs:
 
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
-          node-version: 24
+          node-version: ${{ matrix.node }}
           cache: npm
           cache-dependency-path: package-lock.json
 
       - run: npm ci
-      # Once is enough: the types do not differ by shard.
+      # Once per platform and runtime is enough: the types do not differ by shard.
       - if: ${{ matrix.shard == 1 }}
         run: npm run typecheck
       # Before the tests: the CLI integration suites run the built dist/cli.js.

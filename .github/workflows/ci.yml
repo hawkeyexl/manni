@@ -24,8 +24,8 @@ permissions:
   contents: read
 
 # Supersede an in-flight run for the same ref. This workflow used to be a single
-# job, so a duplicate run cost little; the matrix makes it seven, and three quick
-# fixups on a PR would otherwise leave twenty-one jobs running for commits nobody
+# job, so a duplicate run cost little; the matrix makes it three on a PR, and
+# three quick fixups would otherwise leave nine jobs running for commits nobody
 # will read again. Keyed by ref rather than by PR number so the scheduled run on
 # main gets its own group instead of cancelling a PR's.
 concurrency:
@@ -46,7 +46,10 @@ jobs:
       # the others would have passed.
       fail-fast: false
       matrix:
-        os: [ubuntu-latest, windows-latest, macos-latest]
+        # Linux alone on a pull request; every platform on the weekly and manual
+        # runs. The full matrix gates each publish in release.yml instead, so a
+        # PR waits on one platform and a platform break still cannot ship.
+        os: ${{ github.event_name == 'pull_request' && fromJSON('["ubuntu-latest"]') || fromJSON('["ubuntu-latest", "windows-latest", "macos-latest"]') }}
         # 24 is the floor `engines.node` declares — inherited from
         # @hawkeyexl/inference, which requires it — so it is the oldest runtime
         # any user can be on. 26 is Current, and catches a forward break before

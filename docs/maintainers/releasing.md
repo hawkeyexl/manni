@@ -24,13 +24,15 @@ The workflow runs three jobs:
 
 | Job | What it does |
 |---|---|
-| `test` | runs the suite in three shards side by side, with `vitest --shard` |
-| `release` | builds and runs semantic-release, once every shard passes |
+| `test` | runs the suite on Linux, Windows and macOS, on Node 24 and 26, in three shards each |
+| `release` | builds and runs semantic-release, once every `test` leg passes |
 | `major-tag` | moves the `vN` tag once npm serves the release, as [described below](#the-moving-major-tag) |
 
-The shards are the only run of the suite against the merged tree. The `main`
-ruleset requires no status checks, so a PR's CI result says nothing about what
-landed.
+The `test` legs are the only run of the suite against the merged tree. The
+`main` ruleset requires no status checks, so a PR's CI result says nothing about
+what landed. They are also the only run on Windows and macOS before a publish.
+CI tests a pull request on Linux alone, and keeps the full matrix for its weekly
+and manual runs.
 
 They used to be one job. The 4.14.0 release finished it 34 seconds inside its
 20-minute timeout. Nine minutes went to tests and eight and a half to waiting
