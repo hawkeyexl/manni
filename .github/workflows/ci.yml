@@ -138,11 +138,11 @@ jobs:
       # from it. A genuine fix ships as a new version file.
       - name: Check the published built-in schemas are immutable and in sync
         run: npm run schemas:check
-      # Re-runs the suite to produce the number. That duplicates the ubuntu/24
-      # matrix leg by design: coverage is reported, not gated, and a report
-      # nobody can see is not a report. Drop this step if the minute ever
-      # matters more than the visibility.
-      - run: npm run test:coverage
+      # Re-runs the whole suite to produce the number, so it stays off pull
+      # requests: it was their slowest step, and coverage is reported, not
+      # gated. The weekly and manual runs still report it.
+      - if: github.event_name != 'pull_request'
+        run: npm run test:coverage
       # The lint domain's built-in templates are YAML files copied into dist/
       # and read by path at runtime, so a path that is right in the repo can be
       # wrong in the published package with every unit test still green — which
