@@ -5,17 +5,17 @@ docs/src/content/docs/term/get-started/index.mdx:
         integrity: sha256-7e230b1a09da1ac54daf58a2987b658874049fe1fb72ff6d71a971eacb4619f9
       source:
         file: test/term/cli.integration.test.ts
-        lines: 159-177
+        lines: 161-179
         integrity: sha256-a67698198687c72dc20c95e30bef4d6c9f271ee7ba968dc02072ced842b7a4f7
-        commit-sha: 99ba4b5a814756e6128e04857976d798ac6e3560
+        commit-sha: 89592cb7da52489e0ae615ee0dc06af81e08c374
     - id: transcripts-from-fixtures-clean
       claim:
         integrity: sha256-7e230b1a09da1ac54daf58a2987b658874049fe1fb72ff6d71a971eacb4619f9
       source:
         file: test/term/cli.integration.test.ts
-        lines: 132-136
+        lines: 134-138
         integrity: sha256-159a9749e0b2e60378b5f9dfd2340621d690b9c951f9c486dc8e0c2a92680b58
-        commit-sha: b429d35469a6d2e511f3be0b04ed51277e1fb917
+        commit-sha: 89592cb7da52489e0ae615ee0dc06af81e08c374
     - id: node-24-or-newer
       claim:
         lines: 21
@@ -58,9 +58,9 @@ docs/src/content/docs/term/get-started/index.mdx:
         integrity: sha256-820ba99695bc51124771e4db9e380538a81c76dc9d56a1013f7bda9ed388606f
       source:
         file: src/term/core/readers/normalize.ts
-        lines: 273-299
+        lines: 275-301
         integrity: sha256-52eb22015b8fe650b0fec1fc84c2cbd24193ada8583e38d21d6d312bff88edb1
-        commit-sha: b429d35469a6d2e511f3be0b04ed51277e1fb917
+        commit-sha: 89592cb7da52489e0ae615ee0dc06af81e08c374
     - id: collection-names-documents
       claim:
         lines: 85-86
@@ -128,18 +128,18 @@ docs/src/content/docs/term/get-started/index.mdx:
         integrity: sha256-b4a897dcf3ab0a3f3a6f5ee4628eae85ba1086004ba79b4df94ea9486b7436bc
       source:
         file: src/term/reporters/pretty.ts
-        lines: 254-257
+        lines: 257-260
         integrity: sha256-f5c2855b5befa2bd113cf62d73a7e2f94017a2be4f621065dfefdcd8d828659e
-        commit-sha: 99ba4b5a814756e6128e04857976d798ac6e3560
+        commit-sha: 89592cb7da52489e0ae615ee0dc06af81e08c374
     - id: recheck-exit-zero
       claim:
         lines: 173
         integrity: sha256-48ddbb35849a970ffc1a325a5c782c32ef7049e8b53af267399790b8cee36acf
       source:
         file: src/term/cli.ts
-        lines: 155
+        lines: 156
         integrity: sha256-642aa7bc0402e0101838821cd5ed5ee06a261d3134bb836e1a23650376a401d2
-        commit-sha: 276b34005b90b6fe42135a131e4d40632701c9f6
+        commit-sha: 89592cb7da52489e0ae615ee0dc06af81e08c374
     - id: bifocal-unused-term-notice
       claim:
         lines: 193-204
@@ -164,9 +164,9 @@ docs/src/content/docs/term/get-started/index.mdx:
         integrity: sha256-8eab799d7e85d51cb160e1fd509b4906342481d4e53edd34d21daa18788d2203
       source:
         file: src/term/reporters/pretty.ts
-        lines: 230-237
+        lines: 233-240
         integrity: sha256-96a8c1a0b834fb4b96514ab5b34824c6a7f3a480b66e6e5aded99195e96885fe
-        commit-sha: 99ba4b5a814756e6128e04857976d798ac6e3560
+        commit-sha: 89592cb7da52489e0ae615ee0dc06af81e08c374
     - id: neither-fails-default-levels
       claim:
         integrity: sha256-71644ee678bbf77334cac1020b412442fd26e6de7a9bef6da8c59618688eeb4c
@@ -246,9 +246,9 @@ docs/src/content/docs/term/get-started/index.mdx:
         integrity: sha256-8c513a90e79a9b91adf05baf287972fc2ade7149a15f298ed6f5798d908f38ce
       source:
         file: src/term/cli.ts
-        lines: 155
+        lines: 156
         integrity: sha256-642aa7bc0402e0101838821cd5ed5ee06a261d3134bb836e1a23650376a401d2
-        commit-sha: 276b34005b90b6fe42135a131e4d40632701c9f6
+        commit-sha: 89592cb7da52489e0ae615ee0dc06af81e08c374
     - id: check-undefined-term-message
       claim:
         lines: 136-143
@@ -264,6 +264,6 @@ docs/src/content/docs/term/get-started/index.mdx:
         integrity: sha256-2f74bf2140040936bde7012edda8575f042d429cec7c459deaff264681093b23
       source:
         file: src/term/reporters/pretty.ts
-        lines: 259-280
+        lines: 262-283
         integrity: sha256-8d86ec915e33614479e420259113309c63e11e560a65f54ba181a011a77f6040
-        commit-sha: 99ba4b5a814756e6128e04857976d798ac6e3560
+        commit-sha: 89592cb7da52489e0ae615ee0dc06af81e08c374

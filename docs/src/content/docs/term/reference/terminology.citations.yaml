@@ -2,12 +2,12 @@ docs/src/content/docs/term/reference/terminology.mdx:
   citations:
     - id: ten-fields
       claim:
-        integrity: sha256-adc063f70dd01634d8607eda36caeb51eccb1ffc12ef786c46ca24544366a512
+        integrity: sha256-a1e75df0591f0d20bad7784ab8232785016c9cf326653a36938e4eed05c4fb5b
       source:
         file: src/term/types.ts
-        lines: 27-52
-        integrity: sha256-117e7851471860df36a23aa1204a0fceb5ed606c674210dc5a7bb7effcd6e400
-        commit-sha: c72a188d455b54a739b4ef728a55b4adac510f0a
+        lines: 27-53
+        integrity: sha256-acd634082c0809fafb64b6b990458cf48b7649d080b0f037e5f1d4b30d1eb8d1
+        commit-sha: 89592cb7da52489e0ae615ee0dc06af81e08c374
     - id: term-set-deflist
       claim:
         lines: 26
@@ -60,7 +60,7 @@ docs/src/content/docs/term/reference/terminology.mdx:
         commit-sha: e104d8893a42fb936959cae6314e775b8f5a88d7
     - id: fields-flat-at-root
       claim:
-        integrity: sha256-adc063f70dd01634d8607eda36caeb51eccb1ffc12ef786c46ca24544366a512
+        integrity: sha256-a1e75df0591f0d20bad7784ab8232785016c9cf326653a36938e4eed05c4fb5b
       source:
         file: src/term/core/readers/page.ts
         lines: 37-42
@@ -195,9 +195,9 @@ docs/src/content/docs/term/reference/terminology.mdx:
         integrity: sha256-a4a4cb65d52627793112aed6f8267f94656b4a6c4121eec506018951c786f18f
       source:
         file: src/term/core/readers/normalize.ts
-        lines: 340-343
+        lines: 342-345
         integrity: sha256-5dd58e2103c25bac04af76c30c4f67ef56cbae4db7a75c215f71b5510e5513d8
-        commit-sha: b429d35469a6d2e511f3be0b04ed51277e1fb917
+        commit-sha: 89592cb7da52489e0ae615ee0dc06af81e08c374
     - id: notice-on-stderr
       claim:
         lines: 78
@@ -234,76 +234,76 @@ docs/src/content/docs/term/reference/terminology.mdx:
         commit-sha: b429d35469a6d2e511f3be0b04ed51277e1fb917
     - id: status-label-tbx
       claim:
-        lines: 296
+        lines: 349
         integrity: sha256-4bc885cd1e6d2351c7c4a29e022b2e368e383995fd03034aa366db0af566d4c3
       source:
         file: src/term/core/readers/tbx-model.ts
-        lines: 191
+        lines: 203
         integrity: sha256-ecb53d9d83598ea1f0ab3d79678eb75ac15bb451be5c77e947fecc4b793fa929
-        commit-sha: df75e58da9c2ffb383db63ef9e4f7aeb6c30d0ad
+        commit-sha: 89592cb7da52489e0ae615ee0dc06af81e08c374
     - id: status-label-vale-casing
       claim:
-        lines: 296
+        lines: 349
         integrity: sha256-4bc885cd1e6d2351c7c4a29e022b2e368e383995fd03034aa366db0af566d4c3
       source:
         file: src/term/core/writers/vale.ts
-        lines: 205-211
-        integrity: sha256-c414c607edd59418dc200638e3ce1b7341f7f10cbcf5198c9ec8a4182e6b85f8
-        commit-sha: e104d8893a42fb936959cae6314e775b8f5a88d7
+        lines: 378-386
+        integrity: sha256-8b711096e947e757060844cb601ceeef20c5a763329716b6a3a14980f2d43e89
+        commit-sha: 89592cb7da52489e0ae615ee0dc06af81e08c374
     - id: status-alt-tbx
       claim:
-        lines: 297
+        lines: 350
         integrity: sha256-83e0dd370509ce9e297cad028e78ee39b861b63c4571cebd8eec72bfd188c0b8
       source:
         file: src/term/core/readers/tbx-model.ts
-        lines: 192
+        lines: 204
         integrity: sha256-6532ef3d913de54e3e61d28f73e6f43df848c7750acd1efc31fb292eabd812bc
-        commit-sha: df75e58da9c2ffb383db63ef9e4f7aeb6c30d0ad
+        commit-sha: 89592cb7da52489e0ae615ee0dc06af81e08c374
     - id: status-alt-vale-casing
       claim:
-        lines: 297
+        lines: 350
         integrity: sha256-83e0dd370509ce9e297cad028e78ee39b861b63c4571cebd8eec72bfd188c0b8
       source:
         file: src/term/core/writers/vale.ts
-        lines: 205-211
-        integrity: sha256-c414c607edd59418dc200638e3ce1b7341f7f10cbcf5198c9ec8a4182e6b85f8
-        commit-sha: e104d8893a42fb936959cae6314e775b8f5a88d7
+        lines: 378-386
+        integrity: sha256-8b711096e947e757060844cb601ceeef20c5a763329716b6a3a14980f2d43e89
+        commit-sha: 89592cb7da52489e0ae615ee0dc06af81e08c374
     - id: status-alt-vale-acronym
       claim:
-        lines: 297
+        lines: 350
         integrity: sha256-83e0dd370509ce9e297cad028e78ee39b861b63c4571cebd8eec72bfd188c0b8
       source:
         file: src/term/core/writers/vale.ts
-        lines: 212-226
-        integrity: sha256-cd6ec2a3cd1a58438801296701be97ad6076f3e977ea0e6c055105fdab0f214b
-        commit-sha: e104d8893a42fb936959cae6314e775b8f5a88d7
+        lines: 388-398
+        integrity: sha256-c9ab13e7c2238b5eb0949e3868b9976e7642be09bf2c9d4687325adb9457ca01
+        commit-sha: 89592cb7da52489e0ae615ee0dc06af81e08c374
     - id: status-hidden-tbx
       claim:
-        lines: 298
+        lines: 351
         integrity: sha256-f14088507cb7bbccb6e7575609d93879a55105e0e3a52e671404026c8792af7a
       source:
         file: src/term/core/readers/tbx-model.ts
-        lines: 193
+        lines: 205
         integrity: sha256-4ec7244e394f9911c83fe143d5e1a373c7e54dc46799a54d68a90126261291a4
-        commit-sha: df75e58da9c2ffb383db63ef9e4f7aeb6c30d0ad
+        commit-sha: 89592cb7da52489e0ae615ee0dc06af81e08c374
     - id: status-hidden-vale-deprecated
       claim:
-        lines: 298
+        lines: 351
         integrity: sha256-f14088507cb7bbccb6e7575609d93879a55105e0e3a52e671404026c8792af7a
       source:
         file: src/term/core/writers/vale.ts
-        lines: 228-230
-        integrity: sha256-786a61b368ac6ed7d3b289735fd483969a0bb7d5add1f0098826d03b66251753
-        commit-sha: e104d8893a42fb936959cae6314e775b8f5a88d7
+        lines: 400-403
+        integrity: sha256-7c7f1e07b98ad9b03ffda335ae20ef12feb5e0e26c91142d8d2a02318448c7bc
+        commit-sha: 89592cb7da52489e0ae615ee0dc06af81e08c374
     - id: status-hidden-vale-deprecated-rule
       claim:
-        lines: 298
+        lines: 351
         integrity: sha256-f14088507cb7bbccb6e7575609d93879a55105e0e3a52e671404026c8792af7a
       source:
         file: src/term/core/writers/vale.ts
-        lines: 258-260
+        lines: 430-432
         integrity: sha256-044e239af6ad3728653eafd100a40cd90f5388511b86b22923b46877a74da8ab
-        commit-sha: e104d8893a42fb936959cae6314e775b8f5a88d7
+        commit-sha: 89592cb7da52489e0ae615ee0dc06af81e08c374
     - id: see-redirect-no-definition
       claim:
         integrity: sha256-5b753fbebbe976abf57df76e2ceccbf8ccb7ecb5b764edd09c575017176252ba
@@ -349,12 +349,12 @@ docs/src/content/docs/term/reference/terminology.mdx:
         integrity: sha256-794487f89d866020f14c0220e36a3fd96feecc7c4499194f02937322147e1a9a
       source:
         file: src/term/core/readers/normalize.ts
-        lines: 321-324
+        lines: 323-326
         integrity: sha256-e9ee659ffd79925715ab17a716d541502cd620ef80578d6f22f192f789abec42
-        commit-sha: b429d35469a6d2e511f3be0b04ed51277e1fb917
+        commit-sha: 89592cb7da52489e0ae615ee0dc06af81e08c374
     - id: id-record-id-page
       claim:
-        lines: 378
+        lines: 436
         integrity: sha256-09c0f7f4e4f6ae0b4f0906c8bb961936930a5cc374c97373327d99a31453a64a
       source:
         file: src/term/core/readers/page.ts
@@ -363,7 +363,7 @@ docs/src/content/docs/term/reference/terminology.mdx:
         commit-sha: df75e58da9c2ffb383db63ef9e4f7aeb6c30d0ad
     - id: id-record-id-manifest
       claim:
-        lines: 378
+        lines: 436
         integrity: sha256-09c0f7f4e4f6ae0b4f0906c8bb961936930a5cc374c97373327d99a31453a64a
       source:
         file: src/term/core/readers/manifest.ts
@@ -372,7 +372,7 @@ docs/src/content/docs/term/reference/terminology.mdx:
         commit-sha: df75e58da9c2ffb383db63ef9e4f7aeb6c30d0ad
     - id: id-construct-html-dt
       claim:
-        lines: 379-383
+        lines: 437-441
         integrity: sha256-6f522635524a9ae9e767c092de03797420fa5e57318781db24307f1a93f65efb
       source:
         file: src/term/core/readers/html.ts
@@ -381,7 +381,7 @@ docs/src/content/docs/term/reference/terminology.mdx:
         commit-sha: c72a188d455b54a739b4ef728a55b4adac510f0a
     - id: id-construct-docbook
       claim:
-        lines: 379-383
+        lines: 437-441
         integrity: sha256-6f522635524a9ae9e767c092de03797420fa5e57318781db24307f1a93f65efb
       source:
         file: src/term/core/readers/docbook.ts
@@ -390,7 +390,7 @@ docs/src/content/docs/term/reference/terminology.mdx:
         commit-sha: e104d8893a42fb936959cae6314e775b8f5a88d7
     - id: id-construct-dita
       claim:
-        lines: 379-383
+        lines: 437-441
         integrity: sha256-6f522635524a9ae9e767c092de03797420fa5e57318781db24307f1a93f65efb
       source:
         file: src/term/core/readers/dita.ts
@@ -399,7 +399,7 @@ docs/src/content/docs/term/reference/terminology.mdx:
         commit-sha: e104d8893a42fb936959cae6314e775b8f5a88d7
     - id: id-label-slug
       claim:
-        lines: 382-383
+        lines: 440-441
         integrity: sha256-44bb1d825b55ce85f38dc29567078bb5320da854541dbc837b59ff7179f152b7
       source:
         file: src/term/core/id.ts
@@ -432,7 +432,7 @@ docs/src/content/docs/term/reference/terminology.mdx:
         commit-sha: df75e58da9c2ffb383db63ef9e4f7aeb6c30d0ad
     - id: id-construct-html-dfn
       claim:
-        lines: 379
+        lines: 437
         integrity: sha256-ae8aa0e30a3ac0c103cd8c860e3a982667852e1e42f0e2e0e00edcd04d945091
       source:
         file: src/term/core/readers/html.ts
@@ -444,27 +444,27 @@ docs/src/content/docs/term/reference/terminology.mdx:
         integrity: sha256-26537ba7230198941adbe85664ddc73d4d1b47945a5238f2d553d10cae16ff1a
       source:
         file: src/term/core/readers/tbx-model.ts
-        lines: 357-377
+        lines: 369-389
         integrity: sha256-31bdb22c2de5439c7f2acf6639d78c2820d129422bf07c64c18eb853a1c9db6c
-        commit-sha: df75e58da9c2ffb383db63ef9e4f7aeb6c30d0ad
+        commit-sha: 89592cb7da52489e0ae615ee0dc06af81e08c374
     - id: tbx-status-read-as
       claim:
-        lines: 300-302
+        lines: 353-355
         integrity: sha256-1b1f618f0498d3fa5e3e7b25a6408763bd1b26713df4b171107f322c6ed6853c
       source:
         file: src/term/core/readers/tbx.ts
-        lines: 552-590
+        lines: 562-600
         integrity: sha256-8cdc0fbff618b454be4812deb45206a903fb70879ec0679e114928d290ac80e7
-        commit-sha: df75e58da9c2ffb383db63ef9e4f7aeb6c30d0ad
+        commit-sha: 89592cb7da52489e0ae615ee0dc06af81e08c374
     - id: tbx-term-language
       claim:
         lines: 146-149
         integrity: sha256-783ebd4aa18b34d1efb0b25600d7749429b1c1e09a9c87e51143a54ecf0867e0
       source:
         file: src/term/core/readers/tbx.ts
-        lines: 697-699
+        lines: 707-709
         integrity: sha256-30eff2d5c01b27df4543af1d874d0e10b676d91802519157472f0c22c47907a6
-        commit-sha: df75e58da9c2ffb383db63ef9e4f7aeb6c30d0ad
+        commit-sha: 89592cb7da52489e0ae615ee0dc06af81e08c374
     - id: field-definition
       claim:
         lines: 60
@@ -476,18 +476,18 @@ docs/src/content/docs/term/reference/terminology.mdx:
         commit-sha: b429d35469a6d2e511f3be0b04ed51277e1fb917
     - id: strict-requires-definition-or-see
       claim:
-        integrity: sha256-3cb2d16f737444286594759c8415d04c8ae5facd8e3a8d09881bb754f4235e97
+        integrity: sha256-1328948e4ffc1ce019310f589d468df343bfa1e6fb6e55973faf5e619e5a8446
       source:
-        file: src/meta/schemas/terminology-strict/1.2.0.json
+        file: src/meta/schemas/terminology-strict/1.3.0.json
         lines: 351-375
         integrity: sha256-fd62256af9dd52bd83ddcd90b4c7f9dbfae954714e0f5471e87beabef8c0c870
         commit-sha: b429d35469a6d2e511f3be0b04ed51277e1fb917
     - id: schema-requires-label-only
       claim:
-        integrity: sha256-be3dae7de7404d0ed2c1c8c2433033f43770eededd8fd2de078f2d5f97d72554
+        integrity: sha256-dbe024dab08970082296a5d352d8bb82c0cc8d172e482b028b07325db12a85dc
       source:
-        file: src/meta/schemas/terminology/1.2.0.json
-        lines: 338-356
+        file: src/meta/schemas/terminology/1.3.0.json
+        lines: 363-381
         integrity: sha256-a317228d8d79ba09829f2402286a30c979e36dfff7f71f214e9bed6d0e0da6cd
         commit-sha: b429d35469a6d2e511f3be0b04ed51277e1fb917
     - id: mapping-fields
