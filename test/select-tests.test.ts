@@ -14,6 +14,7 @@ const built = ["test/cli.integration.test.ts"];
 describe("selectTests", () => {
   it("narrows to the import graph when only TypeScript under src/ and test/ changed", () => {
     expect(selectTests(["test/config.test.ts"], built)).toEqual({ all: false, alsoRun: [] });
+    expect(selectTests(["test/helpers/x.mts"], built)).toEqual({ all: false, alsoRun: [] });
   });
 
   it("adds the built-bin tests when a source file changed", () => {

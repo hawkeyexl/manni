@@ -14,7 +14,7 @@
  */
 
 /** TypeScript the import graph accounts for. Fixtures are data, whatever their extension. */
-const GRAPHED = /^(src|test)\/.+\.ts$/;
+const GRAPHED = /^(src|test)\/.+\.[cm]?ts$/;
 const FIXTURE = /^test\/fixtures\//;
 
 /**
