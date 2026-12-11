@@ -265,6 +265,8 @@ function designationsOf(
     }
     const comments = listOf(item["transfer-comments"]);
     if (comments !== undefined) designation["transfer-comments"] = comments;
+    const phrases = listOf(item["allowed-phrases"]);
+    if (phrases !== undefined) designation["allowed-phrases"] = phrases;
     for (const field of TERM_AUX_FIELDS) setAux(designation, field, item[field], [...path, field], where, issues);
     list.push(designation);
   });

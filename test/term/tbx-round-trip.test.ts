@@ -511,3 +511,69 @@ describe("a plain value whose text a marked-up value of its term shares", () => 
     expect(records(read(written, "markup-collision.tbx"))).toEqual(records(edited));
   });
 });
+
+/**
+ * manni's three private categories (proposal 0131): `x-casingExemptScope`,
+ * `x-casing` and `x-allowedPhrase`. Each reads into a named field, so it is
+ * written back in canonical position, in DCA form whatever the file's style.
+ */
+describe("the private categories a Vale style reads", () => {
+  const CASING_EXEMPT = '<descrip type="x-casingExemptScope">heading</descrip>';
+  const CASING = '<termNote type="x-casing">exact</termNote>';
+  const ALLOWED = '<descrip type="x-allowedPhrase">SAML token</descrip>';
+
+  it("writes every entry canonically as it was read, byte for byte", () => {
+    const { content, terms } = readFixture("vale-fields");
+    const groups = new Map<number, Term[]>();
+    for (const t of terms) {
+      const start = t.location.span?.start;
+      if (start === undefined) throw new Error("no span");
+      groups.set(start, [...(groups.get(start) ?? []), t]);
+    }
+    for (const group of groups.values()) {
+      const span = group[0]?.location.span;
+      if (span === undefined) throw new Error("no span");
+      const indent = content.slice(content.lastIndexOf("\n", span.start - 1) + 1, span.start);
+      const lines = tbxEntryLines(group, { version: 3, style: "dca" });
+      expect(lines.join("\n").replaceAll("\n", `\n${indent}`)).toBe(content.slice(span.start, span.end));
+    }
+  });
+
+  it("keeps none of them in tbx-elements", () => {
+    expect(JSON.stringify(records(readFixture("vale-fields").terms))).not.toContain("tbx-elements");
+  });
+
+  it("writes them into a v2 file and reads them back", () => {
+    const { terms, file } = readFixture("vale-fields");
+    const v2 = write(terms, "tbx");
+    for (const element of [CASING_EXEMPT, CASING, ALLOWED]) expect(v2).toContain(element);
+    expect(v2).toContain('<martif type="TBX"');
+    expect(records(read(v2, file))).toEqual(records(terms));
+  });
+
+  it("reads a casing outside exact and sentence-start as written, and writes it back", () => {
+    const { terms, file } = readFixture("vale-fields");
+    const edited = terms.map((t) =>
+      t.id === "api" ? { ...t, record: { ...t.record, designations: [{ term: "API", casing: "Exact" }] } } : t,
+    );
+    for (const format of ["tbx", "tbx3"] as const) {
+      const written = write(edited, format);
+      expect(written).toContain('<termNote type="x-casing">Exact</termNote>');
+      expect(records(read(written, file))).toEqual(records(edited));
+    }
+  });
+
+  it("spells them in DCA form in a DCT file, and reads that form back", () => {
+    const { terms } = readFixture("dct-style-v3");
+    const edited = terms.map((t, i) => {
+      if (i !== 0) return t;
+      const designations = (t.record.designations ?? []).map((d, at) =>
+        at === 0 ? { ...d, casing: "exact", "allowed-phrases": ["SAML token"] } : d,
+      );
+      return { ...t, record: { ...t.record, "casing-exempt-scopes": ["heading"], designations } };
+    });
+    const written = applyInPlace("dct-style-v3", edited);
+    for (const element of [CASING_EXEMPT, CASING, ALLOWED]) expect(written).toContain(element);
+    expect(records(read(written, "dct-style-v3.tbx"))).toEqual(records(edited));
+  });
+});

@@ -75,6 +75,7 @@ interface WriteCliOptions extends InputCliOptions {
   check?: boolean;
   dryRun?: boolean;
   sort?: string;
+  projectSubset?: string;
 }
 
 interface FillCliOptions extends InputCliOptions {
@@ -286,6 +287,10 @@ export function buildProgram(): Command {
     .option("--check", "write nothing; exit 1 when the target differs from the render")
     .option("--dry-run", "write nothing; print what would change")
     .option("--sort <order>", "entry order for -f: label | file (default: label)")
+    .option(
+      "--project-subset <name>",
+      "write only entries for this project subset, plus entries with none (needs -f)",
+    )
     .addHelpText(
       "after",
       [
@@ -296,6 +301,7 @@ export function buildProgram(): Command {
         "  manni term write -f markdown -o glossary.md --sort file   # in file order",
         "  manni term write -f vale                    # into Vale's styles directory",
         "  manni term write -f vale --check            # keep the style in step",
+        "  manni term write -f vale --project-subset api-docs   # one collection's terms",
       ].join("\n"),
     )
     .action(async (paths: string[], options: WriteCliOptions) => {
@@ -308,6 +314,7 @@ export function buildProgram(): Command {
           ...(options.dryRun === true ? { dryRun: true } : {}),
           // runWrite refuses a value outside TERM_SORTS.
           ...(options.sort === undefined ? {} : { sort: options.sort as TermSort }),
+          ...(options.projectSubset === undefined ? {} : { projectSubset: options.projectSubset }),
         });
         print(renderWritePretty(report));
         if (report.wiring !== undefined) process.stderr.write(`${renderValeWiring(report.wiring)}\n`);

@@ -11,14 +11,15 @@
  * with sources or notes is written in one `descripGrp` with them.
  */
 import { DOMParser } from "@xmldom/xmldom";
-import type {
-  Term,
-  TermAuxRecord,
-  TermDesignation,
-  TermDesignationField,
-  TermLink,
-  TermLocation,
-  TermRecord,
+import {
+  TERM_AUX_FIELDS,
+  type Term,
+  type TermAuxRecord,
+  type TermDesignation,
+  type TermDesignationField,
+  type TermLink,
+  type TermLocation,
+  type TermRecord,
 } from "../../types.js";
 import { xmlAttribute as escapeAttribute, xmlText as escapeText } from "../writers/markup.js";
 import { DEFAULT_LANGUAGE, languageKey } from "../writers/render-util.js";
@@ -121,18 +122,24 @@ export function tbxSourceOf(term: Term): TbxEntrySource | undefined {
 /** The DCA element a category is spelled with: `<descrip type="definition">`. */
 export type TbxElement = "descrip" | "admin" | "adminNote" | "termNote" | "ref" | "xref" | "transac" | "transacNote";
 
+/**
+ * A category's module. `private` is manni's own extension, which no module
+ * namespace declares, so it is spelled in DCA form in a DCT file as well.
+ */
+export type TbxCategoryModule = TbxModule | "private";
+
 export interface TbxCategory {
   /** The data category, which is the DCA `type` and the DCT local name. */
   name: string;
   element: TbxElement;
-  module: TbxModule;
+  module: TbxCategoryModule;
 }
 
-function category(name: string, element: TbxElement, module: TbxModule): TbxCategory {
+function category(name: string, element: TbxElement, module: TbxCategoryModule): TbxCategory {
   return { name, element, module };
 }
 
-/** Every TBX-Basic and TBX-Linguist category, by name, with its element type as the module files give it. */
+/** Every TBX-Basic and TBX-Linguist category, and manni's private ones, by name, with its element type as the module files give it. */
 export const TBX_CATEGORIES = {
   definition: category("definition", "descrip", "basic"),
   subjectField: category("subjectField", "descrip", "min"),
@@ -156,6 +163,9 @@ export const TBX_CATEGORIES = {
   transferComment: category("transferComment", "termNote", "lng"),
   reading: category("reading", "admin", "lng"),
   readingNote: category("readingNote", "adminNote", "lng"),
+  "x-casingExemptScope": category("x-casingExemptScope", "descrip", "private"),
+  "x-casing": category("x-casing", "termNote", "private"),
+  "x-allowedPhrase": category("x-allowedPhrase", "descrip", "private"),
 } as const satisfies Record<string, TbxCategory>;
 export type TbxCategoryName = keyof typeof TBX_CATEGORIES;
 
@@ -166,6 +176,7 @@ export const TBX_TEXT_FIELDS = [
   ["sources", "source"],
   ["customer-subsets", "customerSubset"],
   ["project-subsets", "projectSubset"],
+  ["casing-exempt-scopes", "x-casingExemptScope"],
 ] as const satisfies readonly (readonly [keyof TermAuxRecord, TbxCategoryName])[];
 
 export const TBX_LINK_FIELDS = [
@@ -184,6 +195,7 @@ export const TBX_TERM_NOTES = [
   ["term-location", "termLocation"],
   ["geographical-usage", "geographicalUsage"],
   ["register", "register"],
+  ["casing", "x-casing"],
 ] as const satisfies readonly (readonly [TermDesignationField, TbxCategoryName])[];
 
 /** `administrative-status` as the record spells it, and the TBX picklist value it stands for. */
@@ -250,10 +262,10 @@ function prefixOf(format: TbxFormat, module: TbxModule): string {
 
 /** One category element, in the file's style. An empty value with a target self-closes. */
 function categoryXml(name: TbxCategoryName, value: string, ctx: Context, target?: string): string {
-  const cat = TBX_CATEGORIES[name];
-  const dct = ctx.format.style === "dct";
-  const tag = dct ? `${prefixOf(ctx.format, cat.module)}:${cat.name}` : cat.element;
-  const attributes = `${dct ? "" : ` type="${cat.name}"`}${target === undefined ? "" : ` target="${escapeAttribute(target)}"`}`;
+  const cat: TbxCategory = TBX_CATEGORIES[name];
+  const module = cat.module === "private" || ctx.format.style !== "dct" ? undefined : cat.module;
+  const tag = module === undefined ? cat.element : `${prefixOf(ctx.format, module)}:${cat.name}`;
+  const attributes = `${module === undefined ? ` type="${cat.name}"` : ""}${target === undefined ? "" : ` target="${escapeAttribute(target)}"`}`;
   if (value === "") return `<${tag}${attributes}/>`;
   return `<${tag}${attributes}>${valueXml(value, ctx.markup)}</${tag}>`;
 }
@@ -395,6 +407,7 @@ function designationLines(
     if (value !== undefined) notes.push(categoryXml(name, value, ctx));
   }
   for (const comment of designation["transfer-comments"] ?? []) notes.push(categoryXml("transferComment", comment, ctx));
+  const phrases = (designation["allowed-phrases"] ?? []).map((phrase) => categoryXml("x-allowedPhrase", phrase, ctx));
   const items = designation["tbx-elements"] ?? [];
   const reading: string[] = [];
   if (designation.reading !== undefined) {
@@ -404,7 +417,7 @@ function designationLines(
   }
   const { "tbx-elements": _items, ...aux } = designation;
   const head = [plainXml("term", designation.term, ctx, shape?.termAttributes), ...notes, ...items.filter(isTermNoteItem)];
-  const rest = auxLines(aux, ctx, [...reading, ...items.filter((item) => !isTermNoteItem(item))]);
+  const rest = auxLines(aux, ctx, [...phrases, ...reading, ...items.filter((item) => !isTermNoteItem(item))]);
   // An ntig groups its term and termNotes in a termGrp, and the rest follows it.
   const body = group === undefined ? [...head, ...rest] : [`<termGrp${group}>`, ...nest(head), "</termGrp>", ...rest];
   return [`<${tag}${shape?.attributes ?? ""}>`, ...nest(body), `</${tag}>`];
@@ -414,21 +427,9 @@ function languageLines(term: Term, ctx: Context, shape: TbxLanguageShape | undef
   const tag = ctx.format.version === 3 ? "langSec" : "langSet";
   const { record } = term;
   const aux: TermAuxRecord = {};
-  for (const field of [
-    "definition",
-    "subject-field",
-    "contexts",
-    "notes",
-    "sources",
-    "customer-subsets",
-    "project-subsets",
-    "cross-references",
-    "external-cross-references",
-    "graphics",
-    "transactions",
-  ] as const) {
+  for (const field of TERM_AUX_FIELDS) {
     const value = record[field];
-    if (value !== undefined) Object.assign(aux, { [field]: value });
+    if (field !== "tbx-elements" && value !== undefined) Object.assign(aux, { [field]: value });
   }
   const designations = resolveDesignations(record);
   const shapes = pair(designations, shape?.designations ?? [], (d, s) => d.designation.term === s.term);

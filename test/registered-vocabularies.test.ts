@@ -294,3 +294,49 @@ describe("manni:terminology:1.2.0 and its strict overlay", () => {
     expect(strict.description).toEqual(expect.stringContaining("manni:terminology:1.2.0"));
   });
 });
+
+/**
+ * `manni:terminology:1.3.0` (proposal 0131) is 1.2.0 plus the fields a Vale
+ * style reads: `casing-exempt-scopes` at every level, and a designation's
+ * `casing` and `allowed-phrases`. Its strict overlay is 1.2.0's, renamed.
+ */
+describe("manni:terminology:1.3.0 and its strict overlay", () => {
+  const SCOPES = "casing-exempt-scopes";
+
+  it("is 1.2.0 plus the Vale fields, with casing closed to two values", async () => {
+    const v120 = await load("manni:terminology:1.2.0");
+    const v130 = await load("manni:terminology:1.3.0");
+    const props = v130.properties as JsonObject;
+    const concept = (props["concept-entry"] as JsonObject).properties as JsonObject;
+    const designation = ((props.designations as JsonObject).items as JsonObject).properties as JsonObject;
+    expect(designation.casing).toMatchObject({ type: "string", enum: ["exact", "sentence-start"] });
+    for (const level of [props, concept, designation]) expect(level[SCOPES]).toMatchObject({ $ref: "#/$defs/textList" });
+    expect(designation["allowed-phrases"]).toMatchObject({ $ref: "#/$defs/textList" });
+    const without = (level: JsonObject, keys: string[]): JsonObject =>
+      Object.fromEntries(Object.entries(level).filter(([key]) => !keys.includes(key)));
+    const asOld = structuredClone(v130);
+    const oldProps = without(asOld.properties as JsonObject, [SCOPES]);
+    asOld.properties = oldProps;
+    const oldConcept = oldProps["concept-entry"] as JsonObject;
+    oldConcept.properties = without(oldConcept.properties as JsonObject, [SCOPES]);
+    const oldItems = (oldProps.designations as JsonObject).items as JsonObject;
+    oldItems.properties = without(oldItems.properties as JsonObject, [SCOPES, "casing", "allowed-phrases"]);
+    expect(withoutProse(asOld)).toEqual(withoutProse(v120));
+  });
+
+  it("keeps the 1.2.0 overlay's rules", async () => {
+    expect(withoutProse(await load("manni:terminology-strict:1.3.0"))).toEqual(
+      withoutProse(await load("manni:terminology-strict:1.2.0")),
+    );
+  });
+
+  it("names its neighbours at 1.3.0", async () => {
+    for (const ref of ["manni:terminology:1.3.0", "manni:terminology-strict:1.3.0"]) {
+      const schema = await load(ref);
+      expect(schema.$id).toBe(ref);
+      expect(JSON.stringify(schema)).not.toMatch(/-proposal\.\d|docmeta:|terminology(-strict)?:1\.[012]\.0/);
+    }
+    const strict = await load("manni:terminology-strict:1.3.0");
+    expect(strict.description).toEqual(expect.stringContaining("manni:terminology:1.3.0"));
+  });
+});

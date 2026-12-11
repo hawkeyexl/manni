@@ -556,6 +556,42 @@ describe("write -f", () => {
     });
   });
 
+  describe("--project-subset", () => {
+    const SUBSET_FIXTURE = join(dirname(fileURLToPath(import.meta.url)), "..", "fixtures", "term", "cli", "project-subset");
+    // dryRun throughout, so a regression cannot write into the fixture.
+    const ids = async (projectSubset?: string): Promise<string[]> => {
+      const report = await runWrite({
+        cwd: SUBSET_FIXTURE,
+        inputs: ["."],
+        format: "json",
+        out: "terms.json",
+        dryRun: true,
+        ...(projectSubset === undefined ? {} : { projectSubset }),
+      });
+      const written = JSON.parse(report.files[0]?.content ?? "{}") as { terms: { id: string }[] };
+      expect(report.terms).toBe(written.terms.length);
+      return written.terms.map((t) => t.id).sort();
+    };
+
+    it("keeps the entries with no subset and those in the named one, at either level", async () => {
+      const all = await ids();
+      expect(all).toEqual(["api-key", "endpoint", "glossary", "lesson", "walkthrough"]);
+      // api-key: language level; endpoint: concept level; glossary: none.
+      expect(await ids("api-docs")).toEqual(["api-key", "endpoint", "glossary"]);
+      expect(await ids("guides")).toEqual(["glossary", "lesson", "walkthrough"]);
+    });
+
+    it("matches the name exactly, so a name no entry carries leaves the entries with none", async () => {
+      expect(await ids("API-docs")).toEqual(["glossary"]);
+    });
+
+    it("needs -f, because an in-place write would delete what it leaves out", async () => {
+      await expect(runWrite({ cwd: SUBSET_FIXTURE, inputs: ["."], projectSubset: "api-docs", dryRun: true })).rejects.toThrow(
+        new TermError("--project-subset needs -f <format>. An in-place write would delete the entries it leaves out."),
+      );
+    });
+  });
+
   it("writes nothing under --dry-run", async () => {
     const cwd = await lenses();
     const report = await runWrite({ cwd, inputs: [], format: "json", out: "terms.json", dryRun: true });
@@ -624,6 +660,40 @@ describe("write -f", () => {
     });
     const report = await runWrite({ cwd, inputs: ["terms"], format: "vale", out: "styles" });
     expect(renderWritePretty(report)).toBe(["Wrote 1 term to styles/Terms", "  SentenceStart.yml  1 label"].join("\n"));
+  });
+
+  it("counts a scoped casing file and Banned.yml as labels, not as acronyms", async () => {
+    const cwd = await tree({
+      "terms/sign-in.md": [
+        "---",
+        "type: term",
+        "label: sign in",
+        "casing-exempt-scopes: [heading]",
+        "designations:",
+        "  - term: sign in",
+        "    term-location: pushButton",
+        "definition: Start a session.",
+        "---",
+        "",
+      ].join("\n"),
+      "terms/falcon.md": [
+        "---",
+        "type: term",
+        "label: Project Falcon",
+        "designations:",
+        "  - term: Project Falcon",
+        "    administrative-status: deprecated",
+        "definition: An internal code name.",
+        "---",
+        "",
+      ].join("\n"),
+    });
+    const report = await runWrite({ cwd, inputs: ["terms"], format: "vale", out: "styles" });
+    expect(renderWritePretty(report)).toBe(
+      ["Wrote 2 terms to styles/Terms", "  Lowercase-heading-strong.yml  1 label", "  Banned.yml                    1 label"].join(
+        "\n",
+      ),
+    );
   });
 
   it("relativizes the path in a writer's refusal", async () => {
