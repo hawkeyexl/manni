@@ -27,8 +27,35 @@ docs/src/content/docs/test/reference/cli.mdx:
       lines: 2-5
       integrity: sha256-e78d7078ed5e961e744bdbee9bb0062a0e5c1f9cf95b6f7b980604f6b63d3e25
     - generated-by: Claude Opus 5.5
-      lines: 10-989
-      integrity: sha256-1607eda001629b35a0cfb149ac453a6bed10875b61a0f12a9aaef8797f444aa7
+      lines: 10-67
+      integrity: sha256-a872766f73ba3f86601c5162e31a2a50a3172835b14ffd89860f40f31c85cc47
+    - generated-by: Claude Opus 5.5
+      lines: 69-94
+      integrity: sha256-590239446a8ec77a298f204671a9f32d609baa68612d40d241fbd8c66def8418
+    - generated-by: Claude Opus 5.5
+      lines: 96-98
+      integrity: sha256-a8dcade719bbefcfcc9b322b459e21330dfbb8bfac8bd30b3e65e0a14a29e8b5
+    - generated-by: Claude Opus 5.5
+      lines: 101-118
+      integrity: sha256-b73b85db224a101ae3b40d6fed8d853122e7467eb18e03c4d2f8939b43fc5a00
+    - generated-by: Claude Opus 5.5
+      lines: 140-247
+      integrity: sha256-f9e001e3e78190be32ccfe062b166ff6d5395c87c3888c85519c48f4ef24be91
+    - generated-by: Claude Opus 5.5
+      lines: 249-273
+      integrity: sha256-b26c83bdd1368c2ecd91385dc175469fd643d3482a008fd6cf90759c3405aad6
+    - generated-by: Claude Opus 5.5
+      lines: 277-310
+      integrity: sha256-c74db580a9507e0faa4b8521d5186e82068b1e2853658e6d9b30febaa6a6e135
+    - generated-by: Claude Opus 5.5
+      lines: 318-327
+      integrity: sha256-017becca6a8c5073bdacd56c3879f1dd004e094864c992eb8bf7ce1362c5cd7d
+    - generated-by: Claude Opus 5.5
+      lines: 329-343
+      integrity: sha256-3dff9315a3fe72e0d4f403f7775b24a998f1ef1789903758b6ed59b8c0d700e3
+    - generated-by: Claude Opus 5.5
+      lines: 346-1021
+      integrity: sha256-109653f6fc3cc57b9853468f62949d6f86d5697f334ff13a0291302a964077c9
   owner:
     - "@hawkeyexl"
   created: 2026-10-05
