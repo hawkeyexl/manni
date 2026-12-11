@@ -135,9 +135,9 @@ docs/src/content/docs/term/reference/rules.mdx:
         integrity: sha256-a9d558c70c3198eb386529bb0784b45fcc37ec669498a09a4bff09dc09b18b54
       source:
         file: src/term/core/writers/vale.ts
-        lines: 206-211
-        integrity: sha256-224ef592c952bec4f7f4c5ecd19634df113b5761c82d5d9ed2f4a24ecfa7aa25
-        commit-sha: e104d8893a42fb936959cae6314e775b8f5a88d7
+        lines: 380-386
+        integrity: sha256-051f16f47325d561eb0a827c688b27853b14aff9aa3122a38d8693df297c5479
+        commit-sha: 89592cb7da52489e0ae615ee0dc06af81e08c374
     - id: finding-line
       claim:
         integrity: sha256-19b88f94a17dc652d55b682d9408064380982539fb3c6b89d790403756775c8b
@@ -159,9 +159,9 @@ docs/src/content/docs/term/reference/rules.mdx:
         integrity: sha256-b7bb58fad85209baaa1b37440de526d515de0da66bcd8132a78c0d9aa4a81467
       source:
         file: src/term/core/readers/normalize.ts
-        lines: 321-324
+        lines: 323-326
         integrity: sha256-e9ee659ffd79925715ab17a716d541502cd620ef80578d6f22f192f789abec42
-        commit-sha: b429d35469a6d2e511f3be0b04ed51277e1fb917
+        commit-sha: 89592cb7da52489e0ae615ee0dc06af81e08c374
     - id: id-slug
       claim:
         integrity: sha256-b7bb58fad85209baaa1b37440de526d515de0da66bcd8132a78c0d9aa4a81467
@@ -247,9 +247,9 @@ docs/src/content/docs/term/reference/rules.mdx:
         integrity: sha256-7e048c5641adfd6f4e82af7836d1c8996594f424ee990bb255e6eba1c3d690a7
       source:
         file: src/term/cli.ts
-        lines: 155
+        lines: 156
         integrity: sha256-642aa7bc0402e0101838821cd5ed5ee06a261d3134bb836e1a23650376a401d2
-        commit-sha: 276b34005b90b6fe42135a131e4d40632701c9f6
+        commit-sha: 89592cb7da52489e0ae615ee0dc06af81e08c374
     - id: duplicate-id-fires
       claim:
         lines: 19
@@ -396,15 +396,15 @@ docs/src/content/docs/term/reference/rules.mdx:
         integrity: sha256-b4e1e524d51dc6fee3e86ba17377f5a421e07bd59bfc14e48695f3265e01aee8
       source:
         file: src/term/reporters/pretty.ts
-        lines: 259-279
+        lines: 262-282
         integrity: sha256-05b4117358ad14ca804dcc80157e1864ee6a05a14755a6849069a3e4bf08c460
-        commit-sha: 99ba4b5a814756e6128e04857976d798ac6e3560
+        commit-sha: 89592cb7da52489e0ae615ee0dc06af81e08c374
     - id: sample-summary-line
       claim:
         lines: 194
         integrity: sha256-ef5db0db9b047075f79aab703c7e02cc328ace89960b160aea3098eff705d08f
       source:
         file: src/term/reporters/pretty.ts
-        lines: 280
+        lines: 283
         integrity: sha256-1b331adf7840efecdd66e3c84d890f455b28de96203029f9ee9d7dfe4f829f9c
-        commit-sha: 99ba4b5a814756e6128e04857976d798ac6e3560
+        commit-sha: 89592cb7da52489e0ae615ee0dc06af81e08c374

@@ -5,6 +5,6 @@ docs/src/content/docs/meta/reference/index.mdx:
         integrity: sha256-4876d05736e310c6c86a100c2204ab66697dbff0b91a7373b4032c36a73e0467
       source:
         file: src/meta/core/schema-registry.ts
-        lines: 98-148
+        lines: 100-150
         integrity: sha256-b70ffb8c7c31cf749ddc88c0c2f42d247087fa2bc804f8efa873264a6215c179
-        commit-sha: c72a188d455b54a739b4ef728a55b4adac510f0a
+        commit-sha: 89592cb7da52489e0ae615ee0dc06af81e08c374

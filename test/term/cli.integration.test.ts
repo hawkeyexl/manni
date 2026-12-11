@@ -93,7 +93,9 @@ describe("manni term (grammar)", () => {
     expect(term(["formats", "--help"]).stdout).toMatch(/^Usage: manni term formats \[options\]$/m);
     expect(term(["check", "--help"]).stdout).toContain("--baseline");
     const write = term(["write", "--help"]).stdout;
-    for (const flag of ["-o, --out <path>", "--check", "--dry-run", "--sort <order>"]) expect(write).toContain(flag);
+    for (const flag of ["-o, --out <path>", "--check", "--dry-run", "--sort <order>", "--project-subset <name>"]) {
+      expect(write).toContain(flag);
+    }
   });
 });
 
@@ -353,6 +355,21 @@ describe("manni term (the ladder)", () => {
     const unknown = term(["write", "-f", "json", "-o", "x.json", "--sort", "alpha"]);
     expect(unknown.stderr).toBe('manni: unknown sort "alpha". Expected label | file.\n');
     expect(unknown.status).toBe(2);
+  });
+
+  it("--project-subset filters a -f render, and refuses to run without -f", () => {
+    const cwd = join(work, "project-subset");
+    const ok = term(["write", ".", "-f", "json", "-o", "build/terms.json", "--project-subset", "api-docs"], { cwd });
+    expect(ok.stderr).toBe("");
+    expect(ok.status).toBe(0);
+    const written = JSON.parse(readFileSync(join(cwd, "build", "terms.json"), "utf8")) as { terms: { id: string }[] };
+    expect(written.terms.map((t) => t.id).sort()).toEqual(["api-key", "endpoint", "glossary"]);
+
+    const bare = term(["write", ".", "--project-subset", "api-docs"], { cwd });
+    expect(bare.stderr).toBe(
+      "manni: --project-subset needs -f <format>. An in-place write would delete the entries it leaves out.\n",
+    );
+    expect(bare.status).toBe(2);
   });
 
   it("13. --dry-run writes nothing", () => {

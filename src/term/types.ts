@@ -48,6 +48,7 @@ export const TERM_FIELDS = [
   "sources",
   "customer-subsets",
   "project-subsets",
+  "casing-exempt-scopes",
   "cross-references",
   "external-cross-references",
   "graphics",
@@ -96,6 +97,7 @@ export const TERM_AUX_FIELDS = [
   "sources",
   "customer-subsets",
   "project-subsets",
+  "casing-exempt-scopes",
   "cross-references",
   "external-cross-references",
   "graphics",
@@ -116,6 +118,7 @@ export const TERM_DESIGNATION_FIELDS = [
   "register",
   "reading",
   "reading-note",
+  "casing",
 ] as const;
 export type TermDesignationField = (typeof TERM_DESIGNATION_FIELDS)[number];
 
@@ -141,6 +144,8 @@ export interface TermAuxRecord {
   sources?: string[];
   "customer-subsets"?: string[];
   "project-subsets"?: string[];
+  /** Vale scopes the term's casing rules skip, such as `heading`. */
+  "casing-exempt-scopes"?: string[];
   "cross-references"?: TermLink[];
   "external-cross-references"?: TermLink[];
   graphics?: TermLink[];
@@ -165,6 +170,10 @@ export interface TermDesignation extends TermAuxRecord {
   "reading-note"?: string;
   /** Notes for the translator. A list, and term level only: TBX-Linguist makes it a termNote. */
   "transfer-comments"?: string[];
+  /** How a casing rule holds the designation: `exact`, or `sentence-start` to allow a capital first letter. */
+  casing?: string;
+  /** Phrases holding the designation in which it is correct. A list, and term level only. */
+  "allowed-phrases"?: string[];
 }
 
 /**

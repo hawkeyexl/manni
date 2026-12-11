@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<tbx type="TBX-Basic" style="dca" xml:lang="en" xmlns="urn:iso:std:iso:30042:ed-2">
+  <tbxHeader>
+    <fileDesc>
+      <sourceDesc>
+        <p>Example term base</p>
+      </sourceDesc>
+    </fileDesc>
+  </tbxHeader>
+  <text>
+    <body>
+      <conceptEntry id="sign-in">
+        <descrip type="x-casingExemptScope">heading</descrip>
+        <langSec xml:lang="en">
+          <termSec>
+            <term>sign in</term>
+            <termNote type="administrativeStatus">preferredTerm-admn-sts</termNote>
+            <termNote type="termLocation">pushButton</termNote>
+            <termNote type="x-casing">sentence-start</termNote>
+          </termSec>
+          <termSec>
+            <term>log in</term>
+            <termNote type="administrativeStatus">deprecatedTerm-admn-sts</termNote>
+          </termSec>
+        </langSec>
+      </conceptEntry>
+      <conceptEntry id="api-key">
+        <langSec xml:lang="en">
+          <termSec>
+            <term>API key</term>
+            <termNote type="administrativeStatus">preferredTerm-admn-sts</termNote>
+          </termSec>
+          <termSec>
+            <term>API keys</term>
+            <termNote type="administrativeStatus">admittedTerm-admn-sts</termNote>
+            <termNote type="termType">variant</termNote>
+          </termSec>
+          <termSec>
+            <term>token</term>
+            <termNote type="administrativeStatus">deprecatedTerm-admn-sts</termNote>
+            <descrip type="x-allowedPhrase">SAML token</descrip>
+          </termSec>
+          <termSec>
+            <term>tokens</term>
+            <termNote type="administrativeStatus">deprecatedTerm-admn-sts</termNote>
+            <termNote type="termType">variant</termNote>
+            <descrip type="x-allowedPhrase">SAML tokens</descrip>
+          </termSec>
+        </langSec>
+      </conceptEntry>
+      <conceptEntry id="project-falcon">
+        <langSec xml:lang="en">
+          <note>Internal code name. Never use it in customer docs.</note>
+          <termSec>
+            <term>Project Falcon</term>
+            <termNote type="administrativeStatus">deprecatedTerm-admn-sts</termNote>
+          </termSec>
+        </langSec>
+      </conceptEntry>
+      <conceptEntry id="api">
+        <admin type="projectSubset">api-docs</admin>
+        <langSec xml:lang="en">
+          <termSec>
+            <term>API</term>
+            <termNote type="administrativeStatus">preferredTerm-admn-sts</termNote>
+            <termNote type="x-casing">exact</termNote>
+          </termSec>
+        </langSec>
+      </conceptEntry>
+    </body>
+  </text>
+</tbx>

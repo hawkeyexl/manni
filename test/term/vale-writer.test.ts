@@ -3,6 +3,9 @@
  * (proposal 0052 § 6). The golden files are the shapes a real Vale 3.20.0 run
  * produced the right findings with.
  */
+import { spawnSync } from "node:child_process";
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { parse as parseYaml } from "yaml";
 import { describe, expect, it } from "vitest";
@@ -10,7 +13,7 @@ import { writerFor } from "../../src/term/core/writers/index.js";
 import { INTERCHANGE_WRITERS } from "../../src/term/core/writers/interchange.js";
 import { TermError } from "../../src/term/errors.js";
 import type { Term, TermRender, TermWriter } from "../../src/term/types.js";
-import { fixtureTerms, golden, term } from "./writer-fixture.js";
+import { WRITERS_FIXTURES, fixtureTerms, golden, term } from "./writer-fixture.js";
 
 const STYLES = resolve("styles");
 const TERMS = join(STYLES, "Terms");
@@ -105,8 +108,16 @@ describe("vale writer", () => {
     expect(message).not.toMatch(/%s|%\[1\]s/);
   });
 
-  it("holds labels, alt-labels and hidden-labels", () => {
-    expect(vale().holds("directory")).toEqual(["label", "alt-labels", "hidden-labels"]);
+  it("holds the labels, the designations and the fields its rules read", () => {
+    expect(vale().holds("directory")).toEqual([
+      "label",
+      "alt-labels",
+      "hidden-labels",
+      "designations",
+      "concept-entry",
+      "project-subsets",
+      "casing-exempt-scopes",
+    ]);
   });
 
   it("renders the golden style", () => {
@@ -249,5 +260,171 @@ describe("vale writer", () => {
     expect(() => vale().render(fixtureTerms(), { path: join(STYLES, "x.yml"), shape: "file" }, { existing: new Map() })).toThrow(
       TermError,
     );
+  });
+});
+
+/**
+ * The fields that tell a rule more than the label: `casing`, the
+ * `casing-exempt-scopes` and `term-location` that scope the casing rules, the
+ * `allowed-phrases` that become exceptions, and a retired label with no
+ * replacement, which is banned (proposal 0131).
+ */
+describe("vale writer, from the whole entry", () => {
+  const FIELDS = "vale-fields";
+
+  it("renders the golden style", () => {
+    const result = render(fixtureTerms(FIELDS));
+    expect(result.files.map((f) => f.path)).toEqual(
+      ["Casing.yml", "Lowercase-heading-strong.yml", "Deprecated.yml", "Banned.yml"].map((n) => join(TERMS, n)),
+    );
+    const files = byName(result);
+    for (const name of Object.keys(files)) {
+      expect(files[name], name).toBe(golden(FIELDS, "Terms", name));
+    }
+    expect(result.dropped).toEqual([{ id: "project-falcon", field: "notes" }]);
+  });
+
+  it("writes casing: exact to Casing.yml and sentence-start to SentenceStart.yml", () => {
+    const files = byName(
+      render([
+        term("api", { label: "API", designations: [{ term: "API", casing: "exact" }] }),
+        term("kubernetes", { label: "Kubernetes", designations: [{ term: "Kubernetes", casing: "sentence-start" }] }),
+      ]),
+    );
+    expect(swapsOf(files["Casing.yml"] ?? "").keys).toEqual(["\\bapi\\b"]);
+    expect(swapsOf(files["SentenceStart.yml"] ?? "").keys).toEqual(["\\bkubernetes\\b"]);
+  });
+
+  it("scopes a term's casing swaps by its exempt set, from the root and the concept level", () => {
+    const files = byName(
+      render([
+        term("sign-in", { label: "sign in", "casing-exempt-scopes": ["table.cell"] }),
+        term("log-out", { label: "log out", "concept-entry": { "casing-exempt-scopes": ["table.cell", "heading.h2"] } }),
+        term("kubernetes", { label: "Kubernetes" }),
+      ]),
+    );
+    expect(Object.keys(files)).toEqual(["Casing.yml", "Lowercase-heading-h2-table-cell.yml", "Lowercase-table-cell.yml"]);
+    expect(files["Lowercase-heading-h2-table-cell.yml"]).toContain("scope:\n  - ~heading.h2 & ~table.cell & ~code\nswap:\n");
+  });
+
+  it("writes an allowed phrase of a label to its casing file's exceptions", () => {
+    const content =
+      byName(
+        render([
+          term("kubernetes", {
+            label: "Kubernetes",
+            designations: [{ term: "Kubernetes", "allowed-phrases": ["kubernetes.io", "C++ kubernetes", "kubernetes.io"] }],
+          }),
+        ]),
+      )["Casing.yml"] ?? "";
+    expect(content).toContain("vocab: false\nexceptions:\n  - C\\+\\+ kubernetes\n  - kubernetes\\.io\nswap:\n");
+  });
+
+  it("bans a superseded label with no alt-labels, hidden-labels included", () => {
+    const files = byName(
+      render([
+        term("falcon", {
+          label: "Falcon",
+          "hidden-labels": ["FLCN"],
+          designations: [{ term: "Falcon", "administrative-status": "superseded", "allowed-phrases": ["Falcon Heavy"] }],
+        }),
+      ]),
+    );
+    expect(Object.keys(files)).toEqual(["Banned.yml"]);
+    expect(files["Banned.yml"]).toContain("exceptions:\n  - Falcon Heavy\ntokens:\n  - '\\bFalcon\\b'\n  - '\\bFLCN\\b'\n");
+  });
+
+  it("does not ban a retired label that has an alt-label to swap to", () => {
+    const files = byName(
+      render([
+        term("falcon", {
+          label: "Falcon",
+          "alt-labels": ["Osprey"],
+          designations: [{ term: "Falcon", "administrative-status": "deprecated" }],
+        }),
+      ]),
+    );
+    expect(Object.keys(files)).toEqual(["Casing.yml"]);
+  });
+
+  it("refuses a casing that is not exact or sentence-start", () => {
+    expect(() => render([term("api", { label: "API", designations: [{ term: "API", casing: "Exact" }] })])).toThrow(
+      new TermError('term "api": casing "Exact" must be exact or sentence-start.'),
+    );
+  });
+
+  it("refuses an exempt scope Terms cannot skip", () => {
+    expect(() => render([term("sign-in", { label: "sign in", "concept-entry": { "casing-exempt-scopes": ["headings"] } })])).toThrow(
+      new TermError(
+        'term "sign-in": casing-exempt-scopes "headings" is not a scope Terms can skip. Use one of: heading, heading.h1, heading.h2, heading.h3, heading.h4, heading.h5, heading.h6, table.header, table.cell, list, blockquote, strong, emphasis, link, alt.',
+      ),
+    );
+  });
+
+  it("refuses an allowed phrase that does not hold the designation and another word", () => {
+    for (const phrase of ["token", "tokenizer setup"]) {
+      expect(() =>
+        render([
+          term("api-key", {
+            label: "API key",
+            "hidden-labels": ["token"],
+            designations: [{ term: "token", "allowed-phrases": [phrase] }],
+          }),
+        ]),
+      ).toThrow(new TermError(`term "api-key": allowed phrase "${phrase}" must hold "token" and at least one other word.`));
+    }
+  });
+
+  it("refuses an acronym that would replace a scoped casing file or Banned.yml", () => {
+    expect(() =>
+      render([term("sign-in", { label: "sign in", "alt-labels": ["LOWERCASE-HEADING"], "casing-exempt-scopes": ["heading"] })]),
+    ).toThrow(new TermError('the acronym "LOWERCASE-HEADING" would replace Terms/Lowercase-heading.yml. Rename the alt-label.'));
+    expect(() => render([term("banned", { label: "banned term", "alt-labels": ["BANNED"] })])).toThrow(
+      new TermError('the acronym "BANNED" would replace Terms/Banned.yml. Rename the alt-label.'),
+    );
+  });
+});
+
+/** `vale --version` on PATH as `[major, minor]`, or undefined when there is none. */
+function valeVersion(): [number, number] | undefined {
+  const run = spawnSync("vale", ["--version"], { encoding: "utf8", windowsHide: true });
+  const match = /(\d+)\.(\d+)\.\d+/.exec(run.stdout);
+  return run.status === 0 && match?.[1] !== undefined && match[2] !== undefined
+    ? [Number(match[1]), Number(match[2])]
+    : undefined;
+}
+
+// The `strong` exemption needs Vale 3.23.0: on 3.20.0 a negated inline scope
+// silences nothing, so the sentence table below only holds from 3.23.0 on.
+const VALE = valeVersion();
+const VALE_323 = VALE !== undefined && (VALE[0] > 3 || (VALE[0] === 3 && VALE[1] >= 23));
+
+describe("vale writer against the real Vale", () => {
+  it.skipIf(!VALE_323)("flags exactly the sentences the entries rule out", () => {
+    const work = mkdtempSync(join(tmpdir(), "manni-term-vale-fields-"));
+    try {
+      const styles = join(work, "styles");
+      const result = vale().render(fixtureTerms("vale-fields"), { path: styles, shape: "directory" }, { existing: new Map() });
+      mkdirSync(join(styles, "Terms"), { recursive: true });
+      for (const file of result.files) writeFileSync(file.path, file.content);
+      writeFileSync(join(work, ".vale.ini"), "StylesPath = styles\nMinAlertLevel = suggestion\n\n[*.md]\nBasedOnStyles = Terms\n");
+      const page = join(WRITERS_FIXTURES, "vale-fields", "page.md");
+      const run = spawnSync("vale", ["--output=JSON", `--config=${join(work, ".vale.ini")}`, page], {
+        cwd: work,
+        encoding: "utf8",
+        windowsHide: true,
+      });
+      const alerts = Object.values(JSON.parse(run.stdout) as Record<string, { Line: number; Check: string }[]>).flat();
+      const lines = readFileSync(page, "utf8").split("\n");
+      expect(alerts.map((a) => `${lines[a.Line - 1] ?? ""} | ${a.Check}`).sort()).toEqual([
+        "Call the api. | Terms.Casing",
+        "Copy the tokens. | Terms.Deprecated",
+        "Pass the token. | Terms.Deprecated",
+        "Project Falcon ships soon. | Terms.Banned",
+        "Then Sign In again. | Terms.Lowercase-heading-strong",
+      ]);
+    } finally {
+      rmSync(work, { recursive: true, force: true });
+    }
   });
 });

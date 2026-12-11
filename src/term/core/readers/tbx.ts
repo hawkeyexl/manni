@@ -166,11 +166,15 @@ function attributesOf(el: Element, own: readonly string[] = []): string {
   return out;
 }
 
+/** Whether a category is spelled DCT-style in this file: the file is DCT, and the category has a module namespace. */
+function dctSpelled(doc: Doc, cat: TbxCategory): boolean {
+  return doc.document.style === "dct" && cat.module !== "private";
+}
+
 /** The category an element spells in the file's style, or `undefined`. */
 function categoryOf(doc: Doc, el: Element): TbxCategory | undefined {
-  const dct = doc.document.style === "dct";
-  for (const cat of Object.values(TBX_CATEGORIES)) {
-    if (dct) {
+  for (const cat of Object.values<TbxCategory>(TBX_CATEGORIES)) {
+    if (cat.module !== "private" && doc.document.style === "dct") {
       if (el.localName === cat.name && el.namespaceURI === TBX_MODULE_NAMESPACES[cat.module]) return cat;
     } else if (isStructural(doc, el, cat.element) && el.getAttribute("type") === cat.name) {
       return cat;
@@ -182,7 +186,7 @@ function categoryOf(doc: Doc, el: Element): TbxCategory | undefined {
 /** The attributes a category element carries in canonical form. */
 function categoryAttributes(doc: Doc, cat: TbxCategory): string[] {
   const linked = cat.element === "ref" || cat.element === "xref";
-  return [...(doc.document.style === "dct" ? [] : ["type"]), ...(linked ? ["target"] : [])];
+  return [...(dctSpelled(doc, cat) ? [] : ["type"]), ...(linked ? ["target"] : [])];
 }
 
 function innerSpan(doc: Doc, el: Element): { start: number; end: number } | undefined {
@@ -462,6 +466,12 @@ function readLevel(doc: Doc, children: readonly Element[], level: Level, read: L
       const comment = categoryValue(doc, child, "transferComment");
       if (comment === undefined || aux["transfer-comments"] !== undefined) return false;
       aux["transfer-comments"] = [keep(comment)];
+      return true;
+    }
+    if (is("x-allowedPhrase")) {
+      const phrase = categoryValue(doc, child, "x-allowedPhrase");
+      if (phrase === undefined) return false;
+      aux["allowed-phrases"] = [...(aux["allowed-phrases"] ?? []), keep(phrase)];
       return true;
     }
     for (const [field, name] of TBX_TERM_NOTES) {
