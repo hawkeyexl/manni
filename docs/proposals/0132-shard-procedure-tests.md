@@ -1,6 +1,6 @@
 # 0132: Shard the procedure tests across machines
 
-- **Status:** Proposed
+- **Status:** Implemented (#317)
 - **Serves:** Devin · D17, "Gate the docs' procedure tests with the same
   contract". Here the docs' tests take longer than a pull request should
   wait.
