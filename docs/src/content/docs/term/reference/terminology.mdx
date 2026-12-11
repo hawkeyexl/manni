@@ -1,6 +1,6 @@
 ---
 title: Terminology fields
-description: "The ten SKOS fields of a term entry, its notation and mappings to other vocabularies, the TBX data categories at three levels, one term per language, status and picklists, TBX pass-through, the type: term marker, the see redirect, and how an entry gets its id."
+description: "The ten SKOS fields of a term entry, its notation and mappings to other vocabularies, the TBX data categories at three levels, the private categories a Vale style reads, one term per language, status and picklists, TBX pass-through, the type: term marker, the see redirect, and how an entry gets its id."
 sidebar:
   order: 3
 type: reference
@@ -14,6 +14,7 @@ keywords:
   - TBX data categories
   - multilingual terms
   - SKOS mappings
+  - private TBX categories
 language: en
 audiences:
   - schema-authors
@@ -32,10 +33,11 @@ sample-questions:
   - Where does a TBX part of speech or gender go in a term page?
   - How does one concept hold a term in each language?
   - How does a term say it matches a concept in another vocabulary?
+  - How do I tell the Vale style a term may be capitalized in a heading?
 graph:
   label: Terminology fields
   type: reference
-last-updated: 2026-11-06
+last-updated: 2026-12-10
 tags:
   - terminology
   - skos
@@ -67,7 +69,7 @@ A term entry is a record. A term page carries it in its metadata, and a
 manifest entry holds the same record. Every reader produces it from a body
 construct or a TBX entry too. The fields sit at the root of the page, flat.
 They are the built-in
-[`manni:terminology:1.2.0`](/manni/meta/reference/schemas/manni-terminology/)
+[`manni:terminology:1.3.0`](/manni/meta/reference/schemas/manni-terminology/)
 vocabulary.
 
 Ten fields carry the term's names, its meaning and its place among other
@@ -267,6 +269,7 @@ These are valid at the root, in `concept-entry`, and in a `designations` item:
 | `external-cross-references` | list | `xref type="externalCrossReference"` | Links outside the termbase, usually URLs. |
 | `graphics` | list | `xref type="xGraphic"` | Images that illustrate the concept. |
 | `transactions` | list | `transacGrp` | The entry's history. |
+| `casing-exempt-scopes` | string or list | `descrip type="x-casingExemptScope"` | The Vale scopes the term's casing rules skip. A [private category](#private-categories). |
 | `tbx-elements` | list of XML strings | anything else | [Pass-through](#pass-through), in source order. |
 
 A link item is a target, or a mapping of `target` and an optional `text`:
@@ -307,9 +310,12 @@ keys are valid only there:
 | `reading` | string | `admin type="reading"` | How the designation is read aloud. |
 | `reading-note` | string | `adminNote type="readingNote"` | A note on the reading. |
 | `transfer-comments` | string or list | `termNote type="transferComment"` | Notes for the translator. |
+| `casing` | string | `termNote type="x-casing"` | `exact`, `sentence-start`. A [private category](#private-categories). |
+| `allowed-phrases` | string or list | `descrip type="x-allowedPhrase"` | Phrases where the designation is correct. A [private category](#private-categories). |
 
 `register`, `grammatical-number`, `reading`, `reading-note` and
-`transfer-comments` are TBX-Linguist categories. The rest are TBX-Basic. A
+`transfer-comments` are TBX-Linguist categories. `casing` and `allowed-phrases`
+are manni's own. The rest are TBX-Basic. A
 designation key at the root or in `concept-entry` is not a terminology field
 there, and the reader leaves it alone.
 
@@ -325,19 +331,68 @@ manni: pal.md:7: ignored designations item "progresive lens" on "progressive len
 and a homograph both survive. A label no item names follows the items, in
 label, alt-label, hidden-label order.
 
+### Private categories
+
+A Vale style needs three facts that TBX has no category for. Each is a field
+of its own, and a private category with an `x-` name in TBX:
+
+| Field | Level | TBX | What it holds |
+|---|---|---|---|
+| `casing-exempt-scopes` | any | `descrip type="x-casingExemptScope"` | The Vale scopes the term's casing rules skip. One of `heading`, `heading.h1` to `heading.h6`, `table.header`, `table.cell`, `list`, `blockquote`, `strong`, `emphasis`, `link` and `alt`. |
+| `casing` | term | `termNote type="x-casing"` | How a casing rule holds the designation. `exact` allows only the form as written. `sentence-start` also allows a capital first letter. |
+| `allowed-phrases` | term | `descrip type="x-allowedPhrase"` | Phrases where the designation is correct, such as `SAML token` for a deprecated `token`. Each holds the designation and at least one other word. |
+
+A TBX file that uses them is a private extension of TBX-Basic. manni does not
+check the dialect a file's root names, so an exporter can keep
+`type="TBX-Basic"`. A file in DCT style spells them in DCA form too, because
+no module namespace declares them. `-f tbx` and `-f tbx3` write each one back
+where it was read.
+
+```xml
+<conceptEntry id="sign-in">
+  <descrip type="x-casingExemptScope">heading</descrip>
+  <langSec xml:lang="en">
+    <termSec>
+      <term>sign in</term>
+      <termNote type="termLocation">pushButton</termNote>
+      <termNote type="x-casing">sentence-start</termNote>
+    </termSec>
+  </langSec>
+</conceptEntry>
+```
+
+That entry reads as this record:
+
+```yaml
+id: sign-in
+label: sign in
+concept-entry:
+  casing-exempt-scopes: [heading]
+designations:
+  - term: sign in
+    term-location: pushButton
+    casing: sentence-start
+```
+
+A term page writes the same fields in its frontmatter. The open vocabulary
+refuses a `casing` other than `exact` or `sentence-start`. `manni term write
+-f vale` refuses a bad value of all three, and
+[the Vale style](/manni/term/set-up/#rules-from-the-whole-entry) describes
+what each one changes.
+
 ### Picklists
 
 A picklist value is kept as written, whether `fullForm`, `Verb` or `pronoun`.
 The open vocabulary types it as a string, so a TBX file from any vendor reads.
 The strict overlay,
-[`manni:terminology-strict:1.2.0`](/manni/meta/reference/schemas/manni-terminology/#strict-overlay),
+[`manni:terminology-strict:1.3.0`](/manni/meta/reference/schemas/manni-terminology/#strict-overlay),
 closes each picklist to the values TBX names:
 
 ```console
-$ manni meta validate --no-config -s manni:terminology:1.2.0 -s manni:terminology-strict:1.2.0 strict-picklist-verb.md
+$ manni meta validate --no-config -s manni:terminology:1.3.0 -s manni:terminology-strict:1.3.0 strict-picklist-verb.md
 ✗ strict-picklist-verb.md
-    /designations/0/part-of-speech  must be one of: "adjective", "noun", "other", "verb", "adverb", "properNoun"  (line 7)  [manni:terminology-strict:1.2.0]
-      manni:terminology-strict:1.2.0 designations/part-of-speech: Strict closes the part of speech to the TBX-Basic picklist.
+    /designations/0/part-of-speech  must be one of: "adjective", "noun", "other", "verb", "adverb", "properNoun"  (line 7)  [manni:terminology-strict:1.3.0]
+      manni:terminology-strict:1.3.0 designations/part-of-speech: Strict closes the part of speech to the TBX-Basic picklist.
       Guide: https://hawkeyexl.github.io/manni/meta/reference/schemas/manni-terminology/
 
 1 file checked, 0 passed, 1 failed, 1 error
@@ -371,6 +426,11 @@ kind alone would not give the status back:
 When no designation is preferred, the first one is the label, and its item says
 `administrative-status: none`. A TBX render writes no status element for
 `none`.
+
+A label whose item says `deprecated` or `superseded`, on an entry with no
+alt-labels, has no name to swap it for. The Vale style
+[bans it](/manni/term/set-up/#banned-terms), hidden-labels included, rather
+than enforce its casing.
 
 ## Pass-through
 
@@ -453,24 +513,24 @@ into one file per entry names each file after.
 
 {/* cite schema-requires-label-only */}
 `manni term check` checks the set. The shape of one page is a schema's job.
-That schema is the built-in `manni:terminology:1.2.0`, and
+That schema is the built-in `manni:terminology:1.3.0`, and
 `manni meta validate -s` takes its id. It requires `label` on a `type: term`
 page, and nothing else. A page with neither a `definition` nor a `see` passes
 it, and `term check` reports that page as `missing-definition`.
 
 {/* cite strict-requires-definition-or-see */}
-The strict overlay, `manni:terminology-strict:1.2.0`, requires a
+The strict overlay, `manni:terminology-strict:1.3.0`, requires a
 `definition` or a `see` on a `type: term` page. Stack it to fail such a page
 at validation as well:
 
 ```console
-$ manni meta validate --no-config -s manni:terminology:1.2.0 -s manni:terminology-strict:1.2.0 term-without-definition-or-see.md
+$ manni meta validate --no-config -s manni:terminology:1.3.0 -s manni:terminology-strict:1.3.0 term-without-definition-or-see.md
 ✗ term-without-definition-or-see.md
-    (root)  must have required property 'definition'  (line 1)  [manni:terminology-strict:1.2.0]
-      manni:terminology-strict:1.2.0
+    (root)  must have required property 'definition'  (line 1)  [manni:terminology-strict:1.3.0]
+      manni:terminology-strict:1.3.0
       Guide: https://hawkeyexl.github.io/manni/meta/reference/schemas/manni-terminology/
-    (root)  must have required property 'see'  (line 1)  [manni:terminology-strict:1.2.0]
-      manni:terminology-strict:1.2.0 see: Strict holds the redirect target to one line with no surrounding space, the form a label takes.
+    (root)  must have required property 'see'  (line 1)  [manni:terminology-strict:1.3.0]
+      manni:terminology-strict:1.3.0 see: Strict holds the redirect target to one line with no surrounding space, the form a label takes.
       Guide: https://hawkeyexl.github.io/manni/meta/reference/schemas/manni-terminology/
 
 1 file checked, 0 passed, 1 failed, 2 errors

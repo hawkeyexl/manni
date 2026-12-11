@@ -146,6 +146,7 @@ These came out of a review of the shipped product against the intent recorded in
 | [0128](0128-vector-domain.md) | `manni vector` builds and queries embeddings without a graph, keyed by graph node IRIs. `baseIri` moves to the top level | Devin · D13 / Maya · M18, M29 | Implemented (#291, #292) |
 | [0129](0129-evals-on-lint-templates.md) | A lint template carries `evals`, which `manni docevals` grades on every page lint routes to it, between suite and page. The built-in TGDP templates ship TGDP's guidance as blocking `ai` evals | Sara · S7 / Maya · M12 | Implemented (#299) |
 | [0130](0130-resolve-includes-before-assessing-prose.md) | lint and docevals expand a page's includes before assessing it, in Markdown, MDX, AsciiDoc and rST. A partial is assessed through its includer, and a finding reports at the directive with the file it came from | Maya · M10, M12 | Implemented (#302) |
+| [0131](0131-vale-rules-from-the-whole-entry.md) | `term write -f vale` reads a designation's `casing` and `allowed-phrases` and a term's `casing-exempt-scopes`, and bans a retired label with no replacement. `--project-subset` writes one collection's terms | Maya · M9 | Proposed |
 
 0014 was not in the original review. It surfaced while stress-testing 0004, and is the most severe item in the set. **docmeta currently exits `0` when it validates nothing at all**, including when an explicitly named file does not exist.
 
