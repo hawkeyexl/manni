@@ -3,7 +3,10 @@
  * the full suite still runs on every platform before a publish.
  *
  * Usage:
- *   node scripts/test-changed.mjs [base-ref]   (default: origin/main)
+ *   node scripts/test-changed.mjs [base-ref] [vitest-run-options...]
+ *
+ * base-ref defaults to origin/main. Any further options, such as
+ * `--shard=1/3`, go to `vitest run` unchanged.
  *
  * The selection rule lives in `scripts/lib/select-tests.mjs`, which says why it
  * is shaped the way it is. This file is the git and vitest plumbing around it.
@@ -13,7 +16,7 @@ import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 import { selectTests, spawnsBuiltBin } from "./lib/select-tests.mjs";
 
-const base = process.argv[2] ?? "origin/main";
+const [base = "origin/main", ...runOptions] = process.argv.slice(2);
 const git = (...args) => execFileSync("git", args, { encoding: "utf8" });
 const lines = (text) => text.split(/\r?\n/).filter(Boolean);
 // npx resolves the local vitest; shell on Windows, where npx is npx.cmd.
@@ -52,5 +55,6 @@ if (!selection.all) {
 }
 
 // An empty `files` runs the whole suite.
-const run = spawnSync("npx", ["vitest", "run", ...files], { stdio: "inherit", shell: process.platform === "win32" });
+// `--passWithNoTests`: a shard of a short selection can be empty.
+const run = spawnSync("npx", ["vitest", "run", ...files, ...runOptions, "--passWithNoTests"], { stdio: "inherit", shell: process.platform === "win32" });
 process.exit(run.status ?? 2);

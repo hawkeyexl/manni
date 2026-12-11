@@ -24,9 +24,9 @@ permissions:
   contents: read
 
 # Supersede an in-flight run for the same ref. This workflow used to be a single
-# job, so a duplicate run cost little; the matrix makes it three on a PR, and
-# three quick fixups would otherwise leave nine jobs running for commits nobody
-# will read again. Keyed by ref rather than by PR number so the scheduled run on
+# job, so a duplicate run cost little; the matrix makes it seven on a PR, and
+# three quick fixups would otherwise leave twenty-one jobs running for commits
+# nobody will read again. Keyed by ref rather than by PR number so the scheduled run on
 # main gets its own group instead of cancelling a PR's.
 concurrency:
   group: ci-${{ github.ref }}
@@ -38,7 +38,7 @@ jobs:
   # atomically — all of which behave differently across the three OSes, and none
   # of which was ever exercised anywhere but Linux until this matrix existed.
   build-test:
-    name: build & test (${{ matrix.os }}, node ${{ matrix.node }})
+    name: build & test (${{ matrix.os }}, node ${{ matrix.node }}, shard ${{ matrix.shard }}/3)
     runs-on: ${{ matrix.os }}
     strategy:
       # One platform's failure must not hide another's. With fail-fast on, the
@@ -55,6 +55,9 @@ jobs:
         # any user can be on. 26 is Current, and catches a forward break before
         # it becomes someone's upgrade.
         node: [24, 26]
+        # vitest splits the test files three ways, and each file runs in exactly
+        # one shard, so the three together run everything the leg selects.
+        shard: [1, 2, 3]
     steps:
       - uses: actions/checkout@v7
         # A pull request runs only the tests its changes reach, which takes the
@@ -67,17 +70,19 @@ jobs:
           node-version: ${{ matrix.node }}
           cache: npm
       - run: npm ci
-      - run: npm run typecheck
+      # Once per platform and runtime is enough: the types do not differ by shard.
+      - if: ${{ matrix.shard == 1 }}
+        run: npm run typecheck
       # Before the tests: the CLI integration suite runs against the built
       # dist/cli.js, not the sources.
       - run: npm run build
       # scripts/lib/select-tests.mjs says what a PR's change selects and why.
       - if: github.event_name == 'pull_request'
-        run: npm run test:changed -- "origin/$BASE_REF"
+        run: npm run test:changed -- "origin/$BASE_REF" --shard=${{ matrix.shard }}/3
         env:
           BASE_REF: ${{ github.base_ref }}
       - if: github.event_name != 'pull_request'
-        run: npm test
+        run: npm test -- --shard=${{ matrix.shard }}/3
 
   # Platform-independent guards. These assert facts about the repository rather
   # than about the runtime, so running them once is running them enough — six
