@@ -206,6 +206,30 @@ not need.
 For a dashboard, `-f json` prints Doc Detective's own results object,
 unchanged. A script written against Doc Detective's report reads it as it is.
 
+### Split a long run across machines
+
+A suite that runs for ten minutes holds every pull request for ten minutes.
+`--shard <index>/<total>` runs one slice of the specs, so a matrix of jobs
+runs the slices at once. Each job reports and fails on its own slice, and the
+pull request is red when any job is. It needs Doc Detective 5.14.0 or later.
+
+```yaml title=".github/workflows/docs-as-tests.yml"
+strategy:
+  fail-fast: false
+  matrix:
+    shard: [1, 2, 3, 4]
+steps:
+  - run: npm install -g doc-detective
+  - name: Run the docs' tests
+    run: manni test procedures -f github --progress --shard ${{ matrix.shard }}/4
+```
+
+Every job pays its own setup, so more shards stop paying off once setup is
+most of a job. A shard with no specs to run passes. The flag reaches only the
+Doc Detective run manni starts, so a page whose steps run Doc Detective
+themselves still tests its whole fixture. The
+[reference](/manni/test/reference/cli/#sharding) has the details.
+
 ## Attempt a task as a persona
 
 A procedure test proves the steps work in the author's order. It does not
