@@ -8,7 +8,7 @@ docs/src/content/docs/meta/reference/glossary/schema-reference.mdx:
         file: src/meta/core/schema-registry.ts
         lines: 626-637
         integrity: sha256-f6f552aeb3b36a82b2d1c396cc63aad2d99e80c5253297bb4fae1b121dacb774
-        commit-sha: 89592cb7da52489e0ae615ee0dc06af81e08c374
+        commit-sha: 69d5a1ba7fba21d27b2f67bfdf37dea650412e15
     - id: file-ref-is-a-json-path-or-has-a-separator
       claim:
         lines: 13-14
@@ -17,7 +17,7 @@ docs/src/content/docs/meta/reference/glossary/schema-reference.mdx:
         file: src/meta/core/schema-registry.ts
         lines: 630-638
         integrity: sha256-71f45aea7479f2840d20a86fa20b44613ef4b6ddac39da458c1ab581cacd57b2
-        commit-sha: 89592cb7da52489e0ae615ee0dc06af81e08c374
+        commit-sha: 69d5a1ba7fba21d27b2f67bfdf37dea650412e15
     - id: url-ref-is-http-or-https
       claim:
         lines: 15
@@ -26,4 +26,4 @@ docs/src/content/docs/meta/reference/glossary/schema-reference.mdx:
         file: src/meta/core/schema-registry.ts
         lines: 629
         integrity: sha256-73916bbbc37290e31b41fcefb00183d8f66b200197926e0860d5a1138e8b6204
-        commit-sha: 89592cb7da52489e0ae615ee0dc06af81e08c374
+        commit-sha: 69d5a1ba7fba21d27b2f67bfdf37dea650412e15

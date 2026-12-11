@@ -23,7 +23,7 @@ docs/src/content/docs/term/index.mdx:
         file: src/term/types.ts
         lines: 27-53
         integrity: sha256-acd634082c0809fafb64b6b990458cf48b7649d080b0f037e5f1d4b30d1eb8d1
-        commit-sha: 89592cb7da52489e0ae615ee0dc06af81e08c374
+        commit-sha: 69d5a1ba7fba21d27b2f67bfdf37dea650412e15
     - id: page-per-term-declares-type
       claim:
         lines: 23-24
@@ -95,7 +95,7 @@ docs/src/content/docs/term/index.mdx:
         file: src/term/reporters/pretty.ts
         lines: 180-183
         integrity: sha256-7563833d594bbb2440030ebae8fdda02d5897cd6a68fcd8e76953ab01987a543
-        commit-sha: 89592cb7da52489e0ae615ee0dc06af81e08c374
+        commit-sha: 69d5a1ba7fba21d27b2f67bfdf37dea650412e15
     - id: check-ten-rules
       claim:
         lines: 54
@@ -104,7 +104,7 @@ docs/src/content/docs/term/index.mdx:
         file: src/term/types.ts
         lines: 452-465
         integrity: sha256-223481f41809d1c5a9485c4f3d5349143c76c1847da5e1a5a2a2eadfbb271a1a
-        commit-sha: 89592cb7da52489e0ae615ee0dc06af81e08c374
+        commit-sha: 69d5a1ba7fba21d27b2f67bfdf37dea650412e15
     - id: lint-prose-fields
       claim:
         lines: 55
@@ -122,7 +122,7 @@ docs/src/content/docs/term/index.mdx:
         file: src/term/types.ts
         lines: 336-350
         integrity: sha256-6641195dca3108afd7e241eea25d7e1a45cb49135fdcac1738cce56d5c91052d
-        commit-sha: 89592cb7da52489e0ae615ee0dc06af81e08c374
+        commit-sha: 69d5a1ba7fba21d27b2f67bfdf37dea650412e15
     - id: write-default-in-place
       claim:
         lines: 56
@@ -131,7 +131,7 @@ docs/src/content/docs/term/index.mdx:
         file: src/term/cli.ts
         lines: 285
         integrity: sha256-f38e000dba4b5ede0c2e49d689f6214268f98d11d4025231aab30265ae5373bf
-        commit-sha: 89592cb7da52489e0ae615ee0dc06af81e08c374
+        commit-sha: 69d5a1ba7fba21d27b2f67bfdf37dea650412e15
     - id: formats-lists-constructs
       claim:
         lines: 57
@@ -149,7 +149,7 @@ docs/src/content/docs/term/index.mdx:
         file: src/term/reporters/pretty.ts
         lines: 257-260
         integrity: sha256-f5c2855b5befa2bd113cf62d73a7e2f94017a2be4f621065dfefdcd8d828659e
-        commit-sha: 89592cb7da52489e0ae615ee0dc06af81e08c374
+        commit-sha: 69d5a1ba7fba21d27b2f67bfdf37dea650412e15
     - id: shelf-ten-fields
       claim:
         integrity: sha256-a8cf8a6c2d8d24c580c4be7f97d5187be5ed29f6c74f04780273c799d86814fe
@@ -157,7 +157,7 @@ docs/src/content/docs/term/index.mdx:
         file: src/term/types.ts
         lines: 27-53
         integrity: sha256-acd634082c0809fafb64b6b990458cf48b7649d080b0f037e5f1d4b30d1eb8d1
-        commit-sha: 89592cb7da52489e0ae615ee0dc06af81e08c374
+        commit-sha: 69d5a1ba7fba21d27b2f67bfdf37dea650412e15
     - id: shelf-ten-rules
       claim:
         integrity: sha256-a8cf8a6c2d8d24c580c4be7f97d5187be5ed29f6c74f04780273c799d86814fe
@@ -165,7 +165,7 @@ docs/src/content/docs/term/index.mdx:
         file: src/term/types.ts
         lines: 452-465
         integrity: sha256-223481f41809d1c5a9485c4f3d5349143c76c1847da5e1a5a2a2eadfbb271a1a
-        commit-sha: 89592cb7da52489e0ae615ee0dc06af81e08c374
+        commit-sha: 69d5a1ba7fba21d27b2f67bfdf37dea650412e15
     - id: checks-no-broader-cycle
       claim:
         lines: 145-149
@@ -218,7 +218,7 @@ docs/src/content/docs/term/index.mdx:
         file: src/term/cli.ts
         lines: 156
         integrity: sha256-642aa7bc0402e0101838821cd5ed5ee06a261d3134bb836e1a23650376a401d2
-        commit-sha: 89592cb7da52489e0ae615ee0dc06af81e08c374
+        commit-sha: 69d5a1ba7fba21d27b2f67bfdf37dea650412e15
     - id: proof-exit-one-error-fails
       claim:
         integrity: sha256-9447cfa9f5cdc753063aa5f4f6772fcb1e3f1e6a9d9804b6dd92cef986496768
@@ -252,4 +252,4 @@ docs/src/content/docs/term/index.mdx:
         file: src/term/reporters/pretty.ts
         lines: 262-283
         integrity: sha256-8d86ec915e33614479e420259113309c63e11e560a65f54ba181a011a77f6040
-        commit-sha: 89592cb7da52489e0ae615ee0dc06af81e08c374
+        commit-sha: 69d5a1ba7fba21d27b2f67bfdf37dea650412e15

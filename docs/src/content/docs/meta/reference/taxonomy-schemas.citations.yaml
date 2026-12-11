@@ -108,7 +108,7 @@ docs/src/content/docs/meta/reference/taxonomy-schemas.mdx:
         file: src/meta/core/schema-registry.ts
         lines: 570-581
         integrity: sha256-b609d7a86f241caa53f6c3ab9266149e6c0333c7496005e23ab3d94797659c1c
-        commit-sha: 89592cb7da52489e0ae615ee0dc06af81e08c374
+        commit-sha: 69d5a1ba7fba21d27b2f67bfdf37dea650412e15
     - id: taxonomy-all-three-are-draft-2020-12
       claim:
         integrity: sha256-60affe9aa8ec9b7042306c95db31d5d2aec7e975e4799c3f9d358cc890b2edfc
@@ -132,7 +132,7 @@ docs/src/content/docs/meta/reference/taxonomy-schemas.mdx:
         file: src/meta/core/schema-registry.ts
         lines: 100-150
         integrity: sha256-b70ffb8c7c31cf749ddc88c0c2f42d247087fa2bc804f8efa873264a6215c179
-        commit-sha: 89592cb7da52489e0ae615ee0dc06af81e08c374
+        commit-sha: 69d5a1ba7fba21d27b2f67bfdf37dea650412e15
     - id: taxonomy-row-diataxis
       claim:
         lines: 16

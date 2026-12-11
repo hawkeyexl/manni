@@ -49,7 +49,7 @@ docs/src/content/docs/term/fix/index.mdx:
         file: src/term/cli.ts
         lines: 319-321
         integrity: sha256-e84582b17549a50e19531d2aff43de0e1573913f028e2a161064d6e750d61916
-        commit-sha: 89592cb7da52489e0ae615ee0dc06af81e08c374
+        commit-sha: 69d5a1ba7fba21d27b2f67bfdf37dea650412e15
     - id: row-undefined-term
       claim:
         lines: 54
@@ -121,7 +121,7 @@ docs/src/content/docs/term/fix/index.mdx:
         file: src/term/cli.ts
         lines: 321
         integrity: sha256-6c93d7529351c9410b26d3c459bb936649605aaf66cfb3cd6e5705925fef1d56
-        commit-sha: 89592cb7da52489e0ae615ee0dc06af81e08c374
+        commit-sha: 69d5a1ba7fba21d27b2f67bfdf37dea650412e15
     - id: default-severities
       claim:
         integrity: sha256-b76baeb56c77373a9ba95543bafb5adf4ed28fd351a2faf1b797ae0a2b75dad8
@@ -146,7 +146,7 @@ docs/src/content/docs/term/fix/index.mdx:
         file: src/term/reporters/pretty.ts
         lines: 283
         integrity: sha256-1b331adf7840efecdd66e3c84d890f455b28de96203029f9ee9d7dfe4f829f9c
-        commit-sha: 89592cb7da52489e0ae615ee0dc06af81e08c374
+        commit-sha: 69d5a1ba7fba21d27b2f67bfdf37dea650412e15
     - id: clean-line
       claim:
         lines: 115
@@ -155,7 +155,7 @@ docs/src/content/docs/term/fix/index.mdx:
         file: src/term/reporters/pretty.ts
         lines: 257-260
         integrity: sha256-f5c2855b5befa2bd113cf62d73a7e2f94017a2be4f621065dfefdcd8d828659e
-        commit-sha: 89592cb7da52489e0ae615ee0dc06af81e08c374
+        commit-sha: 69d5a1ba7fba21d27b2f67bfdf37dea650412e15
     - id: references-label-or-id-ignoring-case
       claim:
         integrity: sha256-c570764935a68237c4a64764a01cd00974abb12fd5270ffcaf89deff108acf2d
@@ -204,7 +204,7 @@ docs/src/content/docs/term/fix/index.mdx:
         file: src/term/core/readers/normalize.ts
         lines: 325
         integrity: sha256-342df849a1c8bf2d5e7673c0bbf61ae241c1c7a4577c9ac52bffa666aa417c85
-        commit-sha: 89592cb7da52489e0ae615ee0dc06af81e08c374
+        commit-sha: 69d5a1ba7fba21d27b2f67bfdf37dea650412e15
     - id: id-slug-github-slugger
       claim:
         integrity: sha256-2f6a606d5e4846adb26f50b81ef5be1ebcfb6685f94cfb7362a1d5bd5ac3366d
@@ -284,7 +284,7 @@ docs/src/content/docs/term/fix/index.mdx:
         file: src/term/reporters/pretty.ts
         lines: 406-409
         integrity: sha256-a568150112aae7894fd4833352fe48ece756c9a0ee8e64251617de53fc56b8c0
-        commit-sha: 89592cb7da52489e0ae615ee0dc06af81e08c374
+        commit-sha: 69d5a1ba7fba21d27b2f67bfdf37dea650412e15
     - id: hidden-label-in-deprecated
       claim:
         integrity: sha256-796e5ae409a33564ad71c1f3b1af4d74f5676e30b7df1ae08cf7c4e0bb7c7299
@@ -292,7 +292,7 @@ docs/src/content/docs/term/fix/index.mdx:
         file: src/term/core/writers/vale.ts
         lines: 400-403
         integrity: sha256-7c7f1e07b98ad9b03ffda335ae20ef12feb5e0e26c91142d8d2a02318448c7bc
-        commit-sha: 89592cb7da52489e0ae615ee0dc06af81e08c374
+        commit-sha: 69d5a1ba7fba21d27b2f67bfdf37dea650412e15
     - id: write-vale-summary
       claim:
         lines: 395
@@ -301,7 +301,7 @@ docs/src/content/docs/term/fix/index.mdx:
         file: src/term/reporters/pretty.ts
         lines: 418-421
         integrity: sha256-e4d3d0e27accdbb6f1c878f444282b5c1f077d922f1c04abdd1a48b6bbf30de4
-        commit-sha: 89592cb7da52489e0ae615ee0dc06af81e08c374
+        commit-sha: 69d5a1ba7fba21d27b2f67bfdf37dea650412e15
     - id: write-vale-file-lines
       claim:
         lines: 396-398
@@ -310,7 +310,7 @@ docs/src/content/docs/term/fix/index.mdx:
         file: src/term/reporters/pretty.ts
         lines: 314-331
         integrity: sha256-17c74b1e0dd5bf838488001fbc5bb4b09af6949cedbcf8dea5641b2e94594989
-        commit-sha: 89592cb7da52489e0ae615ee0dc06af81e08c374
+        commit-sha: 69d5a1ba7fba21d27b2f67bfdf37dea650412e15
     - id: check-up-to-date-line
       claim:
         lines: 400
@@ -319,7 +319,7 @@ docs/src/content/docs/term/fix/index.mdx:
         file: src/term/reporters/pretty.ts
         lines: 402-404
         integrity: sha256-51d52ae50285c965832b9a85bbe48f4ac702490287a568e31395e8b4033f1947
-        commit-sha: 89592cb7da52489e0ae615ee0dc06af81e08c374
+        commit-sha: 69d5a1ba7fba21d27b2f67bfdf37dea650412e15
     - id: vale-generated-marker
       claim:
         integrity: sha256-66e37656f4c85f8a145b5f6c95612c6469e0d7aff0c28b0b585fef99287057c6
@@ -327,7 +327,7 @@ docs/src/content/docs/term/fix/index.mdx:
         file: src/term/core/writers/vale.ts
         lines: 45
         integrity: sha256-b7e7de9dffcaeb8ada2413cc3dadfd4b32c456c63159e247cf2233c36f9c4f04
-        commit-sha: 89592cb7da52489e0ae615ee0dc06af81e08c374
+        commit-sha: 69d5a1ba7fba21d27b2f67bfdf37dea650412e15
     - id: vale-marker-first-line
       claim:
         integrity: sha256-66e37656f4c85f8a145b5f6c95612c6469e0d7aff0c28b0b585fef99287057c6
@@ -335,7 +335,7 @@ docs/src/content/docs/term/fix/index.mdx:
         file: src/term/core/writers/vale.ts
         lines: 189-191
         integrity: sha256-19c62ddb09224c3d3b000a6feb33a53d6b3babfc30e1cd40b85e508b9bf7677f
-        commit-sha: 89592cb7da52489e0ae615ee0dc06af81e08c374
+        commit-sha: 69d5a1ba7fba21d27b2f67bfdf37dea650412e15
     - id: no-path-reads-collections
       claim:
         lines: 421
@@ -389,7 +389,7 @@ docs/src/content/docs/term/fix/index.mdx:
         file: src/term/cli.ts
         lines: 156
         integrity: sha256-642aa7bc0402e0101838821cd5ed5ee06a261d3134bb836e1a23650376a401d2
-        commit-sha: 89592cb7da52489e0ae615ee0dc06af81e08c374
+        commit-sha: 69d5a1ba7fba21d27b2f67bfdf37dea650412e15
     - id: exit-one-baseline-holds
       claim:
         lines: 455
@@ -407,7 +407,7 @@ docs/src/content/docs/term/fix/index.mdx:
         file: src/term/cli.ts
         lines: 321
         integrity: sha256-6c93d7529351c9410b26d3c459bb936649605aaf66cfb3cd6e5705925fef1d56
-        commit-sha: 89592cb7da52489e0ae615ee0dc06af81e08c374
+        commit-sha: 69d5a1ba7fba21d27b2f67bfdf37dea650412e15
     - id: exit-two-stderr-prefix
       claim:
         lines: 456

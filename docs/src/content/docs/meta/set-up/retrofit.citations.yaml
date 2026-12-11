@@ -186,9 +186,9 @@ docs/src/content/docs/meta/set-up/retrofit.mdx:
         integrity: sha256-b434cb91645fc3c84066f41be4d26f16a21838ce807764daf2b443931b3738bd
       source:
         file: CHANGELOG.md
-        lines: 1311-1314
+        lines: 1318-1321
         integrity: sha256-45e8f8c4528f6e8164bb9f060cb05f911f235aec5b19ef2d7c4001423d3c47e5
-        commit-sha: 276b34005b90b6fe42135a131e4d40632701c9f6
+        commit-sha: 69d5a1ba7fba21d27b2f67bfdf37dea650412e15
     - id: collection-exclude-removes-from-paths
       claim:
         lines: 138

@@ -145,7 +145,7 @@ docs/src/content/docs/meta/reference/docusaurus-schemas.mdx:
         file: src/meta/core/schema-registry.ts
         lines: 628-639
         integrity: sha256-d90a35561f5a1fe78578e6f93047d7b1f1ceaa64bee2989b9729aa62642840a7
-        commit-sha: 89592cb7da52489e0ae615ee0dc06af81e08c374
+        commit-sha: 69d5a1ba7fba21d27b2f67bfdf37dea650412e15
     - id: docusaurus-no-required-fields-row
       claim:
         lines: 26
@@ -180,7 +180,7 @@ docs/src/content/docs/meta/reference/docusaurus-schemas.mdx:
         file: src/meta/core/schema-registry.ts
         lines: 570-581
         integrity: sha256-b609d7a86f241caa53f6c3ab9266149e6c0333c7496005e23ab3d94797659c1c
-        commit-sha: 89592cb7da52489e0ae615ee0dc06af81e08c374
+        commit-sha: 69d5a1ba7fba21d27b2f67bfdf37dea650412e15
     - id: docusaurus-row-pages
       claim:
         lines: 14

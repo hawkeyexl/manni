@@ -7,7 +7,7 @@ docs/src/content/docs/term/get-started/index.mdx:
         file: test/term/cli.integration.test.ts
         lines: 161-179
         integrity: sha256-a67698198687c72dc20c95e30bef4d6c9f271ee7ba968dc02072ced842b7a4f7
-        commit-sha: 89592cb7da52489e0ae615ee0dc06af81e08c374
+        commit-sha: 69d5a1ba7fba21d27b2f67bfdf37dea650412e15
     - id: transcripts-from-fixtures-clean
       claim:
         integrity: sha256-7e230b1a09da1ac54daf58a2987b658874049fe1fb72ff6d71a971eacb4619f9
@@ -15,7 +15,7 @@ docs/src/content/docs/term/get-started/index.mdx:
         file: test/term/cli.integration.test.ts
         lines: 134-138
         integrity: sha256-159a9749e0b2e60378b5f9dfd2340621d690b9c951f9c486dc8e0c2a92680b58
-        commit-sha: 89592cb7da52489e0ae615ee0dc06af81e08c374
+        commit-sha: 69d5a1ba7fba21d27b2f67bfdf37dea650412e15
     - id: node-24-or-newer
       claim:
         lines: 21
@@ -60,7 +60,7 @@ docs/src/content/docs/term/get-started/index.mdx:
         file: src/term/core/readers/normalize.ts
         lines: 275-301
         integrity: sha256-52eb22015b8fe650b0fec1fc84c2cbd24193ada8583e38d21d6d312bff88edb1
-        commit-sha: 89592cb7da52489e0ae615ee0dc06af81e08c374
+        commit-sha: 69d5a1ba7fba21d27b2f67bfdf37dea650412e15
     - id: collection-names-documents
       claim:
         lines: 85-86
@@ -130,7 +130,7 @@ docs/src/content/docs/term/get-started/index.mdx:
         file: src/term/reporters/pretty.ts
         lines: 257-260
         integrity: sha256-f5c2855b5befa2bd113cf62d73a7e2f94017a2be4f621065dfefdcd8d828659e
-        commit-sha: 89592cb7da52489e0ae615ee0dc06af81e08c374
+        commit-sha: 69d5a1ba7fba21d27b2f67bfdf37dea650412e15
     - id: recheck-exit-zero
       claim:
         lines: 173
@@ -139,7 +139,7 @@ docs/src/content/docs/term/get-started/index.mdx:
         file: src/term/cli.ts
         lines: 156
         integrity: sha256-642aa7bc0402e0101838821cd5ed5ee06a261d3134bb836e1a23650376a401d2
-        commit-sha: 89592cb7da52489e0ae615ee0dc06af81e08c374
+        commit-sha: 69d5a1ba7fba21d27b2f67bfdf37dea650412e15
     - id: bifocal-unused-term-notice
       claim:
         lines: 193-204
@@ -166,7 +166,7 @@ docs/src/content/docs/term/get-started/index.mdx:
         file: src/term/reporters/pretty.ts
         lines: 233-240
         integrity: sha256-96a8c1a0b834fb4b96514ab5b34824c6a7f3a480b66e6e5aded99195e96885fe
-        commit-sha: 89592cb7da52489e0ae615ee0dc06af81e08c374
+        commit-sha: 69d5a1ba7fba21d27b2f67bfdf37dea650412e15
     - id: neither-fails-default-levels
       claim:
         integrity: sha256-71644ee678bbf77334cac1020b412442fd26e6de7a9bef6da8c59618688eeb4c
@@ -248,7 +248,7 @@ docs/src/content/docs/term/get-started/index.mdx:
         file: src/term/cli.ts
         lines: 156
         integrity: sha256-642aa7bc0402e0101838821cd5ed5ee06a261d3134bb836e1a23650376a401d2
-        commit-sha: 89592cb7da52489e0ae615ee0dc06af81e08c374
+        commit-sha: 69d5a1ba7fba21d27b2f67bfdf37dea650412e15
     - id: check-undefined-term-message
       claim:
         lines: 136-143
@@ -266,4 +266,4 @@ docs/src/content/docs/term/get-started/index.mdx:
         file: src/term/reporters/pretty.ts
         lines: 262-283
         integrity: sha256-8d86ec915e33614479e420259113309c63e11e560a65f54ba181a011a77f6040
-        commit-sha: 89592cb7da52489e0ae615ee0dc06af81e08c374
+        commit-sha: 69d5a1ba7fba21d27b2f67bfdf37dea650412e15

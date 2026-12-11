@@ -4,6 +4,13 @@
 4.13.1. Entries below that version are docmeta releases; the repository
 history is the same one.
 
+# [4.34.0](https://github.com/hawkeyexl/manni/compare/v4.33.0...v4.34.0) (2026-12-11)
+
+
+### Features
+
+* **term:** write Vale rules from the whole term entry ([#314](https://github.com/hawkeyexl/manni/issues/314)) ([69d5a1b](https://github.com/hawkeyexl/manni/commit/69d5a1ba7fba21d27b2f67bfdf37dea650412e15))
+
 # [4.33.0](https://github.com/hawkeyexl/manni/compare/v4.32.0...v4.33.0) (2026-12-08)
 
 

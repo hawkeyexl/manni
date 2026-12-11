@@ -137,7 +137,7 @@ docs/src/content/docs/term/reference/rules.mdx:
         file: src/term/core/writers/vale.ts
         lines: 380-386
         integrity: sha256-051f16f47325d561eb0a827c688b27853b14aff9aa3122a38d8693df297c5479
-        commit-sha: 89592cb7da52489e0ae615ee0dc06af81e08c374
+        commit-sha: 69d5a1ba7fba21d27b2f67bfdf37dea650412e15
     - id: finding-line
       claim:
         integrity: sha256-19b88f94a17dc652d55b682d9408064380982539fb3c6b89d790403756775c8b
@@ -161,7 +161,7 @@ docs/src/content/docs/term/reference/rules.mdx:
         file: src/term/core/readers/normalize.ts
         lines: 323-326
         integrity: sha256-e9ee659ffd79925715ab17a716d541502cd620ef80578d6f22f192f789abec42
-        commit-sha: 89592cb7da52489e0ae615ee0dc06af81e08c374
+        commit-sha: 69d5a1ba7fba21d27b2f67bfdf37dea650412e15
     - id: id-slug
       claim:
         integrity: sha256-b7bb58fad85209baaa1b37440de526d515de0da66bcd8132a78c0d9aa4a81467
@@ -249,7 +249,7 @@ docs/src/content/docs/term/reference/rules.mdx:
         file: src/term/cli.ts
         lines: 156
         integrity: sha256-642aa7bc0402e0101838821cd5ed5ee06a261d3134bb836e1a23650376a401d2
-        commit-sha: 89592cb7da52489e0ae615ee0dc06af81e08c374
+        commit-sha: 69d5a1ba7fba21d27b2f67bfdf37dea650412e15
     - id: duplicate-id-fires
       claim:
         lines: 19
@@ -398,7 +398,7 @@ docs/src/content/docs/term/reference/rules.mdx:
         file: src/term/reporters/pretty.ts
         lines: 262-282
         integrity: sha256-05b4117358ad14ca804dcc80157e1864ee6a05a14755a6849069a3e4bf08c460
-        commit-sha: 89592cb7da52489e0ae615ee0dc06af81e08c374
+        commit-sha: 69d5a1ba7fba21d27b2f67bfdf37dea650412e15
     - id: sample-summary-line
       claim:
         lines: 194
@@ -407,4 +407,4 @@ docs/src/content/docs/term/reference/rules.mdx:
         file: src/term/reporters/pretty.ts
         lines: 283
         integrity: sha256-1b331adf7840efecdd66e3c84d890f455b28de96203029f9ee9d7dfe4f829f9c
-        commit-sha: 89592cb7da52489e0ae615ee0dc06af81e08c374
+        commit-sha: 69d5a1ba7fba21d27b2f67bfdf37dea650412e15
