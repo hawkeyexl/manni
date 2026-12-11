@@ -1,6 +1,6 @@
 # 0131: Vale rules from the whole term entry
 
-- **Status:** Proposed
+- **Status:** Implemented (#314)
 - **Serves:** Maya · M9, "Keep the terms and the docs in step", here through
   a Vale runner that lints a docset against an exported termbase.
 - **Depends on:** Two earlier proposals.
