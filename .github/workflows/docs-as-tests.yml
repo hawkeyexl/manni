@@ -8,6 +8,19 @@ name: Docs as tests
 # the inline tests embedded in the docs (.mdx) under docs/src/content/docs/.
 # Doc Detective is the runner, reached through `manni test procedures`; the thing
 # being tested is the documentation.
+#
+# The job is sharded four ways (proposal 0132). The tests take about ten
+# minutes run one after another, and every runner pays about two minutes of
+# setup, so four shards bring the wait to about five minutes, and more would
+# mostly add setup. `--shard` reaches only the Doc Detective run manni starts,
+# so the pages whose steps run Doc Detective themselves still test their whole
+# fixture. An env or config shard would reach those nested runs too.
+#
+# Each shard keeps its results with `--out` and uploads them, and the `merge`
+# job joins the four into one verdict with `doc-detective merge`. The merge
+# fails when a shard's results are missing or twice, or come from another
+# checkout, so a lost shard can't pass unnoticed.
+#
 # The build + link steps are required: dist/ is gitignored and manni is
 # unpublished, so the tests would have nothing to run without them.
 #
@@ -36,8 +49,16 @@ permissions:
 
 jobs:
   docs-as-tests:
+    name: docs-as-tests (shard ${{ matrix.shard }}/4)
     runs-on: ubuntu-latest
-    # A healthy run takes about ten minutes. A job that hangs fails at the
+    # Each shard gates on its own slice, and the run fails when any shard
+    # does. fail-fast off, so one failing page does not cancel the others'
+    # results.
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1, 2, 3, 4]
+    # A healthy shard takes a few minutes. A job that hangs fails at the
     # limit instead of running until the runner's six-hour cap.
     timeout-minutes: 30
     # The inline tests run shell commands (manni meta ...), so never run them for
@@ -131,6 +152,39 @@ jobs:
       # traces matched. The tracevals pages say this is what the workflow does,
       # so the two must stay in step.
       - name: Run the docs' tests
-        run: manni test procedures -f github --progress
+        run: >-
+          manni test procedures -f github --progress
+          --out results/shard-${{ matrix.shard }}.json
+          --shard ${{ matrix.shard }}/4
         env:
           CLAUDE_CONFIG_DIR: test/tracevals/fixtures/home/.claude
+      # Failing tests still write results, so upload them whatever the outcome.
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: docs-as-tests-shard-${{ matrix.shard }}
+          path: results/shard-${{ matrix.shard }}.json
+
+  merge:
+    name: docs-as-tests (merge)
+    needs: docs-as-tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    # After every shard, passed or failed, and only where the shards ran.
+    if: >-
+      always() && (
+      github.event_name == 'workflow_dispatch' ||
+      github.event.pull_request.head.repo.full_name == github.repository)
+    steps:
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - uses: actions/download-artifact@v8
+        with:
+          pattern: docs-as-tests-shard-*
+          path: results
+          merge-multiple: true
+      # Exits 1 when a test failed and 2 when the shards don't add up to one
+      # run, so this job is the whole run's verdict.
+      - name: Merge the shards' results
+        run: npx --yes doc-detective@latest merge results/*.json
