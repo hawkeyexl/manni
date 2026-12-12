@@ -12,7 +12,7 @@ applies-to: ["domain:test"]
 risks: ["open-world"]
 sample-questions: ["What flags does manni test procedures accept?", "Which inputs does manni test procedures test when I give it no paths?", "Why did manni test procedures exit 2?", "What does manni test tasks pass Claude Code?", "Which evals does a manni test tasks run get?"]
 graph: { label: "CLI reference", type: reference }
-last-updated: 2026-12-11
+last-updated: 2026-12-12
 tags:
   - cli
   - testing
@@ -77,14 +77,14 @@ failing or warning step. Doc Detective's exit code says only whether it ran.
 The verdict comes from its results.
 
 ```sh
-manni test procedures [paths...] [options]
+manni test procedures [paths...] [options] [Doc Detective options]
 ```
 
 ### Arguments
 
 | Argument | Required | Description |
 |---|---|---|
-| `[paths...]` | no | Files, directories and globs to test. A file or directory goes to Doc Detective as typed, and Doc Detective walks a directory itself. manni expands a glob. Omitted: `--collection`, else Doc Detective's config `input`. |
+| `[paths...]` | no | Files, directories and globs to test. A file or directory goes to Doc Detective as typed, and Doc Detective walks a directory itself. manni expands a glob. Paths come before any Doc Detective option. Omitted: `--collection`, else Doc Detective's config `input`. |
 
 ### Options
 
@@ -96,7 +96,6 @@ manni test procedures [paths...] [options]
 | `--allow-empty` | n/a | off | Treat finding no tests, or no files, as success, exit `0`. |
 | `--progress` | n/a | on a terminal | Stream Doc Detective's log to stderr as it runs. |
 | `--no-progress` | n/a | off | Never stream Doc Detective's log. It is captured, and its tail is printed only when Doc Detective fails. |
-| `--shard` | `<index/total>` | none | Run one slice of the specs, such as `2/4`, to split a run across machines. See [sharding](#sharding). |
 | `--no-color` | n/a | off | Disable colored output. Color applies to the `pretty` output only, on a TTY, and never under `NO_COLOR`; the same [rules](/manni/meta/reference/output-and-exit-codes/#color-behavior) as the metadata tool. |
 
 ### Input precedence
@@ -123,14 +122,31 @@ supplies the inputs. That covers `fileTypes`, `beforeAny` and
 ### What manni passes Doc Detective
 
 ```sh
-doc-detective -i <a>,<b>,<c> [-c <config>] -r json -o <temp dir> [--shard <index/total>]
+doc-detective -i <a>,<b>,<c> [-c <config>] -r json -o <temp dir> [Doc Detective options]
 ```
 
 `-i` is one comma-joined list, and appears only when manni names the inputs.
-`-c` appears only when `tools.doc-detective.config` is set, and `--shard` only
-when `--shard` is. manni reads the
+`-c` appears only when `tools.doc-detective.config` is set. manni reads the
 newest `testResults-*.json` from the temporary directory, then removes the
 directory. It never passes `-e`.
+
+Doc Detective's options are yours to pass. The first argument that starts with
+`-` and is not one of manni's options ends the paths. That option, and every
+argument after it that is not one of manni's, goes last on Doc Detective's
+command line, as written. So `manni test procedures docs/ --shard 2/4` runs
+`doc-detective -i docs/ -r json -o <temp dir> --shard 2/4`. manni does not
+read or check these arguments. Doc Detective does, and refuses a bad value or
+an unknown option with exit `2`, which manni reports as
+`Doc Detective failed (exit 2):` and exits `2`. A mistyped manni option, such
+as `--colection`, goes to Doc Detective too, and fails the same way.
+
+manni's own options keep their meaning wherever they appear on the line. To
+pass Doc Detective an option whose name manni also uses, such as `-c`, put it
+after `--`. Every argument after `--` goes to Doc Detective.
+`manni test procedures docs/ -- -c dd.json` passes `-c dd.json`. The
+arguments reach only the process manni starts, never the environment, so a
+`manni test procedures` or `doc-detective` run inside a page's steps does not
+get them.
 
 On Windows, manni runs Doc Detective's bin script with `node` directly rather
 than through the `.cmd` shim npm installs. That lifts the command-line limit
@@ -151,16 +167,18 @@ Three inputs other commands take do not apply here.
 ### Sharding
 
 A suite that takes longer than a pull request should wait can run on several
-machines at once. `--shard 2/4` runs the second of four slices. Doc Detective
-sorts the specs by `specId` and deals them round-robin, so every machine that
-runs the same inputs gets a disjoint slice. It runs `beforeAll` and
-`afterAll` on every shard that got specs. `--shard` needs Doc Detective
-5.14.0 or later.
+machines at once. Doc Detective's own `--shard <index/total>` option does that,
+and manni [passes it through](#what-manni-passes-doc-detective) like any other
+Doc Detective option. `manni test procedures docs/ --shard 2/4` runs the
+second of four slices. Doc Detective sorts the specs by `specId` and deals them
+round-robin, so every machine that runs the same inputs gets a disjoint slice.
+It runs `beforeAll` and `afterAll` on every shard that got specs. `--shard`
+needs Doc Detective 5.14.0 or later.
 
-The index is from 1 to the total. manni checks the value before it starts Doc
-Detective. It passes `--shard` to the Doc Detective process it starts and
-nowhere else, so a `manni test procedures` or `doc-detective` run inside a
-page's steps is not sharded.
+The index is from 1 to the total, and Doc Detective checks it. `--shard 5/4`
+exits `2` with Doc Detective's own message. A `manni test procedures` or
+`doc-detective` run inside a page's steps is not sharded, because the option
+reaches only the process manni starts.
 
 Each shard reports and exits on its own slice, in every format. manni does not
 merge shards. Run one job per shard, and the run fails when any job fails. A
@@ -302,7 +320,7 @@ Every message below exits `2` and is printed on stderr, prefixed `manni: `.
 | No tests in the inputs | `Doc Detective found no tests in the inputs. Pass --allow-empty if that is expected.` |
 | The inputs pass the Windows command-line limit | `the selected inputs exceed the command-line limit. Narrow the collection, or set input in the Doc Detective config.` |
 | An unknown `--format` | `Unknown --format "<format>". Use pretty \| json \| github.` |
-| A `--shard` that is not `<index>/<total>`, or whose index is 0 or above the total | `--shard takes <index>/<total>, like 2/4, with an index from 1 to the total; got "<value>".` |
+| Doc Detective refuses an option passed to it, such as `--shard 5/4` or a mistyped `--colection` | `Doc Detective failed (exit 2):`, then Doc Detective's own `error:` line, such as `error: unknown option '--colection'` |
 | `--shard` with Doc Detective older than 5.14.0 | `Doc Detective failed (exit 2):`, then Doc Detective's `error: unknown option '--shard'` |
 
 With `--allow-empty`, a missing path is skipped. Paths or collections that
@@ -340,7 +358,8 @@ The CI form, with annotations and a live log:
 manni test procedures -f github --progress
 ```
 
-One slice of four, one per CI job:
+One slice of four, one per CI job. `--shard` is Doc Detective's own option,
+passed through after manni's:
 
 ```sh
 manni test procedures -f github --progress --shard 2/4
@@ -353,10 +372,11 @@ the verdict:
 manni test procedures -f json > results.json
 ```
 
-Every option at once. Positional paths are the alternative to `--collection`:
+Every option at once, with a Doc Detective option last. Positional paths are
+the alternative to `--collection`:
 
 ```sh
-manni test procedures --collection site --collection guides -c ci/manni.config.yaml -f github --allow-empty --no-progress --shard 2/4 --no-color
+manni test procedures --collection site --collection guides -c ci/manni.config.yaml -f github --allow-empty --no-progress --no-color --shard 2/4
 ```
 
 The usage errors, each exit `2`:
@@ -372,14 +392,26 @@ $ manni test procedures --collection Site
 manni: no collection named "Site" in manni.config.yaml. Configured: site. Names are case-sensitive; did you mean "site"?
 $ manni test procedures docs/ -f sarif
 manni: Unknown --format "sarif". Use pretty | json | github.
-$ manni test procedures docs/ --shard 5/4
-manni: --shard takes <index>/<total>, like 2/4, with an index from 1 to the total; got "5/4".
 $ manni test procedures docs/
 manni: doc-detective is not on PATH. Install Doc Detective (npm install -g doc-detective) to run doc tests.
 ```
 
 The first runs in a directory with no Doc Detective config, and the last on a
 machine without Doc Detective.
+
+Doc Detective's own usage errors, also exit `2`. The lines after the first
+are Doc Detective's:
+
+```console
+$ manni test procedures docs/ --shard 5/4
+manni: Doc Detective failed (exit 2):
+manni: error: option '--shard <index/total>' argument '5/4' is invalid. Expected an index from 1 to 4.
+manni: (add --help for usage)
+$ manni test procedures docs/ --colection site
+manni: Doc Detective failed (exit 2):
+manni: error: unknown option '--colection'
+manni: (add --help for usage)
+```
 
 ## `test tasks`
 

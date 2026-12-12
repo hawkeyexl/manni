@@ -33,7 +33,7 @@ docs/src/content/docs/test/index.mdx:
       lines: 41-163
       integrity: sha256-ecd2751e9051b36961264445c43ccb2efa680f867dd1d79acd7cfd9daad57a66
     - generated-by: Claude Opus 5.5
-      lines: 189-227
+      lines: 195-233
       integrity: sha256-32f1ecb46bda284eb66ffbeb6d824bbac37c213fe7344f534bba57eeb49ab723
   owner:
     - "@hawkeyexl"

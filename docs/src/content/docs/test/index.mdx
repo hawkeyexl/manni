@@ -30,7 +30,7 @@ related-pages: ["meta-reference-configuration"]
 risks: ["open-world"]
 sample-questions: ["How do I run the Doc Detective tests in my docs with manni?", "Which files does manni test procedures test when I give it no paths?", "What does each exit code of manni test procedures mean?", "How do I find out whether a reader can finish a task with my docs?"]
 graph: { label: "manni test", type: concept }
-last-updated: 2026-12-11
+last-updated: 2026-12-12
 tags:
   - testing
   - doc-detective
@@ -209,9 +209,12 @@ unchanged. A script written against Doc Detective's report reads it as it is.
 ### Split a long run across machines
 
 A suite that runs for ten minutes holds every pull request for ten minutes.
-`--shard <index>/<total>` runs one slice of the specs, so a matrix of jobs
-runs the slices at once. Each job reports and fails on its own slice, and the
-pull request is red when any job is. It needs Doc Detective 5.14.0 or later.
+Doc Detective's `--shard <index>/<total>` option runs one slice of the specs,
+so a matrix of jobs runs the slices at once. manni passes any option it does
+not know to Doc Detective as written, so `--shard` goes on the
+`manni test procedures` line, after any paths. Each job reports and fails on
+its own slice, and the pull request is red when any job is. It needs Doc
+Detective 5.14.0 or later.
 
 ```yaml title=".github/workflows/docs-as-tests.yml"
 strategy:
@@ -225,10 +228,13 @@ steps:
 ```
 
 Every job pays its own setup, so more shards stop paying off once setup is
-most of a job. A shard with no specs to run passes. The flag reaches only the
-Doc Detective run manni starts, so a page whose steps run Doc Detective
-themselves still tests its whole fixture. The
-[reference](/manni/test/reference/cli/#sharding) has the details.
+most of a job. A shard with no specs to run passes. Doc Detective checks the
+value itself, so `--shard 5/4` fails the job with exit `2` and Doc Detective's
+own message. The option reaches only the Doc Detective run manni starts, so a
+page whose steps run Doc Detective themselves still tests its whole fixture.
+The [reference](/manni/test/reference/cli/#sharding) has the details, and
+[what manni passes Doc Detective](/manni/test/reference/cli/#what-manni-passes-doc-detective)
+covers every other Doc Detective option.
 
 ## Attempt a task as a persona
 
