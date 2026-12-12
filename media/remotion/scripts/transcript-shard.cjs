@@ -8,12 +8,12 @@ const mmss = (f) => {
 };
 const strip = (s) => s.replace(/\x1b\[[0-9;]*m/g, "");
 const total = (b.totalFrames / fps).toFixed(1);
-let out = `manni test procedures --shard, demo video transcript (silent video; text describes what is on screen)
+let out = `manni test procedures passing Doc Detective's --shard through, demo video transcript (silent video; text describes what is on screen)
 
 Frame: 1080x1080, 30 fps, ${total} s. Every terminal line is real output of ls and
 \`node dist/cli.js test procedures ...\` (typed as manni) with Doc Detective 5.14.0, run
 under bash's time in media/scratch-shard/, which media/capture-shard/capture.sh stages
-from three copies of test/test/fixtures/pass.md. Each run took 4 to 7 s. The replay
+from three copies of test/test/fixtures/pass.md. Each run took 1 to 3 s. The replay
 shortens only that wait, and bash's own real line is on screen for every run.
 
 `;

@@ -13,6 +13,11 @@
 # log is thousands of lines. `--no-progress` is what a person types to get the
 # report alone, so it is what the frame shows.
 #
+# `--shard` is Doc Detective's option, not manni's. manni passes any option it
+# doesn't know through to Doc Detective as written, so every typed line puts
+# manni's own `--no-progress` first and Doc Detective's `--shard` last. The
+# `5/4` run shows Doc Detective, not manni, refusing the value.
+#
 # Every run is captured under bash's `time`, and its `real` line is in frame,
 # unedited, because the composition shortens the wait.
 set -euo pipefail
@@ -41,8 +46,8 @@ run() { # name, then the command; `time` output is part of the capture
 
 ls docs/ > "$C/ls-docs.txt"
 run all "${T[@]}" test procedures docs/ --no-progress
-run shard1 "${T[@]}" test procedures docs/ --shard 1/2 --no-progress
-run shard2 "${T[@]}" test procedures docs/ --shard 2/2 --no-progress
-run shard4 "${T[@]}" test procedures docs/ --shard 4/4 --no-progress
-run bad "${T[@]}" test procedures docs/ --shard 5/4 --no-progress
+run shard1 "${T[@]}" test procedures docs/ --no-progress --shard 1/2
+run shard2 "${T[@]}" test procedures docs/ --no-progress --shard 2/2
+run shard4 "${T[@]}" test procedures docs/ --no-progress --shard 4/4
+run bad "${T[@]}" test procedures docs/ --no-progress --shard 5/4
 cat "$C/latency.txt"

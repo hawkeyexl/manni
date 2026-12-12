@@ -1,9 +1,9 @@
-Your docs' tests take longer than a pull request should wait. Split them.
+Your docs' tests take longer than a pull request should wait. Split them, with Doc Detective's own option.
 
-`manni test procedures --shard <index>/<total>` passes Doc Detective 5.14's `--shard` to the run manni starts. Each CI matrix job takes one slice of the specs, reports on it and exits on it. The matrix fails if any shard fails.
+`manni test procedures` hands any option it doesn't know to Doc Detective, as typed. So Doc Detective 5.14's `--shard <index>/<total>` goes on the manni line, after the paths. Each CI matrix job takes one slice of the specs, reports on it and exits on it. The matrix fails if any shard fails.
 
-Here three pages hold one test each. --shard 1/2 runs two, --shard 2/2 runs the third. A shard that gets no specs passes with exit 0. A value like 5/4 is a usage error, exit 2, before Doc Detective starts.
+Here three pages hold one test each. --shard 1/2 runs two, --shard 2/2 runs the third. A shard that gets no specs passes with exit 0. A value like 5/4 fails with exit 2, and the message is Doc Detective's own: manni didn't check it, Doc Detective did.
 
 With three tiny pages, each run is mostly Doc Detective starting, so this demo shows the split, not a speed-up. The video shortens that wait, and the real time is on screen.
 
-npm i -g @hawkeyexl/manni · manni test procedures --shard 2/4
+npm i -g @hawkeyexl/manni · manni test procedures docs/ --shard 2/4

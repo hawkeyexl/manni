@@ -105,7 +105,7 @@ const DemoTest: React.FC = () => <DemoView beats={testBeats} fontPx={27} linePx=
 /**
  * test-shard-1x1: 28 px / 61 columns, derived in media/test-shard-1x1.script.md
  * (media/capture-shard/cols.mjs). 61 columns keeps every typed command on one row.
- * Ligatures off: the `--` of every flag and the error's `</` would draw as glyphs no terminal prints.
+ * Ligatures off: the `--` of every flag would draw as a glyph no terminal prints.
  */
 const DemoShard: React.FC = () => <DemoView beats={shardBeats} fontPx={28} linePx={39} cols={61} typingMs={shardTypingMs} ligatures={false} />;
 

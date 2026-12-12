@@ -1,5 +1,5 @@
 3 tests: 3 passed, 0 failed, 0 warnings, 0 skipped
 
-real	0m6.763s
+real	0m2.422s
 user	0m0.031s
-sys	0m0.000s
+sys	0m0.015s

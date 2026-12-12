@@ -1,5 +1,7 @@
-manni: --shard takes <index>/<total>, like 2/4, with an index from 1 to the total; got "5/4".
+manni: Doc Detective failed (exit 2):
+manni: error: option '--shard <index/total>' argument '5/4' is invalid. Expected an index from 1 to 4.
+manni: (add --help for usage)
 
-real	0m1.040s
+real	0m1.024s
 user	0m0.000s
 sys	0m0.015s

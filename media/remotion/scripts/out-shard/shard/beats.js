@@ -11,31 +11,33 @@ Object.defineProperty(exports, "FPS", { enumerable: true, get: function () { ret
 // because five of the ten typed lines are 57 characters.
 exports.TYPING_MS = 36;
 // Measured wall-clock latency, from media/capture-shard/latency.txt:
-//   all      6.763 s
-//   shard1   5.200 s
-//   shard2   4.896 s
-//   shard4   4.029 s
-//   bad      1.040 s
+//   all      2.422 s
+//   shard1   2.712 s
+//   shard2   2.088 s
+//   shard4   2.099 s
+//   bad      1.024 s
 // Almost all of it is Doc Detective starting up. The replay shortens the wait
-// between Enter and the output, **all five by the same factor, 1/4**.
+// between Enter and the output, **all five by the same factor, 1/2**.
 // design.md allows compressing static wait only, and requires the real
 // elapsed time on screen: bash's own `time` output is in frame, unedited, for
 // every run. Typing and output are 1x.
-const COMPRESS = 4;
+const COMPRESS = 2;
 exports.latency = {
-    all: Math.round((6.763 / COMPRESS) * beats_1.FPS), // 51 frames, 1.69 s
-    shard1: Math.round((5.2 / COMPRESS) * beats_1.FPS), // 39 frames, 1.30 s
-    shard2: Math.round((4.896 / COMPRESS) * beats_1.FPS), // 37 frames, 1.22 s
-    shard4: Math.round((4.029 / COMPRESS) * beats_1.FPS), // 30 frames, 1.01 s
-    bad: Math.round((1.04 / COMPRESS) * beats_1.FPS), // 8 frames, 0.26 s
+    all: Math.round((2.422 / COMPRESS) * beats_1.FPS), // 36 frames, 1.21 s
+    shard1: Math.round((2.712 / COMPRESS) * beats_1.FPS), // 41 frames, 1.36 s
+    shard2: Math.round((2.088 / COMPRESS) * beats_1.FPS), // 31 frames, 1.04 s
+    shard4: Math.round((2.099 / COMPRESS) * beats_1.FPS), // 31 frames, 1.05 s
+    bad: Math.round((1.024 / COMPRESS) * beats_1.FPS), // 15 frames, 0.51 s
     ls: 2,
     echo: 1,
 };
-const run = (shard) => `time manni test procedures docs/${shard ? ` --shard ${shard}` : ""} --no-progress`;
+// manni's own `--no-progress` first, Doc Detective's `--shard` last: manni
+// passes any option it doesn't know through to Doc Detective as written.
+const run = (shard) => `time manni test procedures docs/ --no-progress${shard ? ` --shard ${shard}` : ""}`;
 exports.beats = [
     {
         title: "One job, every page",
-        caption: "Three pages, one test each. Without --shard, one job runs all three in turn.",
+        caption: "Three pages, one test each. One job runs all three in turn.",
         highlight: ["3 tests"],
         commands: [
             { typed: "ls docs/", output: captures_json_1.default["ls docs/"], latencyFrames: exports.latency.ls, holdFrames: 1.0 * beats_1.FPS },
@@ -43,8 +45,8 @@ exports.beats = [
         ],
     },
     {
-        title: "Shard 1 of 2",
-        caption: "--shard 1/2 runs one slice of the specs: two of the three tests. Exit 0.",
+        title: "Doc Detective's --shard",
+        caption: "manni passes --shard to Doc Detective as typed. Slice 1 of 2: two tests, exit 0.",
         highlight: ["2 tests"],
         commands: [
             { typed: run("1/2"), output: captures_json_1.default.shard1, latencyFrames: exports.latency.shard1, holdFrames: 2.4 * beats_1.FPS },
@@ -61,9 +63,9 @@ exports.beats = [
         ],
     },
     {
-        title: "More shards than specs",
-        caption: "A shard with no specs passes, exit 0. A bad value is a usage error, exit 2.",
-        highlight: ["0 tests", 'got "5/4"'],
+        title: "Doc Detective checks it",
+        caption: "An empty shard passes, exit 0. Doc Detective itself refuses 5/4, exit 2.",
+        highlight: ["0 tests", "'5/4'"],
         commands: [
             { typed: run("4/4"), output: captures_json_1.default.shard4, latencyFrames: exports.latency.shard4, holdFrames: 1.2 * beats_1.FPS },
             { typed: "echo $?", output: `${captures_json_1.default.exits.shard4}\n`, latencyFrames: exports.latency.echo, holdFrames: 1.2 * beats_1.FPS },

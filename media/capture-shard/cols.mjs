@@ -8,7 +8,7 @@ const rd = (f) =>
     .replace(/\r/g, "")
     .replace(/\n$/, "")
     .split("\n");
-const RUN = (shard) => `time manni test procedures docs/${shard ? " --shard " + shard : ""} --no-progress`;
+const RUN = (shard) => `time manni test procedures docs/ --no-progress${shard ? " --shard " + shard : ""}`;
 const beats = {
   b1: ["$ ls docs/", ...rd("ls-docs.txt"), "$ " + RUN(), ...rd("all.ans"), "$ "],
   b2: ["$ " + RUN("1/2"), ...rd("shard1.ans"), "$ echo $?", "0", "$ "],

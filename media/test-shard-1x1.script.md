@@ -1,4 +1,4 @@
-# Demo beat sheet for `manni test procedures --shard`
+# Demo beat sheet for `manni test procedures` passing Doc Detective's `--shard` through
 
 - **Type:** feature demo, terminal session. No narration; captions only
   (LinkedIn autoplays muted).
@@ -6,10 +6,12 @@
   pull request should wait, and the docs engineers who own those tests.
   Phone-sized, muted.
 - **Target:** 43 s, four beats, one caption each.
-- **Objective:** Show that `--shard <index>/<total>` splits the
-  docs' procedure tests into slices. Each slice runs, reports and exits on its
-  own, so a CI matrix job can run one. A shard that gets no specs passes, and a
-  bad value is a usage error, exit 2.
+- **Objective:** Show that manni passes Doc Detective's own options through,
+  as typed, with sharding as the example. `--shard <index>/<total>` isn't a
+  manni option, so it goes to Doc Detective, which splits the docs' procedure
+  tests into slices. Each slice runs, reports and exits on its own, so a CI
+  matrix job can run one. A shard that gets no specs passes. Doc Detective,
+  not manni, refuses a bad value, exit 2.
 - **Assets:** `media/test-shard-1x1.mp4` (not committed), `.gif`,
   `.thumb.png`, `.vtt`, `.transcript.txt`, `.post.txt`, this file,
   `media/capture-shard/`, and `media/remotion/src/shard/`.
@@ -25,20 +27,26 @@
 
 | # | Time | Title band | Caption band | Typed | On screen |
 |---|---|---|---|---|---|
-| 1 | 0:00–0:09 | One job, every page | Three pages, one test each. Without --shard, one job runs all three in turn. | `ls docs/`, `time manni test procedures docs/ --no-progress` | three pages; `3 tests: 3 passed, …`; `real 0m6.763s` |
-| 2 | 0:09–0:18 | Shard 1 of 2 | --shard 1/2 runs one slice of the specs: two of the three tests. Exit 0. | `time manni test procedures docs/ --shard 1/2 --no-progress`, `echo $?` | `2 tests: 2 passed, …`; `real 0m5.200s`; `0` |
-| 3 | 0:18–0:28 | Shard 2 of 2 | --shard 2/2 runs the one left. Each CI job reports and exits on its own slice. | `time manni test procedures docs/ --shard 2/2 --no-progress`, `echo $?` | `1 test: 1 passed, …`; `real 0m4.896s`; `0` |
-| 4 | 0:28–0:43 | More shards than specs | A shard with no specs passes, exit 0. A bad value is a usage error, exit 2. | `--shard 4/4`, `echo $?`, `--shard 5/4`, `echo $?` | `0 tests: 0 passed, …`; `0`; the usage error ending `got "5/4".`; `2` |
+| 1 | 0:00–0:08 | One job, every page | Three pages, one test each. One job runs all three in turn. | `ls docs/`, `time manni test procedures docs/ --no-progress` | three pages; `3 tests: 3 passed, …`; `real 0m2.422s` |
+| 2 | 0:08–0:18 | Doc Detective's --shard | manni passes --shard to Doc Detective as typed. Slice 1 of 2: two tests, exit 0. | `time manni test procedures docs/ --no-progress --shard 1/2`, `echo $?` | `2 tests: 2 passed, …`; `real 0m2.712s`; `0` |
+| 3 | 0:18–0:27 | Shard 2 of 2 | --shard 2/2 runs the one left. Each CI job reports and exits on its own slice. | `time manni test procedures docs/ --no-progress --shard 2/2`, `echo $?` | `1 test: 1 passed, …`; `real 0m2.088s`; `0` |
+| 4 | 0:27–0:43 | Doc Detective checks it | An empty shard passes, exit 0. Doc Detective itself refuses 5/4, exit 2. | `--shard 4/4`, `echo $?`, `--shard 5/4`, `echo $?` | `0 tests: 0 passed, …`; `0`; `Doc Detective failed (exit 2):` and Doc Detective's own `argument '5/4' is invalid` line; `2` |
 
 ## Why this story
 
-The feature is a split, so the video shows the whole and then its parts.
-Three tests run in one job. Then two and one run in two jobs, which add back up
-to three. Beat 3's caption carries the CI point. A matrix of shard jobs is where
-the flag is used, and the frame can't show a matrix. Beat 4 covers the two
-edges a person setting up a matrix meets. More shards than specs must not fail
-the job. A typo in the value must fail before Doc Detective starts. The usage
-error's `real 0m1.040s`, against about 4 s for a run, shows it did.
+The feature is a passthrough. manni has no `--shard` of its own, and hands
+Doc Detective any option it doesn't know, as typed. Sharding is the example.
+It is the option a CI engineer reaches for first, and a split is easy to show,
+the whole and then its parts. Three tests run in one job. Then two and one
+run in two jobs, which add back up to three. Every typed line puts manni's own
+`--no-progress` first and Doc Detective's `--shard` last, so the order on
+screen is the order the reference describes. Beat 2's caption carries the
+passthrough. Beat 3's carries the CI point. A matrix of shard jobs is where the
+option is used, and the frame can't show a matrix. Beat 4 covers the two edges
+a person setting up a matrix meets. More shards than specs must not fail the
+job. A typo in the value fails, and the message is Doc Detective's own, after
+manni's `Doc Detective failed (exit 2):`. That is the passthrough's proof:
+manni didn't check the value, Doc Detective did.
 
 ## What the video does not claim
 
@@ -58,22 +66,22 @@ error's `real 0m1.040s`, against about 4 s for a run, shows it did.
   it is what the frame shows. With it, the empty shard prints its summary line
   and nothing else.
 - **The wait is compressed, and the real time is on screen.** The runs take
-  6.8, 5.2, 4.9, 4.0 and 1.0 s (`capture-shard/latency.txt`). The replay
-  shortens all five waits by the same factor, 1/4. Typing and output are 1×.
+  2.4, 2.7, 2.1, 2.1 and 1.0 s (`capture-shard/latency.txt`). The replay
+  shortens all five waits by the same factor, 1/2. Typing and output are 1×.
   bash's own `time` output is in frame, unedited, for every run. The `user`
   lines near zero are what Git Bash on Windows reports for a native child
   process; they are left as captured.
-- **Timings vary run to run.** The first capture on a cold machine took
-  15.9 s for the full run. The committed capture is a warm rerun, and the
-  numbers on screen are that rerun's.
+- **Timings vary run to run.** The first capture of this cut took 2.6 s for
+  the full run, and an earlier cut's cold capture took 15.9 s. The committed
+  capture is a warm rerun, and the numbers on screen are that rerun's.
 - **Font size is derived, not chosen** (`node capture-shard/cols.mjs 28`). The
-  longest line is the usage error at 93 characters, which breaks at a space.
-  The lines that must not break are the typed commands, 61 characters with
-  the prompt. 28 px gives 61 columns, so every command stays on one row,
-  checked in rendered stills. 29 px gives 59 and pushes `--no-progress` onto a
+  longest line is Doc Detective's error at 102 characters, which breaks at a
+  space. The lines that must not break are the typed commands, 61 characters
+  with the prompt. 28 px gives 61 columns, so every command stays on one row,
+  checked in rendered stills. 29 px gives 59 and pushes `--shard 1/2` onto a
   row of its own.
-- **Ligatures off.** JetBrains Mono would draw the `--` of every flag and the
-  error's `</` as glyphs no terminal prints.
+- **Ligatures off.** JetBrains Mono would draw the `--` of every flag as a
+  glyph no terminal prints.
 - `manni` is `node -r media/capture/tty.cjs dist/cli.js`, which only tells the
   CLI that stdout and stderr are a terminal, so colour is emitted. Staged
   input, real output.
@@ -90,7 +98,7 @@ cd remotion
 npm ci
 node scripts/captures-shard.mjs             # captures -> src/shard/captures.json
 npx remotion render TestShardDemo ../test-shard-1x1.mp4
-npx remotion still TestShardDemo ../test-shard-1x1.thumb.png --frame=545
+npx remotion still TestShardDemo ../test-shard-1x1.thumb.png --frame=530
 
 # timings for the sidecars come from the same beats the composition uses.
 # TypeScript 7 drops `--moduleResolution node`, and refuses a file list next
@@ -104,8 +112,9 @@ cd scripts && node vtt-shard.cjs && node transcript-shard.cjs
 cd ../.. && ffmpeg -i test-shard-1x1.mp4 -vf "fps=12,scale=540:540:flags=lanczos,split[a][b];[a]palettegen=max_colors=128:stats_mode=diff[p];[b][p]paletteuse=dither=none:diff_mode=rectangle" test-shard-1x1.gif
 ```
 
-Thumbnail (`.thumb.png`): frame 545, the end of beat 2, with
-`--shard 1/2` typed and `2 tests` marked above `0`. The split is the hook.
+Thumbnail (`.thumb.png`): frame 530, the end of beat 2, with
+`--shard 1/2` typed after manni's own option, and `2 tests` marked above `0`.
+The split is the hook, and the caption names the passthrough.
 
 ## Suggested LinkedIn caption
 
