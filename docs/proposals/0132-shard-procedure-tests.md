@@ -15,8 +15,9 @@
   the arguments after it, to the one Doc Detective process it starts, as
   written. Sharding is the first use: `manni test procedures --shard 2/4`
   passes Doc Detective's own `--shard`. manni has no `--shard` flag and
-  checks no value. A shard that gets no specs passes. manni does not merge
-  shards. Each shard gates on its own, and the workflow fans out to four.
+  checks no value. A shard that gets no specs passes. A new `--out <path>`
+  keeps Doc Detective's results file, so the workflow fans out to four shards
+  and a final job joins them with `doc-detective merge`.
 
 ## Problem
 
@@ -57,9 +58,16 @@ would test a quarter of their fixture and fail their assertions.
    the same empty report `--allow-empty` gives. A run with no specs at all,
    `runSpecs: 0`, is still "found no tests", unless `--allow-empty`. manni
    reads this from the results file, not the command line.
-5. **No merge in manni.** Each shard reports and exits on its own slice. A
-   CI matrix fails when any of its jobs fails, which is the gate. Every
-   format works per shard unchanged.
+5. **Doc Detective merges, not manni.** Each shard reports and exits on its
+   own slice, in every format, unchanged. `--out <path>` copies Doc
+   Detective's results file to `<path>` as written, creating its folder, even
+   for a shard that got no specs. The workflow uploads each shard's file, and
+   a `merge` job runs `doc-detective merge` on them after every shard, passed
+   or failed. The merge is the whole run's verdict: it fails with exit `2`
+   when a shard is missing, appears twice, or ran on another checkout, which a
+   matrix of independent jobs can't catch. A passthrough `-o` can't do this:
+   manni reads the results from its own `-o`, and Doc Detective keeps the
+   last one.
 6. **Without Doc Detective options, nothing changes.** Nothing is appended.
 7. **The workflow runs four shards.** Setup costs about two minutes on every
    runner, so four shards take a twelve-minute job to about five. More
@@ -122,7 +130,8 @@ in the problem section.
 manni test procedures [paths...] [options] [Doc Detective options]
 ```
 
-No option is added. `--help` says that any option manni doesn't know, and
+One option is added: `--out <path>`, a string, optional, with no default.
+It writes Doc Detective's results file to `<path>`. `--help` says that any option manni doesn't know, and
 everything after it, goes to Doc Detective as written. Its examples gain
 `manni test procedures docs --shard 2/4`.
 
@@ -131,6 +140,7 @@ manni test procedures --shard 1/4                               # a quarter of t
 manni test procedures docs/ --shard 2/4                         # a quarter of docs/
 manni test procedures -f github --progress --shard 3/4          # in CI
 manni test procedures docs/ -- -c dd.json                       # an option name manni also uses
+manni test procedures --out results/shard-1.json --shard 1/4    # keep the slice's results to merge
 manni test procedures --collection site -c ci/manni.config.yaml -f json --allow-empty --no-progress --shard 4/4
 ```
 
@@ -203,8 +213,8 @@ None. `src/test/` is not exported from `src/index.ts`.
 - **Passthrough only after `--`.** Every CI line would carry a separator, and
   an unknown option is already unambiguous. `--` stays for the option names
   manni also uses.
-- **A `manni test merge` command.** Each shard already gates on its own, and
-  annotations from four jobs land on one pull request.
+- **A `manni test merge` command.** Doc Detective's `merge` already joins
+  shards and checks that none is missing. manni only has to keep the files.
 
 ## Verification
 
@@ -241,4 +251,6 @@ manni test procedures --shard 1/40 --no-progress -f json    # another slice; "sh
       section describe the passthrough, with `--shard` as the example.
 - [ ] `.github/workflows/docs-as-tests.yml` runs four shards with
       `fail-fast: false`.
+- [ ] `--out <path>` writes Doc Detective's results file, an empty shard's
+      included, and a `merge` job runs `doc-detective merge` on the four.
 - [ ] The dogfood runs above are in the pull request.

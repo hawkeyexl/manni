@@ -213,8 +213,9 @@ Doc Detective's `--shard <index>/<total>` option runs one slice of the specs,
 so a matrix of jobs runs the slices at once. manni passes any option it does
 not know to Doc Detective as written, so `--shard` goes on the
 `manni test procedures` line, after any paths. Each job reports and fails on
-its own slice, and the pull request is red when any job is. It needs Doc
-Detective 5.14.0 or later.
+its own slice. Keep each slice's results with `--out`, then merge them in a
+final job: `doc-detective merge` gives the whole run one verdict, and fails
+when a shard is missing. It needs Doc Detective 5.14.0 or later.
 
 ```yaml title=".github/workflows/docs-as-tests.yml"
 strategy:
@@ -224,7 +225,30 @@ strategy:
 steps:
   - run: npm install -g doc-detective
   - name: Run the docs' tests
-    run: manni test procedures -f github --progress --shard ${{ matrix.shard }}/4
+    run: >-
+      manni test procedures -f github --progress
+      --out results/shard-${{ matrix.shard }}.json --shard ${{ matrix.shard }}/4
+  - uses: actions/upload-artifact@v7
+    if: always()
+    with:
+      name: docs-as-tests-shard-${{ matrix.shard }}
+      path: results/shard-${{ matrix.shard }}.json
+```
+
+The merge job runs after every shard, passed or failed:
+
+```yaml title=".github/workflows/docs-as-tests.yml"
+merge:
+  needs: docs-as-tests
+  if: always()
+  runs-on: ubuntu-latest
+  steps:
+    - uses: actions/download-artifact@v8
+      with:
+        pattern: docs-as-tests-shard-*
+        path: results
+        merge-multiple: true
+    - run: npx --yes doc-detective@latest merge results/*.json
 ```
 
 Every job pays its own setup, so more shards stop paying off once setup is

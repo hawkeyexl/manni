@@ -94,6 +94,7 @@ manni test procedures [paths...] [options] [Doc Detective options]
 | `-c, --config` | `<path>` | the nearest `manni.config.yaml` | The manni config file to read. It supplies `collections:` and `tools.doc-detective.config`. |
 | `-f, --format` | `<format>` | `pretty` | Output format: `pretty`, `json` or `github`. See [output formats](#output-formats). |
 | `--allow-empty` | n/a | off | Treat finding no tests, or no files, as success, exit `0`. |
+| `--out <path>` | n/a | none | Also write Doc Detective's results file to `<path>`, as Doc Detective wrote it, creating its folder. A relative path is from the working directory. Use it to keep each shard's results for `doc-detective merge`. |
 | `--progress` | n/a | on a terminal | Stream Doc Detective's log to stderr as it runs. |
 | `--no-progress` | n/a | off | Never stream Doc Detective's log. It is captured, and its tail is printed only when Doc Detective fails. |
 | `--no-color` | n/a | off | Disable colored output. Color applies to the `pretty` output only, on a TTY, and never under `NO_COLOR`; the same [rules](/manni/meta/reference/output-and-exit-codes/#color-behavior) as the metadata tool. |
@@ -180,11 +181,16 @@ exits `2` with Doc Detective's own message. A `manni test procedures` or
 `doc-detective` run inside a page's steps is not sharded, because the option
 reaches only the process manni starts.
 
-Each shard reports and exits on its own slice, in every format. manni does not
-merge shards. Run one job per shard, and the run fails when any job fails. A
-shard that got no specs, because the run has fewer specs than shards, exits
-`0` with the empty report `--allow-empty` gives. `-f json` prints Doc
-Detective's results with its `shard` object, which names the slice.
+Each shard reports and exits on its own slice, in every format. A shard that
+got no specs, because the run has fewer specs than shards, exits `0` with the
+empty report `--allow-empty` gives. `-f json` prints Doc Detective's results
+with its `shard` object, which names the slice.
+
+To get one verdict for the whole run, keep each shard's results with `--out`
+and merge them afterwards with `doc-detective merge`. The merge fails with
+exit `2` when a shard is missing, appears twice, or ran on another checkout,
+so a lost shard can't pass unnoticed. manni doesn't merge; Doc Detective
+does.
 
 ### Output formats
 
