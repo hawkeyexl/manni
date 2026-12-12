@@ -18,7 +18,6 @@ import { beats as sessionRulesBeats, totalFrames as sessionRulesTotalFrames, TYP
 import { beats as systemPromptBeats, totalFrames as systemPromptTotalFrames, TYPING_MS as systemPromptTypingMs } from "./system-prompt/beats";
 import { beats as graphImpactBeats, totalFrames as graphImpactTotalFrames, TYPING_MS as graphImpactTypingMs } from "./graph-impact/beats";
 import { beats as testBeats, totalFrames as testTotalFrames, TYPING_MS as testTypingMs } from "./test/beats";
-import { beats as shardBeats, totalFrames as shardTotalFrames, TYPING_MS as shardTypingMs } from "./shard/beats";
 import { beats as siteBeats, totalFrames as siteTotalFrames, TYPING_MS as siteTypingMs } from "./site/beats";
 import { beats as tbxBeats, totalFrames as tbxTotalFrames, TYPING_MS as tbxTypingMs } from "./tbx/beats";
 import { beats as conceptsBeats, totalFrames as conceptsTotalFrames, TYPING_MS as conceptsTypingMs } from "./concepts/beats";
@@ -101,13 +100,6 @@ const DemoFindings: React.FC = () => <DemoView beats={findingsBeats} fontPx={22}
  * and the annotation's `::` would draw as glyphs no terminal prints.
  */
 const DemoTest: React.FC = () => <DemoView beats={testBeats} fontPx={27} linePx={38} cols={64} typingMs={testTypingMs} ligatures={false} />;
-
-/**
- * test-shard-1x1: 28 px / 61 columns, derived in media/test-shard-1x1.script.md
- * (media/capture-shard/cols.mjs). 61 columns keeps every typed command on one row.
- * Ligatures off: the `--` of every flag would draw as a glyph no terminal prints.
- */
-const DemoShard: React.FC = () => <DemoView beats={shardBeats} fontPx={28} linePx={39} cols={61} typingMs={shardTypingMs} ligatures={false} />;
 
 /**
  * site-preview-1x1: 28 px / 61 columns, derived in media/site-preview-1x1.script.md
@@ -413,14 +405,6 @@ export const Root: React.FC = () => (
       height={1080}
       fps={FPS}
       durationInFrames={testTotalFrames}
-    />
-    <Composition
-      id="TestShardDemo"
-      component={DemoShard}
-      width={1080}
-      height={1080}
-      fps={FPS}
-      durationInFrames={shardTotalFrames}
     />
     <Composition
       id="SitePreviewDemo"

@@ -242,5 +242,3 @@ manni test procedures --shard 1/40 --no-progress -f json    # another slice; "sh
 - [ ] `.github/workflows/docs-as-tests.yml` runs four shards with
       `fail-fast: false`.
 - [ ] The dogfood runs above are in the pull request.
-- [ ] A demo video of Doc Detective's options passed through, sharding as
-      the example, is in `media/`.

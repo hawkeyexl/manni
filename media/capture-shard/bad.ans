@@ -1,7 +1,0 @@
-manni: Doc Detective failed (exit 2):
-manni: error: option '--shard <index/total>' argument '5/4' is invalid. Expected an index from 1 to 4.
-manni: (add --help for usage)
-
-real	0m1.024s
-user	0m0.000s
-sys	0m0.015s
