@@ -1,4 +1,4 @@
-# 0132: Shard the procedure tests across machines
+# 0132: Pass Doc Detective's own options through, and shard the procedure tests
 
 - **Status:** Implemented (#317)
 - **Serves:** Devin · D17, "Gate the docs' procedure tests with the same
@@ -8,13 +8,15 @@
   `manni test procedures` the front end to Doc Detective and the docs-as-tests
   workflow's one test step.
 - **Touches:** `src/test/cli.ts`, `src/test/commands/procedures.ts`,
-  `test/test/procedures.test.ts`, `test/test/cli.integration.test.ts`, the
-  test domain's CLI reference and overview pages, and
-  `.github/workflows/docs-as-tests.yml`.
-- **Verdict:** `manni test procedures --shard <index>/<total>` passes Doc
-  Detective's own `--shard` through to the one Doc Detective process manni
-  starts. A shard that gets no specs passes. manni does not merge shards.
-  Each shard gates on its own, and the workflow fans out to four.
+  `test/test/cli.test.ts`, `test/test/procedures.test.ts`,
+  `test/test/cli.integration.test.ts`, the test domain's CLI reference and
+  overview pages, and `.github/workflows/docs-as-tests.yml`.
+- **Verdict:** `manni test procedures` hands any option it doesn't know, and
+  the arguments after it, to the one Doc Detective process it starts, as
+  written. Sharding is the first use: `manni test procedures --shard 2/4`
+  passes Doc Detective's own `--shard`. manni has no `--shard` flag and
+  checks no value. A shard that gets no specs passes. manni does not merge
+  shards. Each shard gates on its own, and the workflow fans out to four.
 
 ## Problem
 
@@ -26,7 +28,7 @@ it.
 Doc Detective 5.14.0 added `--shard <index>/<total>`. It sorts the specs by
 `specId` and deals them round-robin, so each of four runners gets about a
 quarter. `beforeAll` and `afterAll` run on every non-empty shard. manni has no
-way to pass the flag.
+way to pass that option, or any other Doc Detective option.
 
 The obvious workaround is Doc Detective's config. `DOC_DETECTIVE_CONFIG`
 or a `shard` key in `.doc-detective.json` would reach the outer run. It would
@@ -36,25 +38,43 @@ would test a quarter of their fixture and fail their assertions.
 
 ## Decision
 
-1. **A flag, passed only to the process manni starts.** `--shard <value>` is
-   appended to the arguments `runProcedures` gives Doc Detective. Nothing is
-   exported to the environment, so a nested run never sees it.
-2. **manni checks the value before it starts Doc Detective.** The value must
-   be `<index>/<total>`, two positive integers with the index at most the
-   total. Anything else is a usage error, exit `2`. Doc Detective checks it
-   too, but its message arrives as the tail of a failed run.
-3. **An empty shard passes.** A shard of a non-empty run can get no specs,
+1. **Unknown options go to Doc Detective, as written.** `procedures` accepts
+   options it doesn't declare. The first argument that starts with `-` and
+   isn't one of manni's options ends the paths. A bare `-` stays a path. That
+   argument, and every later one that isn't one of manni's options, goes last
+   on Doc Detective's command line, after `-o <file>`. manni's own options
+   keep their meaning anywhere on the line. Everything after `--` goes to Doc
+   Detective, so `-- -c dd.json` reaches Doc Detective's `-c`.
+2. **Only the process manni starts gets them.** Nothing is exported to the
+   environment, so a nested run never sees them.
+3. **Doc Detective checks them.** manni reads none of the arguments. A bad
+   value such as `--shard 5/4` fails Doc Detective with exit `2`. manni
+   reports that as `Doc Detective failed (exit 2):` plus Doc Detective's own
+   message, and exits `2`.
+4. **An empty shard passes.** A shard of a non-empty run can get no specs,
    such as shard 4 of a 3-spec run. Its results report zero tests and carry
    `shard.specs: 0` with `shard.runSpecs` above zero. That exits `0`, with
    the same empty report `--allow-empty` gives. A run with no specs at all,
-   `runSpecs: 0`, is still "found no tests", unless `--allow-empty`.
-4. **No merge in manni.** Each shard reports and exits on its own slice. A
+   `runSpecs: 0`, is still "found no tests", unless `--allow-empty`. manni
+   reads this from the results file, not the command line.
+5. **No merge in manni.** Each shard reports and exits on its own slice. A
    CI matrix fails when any of its jobs fails, which is the gate. Every
    format works per shard unchanged.
-5. **Without `--shard`, nothing changes.** No `--shard` argument is passed.
-6. **The workflow runs four shards.** Setup costs about two minutes on every
+6. **Without Doc Detective options, nothing changes.** Nothing is appended.
+7. **The workflow runs four shards.** Setup costs about two minutes on every
    runner, so four shards take a twelve-minute job to about five. More
    shards add runners faster than they save time.
+
+### Why a passthrough, not a `--shard` flag
+
+The first version of this proposal gave manni a `--shard` flag. manni checked
+the value and forwarded it. The maintainer rejected that design in review.
+`manni test procedures` is a front end to Doc Detective. The arguments it
+doesn't handle belong to Doc Detective, so manni hands them over as written
+rather than handling them. A manni flag per Doc Detective option is a second copy of
+Doc Detective's interface. It drifts when Doc Detective changes, and every new
+option waits on a manni release. The passthrough gives every Doc Detective
+option for the cost of one rule about where the paths end.
 
 ## Worked example
 
@@ -69,7 +89,9 @@ steps:
   - run: manni test procedures -f github --progress --shard ${{ matrix.shard }}/4
 ```
 
-Shard 2 tests about 25 specs and prints its annotations and summary line.
+`-f github` and `--progress` are manni's. `--shard 2/4` isn't, so it goes to
+Doc Detective. Shard 2 tests about 25 specs and prints its annotations and
+summary line.
 
 ```text
 $ manni test procedures -f github --progress --shard 2/4
@@ -91,52 +113,61 @@ exit 0
 
 ### Config, before and after
 
-No config changes. The shard is a flag only, for the reason in the problem
-section.
+No config changes. Doc Detective's options are arguments only, for the reason
+in the problem section.
 
 ### Commands
 
 ```text
-manni test procedures [paths...] --shard <index/total>
+manni test procedures [paths...] [options] [Doc Detective options]
 ```
 
-| Option | Argument | Default | Effect |
-|---|---|---|---|
-| `--shard` | `<index/total>` | none | Run one slice of the specs, such as `2/4`, to split a run across machines. Needs Doc Detective 5.14.0 or later. |
-
-It composes with paths, `--collection`, `-c`, `-f`, `--allow-empty` and
-`--progress`.
+No option is added. `--help` says that any option manni doesn't know, and
+everything after it, goes to Doc Detective as written. Its examples gain
+`manni test procedures docs --shard 2/4`.
 
 ```sh
 manni test procedures --shard 1/4                               # a quarter of the config's input
 manni test procedures docs/ --shard 2/4                         # a quarter of docs/
 manni test procedures -f github --progress --shard 3/4          # in CI
+manni test procedures docs/ -- -c dd.json                       # an option name manni also uses
 manni test procedures --collection site -c ci/manni.config.yaml -f json --allow-empty --no-progress --shard 4/4
 ```
 
-What manni passes Doc Detective, with `--shard`:
+What manni passes Doc Detective, for `docs/ --shard 2/4`:
 
 ```sh
-doc-detective [-i <inputs>] [-c <config>] -r json -o <file> --shard 2/4
+doc-detective -i docs/ [-c <config>] -r json -o <file> --shard 2/4
 ```
 
 ### Messages
 
+No new manni message. Doc Detective's refusals arrive through the existing
+one.
+
 | When | stderr | Exit |
 |---|---|---|
-| A value that is not `<index>/<total>`, or an index of 0 or above the total | `manni: --shard takes <index>/<total>, like 2/4, with an index from 1 to the total; got "5/4".` | `2` |
+| Doc Detective refuses a value, such as `--shard 5/4` | `manni: Doc Detective failed (exit 2):`, then its own `error: option '--shard <index/total>' argument '5/4' is invalid. Expected an index from 1 to 4.` | `2` |
+| A mistyped manni option, such as `--colection` | `manni: Doc Detective failed (exit 2):`, then its own `error: unknown option '--colection'` | `2` |
 | Doc Detective older than 5.14.0 | `manni: Doc Detective failed (exit 2):`, then its own `error: unknown option '--shard'` | `2` |
 
 The usage-error ladder:
 
 ```console
-$ manni test procedures --shard 0/4
-manni: --shard takes <index>/<total>, like 2/4, with an index from 1 to the total; got "0/4".
-$ manni test procedures --shard 5/4
-manni: --shard takes <index>/<total>, like 2/4, with an index from 1 to the total; got "5/4".
-$ manni test procedures --shard 2-4
-manni: --shard takes <index>/<total>, like 2/4, with an index from 1 to the total; got "2-4".
+$ manni test procedures docs/ --shard 5/4
+manni: Doc Detective failed (exit 2):
+manni: error: option '--shard <index/total>' argument '5/4' is invalid. Expected an index from 1 to 4.
+manni: (add --help for usage)
+$ manni test procedures docs/ --colection site
+manni: Doc Detective failed (exit 2):
+manni: error: unknown option '--colection'
+manni: (add --help for usage)
+$ manni test procedures --shard 2/4 docs/
+manni: test procedures needs paths or a Doc Detective config. Pass paths, or add .doc-detective.json.
 ```
+
+The last runs where no Doc Detective config exists. `docs/` follows
+`--shard 2/4`, so it went to Doc Detective, and manni had no paths.
 
 ### Output shapes
 
@@ -154,26 +185,38 @@ None. `src/test/` is not exported from `src/index.ts`.
   round-robin, so a shard that draws the slow `fill` pages runs longest.
 - **One shard's report is one shard's.** There is no combined summary line.
   The matrix's red or green is the combined verdict.
+- **A mistyped manni option reaches Doc Detective.** `--colection site` isn't
+  manni's, so Doc Detective gets it and refuses it, exit `2`. The message is
+  Doc Detective's, after `Doc Detective failed (exit 2):`.
+- **Paths come first.** A path after a Doc Detective option goes to Doc
+  Detective, not to manni's input rules.
 
 ## Rejected
 
 - **`DOC_DETECTIVE_CONFIG` or a `shard` key in `.doc-detective.json`.** Both
   reach the docs' nested runs, as the problem section says.
+- **A manni `--shard` flag that checks the value.** This proposal's first
+  version. The maintainer wants `manni test procedures` to hand the arguments
+  it doesn't handle to Doc Detective as written. A flag per option copies Doc
+  Detective's interface into manni. A typo caught by manni rather than by Doc
+  Detective isn't worth that copy.
+- **Passthrough only after `--`.** Every CI line would carry a separator, and
+  an unknown option is already unambiguous. `--` stays for the option names
+  manni also uses.
 - **A `manni test merge` command.** Each shard already gates on its own, and
   annotations from four jobs land on one pull request.
-- **Leaving the value to Doc Detective.** Its refusal would arrive as
-  `Doc Detective failed (exit 2):` and a log tail, which reads as a broken
-  run, not a typo.
 
 ## Verification
 
 `npm run typecheck`, `npm run lint`, `npm test` and `npm run build` pass.
 
-- `test/test/procedures.test.ts` covers the argument, passed only when given.
-  It covers each bad value, refused before Doc Detective starts. It covers the
-  empty shard passing, and an empty unsharded run still refused.
-- `test/test/cli.integration.test.ts` covers a bad `--shard` exiting `2` with
-  one line.
+- `test/test/cli.test.ts` covers where the paths end: at the first option,
+  with a bare `-` staying a path, and with no options at all.
+- `test/test/procedures.test.ts` covers the arguments, appended last as
+  written and absent when none are given. It covers the empty shard passing,
+  and an empty unsharded run still refused.
+- `test/test/cli.integration.test.ts` runs `--shard 2/2` through the built
+  CLI against a one-spec fixture, an empty shard, exit `0`.
 
 ### Dogfood
 
@@ -186,16 +229,18 @@ manni test procedures --shard 1/40 --no-progress -f json    # another slice; "sh
 
 ## Acceptance checklist
 
-- [ ] `manni test procedures --help` lists `--shard <index/total>`.
-- [ ] `--shard 2/4` reaches Doc Detective as `--shard 2/4`, and a run without
-      it passes no `--shard`.
-- [ ] `0/4`, `5/4`, `2-4` and `a/b` exit `2` with the message above, and Doc
-      Detective never starts.
+- [ ] `manni test procedures --help` has no `--shard` option. It says
+      unknown options go to Doc Detective, with a `--shard 2/4` example.
+- [ ] `docs/ --shard 2/4` reaches Doc Detective as `--shard 2/4`, last, and a
+      run without Doc Detective options appends nothing.
+- [ ] `docs/ --shard 5/4` exits `2` with `Doc Detective failed (exit 2):`
+      and Doc Detective's own message.
 - [ ] A shard with zero specs of a non-empty run exits `0`. A run with no
       specs still exits `2` without `--allow-empty`.
-- [ ] `docs:check-cli` passes, and the CLI reference and the test overview's
-      CI section describe `--shard`.
+- [ ] `docs:check-cli` passes. The CLI reference and the test overview's CI
+      section describe the passthrough, with `--shard` as the example.
 - [ ] `.github/workflows/docs-as-tests.yml` runs four shards with
       `fail-fast: false`.
 - [ ] The dogfood runs above are in the pull request.
-- [ ] A demo video of a sharded run is in `media/`.
+- [ ] A demo video of Doc Detective's options passed through, sharding as
+      the example, is in `media/`.
