@@ -60,9 +60,10 @@ interface TasksCliOptions {
 
 /**
  * Splits `procedures`' operands at the first option manni doesn't know.
- * Commander keeps that option and everything after it in the operands, so
- * the paths come first and the rest goes to Doc Detective as written. A bare
- * `-` is a path, the stdin token.
+ * Commander still parses manni's own options wherever they appear, and keeps
+ * the unknown option and the operands after it (and all after `--`) in the
+ * operands. So the paths come first and the rest goes to Doc Detective as
+ * written. A bare `-` is a path, the stdin token.
  */
 export function splitDocDetectiveArgs(operands: string[]): { paths: string[]; docDetectiveArgs: string[] } {
   const at = operands.findIndex((arg) => arg.length > 1 && arg.startsWith("-"));
@@ -86,7 +87,7 @@ export function buildProgram(): Command {
     .command("procedures")
     .description(
       "Run the Doc Detective tests in paths, or in Doc Detective's configured input. " +
-        "Any option manni doesn't know, and everything after it, goes to Doc Detective as written.",
+        "Options manni doesn't know go to Doc Detective as written, with the arguments after them; put paths first.",
     )
     .argument(
       "[paths...]",
@@ -101,7 +102,7 @@ export function buildProgram(): Command {
     .option("--progress", "stream Doc Detective's log to stderr (default: only on a terminal)")
     .option("--no-progress", "never stream Doc Detective's log")
     .option("--no-color", "disable colored output")
-    // Any other option, and everything after it, is Doc Detective's.
+    // Any other option is Doc Detective's, with the arguments after it.
     .allowUnknownOption()
     .addHelpText(
       "after",
