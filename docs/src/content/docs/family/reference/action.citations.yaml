@@ -31,7 +31,7 @@ docs/src/content/docs/family/reference/action.mdx:
         file: .github/workflows/release.yml
         lines: 394-399
         integrity: sha256-f2845979a3c00e5548d128022fc6b68cacc02e6991447670bc1fc1b382d5868f
-        commit-sha: ff6004278d747f94533cdcdf2cd84d29e0324700
+        commit-sha: 0f1525f10c480c16b089a37c6b15153f093b3c99
     - id: action-stops-at-nine-inputs
       claim:
         lines: 279-284

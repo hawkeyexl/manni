@@ -39,11 +39,8 @@ docs/src/content/docs/test/reference/cli.mdx:
       lines: 67-94
       integrity: sha256-a4d6f041b9731e5602102c4af40c80fa3e698e71bca233cfa58f2dfddd2213c2
     - generated-by: Claude Opus 5.5
-      lines: 96-98
-      integrity: sha256-a8dcade719bbefcfcc9b322b459e21330dfbb8bfac8bd30b3e65e0a14a29e8b5
-    - generated-by: Claude Opus 5.5
-      lines: 100-101
-      integrity: sha256-40050123ca2cb581d1c492b2fc89409d7e1e5bd8dfedd307aa0eac6fd1f17009
+      lines: 96-101
+      integrity: sha256-11cd2c9d621ae1eb0f952ffb7828fe2a117de53935220fe8bc9c905c1b6892c5
     - generated-by: Claude Opus 5.5
       lines: 121-135
       integrity: sha256-0c705581d4d4b5fb864241e1edc359b767917a3b5e0b65ba7d782f10e4d53241
