@@ -27,8 +27,47 @@ docs/src/content/docs/test/reference/cli.mdx:
       lines: 2-5
       integrity: sha256-e78d7078ed5e961e744bdbee9bb0062a0e5c1f9cf95b6f7b980604f6b63d3e25
     - generated-by: Claude Opus 5.5
-      lines: 10-989
-      integrity: sha256-1607eda001629b35a0cfb149ac453a6bed10875b61a0f12a9aaef8797f444aa7
+      lines: 10-48
+      integrity: sha256-bf081f76063d7612017f77182b3701099fdf4916a33c0a6a70867748440f26da
+    - generated-by: Claude Opus 5.5
+      lines: 50-55
+      integrity: sha256-55840cb5f2993ffffc1b248b793a6b17c42142f114477517efc23e2276c8b98a
+    - generated-by: Claude Opus 5.5
+      lines: 58-65
+      integrity: sha256-ee65b432851b67fd255ba435f11f52efec8601a2f7bcb8f3945b6476f20c0806
+    - generated-by: Claude Opus 5.5
+      lines: 67-94
+      integrity: sha256-a4d6f041b9731e5602102c4af40c80fa3e698e71bca233cfa58f2dfddd2213c2
+    - generated-by: Claude Opus 5.5
+      lines: 96-98
+      integrity: sha256-a8dcade719bbefcfcc9b322b459e21330dfbb8bfac8bd30b3e65e0a14a29e8b5
+    - generated-by: Claude Opus 5.5
+      lines: 100-101
+      integrity: sha256-40050123ca2cb581d1c492b2fc89409d7e1e5bd8dfedd307aa0eac6fd1f17009
+    - generated-by: Claude Opus 5.5
+      lines: 121-135
+      integrity: sha256-0c705581d4d4b5fb864241e1edc359b767917a3b5e0b65ba7d782f10e4d53241
+    - generated-by: Claude Opus 5.5
+      lines: 164-271
+      integrity: sha256-f9e001e3e78190be32ccfe062b166ff6d5395c87c3888c85519c48f4ef24be91
+    - generated-by: Claude Opus 5.5
+      lines: 273-297
+      integrity: sha256-b26c83bdd1368c2ecd91385dc175469fd643d3482a008fd6cf90759c3405aad6
+    - generated-by: Claude Opus 5.5
+      lines: 301-334
+      integrity: sha256-c74db580a9507e0faa4b8521d5186e82068b1e2853658e6d9b30febaa6a6e135
+    - generated-by: Claude Opus 5.5
+      lines: 343-348
+      integrity: sha256-9358ecfa88e7093ccb301fe051c4ffbb46d6fe2e42c8cb4f6113bc687ce2b14d
+    - generated-by: Claude Opus 5.5
+      lines: 353
+      integrity: sha256-8af8182ab1e8f509cf81961103ae39b0aa62a55a70dfd31bb9437408df4b7c20
+    - generated-by: Claude Opus 5.5
+      lines: 355-375
+      integrity: sha256-ebb9bb43f375d70d2044a86891c7d29082052aa6ff6e24aa6e71fec20c880531
+    - generated-by: Claude Opus 5.5
+      lines: 391-1059
+      integrity: sha256-0223b96e9f64a0695fce013ae8761b7713b2d0e9efac11312ad30394f96458dd
   owner:
     - "@hawkeyexl"
   created: 2026-10-05

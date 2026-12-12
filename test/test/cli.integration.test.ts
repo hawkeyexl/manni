@@ -82,6 +82,16 @@ describe.skipIf(!available)("manni test procedures, against the real Doc Detecti
     },
     TIMEOUT,
   );
+
+  it(
+    "passes an option it doesn't know to Doc Detective, so an empty shard passes",
+    () => {
+      const r = run(["test", "procedures", "test/test/fixtures/pass.md", "--no-progress", "--shard", "2/2"]);
+      expect(r.stderr).toBe("");
+      expect(r.code).toBe(0);
+    },
+    TIMEOUT,
+  );
 });
 
 describe("manni test procedures, usage errors", () => {
