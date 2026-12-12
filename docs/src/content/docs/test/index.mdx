@@ -214,7 +214,7 @@ so a matrix of jobs runs the slices at once. manni passes any option it does
 not know to Doc Detective as written, so `--shard` goes on the
 `manni test procedures` line, after any paths. Each job reports and fails on
 its own slice. Keep each slice's results with `--out`, then merge them in a
-final job: `doc-detective merge` gives the whole run one verdict, and fails
+final job. `doc-detective merge` gives the whole run one verdict. It fails
 when a shard is missing. It needs Doc Detective 5.14.0 or later.
 
 ```yaml title=".github/workflows/docs-as-tests.yml"

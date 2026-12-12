@@ -60,12 +60,12 @@ would test a quarter of their fixture and fail their assertions.
    reads this from the results file, not the command line.
 5. **Doc Detective merges, not manni.** Each shard reports and exits on its
    own slice, in every format, unchanged. `--out <path>` copies Doc
-   Detective's results file to `<path>` as written, creating its folder, even
-   for a shard that got no specs. The workflow uploads each shard's file, and
-   a `merge` job runs `doc-detective merge` on them after every shard, passed
-   or failed. The merge is the whole run's verdict: it fails with exit `2`
-   when a shard is missing, appears twice, or ran on another checkout, which a
-   matrix of independent jobs can't catch. A passthrough `-o` can't do this:
+   Detective's results file to `<path>` as written, creating its folder. It
+   does so even for a shard that got no specs. The workflow uploads each
+   shard's file. A `merge` job runs `doc-detective merge` on them after every
+   shard, passed or failed. The merge is the whole run's verdict. It fails
+   with exit `2` when a shard is missing, appears twice, or ran on another
+   checkout. A matrix of independent jobs can't catch that. A passthrough `-o` can't do this:
    manni reads the results from its own `-o`, and Doc Detective keeps the
    last one.
 6. **Without Doc Detective options, nothing changes.** Nothing is appended.
