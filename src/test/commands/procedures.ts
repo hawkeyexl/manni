@@ -45,8 +45,8 @@ export interface RunProceduresOptions {
   allowEmpty?: boolean;
   /** Stream Doc Detective's output to stderr as it runs. */
   progress?: boolean;
-  /** `--shard <index>/<total>`: one slice of the specs, passed to Doc Detective as is. */
-  shard?: string;
+  /** Arguments for Doc Detective itself, such as `--shard 2/4`, appended as written. */
+  docDetectiveArgs?: string[];
   /** Test seam: how Doc Detective is started. */
   spawn?: DocDetectiveSpawn;
 }
@@ -73,16 +73,6 @@ function empty(results: DocDetectiveResults | null = null): ProceduresResult {
 }
 
 const toError = (message: string): Error => new TestError(message);
-
-/** Doc Detective's `--shard` shape, checked here so a typo reads as a usage error rather than a failed run. */
-function checkShard(shard: string): void {
-  const match = /^([1-9][0-9]*)\/([1-9][0-9]*)$/.exec(shard);
-  if (match === null || Number(match[1]) > Number(match[2])) {
-    throw new TestError(
-      `--shard takes <index>/<total>, like 2/4, with an index from 1 to the total; got "${shard}".`,
-    );
-  }
-}
 
 /**
  * Whether a sharded run's results say this shard got no specs of a run that
@@ -177,7 +167,6 @@ export async function runProcedures(opts: RunProceduresOptions = {}): Promise<Pr
   const paths = opts.paths ?? [];
   const wanted = opts.collection ?? [];
   const allowEmpty = opts.allowEmpty ?? false;
-  if (opts.shard !== undefined) checkShard(opts.shard);
 
   if (paths.includes(STDIN_TOKEN)) {
     throw new TestError("test procedures reads files; Doc Detective has no stdin. Pass a path.");
@@ -243,8 +232,9 @@ export async function runProcedures(opts: RunProceduresOptions = {}): Promise<Pr
       // and earlier releases write a named file there too.
       "-o",
       join(outDir, "testResults-manni.json"),
-      // Passed here and nowhere else, so the docs' own nested runs are not sharded.
-      ...(opts.shard === undefined ? [] : ["--shard", opts.shard]),
+      // Last, as written. Arguments reach only this process, never the
+      // environment, so the docs' own nested runs don't inherit them.
+      ...(opts.docDetectiveArgs ?? []),
     ];
     const run = await (opts.spawn ?? realSpawn)(args, { cwd, progress: opts.progress ?? false });
     if (run.spawnError !== undefined) throw new TestError(NOT_ON_PATH);

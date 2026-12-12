@@ -39,7 +39,6 @@ interface ProceduresCliOptions {
   allowEmpty?: boolean;
   /** `--progress` → true, `--no-progress` → false, neither → undefined (auto). */
   progress?: boolean;
-  shard?: string;
 }
 
 /** What commander hands `tasks`'s action. */
@@ -59,6 +58,19 @@ interface TasksCliOptions {
   progress?: boolean;
 }
 
+/**
+ * Splits `procedures`' operands at the first option manni doesn't know.
+ * Commander keeps that option and everything after it in the operands, so
+ * the paths come first and the rest goes to Doc Detective as written. A bare
+ * `-` is a path, the stdin token.
+ */
+export function splitDocDetectiveArgs(operands: string[]): { paths: string[]; docDetectiveArgs: string[] } {
+  const at = operands.findIndex((arg) => arg.length > 1 && arg.startsWith("-"));
+  return at === -1
+    ? { paths: operands, docDetectiveArgs: [] }
+    : { paths: operands.slice(0, at), docDetectiveArgs: operands.slice(at) };
+}
+
 export function buildProgram(): Command {
   const program = new Command();
   program
@@ -72,7 +84,10 @@ export function buildProgram(): Command {
 
   program
     .command("procedures")
-    .description("Run the Doc Detective tests in paths, or in Doc Detective's configured input.")
+    .description(
+      "Run the Doc Detective tests in paths, or in Doc Detective's configured input. " +
+        "Any option manni doesn't know, and everything after it, goes to Doc Detective as written.",
+    )
     .argument(
       "[paths...]",
       "files, directories and globs; Doc Detective's config `input` when omitted",
@@ -85,8 +100,9 @@ export function buildProgram(): Command {
     // undefined rather than true.
     .option("--progress", "stream Doc Detective's log to stderr (default: only on a terminal)")
     .option("--no-progress", "never stream Doc Detective's log")
-    .option("--shard <index/total>", "run one slice of the specs, like 2/4, to split a run across machines")
     .option("--no-color", "disable colored output")
+    // Any other option, and everything after it, is Doc Detective's.
+    .allowUnknownOption()
     .addHelpText(
       "after",
       [
@@ -96,22 +112,23 @@ export function buildProgram(): Command {
         "  manni test procedures                               # Doc Detective's config input",
         "  manni test procedures --collection site             # a configured collection",
         "  manni test procedures -f github --progress          # in CI",
-        "  manni test procedures --shard 2/4                   # one quarter of the specs",
+        "  manni test procedures docs --shard 2/4              # Doc Detective's own options follow the paths",
       ].join("\n"),
     )
-    .action(async (paths: string[], options: ProceduresCliOptions, command: Command) => {
+    .action(async (operands: string[], options: ProceduresCliOptions, command: Command) => {
       try {
         const format = options.format;
         if (!isFormat(format)) {
           throw new TestError(`Unknown --format "${format}". Use ${FORMAT_LIST}.`);
         }
+        const { paths, docDetectiveArgs } = splitDocDetectiveArgs(operands);
         const result = await runProcedures({
           paths,
+          docDetectiveArgs,
           collection: options.collection,
           configPath: options.config,
           allowEmpty: options.allowEmpty === true,
           progress: options.progress ?? process.stderr.isTTY,
-          ...(options.shard === undefined ? {} : { shard: options.shard }),
         });
         const out =
           format === "json"
