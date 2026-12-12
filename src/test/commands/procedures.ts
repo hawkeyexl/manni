@@ -10,9 +10,9 @@
  * directory removed afterwards.
  */
 import { existsSync } from "node:fs";
-import { mkdtemp, readdir, readFile, rm } from "node:fs/promises";
+import { copyFile, mkdir, mkdtemp, readdir, readFile, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
-import { join, relative, resolve } from "node:path";
+import { dirname, join, relative, resolve } from "node:path";
 import fg from "fast-glob";
 import picomatch from "picomatch";
 import { selectCollections } from "../../shared/collections.js";
@@ -45,6 +45,8 @@ export interface RunProceduresOptions {
   allowEmpty?: boolean;
   /** Stream Doc Detective's output to stderr as it runs. */
   progress?: boolean;
+  /** `--out`: where to keep Doc Detective's results file, as it wrote it. */
+  out?: string;
   /** Arguments for Doc Detective itself, such as `--shard 2/4`, appended as written. */
   docDetectiveArgs?: string[];
   /** Test seam: how Doc Detective is started. */
@@ -153,12 +155,16 @@ async function collectionInputs(
   return files.map((f) => relative(cwd, resolve(file.dir, f)).replace(/\\/g, "/"));
 }
 
-async function readResults(outDir: string): Promise<DocDetectiveResults | null> {
+async function readResults(outDir: string, keep: string | undefined): Promise<DocDetectiveResults | null> {
   const names = (await readdir(outDir)).filter((n) => /^testResults-.*\.json$/.test(n)).sort();
   const last = names.at(-1);
   if (last === undefined) throw new TestError(NO_RESULTS);
   const results = parseResults(await readFile(join(outDir, last), "utf8"));
   if (results === undefined) throw new TestError(NO_RESULTS);
+  if (keep !== undefined) {
+    await mkdir(dirname(keep), { recursive: true });
+    await copyFile(join(outDir, last), keep);
+  }
   return results;
 }
 
@@ -245,10 +251,11 @@ export async function runProcedures(opts: RunProceduresOptions = {}): Promise<Pr
       return new TestError(`Doc Detective failed (${how}):\n${outputTail(run)}`);
     };
     if (run.code !== 0 && run.code !== 1) throw failed();
+    const keep = opts.out === undefined ? undefined : resolve(cwd, opts.out);
     const results =
       run.code === 0
-        ? await readResults(outDir)
-        : await readResults(outDir).catch(() => {
+        ? await readResults(outDir, keep)
+        : await readResults(outDir, keep).catch(() => {
             throw failed();
           });
     const tests = testCounts(results);

@@ -37,6 +37,7 @@ interface ProceduresCliOptions {
   /** Always a string: the declaration has a default. */
   format: string;
   allowEmpty?: boolean;
+  out?: string;
   /** `--progress` → true, `--no-progress` → false, neither → undefined (auto). */
   progress?: boolean;
 }
@@ -97,6 +98,7 @@ export function buildProgram(): Command {
     .option("-c, --config <path>", "path to a manni config file")
     .option("-f, --format <format>", `output: ${FORMAT_LIST}`, "pretty")
     .option("--allow-empty", "treat finding no tests as success")
+    .option("--out <path>", "also write Doc Detective's results file here, as it wrote it")
     // `--progress` first, so adding `--no-progress` leaves the default
     // undefined rather than true.
     .option("--progress", "stream Doc Detective's log to stderr (default: only on a terminal)")
@@ -129,6 +131,7 @@ export function buildProgram(): Command {
           collection: options.collection,
           configPath: options.config,
           allowEmpty: options.allowEmpty === true,
+          ...(options.out === undefined ? {} : { out: options.out }),
           progress: options.progress ?? process.stderr.isTTY,
         });
         const out =

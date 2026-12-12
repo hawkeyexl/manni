@@ -175,6 +175,35 @@ describe("runProcedures: Doc Detective's own arguments", () => {
   });
 });
 
+describe("runProcedures: --out", () => {
+  const written = (fixture: string): string =>
+    readFileSync(join(FIXTURES, fixture), "utf8").replaceAll("__CWD__", cwd.replace(/\\/g, "/"));
+
+  it("writes Doc Detective's results file there, as written, making its folder", async () => {
+    const out = join(cwd, "results", "shard-1.json");
+    await runProcedures({ paths: ["docs"], out, cwd, spawn: fakeSpawn("results-fail.json", calls) });
+    expect(readFileSync(out, "utf8")).toBe(written("results-fail.json"));
+  });
+
+  it("resolves a relative path against cwd", async () => {
+    await runProcedures({ paths: ["docs"], out: "r.json", cwd, spawn: fakeSpawn("results-pass.json", calls) });
+    expect(readFileSync(join(cwd, "r.json"), "utf8")).toBe(written("results-pass.json"));
+  });
+
+  // A merge needs every shard's file, the empty ones included.
+  it("writes a shard that got no specs", async () => {
+    const out = join(cwd, "empty.json");
+    await runProcedures({
+      paths: ["docs"],
+      out,
+      docDetectiveArgs: ["--shard", "2/2"],
+      cwd,
+      spawn: fakeSpawn("results-shard-empty.json", calls),
+    });
+    expect(readFileSync(out, "utf8")).toBe(written("results-shard-empty.json"));
+  });
+});
+
 describe("runProcedures: --collection", () => {
   beforeEach(() => {
     write(
