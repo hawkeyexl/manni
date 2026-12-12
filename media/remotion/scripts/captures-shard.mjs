@@ -16,6 +16,5 @@ const out = {
 };
 
 mkdirSync(join(here, "..", "src", "shard"), { recursive: true });
-writeFileSync(join(here, "..", "src", "shard", "captures.json"), `${JSON.stringify(out, null, 2)}
-`);
+writeFileSync(join(here, "..", "src", "shard", "captures.json"), `${JSON.stringify(out, null, 2)}\n`);
 console.log("wrote src/shard/captures.json", Object.keys(out));
