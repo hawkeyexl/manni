@@ -10,7 +10,8 @@ import { execFileSync } from "node:child_process";
 import { setTimeout as sleep } from "node:timers/promises";
 import { pathToFileURL } from "node:url";
 
-const SELF = "all-checks"; // the job id in all-checks.yml
+// The job id in all-checks.yml, which is the name the checks API reports.
+const SELF = "all-checks";
 const PASS = new Set(["success", "skipped", "neutral"]);
 
 // A workflow that runs twice on one commit, as commitlint does when a PR title
@@ -62,7 +63,9 @@ async function main([repo, sha]) {
   const settled = Date.now() + 3 * 60_000;
   let passedBefore = false;
   for (;;) {
-    let result;
+    let result = { state: "pending", failing: [], pending: [] };
+    let runs;
+    let statuses;
     try {
       // A check run doesn't name its workflow. Its check suite links the two.
       const workflows = new Map(
@@ -70,16 +73,16 @@ async function main([repo, sha]) {
           .flatMap((p) => p.workflow_runs)
           .map((w) => [w.check_suite_id, w.workflow_id]),
       );
-      const runs = get(`commits/${sha}/check-runs?per_page=100`)
+      runs = get(`commits/${sha}/check-runs?per_page=100`)
         .flatMap((p) => p.check_runs)
         .map((r) => ({ ...r, workflow: workflows.get(r.check_suite?.id) }));
-      const statuses = get(`commits/${sha}/status?per_page=100`).flatMap((p) => p.statuses);
-      result = evaluate(runs, statuses);
+      statuses = get(`commits/${sha}/status?per_page=100`).flatMap((p) => p.statuses);
     } catch (err) {
       // The job's timeout bounds the retries.
       console.log(`Could not read the checks, retrying: ${err.message}`);
-      result = { state: "pending", failing: [], pending: [] };
     }
+    // Outside the try, so that a bug here fails at once and isn't retried.
+    if (runs && statuses) result = evaluate(runs, statuses);
     if (result.state === "fail") {
       console.log(`Failed: ${result.failing.join(", ")}`);
       console.log("Re-run the failed checks, then re-run this one.");
