@@ -148,6 +148,7 @@ These came out of a review of the shipped product against the intent recorded in
 | [0130](0130-resolve-includes-before-assessing-prose.md) | lint and docevals expand a page's includes before assessing it, in Markdown, MDX, AsciiDoc and rST. A partial is assessed through its includer, and a finding reports at the directive with the file it came from | Maya · M10, M12 | Implemented (#302) |
 | [0131](0131-vale-rules-from-the-whole-entry.md) | `term write -f vale` reads a designation's `casing` and `allowed-phrases` and a term's `casing-exempt-scopes`, and bans a retired label with no replacement. `--project-subset` writes one collection's terms | Maya · M9 | Implemented (#314) |
 | [0132](0132-shard-procedure-tests.md) | `manni test procedures` passes any option it doesn't know to the Doc Detective run it starts, as written. Doc Detective's own `--shard <index>/<total>` splits the docs-as-tests workflow across four runners. An empty shard passes, and shards are not merged | Devin · D17 | Implemented (#317) |
+| [0134](0134-risk-tiers-and-one-required-check.md) | CODEOWNERS lists the High paths, which need the maintainer. Everything else merges on the Claude bot's approval. One required check, `all-checks`, waits for all the others | Contributors; no CUJ | Accepted |
 
 0014 was not in the original review. It surfaced while stress-testing 0004, and is the most severe item in the set. **docmeta currently exits `0` when it validates nothing at all**, including when an explicitly named file does not exist.
 
@@ -297,4 +298,3 @@ npm ci && npm run build
 
 Then follow the transcript in the proposal. Sandboxes are disposable temp dirs;
 nothing in this repo is mutated.
-
