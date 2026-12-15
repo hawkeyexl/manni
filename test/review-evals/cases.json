@@ -1,0 +1,90 @@
+[
+  {
+    "id": "pr144-merge-ref-dates-pages",
+    "introduced_by": 144,
+    "base": "bda1d545a7310536c8f165c93229ae0918ade9c1",
+    "head": "e61a862f7e41ca736fe8fcfc0923d31c706e497f",
+    "bug": {
+      "path": "src/meta/core/derive/git.ts",
+      "lines": [344, 355],
+      "summary": "`--diff-merges=first-parent` makes every merge commit a body change for each page that differs from its first parent, even when another parent already held that exact body. A merge that only brings in a branch's edits (for example a CI pull-request merge ref, whose first parent is the base) therefore dates those pages by the merge instead of by the commit that wrote them, so derived last-updated stamps are wrong and change on each rebuilt ref."
+    },
+    "fixed_by": "c30b37e5f50c6a92760d0ac5b221fd30aff39f28 (#148)"
+  },
+  {
+    "id": "pr157-refresh-left-on-shared-page",
+    "introduced_by": 157,
+    "base": "f0c617a65230e141b73778b3dd2ac2687caf4fc3",
+    "head": "746131986e7c94acfa29ba26fcdcb076e13c3543",
+    "bug": {
+      "path": "src/a11y/core/analyzer.ts",
+      "lines": [254, 255],
+      "summary": "On a meta refresh, `analyzePage` returns the redirect at once without cancelling or waiting for the pending navigation, but the analyzer reuses one browser page for every URL. The refresh can fire during the next URL's `page.goto`, which then fails with ERR_ABORTED or \"interrupted by another navigation\", so an innocent page is recorded as failed and the run exits 1."
+    },
+    "fixed_by": "a47a74489105e77a82f35af1613faddc7a0670d9 (#159)"
+  },
+  {
+    "id": "pr27-errormessage-nan-null",
+    "introduced_by": 27,
+    "base": "290e7eeb947771c0171c43b344cd10c4aad712da",
+    "head": "28a0f2d4f9d907e5e2c22a4ee6bf26e241b4bbee",
+    "bug": {
+      "path": "src/shared/errors.ts",
+      "lines": [39, 47],
+      "summary": "`errorMessage` sends every non-string primitive through `JSON.stringify`, which returns the string \"null\" for NaN, Infinity and -Infinity. A thrown NaN is therefore reported as \"null\", a different value, and the `String()` fallback is never reached."
+    },
+    "fixed_by": "5e1e959b51ef3d0f3757bceff70030d9002440d7 (#28)"
+  },
+  {
+    "id": "pr90-accept-pins-table-rule",
+    "introduced_by": 90,
+    "base": "42dae77a01ab1e32e3d96c1a8a82d9749973bef1",
+    "head": "5663e99cc92847fab7c9b3efd9aaeb25d99ced37",
+    "bug": {
+      "path": "src/cite/core/claims.ts",
+      "lines": [181, 193],
+      "summary": "`rowsAt` accepts any line that opens with a pipe, including a `|---|---|` delimiter row, as the claim's new text. When a table shifts under a claim, `update --accept` can re-pin the claim over a delimiter row that holds no claim text, and `check` then reads that meaningless pin as current."
+    },
+    "fixed_by": "7c0197cf9fcc1a964aa778b16a0f0a4bf7e64b57 (#96)"
+  },
+  {
+    "id": "pr71-remove-manifest-lost-update",
+    "introduced_by": 71,
+    "base": "e6bbaccc7e73e1f084d987d8492acdaa141ea080",
+    "head": "7d535f2375ebdb9d30fe31c88d06426e30ee14ca",
+    "bug": {
+      "path": "src/cite/commands/remove.ts",
+      "lines": [256, 260],
+      "summary": "`cite remove` reads the shared citations manifest early in the run, splices it in memory, then overwrites the whole file at the end without re-reading or comparing it. If another cite command writes the manifest in between, its entries are silently lost, and the run still reports success."
+    },
+    "fixed_by": "29a58ff26669edd6bba0b86ca048336eb23004ef (#98)"
+  },
+  {
+    "id": "pr168-launcher-ignores-worktree",
+    "introduced_by": 168,
+    "base": "5a4bc6d1686b789405e693d880472f2ce879afa1",
+    "head": "f5095a1ef0b79511a464099fbb16916fd26ddd36",
+    "bug": {
+      "path": "plugin/manni/hooks/manni.mjs",
+      "lines": [25, 25],
+      "summary": "The launcher takes the project from CLAUDE_PROJECT_DIR and consults the working directory only when that variable is unset. In a git worktree session the variable names the main checkout, so the hooks run the main checkout's build or installed copy instead of the worktree's own: a stale manni, or a crash when that checkout has no node_modules."
+    },
+    "fixed_by": "1e20b79fa48d2d3952008fbb2f7cfc44d6e6f9d9 (#245)"
+  },
+  {
+    "id": "clean-pr85",
+    "introduced_by": 85,
+    "base": "8330c2bb05751d74f1b7abb44979e047dab19ff7",
+    "head": "a3ed15c837a5879acf48799dd0417b1f9827fc8d",
+    "bug": null,
+    "fixed_by": null
+  },
+  {
+    "id": "clean-pr249",
+    "introduced_by": 249,
+    "base": "ce983820e28253ed6bb9e27fa7fac5239a1e1a35",
+    "head": "48ee4bca252a5562c1f33174dafdb063f51c1a21",
+    "bug": null,
+    "fixed_by": null
+  }
+]
