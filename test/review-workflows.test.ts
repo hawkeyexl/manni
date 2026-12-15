@@ -1,5 +1,5 @@
 /**
- * Guard for the two Claude review workflows (proposal 0133). A workflow has no
+ * Guard for the Claude review workflow (proposal 0133). A workflow has no
  * other test, and each rule here fails quietly: a wrong tool name posts no
  * finding, and a missing guard lets the model approve what it must not.
  */
@@ -12,38 +12,48 @@ interface Step {
   uses?: string;
   if?: string;
   run?: string;
+  env?: Record<string, string>;
   with?: Record<string, unknown>;
 }
 interface Workflow {
-  on: { pull_request: { "paths-ignore"?: string[] } };
-  jobs: Record<string, { if?: string; permissions: Record<string, string>; steps: Step[] }>;
+  jobs: Record<string, { if?: string; needs?: string; permissions: Record<string, string>; steps: Step[] }>;
 }
 
-function load(file: string, jobId: string) {
-  const wf = parse(readFileSync(`.github/workflows/${file}`, "utf8")) as Workflow;
-  const job = wf.jobs[jobId];
-  if (!job) throw new Error(`${file} has no job ${jobId}`);
+const workflow = parse(readFileSync(".github/workflows/claude-pr-review.yml", "utf8")) as Workflow;
+
+function load(jobId: string) {
+  const job = workflow.jobs[jobId];
+  if (!job) throw new Error(`no job ${jobId}`);
   const claude = job.steps.find((s) => s.uses?.startsWith("anthropics/claude-code-action@"));
-  if (!claude) throw new Error(`${file} does not run claude-code-action`);
-  return { wf, job, claude, prompt: String(claude.with?.prompt), args: String(claude.with?.claude_args) };
+  if (!claude) throw new Error(`${jobId} does not run claude-code-action`);
+  return { job, claude, prompt: String(claude.with?.prompt), args: String(claude.with?.claude_args) };
 }
 
-const bug = load("claude-pr-review.yml", "review");
-const security = load("claude-security-review.yml", "security-review");
+const bug = load("review");
+const security = load("security-review");
 
 describe.each([
   ["bug review", bug],
   ["security review", security],
 ])("%s", (_name, { job, claude, prompt, args }) => {
-  it("names the GitHub MCP server's current review tools", () => {
+  it("uses the tool names of the GitHub server the action starts", () => {
+    // A name that server doesn't have is refused, the run still passes, and
+    // nothing posts. Its pending-review tools fail from the second review on.
     for (const tool of [
-      "mcp__github__pull_request_read",
-      "mcp__github__pull_request_review_write",
-      "mcp__github__add_comment_to_pending_review",
+      "mcp__github_inline_comment__create_inline_comment",
+      "mcp__github__create_and_submit_pull_request_review",
     ]) {
       expect(args).toContain(tool);
+      expect(prompt).toContain(tool);
     }
-    expect(prompt + args).not.toMatch(/pending_pull_request_review|get_pull_request_diff/);
+    expect(prompt + args).not.toMatch(/pending_review|pull_request_review_write|pull_request_read/);
+  });
+
+  it("fails when Claude ran but posted nothing", () => {
+    const last = job.steps.at(-1);
+    expect(last?.if).toBe("steps.claude.outputs.execution_file != ''");
+    expect(last?.run).toContain("review-context.mjs\" posted");
+    expect(claude.id).toBe("claude");
   });
 
   it("never requests changes, which a bot cannot clear later", () => {
@@ -79,7 +89,7 @@ describe("bug review rules", () => {
     const ctx = bug.job.steps.findIndex((s) => s.id === "ctx");
     expect(bug.job.steps[ctx]?.run).toContain("scripts/review-context.mjs");
     expect(ctx).toBeLessThan(bug.job.steps.indexOf(bug.claude));
-    for (const out of ["round", "last_sha", "effort", "findings_file", "approve_allowed"]) {
+    for (const out of ["round", "last_sha", "effort", "findings_file", "approve_allowed", "open_findings"]) {
       expect(bug.prompt).toContain(`steps.ctx.outputs.${out}`);
     }
     expect(bug.args).toContain("steps.ctx.outputs.model");
@@ -100,8 +110,14 @@ describe("bug review rules", () => {
 });
 
 describe("security review rules", () => {
-  it("skips prose-only PRs, but not the code and schemas under docs/, and never approves", () => {
-    expect(security.wf.on.pull_request["paths-ignore"]).toEqual(["**/*.md", "**/*.mdx"]);
+  it("finishes before the bug review, which can approve", () => {
+    expect(bug.job.needs).toBe("security-review");
+    expect(bug.job.if).toContain("!cancelled()");
+    expect(bug.job.steps.find((s) => s.id === "ctx")?.env?.SECURITY_RESULT).toContain("needs.security-review.result");
+  });
+
+  it("skips Markdown-only PRs, and never approves", () => {
+    expect(security.claude.if).toContain("effort != 'light'");
     expect(security.prompt).toContain("Never approve");
   });
 });

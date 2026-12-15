@@ -9,12 +9,129 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  # A security pass separate from the bug review (proposal 0133).
+  security-review:
+    # Same conditions as the review job, which explains them.
+    if: >-
+      !github.event.pull_request.draft &&
+      github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: write
+      id-token: write
+    env:
+      CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+    steps:
+      - name: Check for Claude token
+        id: guard
+        run: |
+          if [ -z "$CLAUDE_CODE_OAUTH_TOKEN" ]; then
+            echo "::notice::CLAUDE_CODE_OAUTH_TOKEN is not set; skipping the security review."
+            echo "enabled=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "enabled=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Checkout repository
+        if: steps.guard.outputs.enabled == 'true'
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Compute review context
+        id: ctx
+        if: steps.guard.outputs.enabled == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          # A copy, because the action checks out the PR's branch, which may predate it.
+          cp scripts/review-context.mjs "$RUNNER_TEMP/"
+          node "$RUNNER_TEMP/review-context.mjs" "${{ github.repository }}" "${{ github.event.pull_request.number }}" "$RUNNER_TEMP/prior-findings.md"
+
+      # "light" means the PR changes only Markdown.
+      - name: Run security review
+        id: claude
+        if: steps.guard.outputs.enabled == 'true' && steps.ctx.outputs.effort != 'light'
+        uses: anthropics/claude-code-action@v1
+        with:
+          claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          allowed_bots: 'promptless[bot],claude[bot]'
+          exclude_comments_by_actor: 'github-actions[bot],claude[bot]'
+          prompt: |
+            REPO: ${{ github.repository }}
+            PR NUMBER: ${{ github.event.pull_request.number }}
+
+            You are the security reviewer for this pull request. Another reviewer covers ordinary
+            bugs. Report only vulnerabilities this PR introduces that you are confident are
+            exploitable. Get the diff with
+            `git diff ${{ github.event.pull_request.base.sha }}...${{ github.event.pull_request.head.sha }}`.
+
+            manni is a CLI and a GitHub Action that run in other people's CI, on documents an
+            outside contributor may have written. It fetches schemas and metadata over the
+            network, spawns git and other tools, encrypts metadata, serves a local preview, and
+            ships a Claude plugin whose hooks run on users' machines. Read SECURITY.md first: it
+            lists the trust boundaries and the accepted risks, which are not findings. Look for:
+            - A document, schema or config getting past `schemaTrust`, or a path in one escaping
+              its containment root, for a read or a write.
+            - Command or argument injection: a file name, ref, URL or config value reaching a
+              shell, `cmd.exe`, git or Vale, including a value that starts with `-`.
+            - `action.yml` or a workflow expanding an input, PR title, body or branch name directly
+              into `run:`; `pull_request_target` or `workflow_run` running PR code; wider
+              `permissions:`; a secret reaching a step that runs PR code.
+            - Plugin hooks running or fetching code from the opened project without the user's
+              intent.
+            - Encryption: a weak or reused nonce, a missing authenticity check, or a key or
+              decrypted value reaching a log, report, cache or built page.
+            - Script or markup injection into generated HTML: the site, the graph explorer, reports.
+            - Unsafe parsing: XML external entities, prototype pollution from YAML or JSON keys,
+              or code evaluated from data.
+            - A local server bound beyond localhost, or serving files outside its root.
+
+            Don't report: denial of service, a regex's worst case, missing hardening with no
+            concrete exploit, issues only in tests or fixtures, issues the PR didn't introduce,
+            outdated dependencies, or anything in prose.
+
+            Before posting, verify each finding by reading the code. Trace the input from where an
+            attacker controls it to where it's used, and drop it if any step is uncertain. Don't
+            repeat a finding listed in ${{ steps.ctx.outputs.findings_file }}.
+
+            Post the review:
+            1. mcp__github_inline_comment__create_inline_comment with confirmed = true, one per
+               finding, on a line in the diff, starting with **Security**, then: the attack in one
+               sentence, the input's path with file:line, and the fix.
+            2. mcp__github__create_and_submit_pull_request_review with event = COMMENT, once, always.
+               The body opens with the count ("1 Security finding", or "No security findings").
+            Never approve or request changes. Findings gate the merge as unresolved threads.
+          claude_args: |
+            --model claude-opus-5-5
+            --max-turns 60
+            --allowedTools "Bash(git diff:*),Bash(git log:*),Bash(git blame:*),Read,Glob,Grep,mcp__github__get_pull_request,mcp__github__get_pull_request_diff,mcp__github__get_pull_request_review_comments,mcp__github_inline_comment__create_inline_comment,mcp__github__create_and_submit_pull_request_review"
+
+      # A refused tool call doesn't fail the action, so a review that can't post
+      # looks like a clean one. execution_file is set only when Claude ran.
+      - name: Fail if no review was posted
+        if: steps.claude.outputs.execution_file != ''
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPO: ${{ github.repository }}
+          PR: ${{ github.event.pull_request.number }}
+          HEAD: ${{ github.event.pull_request.head.sha }}
+          SINCE: ${{ steps.ctx.outputs.started }}
+        run: node "$RUNNER_TEMP/review-context.mjs" posted "$REPO" "$PR" "$HEAD" "$SINCE" security
+
   review:
+    # After the security pass, because this review can approve, so it has to see
+    # the security findings. It still runs if that pass failed, but then the
+    # context step doesn't let it approve.
+    needs: security-review
     # Only on non-draft PRs from the same repository. Forked PRs can't access
     # the secret anyway, and gating here avoids running the job with write
     # permissions in an untrusted-PR context. The guard step below additionally
     # requires the secret to be present.
     if: >-
+      !cancelled() &&
       !github.event.pull_request.draft &&
       github.event.pull_request.head.repo.full_name == github.repository
     runs-on: ubuntu-latest
@@ -45,7 +162,7 @@ jobs:
           fetch-depth: 0
           # We only read the tree; don't leave the token in .git/config where a
           # later step/action could read it. The github MCP server uses the
-          # token via its own header, not git credentials.
+          # token from the action, not git credentials.
           persist-credentials: false
 
       # Round, earlier findings, effort, and whether the bot may approve
@@ -55,25 +172,20 @@ jobs:
         if: steps.guard.outputs.enabled == 'true'
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: >-
-          node scripts/review-context.mjs
-          "${{ github.repository }}"
-          "${{ github.event.pull_request.number }}"
-          "${{ runner.temp }}/prior-findings.md"
+          SECURITY_RESULT: ${{ needs.security-review.result }}
+        run: |
+          # A copy, because the action checks out the PR's branch, which may predate it.
+          cp scripts/review-context.mjs "$RUNNER_TEMP/"
+          node "$RUNNER_TEMP/review-context.mjs" "${{ github.repository }}" "${{ github.event.pull_request.number }}" "$RUNNER_TEMP/prior-findings.md"
 
+      # Only context7. The action starts its own `github` server, an older
+      # release with its own tool names, and an entry here doesn't replace it.
       - name: Create MCP config
         if: steps.guard.outputs.enabled == 'true'
         run: |
           cat > /tmp/mcp-config.json << 'EOF'
           {
             "mcpServers": {
-              "github": {
-                "type": "http",
-                "url": "https://api.githubcopilot.com/mcp/",
-                "headers": {
-                  "Authorization": "Bearer ${{ secrets.GITHUB_TOKEN }}"
-                }
-              },
               "context7": {
                 "type": "http",
                 "url": "https://mcp.context7.com/mcp"
@@ -86,6 +198,9 @@ jobs:
         id: claude
         if: steps.guard.outputs.enabled == 'true'
         uses: anthropics/claude-code-action@v1
+        env:
+          # A subagent left in the background ends the run before the review.
+          CLAUDE_CODE_DISABLE_BACKGROUND_TASKS: '1'
         with:
           claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
           # Review PRs from Promptless and from agents that push as claude[bot].
@@ -149,6 +264,7 @@ jobs:
               candidate finding.
             - deep: as standard, plus a 4th finder for async code, concurrent writes and resource
               cleanup. Then launch 3 verifier subagents independently, each with every candidate.
+            Wait for every subagent to finish. Never end your turn before you submit the review.
             Give each subagent REVIEW.md's rules and the exact diff command for this round. Each
             finder returns candidates with file:line, tag, and the evidence. A verifier tries to
             disprove each candidate by reading the code, and answers confirmed or rejected with
@@ -156,19 +272,22 @@ jobs:
             findings that are only about style or cleanup. On light, apply the same test to your
             own findings.
 
-            You MUST submit a proper GitHub Pull Request Review, with every finding as an inline
-            comment so it becomes a thread the author must resolve. Flow:
-            1. mcp__github__pull_request_read with method get_diff: load exact changed lines before commenting.
-            2. mcp__github__pull_request_review_write with method create: start a pending review.
-            3. mcp__github__add_comment_to_pending_review: one call per finding, on a line present
-               in the diff, starting with its tag (**Important**, **Nit**, or **Pre-existing**).
-            4. mcp__github__pull_request_review_write with method submit_pending: submit with the
-               event the approval rule below picks.
+            You MUST post every finding as an inline comment, so it becomes a thread the author must
+            resolve, and then submit one GitHub Pull Request Review as the summary. Flow:
+            1. mcp__github__get_pull_request_diff: load exact changed lines before commenting.
+            2. mcp__github_inline_comment__create_inline_comment with confirmed = true: one call per
+               finding, on a line present in the diff, starting with its tag (**Important**,
+               **Nit**, or **Pre-existing**).
+            3. mcp__github__create_and_submit_pull_request_review: once, always, even with nothing to
+               fix. The body is your summary, and the approval rule below picks the event.
+            Only you post. Tell the subagents to return their findings and post nothing.
 
             Approval. APPROVE ALLOWED: ${{ steps.ctx.outputs.approve_allowed }}
+            OPEN FINDINGS: ${{ steps.ctx.outputs.open_findings }}
             Submit with event = APPROVE only when all three hold: APPROVE ALLOWED is true, this
-            review has no **Important** finding, and no earlier **Important** or **Security** thread
-            is still unresolved (check with mcp__github__pull_request_read, method get_review_comments).
+            review has no **Important** finding, and every finding the earlier findings file lists as
+            still open is fixed in the code at this commit. Read the code to check each one. The
+            author may not have resolved its thread yet, so say in the summary which ones are fixed.
             Otherwise submit with event = COMMENT. Nits and Pre-existing findings don't hold the
             approval back. Never request changes: findings gate the merge as unresolved threads.
 
@@ -183,7 +302,7 @@ jobs:
             --model ${{ steps.ctx.outputs.model }}
             --max-turns 100
             --mcp-config /tmp/mcp-config.json
-            --allowedTools "Task,Agent,Bash(git diff:*),Bash(git log:*),Bash(git blame:*),Read,Glob,Grep,mcp__github__pull_request_read,mcp__github__pull_request_review_write,mcp__github__add_comment_to_pending_review,mcp__github__issue_read,mcp__context7__resolve-library-id,mcp__context7__query-docs"
+            --allowedTools "Task,Agent,Bash(git diff:*),Bash(git log:*),Bash(git blame:*),Read,Glob,Grep,mcp__github__get_pull_request,mcp__github__get_pull_request_diff,mcp__github__get_pull_request_review_comments,mcp__github__get_issue,mcp__github_inline_comment__create_inline_comment,mcp__github__create_and_submit_pull_request_review,mcp__context7__resolve-library-id,mcp__context7__query-docs"
 
       # The prompt allows an approval only when the context step did, but PR text
       # can steer a model. This step is the boundary. It also runs when the
@@ -202,3 +321,15 @@ jobs:
             gh api -X PUT "repos/$REPO/pulls/$PR/reviews/$id/dismissals" -f event=DISMISS \
               -f message="The Claude bot can't approve this PR, so a maintainer must (proposal 0133)."
           done
+
+      # A refused tool call doesn't fail the action, so a review that can't post
+      # looks like a clean one. execution_file is set only when Claude ran.
+      - name: Fail if no review was posted
+        if: steps.claude.outputs.execution_file != ''
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPO: ${{ github.repository }}
+          PR: ${{ github.event.pull_request.number }}
+          HEAD: ${{ github.event.pull_request.head.sha }}
+          SINCE: ${{ steps.ctx.outputs.started }}
+        run: node "$RUNNER_TEMP/review-context.mjs" posted "$REPO" "$PR" "$HEAD" "$SINCE" review

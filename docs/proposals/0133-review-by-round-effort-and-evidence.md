@@ -1,9 +1,8 @@
 # 0133: Review pull requests by round, effort and evidence
 
-- **Status:** Accepted
+- **Status:** Implemented (#318)
 - **Serves:** Whoever maintains manni; no CUJ directly
 - **Touches:** `REVIEW.md`, `.github/workflows/claude-pr-review.yml`,
-  `.github/workflows/claude-security-review.yml`,
   `scripts/review-context.mjs`, `test/review-context.test.ts`,
   `test/review-workflows.test.ts`, the pull request template and `CLAUDE.md`.
 - **Verdict:** The Claude review stays the reviewer. It now reads its rules
@@ -45,15 +44,23 @@ pull requests get. It had four weaknesses.
    request, such as one from Promptless or Dependabot, needs the maintainer. So
    does an outside contributor's. After the review, a step dismisses any
    approval the script didn't allow.
-7. **Security is a separate review.** It posts threads tagged **Security** and
-   never approves. It skips changes to Markdown alone.
-8. **The acceptance checklist check stays.** An unmet item is Important.
+7. **Security is a separate review, and runs first.** It posts threads tagged
+   **Security** and never approves. If it fails, the bug review can't approve. It
+   skips changes to Markdown alone.
+8. **A review that doesn't post fails its job.** The Claude action passes even
+   when every attempt to post was refused.
+9. **The acceptance checklist check stays.** An unmet item is Important.
 
 ## Stress test
 
 - **A dismissed approval still counts as a round.** The ruleset is to dismiss
   approvals on push, which turns `APPROVED` into `DISMISSED`. Skipping those
   would reset the round cap on every push.
+- **The same setup failed in another repository.** In
+  `doc-detective/doc-detective`, 11 runs passed without posting. The workflow
+  named tools that the action's own GitHub server doesn't have. This one uses that
+  server's names, and posts each finding as it goes instead of in a pending
+  review. Decision 8 catches the next such failure.
 - **A failed read can't grant an approval.** If the script fails, its output is
   empty, and empty means not allowed. The dismissal step runs even then.
 - **Promptless could loop.** It answers a mention with a push, and a push starts

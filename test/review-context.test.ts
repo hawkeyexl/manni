@@ -4,10 +4,10 @@
  * approve. That last answer decides whether a PR can merge with no person.
  */
 import { describe, expect, it } from "vitest";
-import { canApprove, priorFindings, reviewEffort, reviewRound } from "../scripts/review-context.mjs";
+import { canApprove, openFindings, priorFindings, reviewEffort, reviewRound, wasPosted } from "../scripts/review-context.mjs";
 
 const BOT = "claude[bot]";
-const review = (login: string, commit_id: string, state = "COMMENTED", body = "") => ({
+const review = (login: string, commit_id: string, state = "COMMENTED", body = "1 Nit") => ({
   user: { login },
   commit_id,
   state,
@@ -22,6 +22,11 @@ describe("reviewRound", () => {
   it("counts only the bot's submitted reviews", () => {
     const reviews = [review(BOT, "a1"), review("hawkeyexl", "a2"), review(BOT, "b2"), review(BOT, "c3", "PENDING")];
     expect(reviewRound(reviews)).toEqual({ round: 3, lastSha: "b2" });
+  });
+
+  it("skips security summaries, and the empty review GitHub wraps around each inline comment", () => {
+    const reviews = [review(BOT, "a1", "COMMENTED", "No security findings"), review(BOT, "a1", "COMMENTED", ""), review(BOT, "a1")];
+    expect(reviewRound(reviews)).toEqual({ round: 2, lastSha: "a1" });
   });
 
   it("counts an approval that a later push dismissed", () => {
@@ -88,22 +93,69 @@ describe("priorFindings", () => {
   });
 });
 
+describe("openFindings", () => {
+  const thread = (login: string, body: string, isResolved = false) => ({
+    isResolved,
+    path: "src/a.ts",
+    line: 3,
+    comments: { nodes: [{ body, author: { login } }] },
+  });
+
+  it("lists the bot's unresolved Important and Security threads only", () => {
+    const threads = [
+      thread("claude", "**Important** a\nmore"),
+      thread("claude", "**Security** b"),
+      thread("claude", "**Nit** c"),
+      thread("claude", "**Important** d", true),
+      thread("hawkeyexl", "Important: e"),
+      { ...thread("claude", ""), comments: { nodes: [] } },
+    ];
+    expect(openFindings(threads)).toEqual(["- src/a.ts:3 **Important** a", "- src/a.ts:3 **Security** b"]);
+  });
+});
+
 describe("canApprove", () => {
+  const person = { user: { type: "User" } };
+
   it.each([
-    ["OWNER", "User", true],
-    ["MEMBER", "User", true],
-    ["COLLABORATOR", "User", true],
-    ["CONTRIBUTOR", "User", false],
-    ["FIRST_TIME_CONTRIBUTOR", "User", false],
-    // Promptless and app-opened PRs need a person, whatever access the app has.
-    ["COLLABORATOR", "Bot", false],
-    ["OWNER", "Bot", false],
-  ])("author %s of type %s: %s", (author_association, type, allowed) => {
-    expect(canApprove({ author_association, user: { type } })).toBe(allowed);
+    ["admin", true],
+    ["write", true],
+    ["read", false],
+    ["none", false],
+  ])("a person with %s permission: %s", (permission, allowed) => {
+    expect(canApprove(person, permission, "success")).toBe(allowed);
+  });
+
+  it("refuses a bot's PR, so Promptless PRs need a person", () => {
+    expect(canApprove({ user: { type: "Bot" } }, "write", "success")).toBe(false);
+  });
+
+  it.each(["failure", "cancelled", "skipped", undefined])("refuses when the security pass was %s", (result) => {
+    expect(canApprove(person, "admin", result)).toBe(false);
   });
 
   it("refuses when the PR could not be read", () => {
-    expect(canApprove(undefined)).toBe(false);
-    expect(canApprove({ author_association: "OWNER" })).toBe(false);
+    expect(canApprove(undefined, "admin", "success")).toBe(false);
+  });
+});
+
+describe("wasPosted", () => {
+  const run = { head: "a1", since: "2026-12-15T10:00:00Z", kind: "review" as const };
+  const posted = { ...review(BOT, "a1"), submitted_at: "2026-12-15T10:05:00Z" };
+
+  it("finds the summary this run submitted", () => {
+    expect(wasPosted([posted], run)).toBe(true);
+    expect(wasPosted([{ ...posted, body: "2 Security findings" }], { ...run, kind: "security" })).toBe(true);
+  });
+
+  it.each([
+    ["an earlier run's", { submitted_at: "2026-12-15T09:00:00Z" }],
+    ["another commit's", { commit_id: "b2" }],
+    ["a draft", { state: "PENDING" }],
+    ["an inline comment's wrapper", { body: "" }],
+    ["the other pass's", { body: "No security findings" }],
+    ["a person's", { user: { login: "hawkeyexl" } }],
+  ])("does not accept %s", (_name, change) => {
+    expect(wasPosted([{ ...posted, ...change }], run)).toBe(false);
   });
 });
