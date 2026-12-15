@@ -7,8 +7,9 @@ import { describe, expect, it } from "vitest";
 import { parse } from "yaml";
 import { evaluate } from "../scripts/all-checks.mjs";
 
-const done = (name: string, conclusion: string) => ({ name, status: "completed", conclusion });
-const open = (name: string, status = "in_progress") => ({ name, status, conclusion: null });
+let id = 0;
+const done = (name: string, conclusion: string) => ({ id: ++id, name, status: "completed", conclusion });
+const open = (name: string, status = "in_progress") => ({ id: ++id, name, status, conclusion: null });
 
 describe("evaluate", () => {
   it("passes when every other check succeeded, was skipped, or was neutral", () => {
@@ -56,6 +57,21 @@ describe("evaluate", () => {
     expect(evaluate([newer, older]).state).toBe("pass");
     expect(evaluate([{ ...older, conclusion: "success" }, { ...newer, conclusion: "failure" }]).state).toBe("fail");
   });
+
+  it("keeps a failure that a same-named check or a skipped re-run would hide", () => {
+    const failed = { ...done("build", "failure"), workflow: 1, check_suite: { id: 10 }, started_at: "2026-12-01T10:00:00Z" };
+    const later = { ...done("build", "success"), check_suite: { id: 20 }, started_at: "2026-12-01T10:05:00Z" };
+    // Another workflow's job of the same name.
+    expect(evaluate([failed, { ...later, workflow: 2 }]).state).toBe("fail");
+    // The same workflow, whose re-run skipped the job.
+    expect(evaluate([failed, { ...later, workflow: 1, conclusion: "skipped" }]).state).toBe("fail");
+    // One run that reports the name twice.
+    expect(evaluate([failed, { ...later, workflow: 1, check_suite: { id: 10 } }]).state).toBe("fail");
+  });
+
+  it("passes when every check was skipped", () => {
+    expect(evaluate([done("docs", "skipped")]).state).toBe("pass");
+  });
 });
 
 describe("the gate's files", () => {
@@ -70,7 +86,7 @@ describe("the gate's files", () => {
     expect(wf.jobs["all-checks"]?.name).toBeUndefined();
     expect(wf.on.pull_request.paths).toBeUndefined();
     expect(wf.jobs["all-checks"]?.steps.at(-1)?.run).toContain("scripts/all-checks.mjs");
-    expect(wf.permissions).toEqual({ checks: "read", statuses: "read", contents: "read" });
+    expect(wf.permissions).toEqual({ checks: "read", statuses: "read", actions: "read", contents: "read" });
   });
 
   it("gives CODEOWNERS no catch-all, and protects the gate itself", () => {

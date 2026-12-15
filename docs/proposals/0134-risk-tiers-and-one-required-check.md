@@ -1,6 +1,6 @@
 # 0134: Three risk tiers, and one required check
 
-- **Status:** Accepted
+- **Status:** Implemented (#319)
 - **Serves:** Whoever maintains manni; no CUJ directly
 - **Depends on:** 0133, which limits whose pull requests the Claude bot may
   approve.
@@ -54,7 +54,8 @@ threads.
 - **A check that starts late.** The gate passes only after three minutes, and
   only when two polls in a row pass.
 - **Two runs of one check.** Editing a title re-runs commitlint, which leaves
-  two `lint` results on the commit. Only the newest counts.
+  two `lint` results on the commit. Only the newest counts, unless it was skipped.
+  Two workflows' checks stay apart even when they share a name.
 - **A re-run after a failure.** The gate has already failed by then, so it needs
   a re-run too. Its log says so.
 - **A pull request could edit the gate.** It runs from the pull request's own

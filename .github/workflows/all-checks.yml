@@ -9,11 +9,13 @@ name: All checks
 
 on:
   pull_request:
-    types: [opened, reopened, synchronize, ready_for_review]
+    # `edited`, because a title edit re-runs commitlint on the same commit.
+    types: [opened, reopened, synchronize, ready_for_review, edited]
 
 permissions:
   checks: read
   statuses: read
+  actions: read # to tell apart two workflows' checks that share a name
   contents: read
 
 concurrency:

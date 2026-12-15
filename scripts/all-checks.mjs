@@ -14,19 +14,28 @@ const SELF = "all-checks"; // the job id in all-checks.yml
 const PASS = new Set(["success", "skipped", "neutral"]);
 
 // A workflow that runs twice on one commit, as commitlint does when a PR title
-// is edited, leaves a check run from each. Only the newest says where it stands.
-function newestByName(runs) {
-  const newest = new Map();
-  const order = (a, b) => (a.started_at ?? "").localeCompare(b.started_at ?? "") || (a.id ?? 0) - (b.id ?? 0);
-  for (const run of [...runs].sort(order)) newest.set(run.name, run);
-  return [...newest.values()];
+// is edited, leaves check runs from both. Only the newest run of a check says
+// where it stands. The workflow is part of the key, because two workflows can
+// share a job name. A run can also report one name twice, so this keeps all of
+// the newest run's. A skipped re-run never hides an earlier result.
+function newestRuns(runs) {
+  const groups = Map.groupBy(
+    runs.filter((r) => r.conclusion !== "skipped"),
+    (r) => `${r.workflow ?? ""}/${r.name}`,
+  );
+  const order = (a, b) => (a.started_at ?? "").localeCompare(b.started_at ?? "") || a.id - b.id;
+  const suite = (r) => r.check_suite?.id ?? r.id;
+  return [...groups.values()].flatMap((group) => {
+    const newest = group.toSorted(order).at(-1);
+    return group.filter((r) => suite(r) === suite(newest));
+  });
 }
 
 export function evaluate(checkRuns, statuses = []) {
   const failing = [];
   const pending = [];
-  const runs = newestByName(checkRuns.filter((r) => r.name !== SELF));
-  for (const r of runs) {
+  const reported = checkRuns.filter((r) => r.name !== SELF);
+  for (const r of newestRuns(reported)) {
     if (r.status !== "completed") pending.push(r.name);
     else if (!PASS.has(r.conclusion)) failing.push(`${r.name} (${r.conclusion})`);
   }
@@ -35,7 +44,7 @@ export function evaluate(checkRuns, statuses = []) {
     else if (s.state !== "success") failing.push(`${s.context} (${s.state})`);
   }
   // Nothing reported means the other workflows have not started yet.
-  const waiting = pending.length > 0 || runs.length + statuses.length === 0;
+  const waiting = pending.length > 0 || reported.length + statuses.length === 0;
   return { state: failing.length > 0 ? "fail" : waiting ? "pending" : "pass", failing, pending };
 }
 
@@ -45,7 +54,7 @@ async function main([repo, sha]) {
     process.exit(2);
   }
   const get = (path) => {
-    const args = ["api", "--paginate", "--slurp", `repos/${repo}/commits/${sha}/${path}?per_page=100`];
+    const args = ["api", "--paginate", "--slurp", `repos/${repo}/${path}`];
     return JSON.parse(execFileSync("gh", args, { encoding: "utf8", maxBuffer: 1 << 28 }));
   };
   // Workflows start a little apart. A pass counts only after three minutes, and
@@ -55,8 +64,16 @@ async function main([repo, sha]) {
   for (;;) {
     let result;
     try {
-      const runs = get("check-runs").flatMap((p) => p.check_runs);
-      const statuses = get("status").flatMap((p) => p.statuses);
+      // A check run doesn't name its workflow. Its check suite links the two.
+      const workflows = new Map(
+        get(`actions/runs?head_sha=${sha}&per_page=100`)
+          .flatMap((p) => p.workflow_runs)
+          .map((w) => [w.check_suite_id, w.workflow_id]),
+      );
+      const runs = get(`commits/${sha}/check-runs?per_page=100`)
+        .flatMap((p) => p.check_runs)
+        .map((r) => ({ ...r, workflow: workflows.get(r.check_suite?.id) }));
+      const statuses = get(`commits/${sha}/status?per_page=100`).flatMap((p) => p.statuses);
       result = evaluate(runs, statuses);
     } catch (err) {
       // The job's timeout bounds the retries.
