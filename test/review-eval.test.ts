@@ -35,6 +35,7 @@ describe("report", () => {
     const text = report([scoreCase(bug, null)]);
     expect(text).toContain("found 0 of 0 bugs");
     expect(text).toContain("1 of 1 cases did not run");
+    expect(report([])).toContain("no case produced a result");
   });
 });
 

@@ -23,6 +23,7 @@ export function scoreCase(c, findings) {
 }
 
 export function report(results) {
+  if (results.length === 0) return "## Reviewer eval: no case produced a result\n";
   const bugs = results.filter((r) => r.hit !== null);
   const missing = results.filter((r) => !r.ran).length;
   const found = (r) => (!r.ran ? "did not run" : r.hit === null ? "clean case" : r.hit ? "yes" : "no");
@@ -50,7 +51,7 @@ function main([command, ...args]) {
     const c = JSON.parse(readFileSync(casesFile, "utf8")).find((x) => x.id === id);
     if (!c) throw new Error(`no case ${id} in ${casesFile}`);
     console.log(JSON.stringify(scoreCase(c, readFindings(findingsFile))));
-  } else if (command === "report" && args.length > 0) {
+  } else if (command === "report") {
     process.stdout.write(report(args.map((f) => JSON.parse(readFileSync(f, "utf8")))));
   } else {
     console.error("usage: review-eval.mjs score <cases.json> <case-id> <findings.json> | report <result.json>...");

@@ -55,13 +55,16 @@ describe("outcomeTally", () => {
   });
 });
 
-it("summarizes approvals, rounds, hours to merge and reverts", () => {
+it("summarizes approvals, rounds, hours to merge, reverts and outcomes", () => {
   const pr = (number: number, hours: number, reviews: ReturnType<typeof review>[]) => ({
     number,
     created_at: "2026-12-01T00:00:00Z",
     merged_at: new Date(Date.UTC(2026, 11, 1, hours)).toISOString(),
     reviews,
-    comments: [],
+    comments: [
+      { id: 1, user: { login: BOT }, body: `**Important** in ${number}` },
+      { id: 2, in_reply_to_id: 1, user: { login: "a" }, body: "outcome: wrong" },
+    ],
   });
   const s = summarize(
     [
@@ -76,5 +79,6 @@ it("summarizes approvals, rounds, hours to merge and reverts", () => {
     botRounds: { median: 1, p95: 2 },
     hoursToMerge: { median: 2, p95: 10 },
     reverts: 2,
+    outcomes: { counts: { wrong: 2, untagged: 0 }, wrong: ["#1: **Important** in 1", "#2: **Important** in 2"] },
   });
 });

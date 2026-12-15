@@ -12,7 +12,8 @@ on:
     inputs:
       model:
         description: Model to evaluate
-        default: claude-sonnet-4-6
+        type: choice
+        options: [claude-sonnet-4-6, claude-sonnet-5-5, claude-opus-5-5]
   pull_request:
     paths:
       - REVIEW.md
@@ -141,4 +142,6 @@ jobs:
           pattern: result-*
           merge-multiple: true
           path: results
-      - run: node scripts/review-eval.mjs report results/*.json >> "$GITHUB_STEP_SUMMARY"
+      - run: |
+          shopt -s nullglob # no results: report that, not a missing file
+          node scripts/review-eval.mjs report results/*.json >> "$GITHUB_STEP_SUMMARY"
