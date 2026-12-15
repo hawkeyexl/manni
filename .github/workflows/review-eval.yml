@@ -112,7 +112,7 @@ jobs:
           claude_args: |
             --model ${{ inputs.model || 'claude-sonnet-4-6' }}
             --max-turns 60
-            --allowedTools "Task,Agent,Read,Glob,Grep,Write,Bash(git diff ${{ steps.case.outputs.base }} ${{ steps.case.outputs.head }}:*)"
+            --allowedTools "Task,Agent,Read,Glob,Grep,Write,Bash(git diff ${{ steps.case.outputs.base }} ${{ steps.case.outputs.head }} *)"
 
       - name: Score
         if: always()
