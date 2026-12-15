@@ -48,6 +48,19 @@ jobs:
           # token via its own header, not git credentials.
           persist-credentials: false
 
+      # Round, earlier findings, effort, and whether the bot may approve
+      # (proposal 0133).
+      - name: Compute review context
+        id: ctx
+        if: steps.guard.outputs.enabled == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: >-
+          node scripts/review-context.mjs
+          "${{ github.repository }}"
+          "${{ github.event.pull_request.number }}"
+          "${{ runner.temp }}/prior-findings.md"
+
       - name: Create MCP config
         if: steps.guard.outputs.enabled == 'true'
         run: |
@@ -75,80 +88,117 @@ jobs:
         uses: anthropics/claude-code-action@v1
         with:
           claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          # Review PRs from Promptless and from agents that push as claude[bot].
+          # The action refuses a bot actor that isn't listed here.
+          allowed_bots: 'promptless[bot],claude[bot]'
+          # Tag mode pulls every PR comment into the prompt. Vale's and the
+          # bot's own would crowd out the diff. Earlier findings reach the
+          # prompt through the context step instead.
+          exclude_comments_by_actor: 'github-actions[bot],claude[bot]'
           track_progress: true
           prompt: |
             REPO: ${{ github.repository }}
             PR NUMBER: ${{ github.event.pull_request.number }}
+            PR AUTHOR: ${{ github.event.pull_request.user.login }}
             PR TITLE: ${{ github.event.pull_request.title }}
             PR DESCRIPTION: ${{ github.event.pull_request.body }}
 
-            Perform a thorough code review of this pull request. manni is a
-            TypeScript CLI (published to npm) that validates document metadata
-            against JSON Schema. Focus areas:
+            Review this pull request for bugs that would cause wrong behavior, against the whole
+            repo and against what the PR says it sets out to do. Ask: does the change solve its
+            stated problem, does it fit the system, does it break something?
+
+            Read REVIEW.md first. It defines what failure looks like in each area, which paths to
+            skip, the finding tags, and the output rules. Follow it exactly. CLAUDE.md, and the
+            nearest one under src/, hold the repo's conventions. Flag code that breaks one of
+            them, and a line in them that this change made stale.
+
+            REVIEW CONTEXT
+            ROUND: ${{ steps.ctx.outputs.round }}
+            LAST REVIEWED COMMIT: ${{ steps.ctx.outputs.last_sha }}
+            EFFORT: ${{ steps.ctx.outputs.effort }}
+            EARLIER FINDINGS: read ${{ steps.ctx.outputs.findings_file }}
 
             Acceptance checklist
-            - Look for an "Acceptance checklist" section in the PR description.
-              It is the plan's list of artifacts and behaviors this PR must
-              leave in place.
-            - Check every item against the diff and the checked-out tree,
-              whether or not the author ticked it. You cannot run the CLI, so
-              verify a behavior item from the code plus a test that asserts it.
-            - Classify each item as met, unmet or unverifiable. An unmet item is
-              Blocking. An item met only in code, with no test asserting it, is
-              Important.
-            - Flag anything the diff adds to the user-facing surface (a command,
-              flag, config key, message or output shape) that no item names.
-            - If the section is absent, say so in one line of the summary and
-              move on. Not every PR comes from a plan.
+            - Look for an "Acceptance checklist" section in the PR description. It is the plan's
+              list of artifacts and behaviors this PR must leave in place.
+            - Check every item against the diff and the checked-out tree, whether or not the
+              author ticked it. You cannot run the CLI, so verify a behavior item from the code
+              plus a test that asserts it.
+            - Classify each item as met, unmet or unverifiable. An unmet item is **Important**.
+              So is an item met only in code, with no test asserting it.
+            - Flag anything the diff adds to the user-facing surface (a command, flag, config
+              key, message or output shape) that no item names.
+            - If the section is absent, say so in one line of the summary and move on.
 
-            Correctness & completeness
-            - Obvious bugs, logic errors, or areas with complex logic needing extra scrutiny
-            - Unfinished work, incomplete implementations, or low-quality code
-            - Breaking changes to the CLI surface, the programmatic API, or the
-              extractor/schema interfaces
-            - Missing error handling at boundaries (file I/O, parsing, schema loading)
+            Scope. On round 1, review the whole diff. From round 2, review only what changed since
+            the last reviewed commit: `git diff ${{ steps.ctx.outputs.last_sha }} ${{ github.event.pull_request.head.sha }}`.
+            If that command fails (the branch was rewritten), review the whole diff and say so.
+            Don't repeat an earlier finding, fixed or not. Report a class of bug once, listing
+            every place it occurs.
 
-            Code quality
-            - Consistency with existing codebase style, architecture, and patterns
-              (e.g. the MetadataExtractor abstraction, the reporters/commands split)
-            - Readability and maintainability (naming, organization)
-            - DRY — flag duplicate/one-off code that should reuse existing utilities
-              (or extract reusable ones)
-            - TypeScript type safety; respect the strict settings already in tsconfig
-              (e.g. noUncheckedIndexedAccess) — avoid unsound casts and non-null assertions
+            Round cap. On round 4 or later, post only **Important** findings introduced since the
+            last reviewed commit. Open the summary by asking the author to step back and
+            reconsider the approach, since several rounds haven't converged.
 
-            Security & robustness
-            - Input validation and untrusted-content handling (file paths, globs, stdin)
-            - Path traversal and unintended filesystem access
-            - Catastrophic-backtracking (ReDoS) risk in regexes
-            - Dependency/supply-chain concerns and accidental secret leakage
+            Method, by EFFORT:
+            - light: review the diff yourself in one pass. No subagents.
+            - standard: launch 3 finder subagents in parallel with the Task tool, one lens each:
+              (1) correctness and error handling, (2) contracts: the CLI surface, config, schemas,
+              the programmatic API, parity between commands, Windows paths, (3) tests, fixtures,
+              docs and proposals against the code. Then launch 1 verifier subagent with every
+              candidate finding.
+            - deep: as standard, plus a 4th finder for async code, concurrent writes and resource
+              cleanup. Then launch 3 verifier subagents independently, each with every candidate.
+            Give each subagent REVIEW.md's rules and the exact diff command for this round. Each
+            finder returns candidates with file:line, tag, and the evidence. A verifier tries to
+            disprove each candidate by reading the code, and answers confirmed or rejected with
+            file:line evidence. Post a finding only if a majority of verifiers confirm it. Drop
+            findings that are only about style or cleanup. On light, apply the same test to your
+            own findings.
 
-            Testing
-            - Vitest coverage for new logic — flag untested paths
-            - Source-line mapping correctness for new extractors (annotations must
-              point at the right line)
+            You MUST submit a proper GitHub Pull Request Review, with every finding as an inline
+            comment so it becomes a thread the author must resolve. Flow:
+            1. mcp__github__pull_request_read with method get_diff: load exact changed lines before commenting.
+            2. mcp__github__pull_request_review_write with method create: start a pending review.
+            3. mcp__github__add_comment_to_pending_review: one call per finding, on a line present
+               in the diff, starting with its tag (**Important**, **Nit**, or **Pre-existing**).
+            4. mcp__github__pull_request_review_write with method submit_pending: submit with the
+               event the approval rule below picks.
 
-            Keep feedback concise. Use suggested fixes where possible.
+            Approval. APPROVE ALLOWED: ${{ steps.ctx.outputs.approve_allowed }}
+            Submit with event = APPROVE only when all three hold: APPROVE ALLOWED is true, this
+            review has no **Important** finding, and no earlier **Important** or **Security** thread
+            is still unresolved (check with mcp__github__pull_request_read, method get_review_comments).
+            Otherwise submit with event = COMMENT. Nits and Pre-existing findings don't hold the
+            approval back. Never request changes: findings gate the merge as unresolved threads.
 
-            You MUST submit a proper GitHub Pull Request Review (not loose line comments). Flow:
-            1. mcp__github__get_pull_request_diff — load exact changed lines before commenting.
-            2. mcp__github__create_pending_pull_request_review — start a pending review.
-            3. mcp__github__add_comment_to_pending_review (older servers name it
-               mcp__github__add_pull_request_review_comment_to_pending_review) — one call
-               per specific-line issue, targeting a line present in the diff.
-            4. mcp__github__submit_pending_pull_request_review — submit with event = APPROVE, REQUEST_CHANGES, or COMMENT.
+            The review body is your summary, in the format REVIEW.md gives, followed by the
+            acceptance checklist, one line per item with the file:line or test that settles it.
 
-            The review body is your summary comment. Structure it as:
-              - One-line verdict with reasoning.
-              - The acceptance checklist, one line per item: met, unmet or
-                unverifiable, with the file:line or test that settles it. Or the
-                one line saying the PR description has none.
-              - Issues grouped by severity: **Blocking**, **Important**, **Nit**. Each entry: short description + file:line link.
-              - If no issues: confirm PR looks good.
-
-            Prefer the pending-review flow over create_issue_comment / inline_comment tools — we want a single cohesive review on the PR, not scattered comments.
+            If PR AUTHOR is `promptless[bot]`, Promptless opened this PR. It answers feedback only
+            when mentioned, and answers by pushing a fix, which triggers another review. If your
+            review has at least one **Important** finding, write `@Promptless` in the review body.
+            Otherwise write it nowhere. From round 4, never tag `@Promptless`: a person takes over.
           claude_args: |
-            --model claude-sonnet-4-6
+            --model ${{ steps.ctx.outputs.model }}
             --max-turns 100
             --mcp-config /tmp/mcp-config.json
-            --allowedTools "Bash(git diff:*),Bash(git log:*),Read,Glob,Grep,mcp__github__get_pull_request_diff,mcp__github__create_pending_pull_request_review,mcp__github__add_comment_to_pending_review,mcp__github__add_pull_request_review_comment_to_pending_review,mcp__github__submit_pending_pull_request_review,mcp__github__get_issue_comments,mcp__context7__resolve-library-id,mcp__context7__query-docs"
+            --allowedTools "Task,Agent,Bash(git diff:*),Bash(git log:*),Bash(git blame:*),Read,Glob,Grep,mcp__github__pull_request_read,mcp__github__pull_request_review_write,mcp__github__add_comment_to_pending_review,mcp__github__issue_read,mcp__context7__resolve-library-id,mcp__context7__query-docs"
+
+      # The prompt allows an approval only when the context step did, but PR text
+      # can steer a model. This step is the boundary. It also runs when the
+      # context step failed, whose empty output means "not allowed".
+      - name: Dismiss a bot approval the context did not allow
+        id: approval-guard
+        if: always() && steps.ctx.outputs.approve_allowed != 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPO: ${{ github.repository }}
+          PR: ${{ github.event.pull_request.number }}
+        run: |
+          ids=$(gh api --paginate "repos/$REPO/pulls/$PR/reviews" \
+            --jq '.[] | select(.user.login == "claude[bot]" and .state == "APPROVED") | .id')
+          for id in $ids; do
+            gh api -X PUT "repos/$REPO/pulls/$PR/reviews/$id/dismissals" -f event=DISMISS \
+              -f message="The Claude bot can't approve this PR, so a maintainer must (proposal 0133)."
+          done
