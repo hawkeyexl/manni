@@ -67,6 +67,7 @@ describe("review-eval.yml", () => {
   it("uses the live reviewer's model unless one is given", () => {
     expect(claude?.with?.claude_args).toContain("--model ${{ steps.case.outputs.model }}");
     expect(workflow.on.workflow_dispatch.inputs.model.default).toBeUndefined();
+    expect(workflow.jobs.eval.steps.find((s) => s.id === "case")?.run).toContain('MODEL=$(node "$EVAL/review-context.mjs" model)');
   });
 
   it("checks that the reviewer launched its subagents, before scoring it", () => {

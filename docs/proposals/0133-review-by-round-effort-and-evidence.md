@@ -1,6 +1,6 @@
 # 0133: Review pull requests by round, effort and evidence
 
-- **Status:** Implemented (#318)
+- **Status:** Implemented (#318); superseded in part by [0137](0137-one-model-for-every-review.md)
 - **Serves:** Whoever maintains manni; no CUJ directly
 - **Touches:** `REVIEW.md`, `.github/workflows/claude-pr-review.yml`,
   `scripts/review-context.mjs`, `test/review-context.test.ts`,

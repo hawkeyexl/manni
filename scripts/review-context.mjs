@@ -13,8 +13,8 @@
  * Usage: node scripts/review-context.mjs agents <execution-file> <effort> [findings.json]
  *   Exits 1 if the reviewer launched fewer subagents than its effort needs.
  *
- * Usage: node scripts/review-context.mjs model < <changed files, one per line>
- *   Prints the model for a review of those files.
+ * Usage: node scripts/review-context.mjs model
+ *   Prints the model every review uses.
  *
  * Only reads from the GitHub API.
  */
@@ -43,7 +43,7 @@ export function reviewRound(reviews, passed = () => true) {
 }
 
 const PROSE = /\.mdx?$/;
-// The sensitive paths: a deep review, on the stronger model. Every path in
+// The sensitive paths, which get a deep review. Every path in
 // CODEOWNERS has to match. The src/ entries below go further than it does.
 const DEEP = [
   /^\.github\/(workflows\/|CODEOWNERS$)/,
@@ -69,7 +69,8 @@ export function reviewEffort(files) {
   return "standard";
 }
 
-export const reviewModel = (files) => (reviewEffort(files) === "deep" ? "claude-opus-5-5" : "claude-sonnet-5-5");
+// Every review, and the eval (proposal 0137). The paths only set the effort.
+export const REVIEW_MODEL = "claude-opus-5-5";
 
 export function priorFindings(comments, reviews = []) {
   const lines = comments
@@ -159,7 +160,7 @@ function usage() {
   console.error("usage: review-context.mjs <owner/repo> <pr> <findings-file>");
   console.error("       review-context.mjs posted <owner/repo> <pr> <head> <since> <review|security>");
   console.error("       review-context.mjs agents <execution-file> <effort> [findings.json]");
-  console.error("       review-context.mjs model < <changed files>");
+  console.error("       review-context.mjs model");
   process.exit(2);
 }
 
@@ -216,7 +217,7 @@ function writeContext([repo, pr, findingsFile]) {
     round,
     last_sha: lastSha,
     effort: reviewEffort(files),
-    model: reviewModel(files),
+    model: REVIEW_MODEL,
     findings_file: findingsFile,
     approve_allowed: canApprove(pull, permission, process.env.SECURITY_RESULT),
     open_findings: open.length,
@@ -230,6 +231,6 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
   const args = process.argv.slice(2);
   if (args[0] === "posted") checkPosted(args.slice(1));
   else if (args[0] === "agents") checkAgents(args.slice(1));
-  else if (args[0] === "model") console.log(reviewModel(readFileSync(0, "utf8").split("\n").filter(Boolean)));
+  else if (args[0] === "model") console.log(REVIEW_MODEL);
   else writeContext(args);
 }

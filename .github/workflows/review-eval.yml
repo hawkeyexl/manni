@@ -11,7 +11,7 @@ on:
   workflow_dispatch:
     inputs:
       model:
-        description: Model for every case. "live" uses the one each case's paths get in a real review.
+        description: Model for every case. "live" uses the real reviews' model.
         type: choice
         options: [live, claude-sonnet-5-5, claude-opus-5-5]
   pull_request:
@@ -72,20 +72,14 @@ jobs:
           EVAL: ${{ runner.temp }}/eval
         run: |
           mkdir -p "$EVAL"
-          # Both files arrive with proposal 0133.
-          for f in REVIEW.md scripts/review-context.mjs; do
-            if [ -f "$f" ]; then cp "$f" "$EVAL/"; fi
-          done
+          cp REVIEW.md scripts/review-context.mjs "$EVAL/"
           base=$(jq -r --arg id "$ID" '.[] | select(.id == $id) | .base' test/review-evals/cases.json)
           head=$(jq -r --arg id "$ID" '.[] | select(.id == $id) | .head' test/review-evals/cases.json)
           git fetch --depth=1 --no-tags origin "$base" "$head"
           git checkout --detach "$head"
           git diff "$base" "$head" > "$EVAL/change.diff"
           if [ -z "$MODEL" ] || [ "$MODEL" = live ]; then
-            MODEL=claude-sonnet-5-5
-            if [ -f "$EVAL/review-context.mjs" ]; then
-              MODEL=$(git diff --name-only "$base" "$head" | node "$EVAL/review-context.mjs" model)
-            fi
+            MODEL=$(node "$EVAL/review-context.mjs" model)
           fi
           echo "model=$MODEL" >> "$GITHUB_OUTPUT"
 

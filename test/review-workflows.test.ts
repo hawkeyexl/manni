@@ -49,7 +49,7 @@ describe.each([
     expect(prompt + args).not.toMatch(/pending_review|pull_request_review_write|pull_request_read/);
   });
 
-  it("takes its model from the paths the PR touches", () => {
+  it("takes its model from the context step", () => {
     expect(args).toMatch(/--model \$\{\{ steps\.ctx\.outputs\.model \}\}/);
   });
 

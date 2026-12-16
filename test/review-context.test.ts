@@ -8,7 +8,7 @@ import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "no
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import { canApprove, missingAgents, openFindings, priorFindings, reviewEffort, reviewModel, reviewRound, wasPosted } from "../scripts/review-context.mjs";
+import { canApprove, missingAgents, openFindings, priorFindings, REVIEW_MODEL, reviewEffort, reviewRound, wasPosted } from "../scripts/review-context.mjs";
 
 const BOT = "claude[bot]";
 const review = (login: string, commit_id: string, state = "COMMENTED", body = "1 Nit") => ({
@@ -95,17 +95,10 @@ describe("reviewEffort", () => {
   });
 });
 
-describe("reviewModel", () => {
-  it.each([
-    [["README.md", "src/meta/core/validator.ts"], "claude-opus-5-5"],
-    [["src/a11y/core/analyzer.ts"], "claude-sonnet-5-5"],
-    [["README.md"], "claude-sonnet-5-5"],
-    [[], "claude-sonnet-5-5"],
-  ])("%j gets %s", (files, model) => {
-    expect(reviewModel(files)).toBe(model);
-    const args = ["scripts/review-context.mjs", "model"];
-    expect(execFileSync(process.execPath, args, { input: files.join("\n"), encoding: "utf8" }).trim()).toBe(model);
-  });
+it("uses Opus for every review, whatever the paths", () => {
+  expect(REVIEW_MODEL).toBe("claude-opus-5-5");
+  const args = ["scripts/review-context.mjs", "model"];
+  expect(execFileSync(process.execPath, args, { encoding: "utf8" }).trim()).toBe(REVIEW_MODEL);
 });
 
 describe("missingAgents", () => {

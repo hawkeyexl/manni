@@ -17,7 +17,7 @@ export function reviewRound(
   passed?: (sha: string | null | undefined) => boolean,
 ): { round: number; lastSha: string };
 export function reviewEffort(files: string[]): "light" | "standard" | "deep";
-export function reviewModel(files: string[]): string;
+export const REVIEW_MODEL: string;
 export function priorFindings(comments: ReviewComment[], reviews?: Review[]): string;
 export function openFindings(
   threads: {
