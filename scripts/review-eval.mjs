@@ -2,8 +2,9 @@
  * Scores the PR reviewer on past PRs that shipped a bug (proposal 0135).
  *
  * Usage:
- *   node scripts/review-eval.mjs score <cases.json> <case-id> <findings.json> <model>
+ *   node scripts/review-eval.mjs score <cases.json> <case-id> <findings.json> <model> <agents-outcome>
  *     Prints one case's result, with its model and findings, as JSON. findings.json is [{path, line}, ...].
+ *     The case is scored only if the subagent check's outcome is "success".
  *   node scripts/review-eval.mjs report <result.json>...
  *     Prints a Markdown summary.
  */
@@ -26,11 +27,12 @@ export function report(results) {
   if (results.length === 0) return "## Reviewer eval: no case produced a result\n";
   const bugs = results.filter((r) => r.hit !== null);
   const missing = results.filter((r) => !r.ran).length;
-  const found = (r) => (!r.ran ? "did not run" : r.hit === null ? "clean case" : r.hit ? "yes" : "no");
+  const found = (r) =>
+    r.skippedAgents ? "skipped its subagents" : !r.ran ? "did not run" : r.hit === null ? "clean case" : r.hit ? "yes" : "no";
   return [
     `## Reviewer eval: found ${bugs.filter((r) => r.hit).length} of ${bugs.length} bugs, ${results.reduce((n, r) => n + r.falsePositives, 0)} false positives`,
     "",
-    ...(missing > 0 ? [`**${missing} of ${results.length} cases did not run, so this is not a score.**`, ""] : []),
+    ...(missing > 0 ? [`**${missing} of ${results.length} cases did not run or skipped their subagents, so this is not a score.**`, ""] : []),
     "| Case | Bug found | False positives | Model |",
     "|---|---|---|---|",
     ...results.map((r) => `| ${r.id} | ${found(r)} | ${r.ran ? r.falsePositives : "-"} | ${r.model ?? "-"} |`),
@@ -52,16 +54,17 @@ function readFindings(file) {
 }
 
 function main([command, ...args]) {
-  if (command === "score" && args.length === 4) {
-    const [casesFile, id, findingsFile, model] = args;
+  if (command === "score" && args.length === 5) {
+    const [casesFile, id, findingsFile, model, agents] = args;
     const c = JSON.parse(readFileSync(casesFile, "utf8")).find((x) => x.id === id);
     if (!c) throw new Error(`no case ${id} in ${casesFile}`);
     const findings = readFindings(findingsFile);
-    console.log(JSON.stringify({ ...scoreCase(c, findings), model, findings }));
+    const result = { ...scoreCase(c, agents === "success" ? findings : null), model, findings };
+    console.log(JSON.stringify(agents === "failure" ? { ...result, skippedAgents: true } : result));
   } else if (command === "report") {
     process.stdout.write(report(args.map((f) => JSON.parse(readFileSync(f, "utf8")))));
   } else {
-    console.error("usage: review-eval.mjs score <cases.json> <case-id> <findings.json> <model> | report <result.json>...");
+    console.error("usage: review-eval.mjs score <cases.json> <case-id> <findings.json> <model> <agents-outcome> | report <result.json>...");
     process.exit(2);
   }
 }

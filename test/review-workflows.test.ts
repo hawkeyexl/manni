@@ -3,7 +3,7 @@
  * other test, and each rule here fails quietly: a wrong tool name posts no
  * finding, and a missing guard lets the model approve what it must not.
  */
-import { readFileSync } from "node:fs";
+import { readdirSync, readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { parse } from "yaml";
 
@@ -49,7 +49,7 @@ describe.each([
     expect(prompt + args).not.toMatch(/pending_review|pull_request_review_write|pull_request_read/);
   });
 
-  it("takes its model from the paths the PR touches", () => {
+  it("takes its model from the context step", () => {
     expect(args).toMatch(/--model \$\{\{ steps\.ctx\.outputs\.model \}\}/);
   });
 
@@ -102,8 +102,33 @@ describe("bug review rules", () => {
     // PR text can steer the model, so the prompt is not the boundary.
     const guard = bug.job.steps.findIndex((s) => s.id === "approval-guard");
     expect(guard).toBeGreaterThan(bug.job.steps.indexOf(bug.claude));
-    expect(bug.job.steps[guard]?.if).toBe("always() && steps.ctx.outputs.approve_allowed != 'true'");
+    expect(bug.job.steps[guard]?.if).toBe(
+      "always() && (steps.ctx.outputs.approve_allowed != 'true' || steps.agents.outcome != 'success')",
+    );
     expect(bug.job.steps[guard]?.run).toContain("/dismissals");
+  });
+
+  it("fails, and loses its approval, when it skipped its subagents", () => {
+    const at = (id: string) => bug.job.steps.findIndex((s) => s.id === id);
+    const check = bug.job.steps[at("agents")];
+    // It runs even when the review failed, which may have approved first.
+    expect(check?.if).toBe("${{ !cancelled() && steps.claude.outputs.execution_file != '' }}");
+    expect(check?.run).toContain('review-context.mjs" agents "$LOG" "$EFFORT"');
+    expect(check?.env?.EFFORT).toBe("${{ steps.ctx.outputs.effort }}");
+    expect(at("agents")).toBeGreaterThan(at("claude"));
+    expect(at("approval-guard")).toBeGreaterThan(at("agents"));
+  });
+
+  it("can tell which commits had a passing review, and reviews everything when none did", () => {
+    expect(bug.job.permissions.checks).toBe("read");
+    expect(bug.prompt).toMatch(/If LAST REVIEWED COMMIT is empty[^.]*review the whole diff/);
+  });
+
+  it("is the only job named review, because the context looks its check up by name", () => {
+    for (const file of readdirSync(".github/workflows")) {
+      const { jobs } = parse(readFileSync(`.github/workflows/${file}`, "utf8")) as Workflow;
+      if (file !== "claude-pr-review.yml") expect(Object.keys(jobs), file).not.toContain("review");
+    }
   });
 
   it("tags @Promptless only for Important findings, so nits cannot loop", () => {

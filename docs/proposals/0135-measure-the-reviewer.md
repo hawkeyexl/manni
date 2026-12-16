@@ -1,6 +1,6 @@
 # 0135: Measure the reviewer, and test it on past bugs
 
-- **Status:** Implemented (#320)
+- **Status:** Implemented (#320); superseded in part by [0137](0137-one-model-for-every-review.md)
 - **Serves:** Whoever maintains manni; no CUJ directly
 - **Depends on:** 0133, which wrote the review rules, and 0134, which lets most
   pull requests merge on the bot's approval.

@@ -3,10 +3,12 @@
  * reviewer its round, its effort, what it already said, and whether it may
  * approve. That last answer decides whether a PR can merge with no person.
  */
-import { execFileSync } from "node:child_process";
-import { existsSync, readFileSync } from "node:fs";
+import { execFileSync, spawnSync } from "node:child_process";
+import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import { canApprove, openFindings, priorFindings, reviewEffort, reviewModel, reviewRound, wasPosted } from "../scripts/review-context.mjs";
+import { canApprove, missingAgents, openFindings, priorFindings, REVIEW_MODEL, reviewEffort, reviewRound, wasPosted } from "../scripts/review-context.mjs";
 
 const BOT = "claude[bot]";
 const review = (login: string, commit_id: string, state = "COMMENTED", body = "1 Nit") => ({
@@ -35,6 +37,12 @@ describe("reviewRound", () => {
     // The ruleset dismisses approvals on push, which turns APPROVED into
     // DISMISSED. Skipping those would reset the round cap on every push.
     expect(reviewRound([review(BOT, "a1"), review(BOT, "b2", "DISMISSED")])).toEqual({ round: 3, lastSha: "b2" });
+  });
+
+  it("starts from the last commit whose review passed, so a rejected review is redone", () => {
+    const reviews = [review(BOT, "a1"), review(BOT, "b2"), review(BOT, "c3")];
+    expect(reviewRound(reviews, (sha) => sha === "a1")).toEqual({ round: 4, lastSha: "a1" });
+    expect(reviewRound(reviews, () => false)).toEqual({ round: 4, lastSha: "" });
   });
 });
 
@@ -87,16 +95,74 @@ describe("reviewEffort", () => {
   });
 });
 
-describe("reviewModel", () => {
+it("uses Opus for every review, whatever the paths", () => {
+  expect(REVIEW_MODEL).toBe("claude-opus-5-5");
+  const args = ["scripts/review-context.mjs", "model"];
+  expect(execFileSync(process.execPath, args, { encoding: "utf8" }).trim()).toBe(REVIEW_MODEL);
+});
+
+describe("missingAgents", () => {
+  const call = (name: string, id = name) => ({
+    parent_tool_use_id: null,
+    message: { content: [{ type: "text" }, { type: "tool_use", name, id }] },
+  });
+  const result = (id: string, is_error: boolean) => ({
+    message: { content: [{ type: "tool_result", tool_use_id: id, is_error }] },
+  });
+  const agents = (n: number) =>
+    Array.from({ length: n }, (_, i) => [call(i % 2 ? "Task" : "Agent", `t${i}`), result(`t${i}`, false)]).flat();
+  const comment = call("mcp__github_inline_comment__create_inline_comment");
+
   it.each([
-    [["README.md", "src/meta/core/validator.ts"], "claude-opus-5-5"],
-    [["src/a11y/core/analyzer.ts"], "claude-sonnet-5-5"],
-    [["README.md"], "claude-sonnet-5-5"],
-    [[], "claude-sonnet-5-5"],
-  ])("%j gets %s", (files, model) => {
-    expect(reviewModel(files)).toBe(model);
-    const args = ["scripts/review-context.mjs", "model"];
-    expect(execFileSync(process.execPath, args, { input: files.join("\n"), encoding: "utf8" }).trim()).toBe(model);
+    ["standard", 0, 3],
+    ["standard", 3, 0],
+    ["deep", 3, 1],
+    ["deep", 4, 0],
+    ["light", 0, 0],
+    // An effort it can't read must not waive the check.
+    ["", 0, 3],
+  ])("%s with no finding and %i launches is short by %i", (effort, launched, missing) => {
+    expect(missingAgents(agents(launched), effort)).toBe(missing);
+  });
+
+  it.each([
+    ["standard", 3, 1],
+    ["standard", 4, 0],
+    ["deep", 4, 3],
+    ["deep", 7, 0],
+    ["light", 0, 0],
+  ])("%s with a finding and %i launches is short by %i", (effort, launched, missing) => {
+    expect(missingAgents([...agents(launched), comment], effort)).toBe(missing);
+    // The eval's findings go to a file instead.
+    expect(missingAgents(agents(launched), effort, 2)).toBe(missing);
+  });
+
+  it("does not count a launch that failed, never returned, or came from a subagent", () => {
+    expect(missingAgents([...agents(2), call("Task", "x"), result("x", true)], "standard")).toBe(1);
+    expect(missingAgents([...agents(2), call("Task", "x")], "standard")).toBe(1);
+    const nested = agents(3).map((m) => ({ ...m, parent_tool_use_id: "t9" }));
+    expect(missingAgents([...nested, { type: "result" }], "standard")).toBe(3);
+  });
+
+  it("exits 1 when launches are missing or the log can't be read", () => {
+    const dir = mkdtempSync(join(tmpdir(), "review-agents-"));
+    try {
+      const [log, findings] = [join(dir, "log.json"), join(dir, "findings.json")];
+      const run = (...args: string[]) =>
+        spawnSync(process.execPath, ["scripts/review-context.mjs", "agents", log, "standard", ...args], { encoding: "utf8" });
+      expect(run().status).toBe(1);
+      writeFileSync(log, JSON.stringify(agents(3)));
+      expect(run().status).toBe(0);
+      // The eval's model writes this file, or doesn't. The score reports that.
+      expect(run(findings).status).toBe(0);
+      for (const [text, status] of [["[]", 0], ["Found nothing.", 0], ["[{}]", 1]] as const) {
+        writeFileSync(findings, text);
+        expect(run(findings).status, text).toBe(status);
+      }
+      expect(run(findings).stderr).toMatch(/::error::.*1 too few/);
+    } finally {
+      rmSync(dir, { recursive: true, force: true });
+    }
   });
 });
 

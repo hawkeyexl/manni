@@ -11,7 +11,7 @@ on:
   workflow_dispatch:
     inputs:
       model:
-        description: Model for every case. "live" uses the one each case's paths get in a real review.
+        description: Model for every case. "live" uses the real reviews' model.
         type: choice
         options: [live, claude-sonnet-5-5, claude-opus-5-5]
   pull_request:
@@ -72,26 +72,21 @@ jobs:
           EVAL: ${{ runner.temp }}/eval
         run: |
           mkdir -p "$EVAL"
-          # Both files arrive with proposal 0133.
-          for f in REVIEW.md scripts/review-context.mjs; do
-            if [ -f "$f" ]; then cp "$f" "$EVAL/"; fi
-          done
+          cp REVIEW.md scripts/review-context.mjs "$EVAL/"
           base=$(jq -r --arg id "$ID" '.[] | select(.id == $id) | .base' test/review-evals/cases.json)
           head=$(jq -r --arg id "$ID" '.[] | select(.id == $id) | .head' test/review-evals/cases.json)
           git fetch --depth=1 --no-tags origin "$base" "$head"
           git checkout --detach "$head"
           git diff "$base" "$head" > "$EVAL/change.diff"
           if [ -z "$MODEL" ] || [ "$MODEL" = live ]; then
-            MODEL=claude-sonnet-5-5
-            if [ -f "$EVAL/review-context.mjs" ]; then
-              MODEL=$(git diff --name-only "$base" "$head" | node "$EVAL/review-context.mjs" model)
-            fi
+            MODEL=$(node "$EVAL/review-context.mjs" model)
           fi
           echo "model=$MODEL" >> "$GITHUB_OUTPUT"
 
       # all-checks counts this job, and an eval must not block a merge. So a
       # failed or slow review is scored as "did not run" instead.
       - name: Review
+        id: claude
         continue-on-error: true
         timeout-minutes: 25
         uses: anthropics/claude-code-action@v1
@@ -111,9 +106,10 @@ jobs:
             Method: launch 3 finder subagents in parallel with the Task tool, one lens each:
             (1) correctness and error handling, (2) contracts: the CLI surface, config, schemas,
             the programmatic API, parity between commands, Windows paths, (3) tests, fixtures,
-            docs and proposals against the code. Then launch 1 verifier subagent that tries to
-            disprove each candidate by reading the code. Keep only confirmed **Important**
-            findings.
+            docs and proposals against the code. Launch all 3, however small the diff. Reading
+            the diff yourself doesn't replace them, and a check counts the launches. Then, if
+            there is any candidate, launch 1 verifier subagent that tries to disprove each one by
+            reading the code. Keep only confirmed **Important** findings.
 
             Don't look for later commits, fixes or PRs. Judge the change as it stands.
 
@@ -129,16 +125,28 @@ jobs:
             --allowedTools "Task,Agent,Read,Glob,Grep,Write"
             --disallowedTools "Bash,WebFetch,WebSearch"
 
+      # The live review's check (proposal 0136). A review that skipped its method
+      # says nothing about it, so it isn't scored. The job still passes.
+      - name: Check that the review launched its subagents
+        id: agents
+        continue-on-error: true
+        if: ${{ !cancelled() && steps.claude.outputs.execution_file != '' }}
+        env:
+          LOG: ${{ steps.claude.outputs.execution_file }}
+          EVAL: ${{ runner.temp }}/eval
+        run: node "$EVAL/review-context.mjs" agents "$LOG" standard "$EVAL/findings.json"
+
       - name: Score
         if: always()
         env:
           ID: ${{ matrix.id }}
           MODEL: ${{ steps.case.outputs.model }}
+          AGENTS: ${{ steps.agents.outcome }}
           EVAL: ${{ runner.temp }}/eval
         run: |
           git show "$GITHUB_SHA:scripts/review-eval.mjs" > "$EVAL/review-eval.mjs"
           git show "$GITHUB_SHA:test/review-evals/cases.json" > "$EVAL/cases.json"
-          node "$EVAL/review-eval.mjs" score "$EVAL/cases.json" "$ID" "$EVAL/findings.json" "$MODEL" | tee "result-$ID.json"
+          node "$EVAL/review-eval.mjs" score "$EVAL/cases.json" "$ID" "$EVAL/findings.json" "$MODEL" "$AGENTS" | tee "result-$ID.json"
 
       - uses: actions/upload-artifact@v7
         if: always()

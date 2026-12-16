@@ -5,7 +5,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { parse } from "yaml";
-import { type Case, report, scoreCase } from "../scripts/review-eval.mjs";
+import { type Case, type Result, report, scoreCase } from "../scripts/review-eval.mjs";
 
 const bug = { id: "a", bug: { path: "src/x.ts", lines: [10, 12] as [number, number] } };
 const clean = { id: "c", bug: null };
@@ -35,8 +35,15 @@ it("keeps each case's model and findings, so a near miss can be told from a real
     writeFileSync(cases, JSON.stringify([bug]));
     writeFileSync(findingsFile, JSON.stringify(findings));
     const args = ["scripts/review-eval.mjs", "score", cases, "a", findingsFile, "some-model"];
-    const score = () => JSON.parse(execFileSync(process.execPath, args, { encoding: "utf8" })) as unknown;
+    const score = (agents = "success") =>
+      JSON.parse(execFileSync(process.execPath, [...args, agents], { encoding: "utf8" })) as Result;
     expect(score()).toEqual({ id: "a", ran: true, hit: false, falsePositives: 1, model: "some-model", findings });
+    // A review that skipped its method says nothing about it, so it has no score.
+    for (const agents of ["skipped", "cancelled", ""]) {
+      expect(score(agents), agents).toEqual({ id: "a", ran: false, hit: null, falsePositives: 0, model: "some-model", findings });
+    }
+    expect(score("failure")).toMatchObject({ ran: false, findings, skippedAgents: true });
+    expect(report([score("failure")])).toContain("| a | skipped its subagents | - |");
     // The model writes this file. One bad case must not break the whole report.
     for (const bad of ["", "Found nothing.", "{}"]) {
       writeFileSync(findingsFile, bad);
@@ -56,7 +63,16 @@ describe("review-eval.yml", () => {
     jobs: {
       eval: {
         "timeout-minutes": number;
-        steps: { uses?: string; with?: Record<string, string>; "continue-on-error"?: boolean; "timeout-minutes"?: number }[];
+        steps: {
+          id?: string;
+          name?: string;
+          run?: string;
+          env?: Record<string, string>;
+          uses?: string;
+          with?: Record<string, string>;
+          "continue-on-error"?: boolean;
+          "timeout-minutes"?: number;
+        }[];
       };
     };
   };
@@ -65,6 +81,19 @@ describe("review-eval.yml", () => {
   it("uses the live reviewer's model unless one is given", () => {
     expect(claude?.with?.claude_args).toContain("--model ${{ steps.case.outputs.model }}");
     expect(workflow.on.workflow_dispatch.inputs.model.default).toBeUndefined();
+    expect(workflow.jobs.eval.steps.find((s) => s.id === "case")?.run).toContain('MODEL=$(node "$EVAL/review-context.mjs" model)');
+  });
+
+  it("checks that the reviewer launched its subagents, before scoring it", () => {
+    const steps = workflow.jobs.eval.steps;
+    const check = steps.findIndex((s) => s.id === "agents");
+    const score = steps.findIndex((s) => s.name === "Score");
+    expect(claude?.id).toBe("claude");
+    expect(check).toBeGreaterThan(steps.findIndex((s) => s.id === "claude"));
+    expect(score).toBeGreaterThan(check);
+    expect(steps[check]?.run).toContain('review-context.mjs" agents "$LOG" standard "$EVAL/findings.json"');
+    expect(steps[score]?.env?.AGENTS).toBe("${{ steps.agents.outcome }}");
+    expect(steps[score]?.run).toContain('"$MODEL" "$AGENTS"');
   });
 
   it("can't block a merge, though all-checks counts its jobs", () => {
@@ -72,6 +101,7 @@ describe("review-eval.yml", () => {
     // timeout, which would report the job as cancelled.
     expect(claude?.["continue-on-error"]).toBe(true);
     expect(claude?.["timeout-minutes"]).toBeLessThan(workflow.jobs.eval["timeout-minutes"]);
+    expect(workflow.jobs.eval.steps.find((s) => s.id === "agents")?.["continue-on-error"]).toBe(true);
   });
 
   it("gives the reviewer no shell, which could read the fix from git", () => {
