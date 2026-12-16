@@ -631,6 +631,20 @@ implemented it, and that is how you find out a proposal was acted on. Mark a
 superseded proposal `Superseded by NNNN` and change nothing else: not the title,
 not the verdict, not the reasoning, however wrong they read afterwards.
 
+### Pull requests
+
+- **Review your own diff first.** Run the checks, and paste the commands and
+  their output into the Testing section. Then review the diff in a fresh
+  context: `/code-review`, or a subagent that sees only the diff and
+  [REVIEW.md](REVIEW.md). Each finding fixed here saves a review round.
+- **Earn the Claude bot's approval.** It approves once no **Important** finding
+  is open. It never approves a PR that a bot opened, so Promptless, Dependabot
+  and fork PRs need the maintainer. Proposal 0133 is the record.
+- **Say what happened to each bot finding.** Before resolving its thread, reply
+  with `outcome: fixed`, `wrong`, `intentional` or `didn't matter`, and a reason.
+- **Fix a missed bug at the source.** When a bug gets past review, its fix also
+  adds a test, a lint rule or a line in `REVIEW.md`, so it can't happen twice.
+
 ### Other conventions
 
 - **Strict TypeScript.** `tsconfig` enables strict settings including
