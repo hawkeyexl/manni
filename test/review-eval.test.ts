@@ -1,6 +1,10 @@
 /** Guard for `scripts/review-eval.mjs` and its cases (proposal 0135). */
-import { readFileSync } from "node:fs";
+import { execFileSync } from "node:child_process";
+import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
 import { describe, expect, it } from "vitest";
+import { parse } from "yaml";
 import { type Case, report, scoreCase } from "../scripts/review-eval.mjs";
 
 const bug = { id: "a", bug: { path: "src/x.ts", lines: [10, 12] as [number, number] } };
@@ -20,6 +24,42 @@ describe("scoreCase", () => {
     ];
     expect(scoreCase(bug, elsewhere)).toMatchObject({ hit: false, falsePositives: 2 });
     expect(scoreCase(clean, elsewhere)).toMatchObject({ hit: null, falsePositives: 2 });
+  });
+});
+
+it("keeps each case's model and findings, so a near miss can be told from a real one", () => {
+  const dir = mkdtempSync(join(tmpdir(), "review-eval-"));
+  try {
+    const [cases, findingsFile] = [join(dir, "cases.json"), join(dir, "findings.json")];
+    const findings = [{ path: "src/x.ts", line: 40, summary: "near miss" }];
+    writeFileSync(cases, JSON.stringify([bug]));
+    writeFileSync(findingsFile, JSON.stringify(findings));
+    const args = ["scripts/review-eval.mjs", "score", cases, "a", findingsFile, "some-model"];
+    const score = () => JSON.parse(execFileSync(process.execPath, args, { encoding: "utf8" })) as unknown;
+    expect(score()).toEqual({ id: "a", ran: true, hit: false, falsePositives: 1, model: "some-model", findings });
+    rmSync(findingsFile);
+    expect(score()).toMatchObject({ ran: false, findings: null });
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+describe("review-eval.yml", () => {
+  const text = readFileSync(".github/workflows/review-eval.yml", "utf8");
+  const workflow = parse(text) as {
+    on: { workflow_dispatch: { inputs: { model: { default?: string; required?: boolean } } } };
+    jobs: { eval: { steps: { uses?: string; with?: Record<string, string> }[] } };
+  };
+  const claude = workflow.jobs.eval.steps.find((s) => s.uses?.startsWith("anthropics/claude-code-action@"));
+
+  it("uses the live reviewer's model unless one is given", () => {
+    expect(claude?.with?.claude_args).toContain("--model ${{ steps.case.outputs.model }}");
+    expect(workflow.on.workflow_dispatch.inputs.model.default).toBeUndefined();
+  });
+
+  it("gives the reviewer no shell, which could read the fix from git", () => {
+    expect(claude?.with?.claude_args).toMatch(/--disallowedTools "Bash,WebFetch,WebSearch"/);
+    expect(claude?.with?.claude_args).not.toContain("Bash(");
   });
 });
 

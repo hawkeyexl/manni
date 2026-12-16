@@ -2,8 +2,8 @@
  * Scores the PR reviewer on past PRs that shipped a bug (proposal 0135).
  *
  * Usage:
- *   node scripts/review-eval.mjs score <cases.json> <case-id> <findings.json>
- *     Prints one case's result as JSON. findings.json is [{path, line}, ...].
+ *   node scripts/review-eval.mjs score <cases.json> <case-id> <findings.json> <model>
+ *     Prints one case's result, with its model and findings, as JSON. findings.json is [{path, line}, ...].
  *   node scripts/review-eval.mjs report <result.json>...
  *     Prints a Markdown summary.
  */
@@ -31,9 +31,9 @@ export function report(results) {
     `## Reviewer eval: found ${bugs.filter((r) => r.hit).length} of ${bugs.length} bugs, ${results.reduce((n, r) => n + r.falsePositives, 0)} false positives`,
     "",
     ...(missing > 0 ? [`**${missing} of ${results.length} cases did not run, so this is not a score.**`, ""] : []),
-    "| Case | Bug found | False positives |",
-    "|---|---|---|",
-    ...results.map((r) => `| ${r.id} | ${found(r)} | ${r.ran ? r.falsePositives : "-"} |`),
+    "| Case | Bug found | False positives | Model |",
+    "|---|---|---|---|",
+    ...results.map((r) => `| ${r.id} | ${found(r)} | ${r.ran ? r.falsePositives : "-"} | ${r.model ?? "-"} |`),
     "",
   ].join("\n");
 }
@@ -46,15 +46,16 @@ function readFindings(file) {
 }
 
 function main([command, ...args]) {
-  if (command === "score" && args.length === 3) {
-    const [casesFile, id, findingsFile] = args;
+  if (command === "score" && args.length === 4) {
+    const [casesFile, id, findingsFile, model] = args;
     const c = JSON.parse(readFileSync(casesFile, "utf8")).find((x) => x.id === id);
     if (!c) throw new Error(`no case ${id} in ${casesFile}`);
-    console.log(JSON.stringify(scoreCase(c, readFindings(findingsFile))));
+    const findings = readFindings(findingsFile);
+    console.log(JSON.stringify({ ...scoreCase(c, findings), model, findings }));
   } else if (command === "report") {
     process.stdout.write(report(args.map((f) => JSON.parse(readFileSync(f, "utf8")))));
   } else {
-    console.error("usage: review-eval.mjs score <cases.json> <case-id> <findings.json> | report <result.json>...");
+    console.error("usage: review-eval.mjs score <cases.json> <case-id> <findings.json> <model> | report <result.json>...");
     process.exit(2);
   }
 }

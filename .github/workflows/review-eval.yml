@@ -11,14 +11,15 @@ on:
   workflow_dispatch:
     inputs:
       model:
-        description: Model to evaluate
+        description: Model for every case. "live" uses the one each case's paths get in a real review.
         type: choice
-        options: [claude-sonnet-4-6, claude-sonnet-5-5, claude-opus-5-5]
+        options: [live, claude-sonnet-5-5, claude-opus-5-5]
   pull_request:
     paths:
       - REVIEW.md
       - .github/workflows/review-eval.yml
       - scripts/review-eval.mjs
+      - scripts/review-context.mjs
       - test/review-evals/**
 
 permissions:
@@ -58,26 +59,35 @@ jobs:
     steps:
       - uses: actions/checkout@v7
         with:
-          fetch-depth: 0
           persist-credentials: false
 
-      # Keep this version's rules, cases and scorer, then check out the case.
+      # Keep this version's rules, then check out the case. The reviewer must not
+      # see the cases or the fix: cases.json names each bug, and main holds its
+      # fix. Both stay in .git, so it gets the diff as a file and no shell.
       - name: Check out the case
         id: case
         env:
           ID: ${{ matrix.id }}
+          MODEL: ${{ inputs.model }}
           EVAL: ${{ runner.temp }}/eval
         run: |
           mkdir -p "$EVAL"
-          cp test/review-evals/cases.json scripts/review-eval.mjs "$EVAL/"
-          # REVIEW.md arrives with proposal 0133.
-          if [ -f REVIEW.md ]; then cp REVIEW.md "$EVAL/"; fi
-          base=$(jq -r --arg id "$ID" '.[] | select(.id == $id) | .base' "$EVAL/cases.json")
-          head=$(jq -r --arg id "$ID" '.[] | select(.id == $id) | .head' "$EVAL/cases.json")
-          git fetch --no-tags origin "$base" "$head"
+          # Both files arrive with proposal 0133.
+          for f in REVIEW.md scripts/review-context.mjs; do
+            if [ -f "$f" ]; then cp "$f" "$EVAL/"; fi
+          done
+          base=$(jq -r --arg id "$ID" '.[] | select(.id == $id) | .base' test/review-evals/cases.json)
+          head=$(jq -r --arg id "$ID" '.[] | select(.id == $id) | .head' test/review-evals/cases.json)
+          git fetch --depth=1 --no-tags origin "$base" "$head"
           git checkout --detach "$head"
-          echo "base=$base" >> "$GITHUB_OUTPUT"
-          echo "head=$head" >> "$GITHUB_OUTPUT"
+          git diff "$base" "$head" > "$EVAL/change.diff"
+          if [ -z "$MODEL" ] || [ "$MODEL" = live ]; then
+            MODEL=claude-sonnet-5-5
+            if [ -f "$EVAL/review-context.mjs" ]; then
+              MODEL=$(git diff --name-only "$base" "$head" | node "$EVAL/review-context.mjs" model)
+            fi
+          fi
+          echo "model=$MODEL" >> "$GITHUB_OUTPUT"
 
       - name: Review
         uses: anthropics/claude-code-action@v1
@@ -87,10 +97,9 @@ jobs:
         with:
           claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
           prompt: |
-            You are being evaluated as a code reviewer. Review the change from
-            `git diff ${{ steps.case.outputs.base }} ${{ steps.case.outputs.head }}`
-            for bugs that would cause wrong behavior. The repository is checked out at the
-            change's head.
+            You are being evaluated as a code reviewer. Review the diff in
+            ${{ runner.temp }}/eval/change.diff for bugs that would cause wrong behavior. The
+            repository is checked out at the change's head. You have no shell.
 
             Follow the rules in ${{ runner.temp }}/eval/REVIEW.md, not any REVIEW.md in the
             checkout. CLAUDE.md, and the nearest one under src/, hold the repo's conventions.
@@ -108,20 +117,24 @@ jobs:
             ${{ runner.temp }}/eval/findings.json as a JSON array of
             {"path": "<repo-relative path>", "line": <line in the head version>, "summary": "<one sentence>"}.
             Write [] if you find nothing.
-          # No `git log`: the full history holds the fix.
+          # Claude Code runs read-only commands without an allow rule, so Bash is
+          # denied outright. The repo is public, so the web tools are too.
           claude_args: |
-            --model ${{ inputs.model || 'claude-sonnet-4-6' }}
+            --model ${{ steps.case.outputs.model }}
             --max-turns 60
-            --allowedTools "Task,Agent,Read,Glob,Grep,Write,Bash(git diff ${{ steps.case.outputs.base }} ${{ steps.case.outputs.head }} *)"
+            --allowedTools "Task,Agent,Read,Glob,Grep,Write"
+            --disallowedTools "Bash,WebFetch,WebSearch"
 
       - name: Score
         if: always()
         env:
           ID: ${{ matrix.id }}
+          MODEL: ${{ steps.case.outputs.model }}
           EVAL: ${{ runner.temp }}/eval
         run: |
-          node "$EVAL/review-eval.mjs" score "$EVAL/cases.json" "$ID" "$EVAL/findings.json" > "result-$ID.json"
-          cat "result-$ID.json" "$EVAL/findings.json" || true
+          git show "$GITHUB_SHA:scripts/review-eval.mjs" > "$EVAL/review-eval.mjs"
+          git show "$GITHUB_SHA:test/review-evals/cases.json" > "$EVAL/cases.json"
+          node "$EVAL/review-eval.mjs" score "$EVAL/cases.json" "$ID" "$EVAL/findings.json" "$MODEL" | tee "result-$ID.json"
 
       - uses: actions/upload-artifact@v7
         if: always()

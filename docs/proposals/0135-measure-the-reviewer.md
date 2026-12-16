@@ -29,8 +29,13 @@ reviewer better or worse.
    within three lines of them is a hit. Anything else is a false positive, as is
    any finding on a clean case.
 4. **The eval runs when the rules do.** That means a change to `REVIEW.md`, the
-   cases or the eval itself. It can also be started by hand for another model.
-5. **A bug that gets past review becomes a case.** The fix adds it.
+   cases, the script that picks the model, or the eval itself.
+5. **Each case runs on the model its live review would use.** Proposal 0133
+   picks that from the paths. A run started by hand can put every case on one
+   model instead, to compare two.
+6. **Each result keeps its model and findings.** Counts alone can't tell a near
+   miss from a real one.
+7. **A bug that gets past review becomes a case.** The fix adds it.
 
 ## Stress test
 
@@ -39,8 +44,9 @@ reviewer better or worse.
   `doc-detective/doc-detective` that reported zero of eight bugs found when no
   case had run. Here a case with no findings file says "did not run", and the
   report says it isn't a score.
-- **The history holds the answers.** The reviewer can't run `git log`, and its
-  `git diff` is limited to the case's own two commits.
+- **The history holds the answers.** Claude Code runs read-only commands such as
+  `git log` without permission. So the reviewer gets the diff as a file, and no
+  shell or web access.
 - **A false positive may be a real bug.** The score can't tell. Compare runs with
   each other, and don't read one number alone.
 - **Six bugs are few.** One case moves the result a lot, and a model's answer

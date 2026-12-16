@@ -11,6 +11,8 @@ export interface Result {
   ran: boolean;
   hit: boolean | null;
   falsePositives: number;
+  /** The model that reviewed the case. Only the `score` command sets it. */
+  model?: string;
 }
 /** `findings` is null when the reviewer wrote none, not even an empty list. */
 export function scoreCase(
