@@ -83,8 +83,12 @@ jobs:
           fi
           echo "model=$MODEL" >> "$GITHUB_OUTPUT"
 
+      # all-checks counts this job, and an eval must not block a merge. So a
+      # failed or slow review is scored as "did not run" instead.
       - name: Review
         id: claude
+        continue-on-error: true
+        timeout-minutes: 25
         uses: anthropics/claude-code-action@v1
         env:
           # A subagent left in the background ends the run early.

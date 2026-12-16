@@ -60,7 +60,21 @@ describe("review-eval.yml", () => {
   const text = readFileSync(".github/workflows/review-eval.yml", "utf8");
   const workflow = parse(text) as {
     on: { workflow_dispatch: { inputs: { model: { default?: string; required?: boolean } } } };
-    jobs: { eval: { steps: { id?: string; name?: string; run?: string; env?: Record<string, string>; uses?: string; with?: Record<string, string> }[] } };
+    jobs: {
+      eval: {
+        "timeout-minutes": number;
+        steps: {
+          id?: string;
+          name?: string;
+          run?: string;
+          env?: Record<string, string>;
+          uses?: string;
+          with?: Record<string, string>;
+          "continue-on-error"?: boolean;
+          "timeout-minutes"?: number;
+        }[];
+      };
+    };
   };
   const claude = workflow.jobs.eval.steps.find((s) => s.uses?.startsWith("anthropics/claude-code-action@"));
 
@@ -80,6 +94,13 @@ describe("review-eval.yml", () => {
     expect(steps[check]?.run).toContain('review-context.mjs" agents "$LOG" standard "$EVAL/findings.json"');
     expect(steps[score]?.env?.AGENTS).toBe("${{ steps.agents.outcome }}");
     expect(steps[score]?.run).toContain('"$MODEL" "$AGENTS"');
+  });
+
+  it("can't block a merge, though all-checks counts its jobs", () => {
+    // A failed case reads "did not run". The step stops before the job's own
+    // timeout, which would report the job as cancelled.
+    expect(claude?.["continue-on-error"]).toBe(true);
+    expect(claude?.["timeout-minutes"]).toBeLessThan(workflow.jobs.eval["timeout-minutes"]);
   });
 
   it("gives the reviewer no shell, which could read the fix from git", () => {
