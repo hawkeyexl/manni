@@ -1,6 +1,6 @@
 # 0136: Count the reviewer's subagents
 
-- **Status:** Proposed
+- **Status:** Implemented (#321)
 - **Serves:** Whoever maintains manni; no CUJ directly
 - **Extends:** 0133, which set the review method, and 0135, which scores it.
 - **Touches:** `scripts/review-context.mjs`, `scripts/review-eval.mjs`, their

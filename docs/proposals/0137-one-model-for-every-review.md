@@ -1,6 +1,6 @@
 # 0137: Use one model for every review
 
-- **Status:** Proposed
+- **Status:** Implemented (#321)
 - **Serves:** Whoever maintains manni; no CUJ directly
 - **Supersedes:** 0133 in part (decision 10, the paths pick the model) and 0135
   in part (decision 5, each case runs on its paths' model).
