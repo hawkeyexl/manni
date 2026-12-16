@@ -33,9 +33,8 @@ pull requests get. It had four weaknesses.
    pull request and reports the round, the last reviewed commit, the earlier
    findings, the effort, and whether the bot may approve.
 3. **Effort follows the diff.** Prose alone gets one pass. Ordinary code gets
-   three finder agents and one verifier. A high-risk path gets four finders,
-   three verifiers and a stronger model. A finding posts only when most
-   verifiers confirm it.
+   three finder agents and one verifier. A sensitive path gets four finders and
+   three verifiers. A finding posts only when most verifiers confirm it.
 4. **Later rounds read only the new diff.** From round 4 the bot posts only
    Important findings and asks the author to reconsider the approach.
 5. **The bot never requests changes.** A bot can't reliably clear that state.
@@ -50,6 +49,13 @@ pull requests get. It had four weaknesses.
 8. **A review that doesn't post fails its job.** The Claude action passes even
    when every attempt to post was refused.
 9. **The acceptance checklist check stays.** An unmet item is Important.
+10. **The paths pick the model.** If a pull request touches a sensitive path,
+    both reviews use Opus 5.5. Otherwise both use Sonnet 5.5. The list is `DEEP`
+    in `scripts/review-context.mjs`. It holds every path that needs a code
+    owner, and a test keeps it that way. It also holds the code that writes to
+    a user's files, runs other programs, calls models, handles keys or defines
+    the config. Of the 233 pull requests merged so far, about two thirds touch
+    one.
 
 ## Stress test
 

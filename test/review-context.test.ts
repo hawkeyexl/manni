@@ -3,8 +3,10 @@
  * reviewer its round, its effort, what it already said, and whether it may
  * approve. That last answer decides whether a PR can merge with no person.
  */
+import { execFileSync } from "node:child_process";
+import { existsSync, readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { canApprove, openFindings, priorFindings, reviewEffort, reviewRound, wasPosted } from "../scripts/review-context.mjs";
+import { canApprove, openFindings, priorFindings, reviewEffort, reviewModel, reviewRound, wasPosted } from "../scripts/review-context.mjs";
 
 const BOT = "claude[bot]";
 const review = (login: string, commit_id: string, state = "COMMENTED", body = "1 Nit") => ({
@@ -39,7 +41,7 @@ describe("reviewRound", () => {
 describe("reviewEffort", () => {
   it.each([
     [["docs/src/content/docs/index.mdx", "README.md"], "light"],
-    [["src/lint/cli.ts", "test/x.test.ts"], "standard"],
+    [["src/a11y/core/analyzer.ts", "src/graph/core/derive.ts", "test/x.test.ts"], "standard"],
     // A lookup that failed must not shrink the review.
     [[], "standard"],
   ])("%j is %s", (files, effort) => {
@@ -52,7 +54,15 @@ describe("reviewEffort", () => {
     "action.yml",
     "plugin/manni/hooks/hooks.json",
     "src/shared/exec.ts",
+    "src/shared/write-file.ts",
     "src/key/cli.ts",
+    "src/cite/commands/remove.ts",
+    "src/docevals/judge/provider.ts",
+    "src/tracevals/graders/command.ts",
+    "src/test/core/claude-code.ts",
+    "src/graph/commands/fill-questions.ts",
+    "src/site/commands/annotate.ts",
+    "src/graph/core/config-schema.json",
     "src/meta/core/validator.ts",
     "src/meta/schemas/okf.json",
     "docs/public/schemas/okf.json",
@@ -64,6 +74,29 @@ describe("reviewEffort", () => {
 
   it("is light for prose beside the High paths, not in them", () => {
     expect(reviewEffort(["docs/proposals/0133-x.md"])).toBe("light");
+  });
+
+  // CODEOWNERS arrives with proposal 0134.
+  it.skipIf(!existsSync(".github/CODEOWNERS"))("is deep for every path that needs a code owner", () => {
+    const owned = readFileSync(".github/CODEOWNERS", "utf8").match(/^\/\S+/gm) ?? [];
+    expect(owned.length).toBeGreaterThan(5);
+    for (const path of owned) {
+      const file = path.slice(1).replaceAll("*", "x").replace(/\/$/, "/x");
+      expect(reviewEffort([file]), file).toBe("deep");
+    }
+  });
+});
+
+describe("reviewModel", () => {
+  it.each([
+    [["README.md", "src/meta/core/validator.ts"], "claude-opus-5-5"],
+    [["src/a11y/core/analyzer.ts"], "claude-sonnet-5-5"],
+    [["README.md"], "claude-sonnet-5-5"],
+    [[], "claude-sonnet-5-5"],
+  ])("%j gets %s", (files, model) => {
+    expect(reviewModel(files)).toBe(model);
+    const args = ["scripts/review-context.mjs", "model"];
+    expect(execFileSync(process.execPath, args, { input: files.join("\n"), encoding: "utf8" }).trim()).toBe(model);
   });
 });
 

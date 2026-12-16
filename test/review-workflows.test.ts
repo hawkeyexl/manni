@@ -49,6 +49,10 @@ describe.each([
     expect(prompt + args).not.toMatch(/pending_review|pull_request_review_write|pull_request_read/);
   });
 
+  it("takes its model from the paths the PR touches", () => {
+    expect(args).toMatch(/--model \$\{\{ steps\.ctx\.outputs\.model \}\}/);
+  });
+
   it("fails when Claude ran but posted nothing", () => {
     const last = job.steps.at(-1);
     expect(last?.if).toBe("steps.claude.outputs.execution_file != ''");
@@ -92,7 +96,6 @@ describe("bug review rules", () => {
     for (const out of ["round", "last_sha", "effort", "findings_file", "approve_allowed", "open_findings"]) {
       expect(bug.prompt).toContain(`steps.ctx.outputs.${out}`);
     }
-    expect(bug.args).toContain("steps.ctx.outputs.model");
   });
 
   it("dismisses an approval the context step did not allow, whatever the model did", () => {

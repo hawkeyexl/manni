@@ -10,10 +10,13 @@
  * Usage: node scripts/review-context.mjs posted <owner/repo> <pr> <head> <since> <review|security>
  *   Exits 1 if the bot submitted no such review on <head> since <since>.
  *
+ * Usage: node scripts/review-context.mjs model < <changed files, one per line>
+ *   Prints the model for a review of those files.
+ *
  * Only reads from the GitHub API.
  */
 import { execFileSync } from "node:child_process";
-import { appendFileSync, writeFileSync } from "node:fs";
+import { appendFileSync, readFileSync, writeFileSync } from "node:fs";
 import { pathToFileURL } from "node:url";
 
 const BOT = "claude[bot]";
@@ -33,17 +36,23 @@ export function reviewRound(reviews) {
 }
 
 const PROSE = /\.mdx?$/;
-// The High tier, plus meta's core, which every command's result passes through.
+// The sensitive paths: a deep review, on the stronger model. Every path in
+// CODEOWNERS has to match. The src/ entries below go further than it does.
 const DEEP = [
   /^\.github\/(workflows\/|CODEOWNERS$)/,
   /^\.releaserc\.json$/,
   /^action\.yml$/,
   /^plugin\//,
   /^scripts\/(release-.*|review-context|all-checks)\.mjs$/,
-  /^src\/key\//,
-  /^src\/shared\/(encryption.*|exec)\.ts$/,
-  /^src\/meta\/(core|schemas)\//,
   /^docs\/public\/schemas\//,
+  /^src\/(key|shared)\//, // keys, encryption, providers, file writes, spawning: every command uses them
+  /^src\/(meta|cite)\/(core|commands|schemas)\//, // schema trust and fetching, git, rewriting pages and manifests
+  /^src\/(docevals|tracevals)\/(judge|graders)\//, // model calls, redaction, running an eval's commands
+  /^src\/test\//, // runs Claude Code and Doc Detective on the user's pages
+  /^src\/(lint\/tools\/|site\/core\/run\.ts$|term\/core\/vale\.ts$)/, // run other programs
+  /^src\/[^/]+\/(commands\/)?(fill|annotate|write)/, // call models and write the result into the user's pages
+  /^src\/graph\/core\/frontmatter-edit\.ts$/, // rewrites pages
+  /^src\/[^/]+\/core\/config(-schema)?\.(ts|json)$/, // the public config
 ];
 
 export function reviewEffort(files) {
@@ -53,7 +62,7 @@ export function reviewEffort(files) {
   return "standard";
 }
 
-const MODEL = { light: "claude-sonnet-4-6", standard: "claude-sonnet-4-6", deep: "claude-opus-5-5" };
+export const reviewModel = (files) => (reviewEffort(files) === "deep" ? "claude-opus-5-5" : "claude-sonnet-5-5");
 
 export function priorFindings(comments, reviews = []) {
   const lines = comments
@@ -107,6 +116,7 @@ function reviewThreads(repo, pr) {
 function usage() {
   console.error("usage: review-context.mjs <owner/repo> <pr> <findings-file>");
   console.error("       review-context.mjs posted <owner/repo> <pr> <head> <since> <review|security>");
+  console.error("       review-context.mjs model < <changed files>");
   process.exit(2);
 }
 
@@ -123,7 +133,7 @@ function writeContext([repo, pr, findingsFile]) {
   const get = (path) => gh(`repos/${repo}/pulls/${pr}${path}`).flat();
   // A failed read here fails the step, so nothing is approved on a guess.
   const reviews = get("/reviews?per_page=100");
-  const effort = reviewEffort(get("/files?per_page=100").map((f) => f.filename));
+  const files = get("/files?per_page=100").map((f) => f.filename);
   const open = openFindings(reviewThreads(repo, pr));
   const pull = get("")[0];
   let permission = "none";
@@ -143,8 +153,8 @@ function writeContext([repo, pr, findingsFile]) {
     started,
     round,
     last_sha: lastSha,
-    effort,
-    model: MODEL[effort],
+    effort: reviewEffort(files),
+    model: reviewModel(files),
     findings_file: findingsFile,
     approve_allowed: canApprove(pull, permission, process.env.SECURITY_RESULT),
     open_findings: open.length,
@@ -157,5 +167,6 @@ function writeContext([repo, pr, findingsFile]) {
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   const args = process.argv.slice(2);
   if (args[0] === "posted") checkPosted(args.slice(1));
+  else if (args[0] === "model") console.log(reviewModel(readFileSync(0, "utf8").split("\n").filter(Boolean)));
   else writeContext(args);
 }

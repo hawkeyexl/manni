@@ -14,6 +14,7 @@ export interface ReviewComment {
 }
 export function reviewRound(reviews: Review[]): { round: number; lastSha: string };
 export function reviewEffort(files: string[]): "light" | "standard" | "deep";
+export function reviewModel(files: string[]): string;
 export function priorFindings(comments: ReviewComment[], reviews?: Review[]): string;
 export function openFindings(
   threads: {
