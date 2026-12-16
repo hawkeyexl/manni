@@ -126,9 +126,10 @@ jobs:
             --disallowedTools "Bash,WebFetch,WebSearch"
 
       # The live review's check (proposal 0136). A review that skipped its method
-      # says nothing about it, so it isn't scored.
-      - name: Fail if the review skipped its subagents
+      # says nothing about it, so it isn't scored. The job still passes.
+      - name: Check that the review launched its subagents
         id: agents
+        continue-on-error: true
         if: ${{ !cancelled() && steps.claude.outputs.execution_file != '' }}
         env:
           LOG: ${{ steps.claude.outputs.execution_file }}

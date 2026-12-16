@@ -29,7 +29,8 @@ same as a review that followed the method, and it can merge a pull request.
    a push after a rejected review would leave the earlier changes unreviewed. If
    none passed, it reads the whole diff.
 5. **The eval runs the same check.** It doesn't score a review that skipped its
-   agents. The report says which cases did.
+   agents. The report says which cases did. The eval's job still passes, because
+   `all-checks` counts it and an eval must not block a merge.
 
 ## Stress test
 

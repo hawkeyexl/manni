@@ -101,6 +101,7 @@ describe("review-eval.yml", () => {
     // timeout, which would report the job as cancelled.
     expect(claude?.["continue-on-error"]).toBe(true);
     expect(claude?.["timeout-minutes"]).toBeLessThan(workflow.jobs.eval["timeout-minutes"]);
+    expect(workflow.jobs.eval.steps.find((s) => s.id === "agents")?.["continue-on-error"]).toBe(true);
   });
 
   it("gives the reviewer no shell, which could read the fix from git", () => {
