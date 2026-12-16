@@ -1,0 +1,39 @@
+name: All checks
+
+# One check that means "every check on this commit passed" (proposal 0134). The
+# ruleset can then require it alone. Naming each job there would block any PR
+# whose path filters skip one. scripts/all-checks.mjs decides.
+#
+# When a failed check is re-run and passes, re-run this one too. It has already
+# reported the failure.
+
+on:
+  pull_request:
+    # `edited`, because a title edit re-runs commitlint on the same commit.
+    types: [opened, reopened, synchronize, ready_for_review, edited]
+
+permissions:
+  checks: read
+  statuses: read
+  actions: read # to tell apart two workflows' checks that share a name
+  contents: read
+
+concurrency:
+  group: all-checks-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  all-checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 24
+      - name: Wait for every other check to pass
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: node scripts/all-checks.mjs "${{ github.repository }}" "${{ github.event.pull_request.head.sha }}"
