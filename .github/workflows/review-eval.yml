@@ -90,6 +90,7 @@ jobs:
           echo "model=$MODEL" >> "$GITHUB_OUTPUT"
 
       - name: Review
+        id: claude
         uses: anthropics/claude-code-action@v1
         env:
           # A subagent left in the background ends the run early.
@@ -107,9 +108,10 @@ jobs:
             Method: launch 3 finder subagents in parallel with the Task tool, one lens each:
             (1) correctness and error handling, (2) contracts: the CLI surface, config, schemas,
             the programmatic API, parity between commands, Windows paths, (3) tests, fixtures,
-            docs and proposals against the code. Then launch 1 verifier subagent that tries to
-            disprove each candidate by reading the code. Keep only confirmed **Important**
-            findings.
+            docs and proposals against the code. Launch all 3, however small the diff. Reading
+            the diff yourself doesn't replace them, and a check counts the launches. Then, if
+            there is any candidate, launch 1 verifier subagent that tries to disprove each one by
+            reading the code. Keep only confirmed **Important** findings.
 
             Don't look for later commits, fixes or PRs. Judge the change as it stands.
 
@@ -125,16 +127,27 @@ jobs:
             --allowedTools "Task,Agent,Read,Glob,Grep,Write"
             --disallowedTools "Bash,WebFetch,WebSearch"
 
+      # The live review's check (proposal 0136). A review that skipped its method
+      # says nothing about it, so it isn't scored.
+      - name: Fail if the review skipped its subagents
+        id: agents
+        if: ${{ !cancelled() && steps.claude.outputs.execution_file != '' }}
+        env:
+          LOG: ${{ steps.claude.outputs.execution_file }}
+          EVAL: ${{ runner.temp }}/eval
+        run: node "$EVAL/review-context.mjs" agents "$LOG" standard "$EVAL/findings.json"
+
       - name: Score
         if: always()
         env:
           ID: ${{ matrix.id }}
           MODEL: ${{ steps.case.outputs.model }}
+          AGENTS: ${{ steps.agents.outcome }}
           EVAL: ${{ runner.temp }}/eval
         run: |
           git show "$GITHUB_SHA:scripts/review-eval.mjs" > "$EVAL/review-eval.mjs"
           git show "$GITHUB_SHA:test/review-evals/cases.json" > "$EVAL/cases.json"
-          node "$EVAL/review-eval.mjs" score "$EVAL/cases.json" "$ID" "$EVAL/findings.json" "$MODEL" | tee "result-$ID.json"
+          node "$EVAL/review-eval.mjs" score "$EVAL/cases.json" "$ID" "$EVAL/findings.json" "$MODEL" "$AGENTS" | tee "result-$ID.json"
 
       - uses: actions/upload-artifact@v7
         if: always()

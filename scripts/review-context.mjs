@@ -10,6 +10,9 @@
  * Usage: node scripts/review-context.mjs posted <owner/repo> <pr> <head> <since> <review|security>
  *   Exits 1 if the bot submitted no such review on <head> since <since>.
  *
+ * Usage: node scripts/review-context.mjs agents <execution-file> <effort> [findings.json]
+ *   Exits 1 if the reviewer launched fewer subagents than its effort needs.
+ *
  * Usage: node scripts/review-context.mjs model < <changed files, one per line>
  *   Prints the model for a review of those files.
  *
@@ -30,9 +33,13 @@ const isSecurity = (r) => /^\W*(no|\d+) security finding/i.test(r.body ?? "");
 const byBot = (reviews) => reviews.filter((r) => r.user?.login === BOT && r.state !== "PENDING" && r.body);
 const summaries = (reviews) => byBot(reviews).filter((r) => !isSecurity(r));
 
-export function reviewRound(reviews) {
+/**
+ * `passed` says whether a commit's review job passed. A rejected review doesn't
+ * cover its commit, so the next one starts from the last commit that passed.
+ */
+export function reviewRound(reviews, passed = () => true) {
   const mine = summaries(reviews);
-  return { round: mine.length + 1, lastSha: mine.at(-1)?.commit_id ?? "" };
+  return { round: mine.length + 1, lastSha: mine.findLast((r) => passed(r.commit_id))?.commit_id ?? "" };
 }
 
 const PROSE = /\.mdx?$/;
@@ -101,6 +108,29 @@ export function wasPosted(reviews, { head, since, kind }) {
   );
 }
 
+// Finders, then the verifiers needed once there is a finding. The prompt in
+// claude-pr-review.yml asks for the same numbers.
+const AGENTS = { light: [0, 0], standard: [3, 1], deep: [4, 3] };
+
+/**
+ * How many more subagents the review had to launch (proposal 0136). `messages`
+ * is the action's execution file. An unknown effort counts as standard.
+ */
+// ponytail: counts launches, not roles, so a relaunched finder can pass for a
+// verifier. Match on the agents' descriptions if that happens.
+export function missingAgents(messages, effort, findings = 0) {
+  const blocks = messages
+    .filter((m) => !m.parent_tool_use_id && Array.isArray(m.message?.content))
+    .flatMap((m) => m.message.content);
+  const calls = blocks.filter((b) => b.type === "tool_use");
+  // A refused or failed call has an error result, and never ran a subagent.
+  const returned = new Set(blocks.filter((b) => b.type === "tool_result" && !b.is_error).map((b) => b.tool_use_id));
+  const launched = calls.filter((b) => (b.name === "Task" || b.name === "Agent") && returned.has(b.id)).length;
+  const found = findings + calls.filter((b) => b.name === "mcp__github_inline_comment__create_inline_comment").length;
+  const [finders, verifiers] = AGENTS[effort] ?? AGENTS.standard;
+  return Math.max(0, finders + (found > 0 ? verifiers : 0) - launched);
+}
+
 const gh = (...args) =>
   JSON.parse(execFileSync("gh", ["api", "--paginate", "--slurp", ...args], { encoding: "utf8", maxBuffer: 1 << 28 }));
 
@@ -113,9 +143,22 @@ function reviewThreads(repo, pr) {
   return pages.flatMap((page) => page.data.repository.pullRequest.reviewThreads.nodes);
 }
 
+/** A failed lookup counts as not reviewed. That only widens the next diff. */
+function reviewPassed(repo, sha) {
+  try {
+    return gh(`repos/${repo}/commits/${sha}/check-runs?check_name=review&per_page=100`)
+      .flatMap((page) => page.check_runs)
+      .some((r) => r.conclusion === "success");
+  } catch (err) {
+    console.error(`Could not read the review job on ${sha}, so it counts as not reviewed: ${err.message}`);
+    return false;
+  }
+}
+
 function usage() {
   console.error("usage: review-context.mjs <owner/repo> <pr> <findings-file>");
   console.error("       review-context.mjs posted <owner/repo> <pr> <head> <since> <review|security>");
+  console.error("       review-context.mjs agents <execution-file> <effort> [findings.json]");
   console.error("       review-context.mjs model < <changed files>");
   process.exit(2);
 }
@@ -124,6 +167,25 @@ function checkPosted([repo, pr, head, since, kind]) {
   if (!kind) usage();
   if (wasPosted(gh(`repos/${repo}/pulls/${pr}/reviews?per_page=100`).flat(), { head, since, kind })) return;
   console.error(`::error::Claude ran but posted no ${kind} summary on ${head}. Look for refused tool calls in the log.`);
+  process.exit(1);
+}
+
+/** 0 when the eval's model wrote no usable list. Its score reports that. */
+function countFindings(file) {
+  try {
+    const findings = JSON.parse(readFileSync(file, "utf8"));
+    return Array.isArray(findings) ? findings.length : 0;
+  } catch {
+    return 0;
+  }
+}
+
+function checkAgents([log, effort, findingsFile]) {
+  if (!log) usage();
+  const findings = findingsFile ? countFindings(findingsFile) : 0;
+  const missing = missingAgents(JSON.parse(readFileSync(log, "utf8")), effort, findings);
+  if (missing === 0) return;
+  console.error(`::error::The review skipped its method: ${missing} too few subagents ran for ${effort} effort. Re-run it.`);
   process.exit(1);
 }
 
@@ -143,7 +205,7 @@ function writeContext([repo, pr, findingsFile]) {
     // GitHub answers 404 for some app authors. They can't be approved anyway.
     console.error(`Could not read ${pull.user.login}'s permission, so the bot won't approve.`);
   }
-  const { round, lastSha } = reviewRound(reviews);
+  const { round, lastSha } = reviewRound(reviews, (sha) => reviewPassed(repo, sha));
   const earlier = priorFindings(get("/comments?per_page=100"), reviews);
   writeFileSync(
     findingsFile,
@@ -167,6 +229,7 @@ function writeContext([repo, pr, findingsFile]) {
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   const args = process.argv.slice(2);
   if (args[0] === "posted") checkPosted(args.slice(1));
+  else if (args[0] === "agents") checkAgents(args.slice(1));
   else if (args[0] === "model") console.log(reviewModel(readFileSync(0, "utf8").split("\n").filter(Boolean)));
   else writeContext(args);
 }

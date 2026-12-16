@@ -151,6 +151,7 @@ These came out of a review of the shipped product against the intent recorded in
 | [0133](0133-review-by-round-effort-and-evidence.md) | The Claude PR review follows `REVIEW.md`, knows its round, and posts only findings a second agent confirms. It never requests changes, and approves only a maintainer's own PR. A separate security pass runs first | Contributors; no CUJ | Implemented (#318) |
 | [0134](0134-risk-tiers-and-one-required-check.md) | CODEOWNERS lists the High paths, which need the maintainer. Everything else merges on the Claude bot's approval. One required check, `all-checks`, waits for all the others | Contributors; no CUJ | Implemented (#319) |
 | [0135](0135-measure-the-reviewer.md) | A weekly report on review rounds, reverts and finding outcomes, and an eval that runs the reviewer on past pull requests that shipped a bug | Contributors; no CUJ | Implemented (#320) |
+| [0136](0136-count-the-reviewers-subagents.md) | A review that launched too few subagents fails and loses its approval. The next review starts from the last commit whose review passed. The eval does not score such a run | Contributors; no CUJ | Proposed |
 
 0014 was not in the original review. It surfaced while stress-testing 0004, and is the most severe item in the set. **docmeta currently exits `0` when it validates nothing at all**, including when an explicitly named file does not exist.
 
