@@ -37,6 +37,11 @@ it("keeps each case's model and findings, so a near miss can be told from a real
     const args = ["scripts/review-eval.mjs", "score", cases, "a", findingsFile, "some-model"];
     const score = () => JSON.parse(execFileSync(process.execPath, args, { encoding: "utf8" })) as unknown;
     expect(score()).toEqual({ id: "a", ran: true, hit: false, falsePositives: 1, model: "some-model", findings });
+    // The model writes this file. One bad case must not break the whole report.
+    for (const bad of ["", "Found nothing.", "{}"]) {
+      writeFileSync(findingsFile, bad);
+      expect(score(), bad).toMatchObject({ ran: false, findings: null });
+    }
     rmSync(findingsFile);
     expect(score()).toMatchObject({ ran: false, findings: null });
   } finally {

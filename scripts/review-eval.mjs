@@ -38,11 +38,17 @@ export function report(results) {
   ].join("\n");
 }
 
+/** Null, meaning the case did not run, when the model wrote no usable list. */
 function readFindings(file) {
   if (!existsSync(file)) return null;
-  const findings = JSON.parse(readFileSync(file, "utf8"));
-  if (!Array.isArray(findings)) throw new Error(`${file} is not a JSON array`);
-  return findings;
+  try {
+    const findings = JSON.parse(readFileSync(file, "utf8"));
+    if (Array.isArray(findings)) return findings;
+  } catch {
+    // Reported below.
+  }
+  console.error(`${file} is not a JSON array, so the case counts as not run.`);
+  return null;
 }
 
 function main([command, ...args]) {
