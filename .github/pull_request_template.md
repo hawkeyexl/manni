@@ -11,6 +11,22 @@
   change had no plan.
 -->
 
+## Testing
+
+<!-- The commands you ran and their result. Paste the output. -->
+
+## Risk
+
+<!--
+  High: a path in .github/CODEOWNERS (CI, release, the Action, the plugin,
+  published schemas, encryption, process spawning). Low: docs, proposals, media
+  or tests only. Medium: everything else. Pick one, and say what could break.
+-->
+
+## How to revert
+
+<!-- Usually "revert this PR". Say so if it isn't, as with a published schema. -->
+
 ## Checklist
 
 - [ ] Commits follow [Conventional Commits](https://www.conventionalcommits.org/).
@@ -23,6 +39,7 @@
       before the fix made them pass.
 - [ ] `npm run docs:check-cli` passes, if this touches the CLI surface.
 - [ ] Docs updated, if this changes behaviour anyone reads about.
+- [ ] Reviewed my own diff against `REVIEW.md` before opening this.
 
 ## For a `feat:` change: the demo video
 
