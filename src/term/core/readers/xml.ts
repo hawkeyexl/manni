@@ -69,11 +69,17 @@ export function nameOf(el: XmlElement): string {
   return (el.localName ?? el.nodeName).toLowerCase();
 }
 
-/** The element children of `el`, optionally only those named `name` (lowercase). */
+/**
+ * The element children of `el`, optionally only those named `name` (lowercase).
+ * xmldom builds a new list, walking every child, each time `children` is
+ * read, so it is read once here. Read per child, it would make a TBX read
+ * quadratic in the entries its body holds.
+ */
 export function childrenOf(el: XmlElement, name?: string): XmlElement[] {
   const out: XmlElement[] = [];
-  for (let i = 0; i < el.children.length; i++) {
-    const child = el.children.item(i);
+  const children = el.children;
+  for (let i = 0; i < children.length; i++) {
+    const child = children.item(i);
     if (child !== null && (name === undefined || nameOf(child) === name)) out.push(child);
   }
   return out;
