@@ -1,6 +1,6 @@
 {
   "name": "@hawkeyexl/manni",
-  "version": "4.33.0",
+  "version": "4.35.0",
   "description": "One command line for documentation that is meant to be checked. `manni meta` validates the presence and format of document metadata (Markdown frontmatter and more) against JSON Schema, built for CI. Formerly docmeta.",
   "type": "module",
   "bin": {
@@ -57,6 +57,7 @@
     "pretest": "npm run check:deps",
     "test": "vitest run",
     "test:watch": "vitest",
+    "test:changed": "node scripts/test-changed.mjs",
     "test:graph:real": "vitest run --config vitest.graph-real.config.ts",
     "test:term:real": "vitest run --config vitest.term-real.config.ts",
     "test:coverage": "vitest run --coverage",

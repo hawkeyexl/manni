@@ -146,6 +146,13 @@ These came out of a review of the shipped product against the intent recorded in
 | [0128](0128-vector-domain.md) | `manni vector` builds and queries embeddings without a graph, keyed by graph node IRIs. `baseIri` moves to the top level | Devin · D13 / Maya · M18, M29 | Implemented (#291, #292) |
 | [0129](0129-evals-on-lint-templates.md) | A lint template carries `evals`, which `manni docevals` grades on every page lint routes to it, between suite and page. The built-in TGDP templates ship TGDP's guidance as blocking `ai` evals | Sara · S7 / Maya · M12 | Implemented (#299) |
 | [0130](0130-resolve-includes-before-assessing-prose.md) | lint and docevals expand a page's includes before assessing it, in Markdown, MDX, AsciiDoc and rST. A partial is assessed through its includer, and a finding reports at the directive with the file it came from | Maya · M10, M12 | Implemented (#302) |
+| [0131](0131-vale-rules-from-the-whole-entry.md) | `term write -f vale` reads a designation's `casing` and `allowed-phrases` and a term's `casing-exempt-scopes`, and bans a retired label with no replacement. `--project-subset` writes one collection's terms | Maya · M9 | Implemented (#314) |
+| [0132](0132-shard-procedure-tests.md) | `manni test procedures` passes any option it doesn't know to the Doc Detective run it starts, as written. Doc Detective's own `--shard <index>/<total>` splits the docs-as-tests workflow across four runners. An empty shard passes, and shards are not merged | Devin · D17 | Implemented (#317) |
+| [0133](0133-review-by-round-effort-and-evidence.md) | The Claude PR review follows `REVIEW.md`, knows its round, and posts only findings a second agent confirms. It never requests changes, and approves only a maintainer's own PR. A separate security pass runs first | Contributors; no CUJ | Implemented (#318); superseded in part by [0137](0137-one-model-for-every-review.md) |
+| [0134](0134-risk-tiers-and-one-required-check.md) | CODEOWNERS lists the High paths, which need the maintainer. Everything else merges on the Claude bot's approval. One required check, `all-checks`, waits for all the others | Contributors; no CUJ | Implemented (#319) |
+| [0135](0135-measure-the-reviewer.md) | A weekly report on review rounds, reverts and finding outcomes, and an eval that runs the reviewer on past pull requests that shipped a bug | Contributors; no CUJ | Implemented (#320); superseded in part by [0137](0137-one-model-for-every-review.md) |
+| [0136](0136-count-the-reviewers-subagents.md) | A review that launched too few subagents fails and loses its approval. The next review starts from the last commit whose review passed. The eval does not score such a run | Contributors; no CUJ | Implemented (#321) |
+| [0137](0137-one-model-for-every-review.md) | Every Claude review uses Opus 5.5, whatever paths the pull request touches. The sensitive paths still set the effort | Contributors; no CUJ | Implemented (#321) |
 
 0014 was not in the original review. It surfaced while stress-testing 0004, and is the most severe item in the set. **docmeta currently exits `0` when it validates nothing at all**, including when an explicitly named file does not exist.
 
@@ -295,4 +302,3 @@ npm ci && npm run build
 
 Then follow the transcript in the proposal. Sandboxes are disposable temp dirs;
 nothing in this repo is mutated.
-

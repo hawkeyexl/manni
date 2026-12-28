@@ -37,6 +37,7 @@ interface ProceduresCliOptions {
   /** Always a string: the declaration has a default. */
   format: string;
   allowEmpty?: boolean;
+  out?: string;
   /** `--progress` → true, `--no-progress` → false, neither → undefined (auto). */
   progress?: boolean;
 }
@@ -58,6 +59,20 @@ interface TasksCliOptions {
   progress?: boolean;
 }
 
+/**
+ * Splits `procedures`' operands at the first option manni doesn't know.
+ * Commander still parses manni's own options wherever they appear, and keeps
+ * the unknown option and the operands after it (and all after `--`) in the
+ * operands. So the paths come first and the rest goes to Doc Detective as
+ * written. A bare `-` is a path, the stdin token.
+ */
+export function splitDocDetectiveArgs(operands: string[]): { paths: string[]; docDetectiveArgs: string[] } {
+  const at = operands.findIndex((arg) => arg.length > 1 && arg.startsWith("-"));
+  return at === -1
+    ? { paths: operands, docDetectiveArgs: [] }
+    : { paths: operands.slice(0, at), docDetectiveArgs: operands.slice(at) };
+}
+
 export function buildProgram(): Command {
   const program = new Command();
   program
@@ -71,7 +86,10 @@ export function buildProgram(): Command {
 
   program
     .command("procedures")
-    .description("Run the Doc Detective tests in paths, or in Doc Detective's configured input.")
+    .description(
+      "Run the Doc Detective tests in paths, or in Doc Detective's configured input. " +
+        "Options manni doesn't know go to Doc Detective as written, with the arguments after them; put paths first.",
+    )
     .argument(
       "[paths...]",
       "files, directories and globs; Doc Detective's config `input` when omitted",
@@ -80,11 +98,14 @@ export function buildProgram(): Command {
     .option("-c, --config <path>", "path to a manni config file")
     .option("-f, --format <format>", `output: ${FORMAT_LIST}`, "pretty")
     .option("--allow-empty", "treat finding no tests as success")
+    .option("--out <path>", "also write Doc Detective's results file here, as it wrote it")
     // `--progress` first, so adding `--no-progress` leaves the default
     // undefined rather than true.
     .option("--progress", "stream Doc Detective's log to stderr (default: only on a terminal)")
     .option("--no-progress", "never stream Doc Detective's log")
     .option("--no-color", "disable colored output")
+    // Any other option is Doc Detective's, with the arguments after it.
+    .allowUnknownOption()
     .addHelpText(
       "after",
       [
@@ -94,19 +115,23 @@ export function buildProgram(): Command {
         "  manni test procedures                               # Doc Detective's config input",
         "  manni test procedures --collection site             # a configured collection",
         "  manni test procedures -f github --progress          # in CI",
+        "  manni test procedures docs --shard 2/4              # Doc Detective's own options follow the paths",
       ].join("\n"),
     )
-    .action(async (paths: string[], options: ProceduresCliOptions, command: Command) => {
+    .action(async (operands: string[], options: ProceduresCliOptions, command: Command) => {
       try {
         const format = options.format;
         if (!isFormat(format)) {
           throw new TestError(`Unknown --format "${format}". Use ${FORMAT_LIST}.`);
         }
+        const { paths, docDetectiveArgs } = splitDocDetectiveArgs(operands);
         const result = await runProcedures({
           paths,
+          docDetectiveArgs,
           collection: options.collection,
           configPath: options.config,
           allowEmpty: options.allowEmpty === true,
+          ...(options.out === undefined ? {} : { out: options.out }),
           progress: options.progress ?? process.stderr.isTTY,
         });
         const out =

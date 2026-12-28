@@ -19,7 +19,7 @@ sample-questions:
 graph:
   label: "Built-in schemas"
   type: reference
-last-updated: 2026-10-23
+last-updated: 2026-12-11
 tags:
   - schemas
   - registry
@@ -100,10 +100,12 @@ installed.
 | [`manni:lifecycle-strict:1.0.0`](/manni/meta/reference/schemas/manni-lifecycle/#strict-overlay) | the form of `replaced-by`, `supersedes`, `remove-by` | nothing | No | [`lifecycle-strict/1.0.0.json`](/manni/schemas/lifecycle-strict/1.0.0.json) |
 | [`manni:structure:1.0.0`](/manni/meta/reference/schemas/manni-structure/) | `applies-to`, `not-applicable-to`, `concepts`, `prerequisites`, `next-steps`, `related-pages` | nothing | **Yes** | [`structure/1.0.0.json`](/manni/schemas/structure/1.0.0.json) |
 | [`manni:structure-strict:1.0.0`](/manni/meta/reference/schemas/manni-structure/#strict-overlay) | the form of `applies-to`, `not-applicable-to`, `prerequisites`, `next-steps`, `related-pages` | nothing | No | [`structure-strict/1.0.0.json`](/manni/schemas/structure-strict/1.0.0.json) |
-| [`manni:terminology:1.2.0`](/manni/meta/reference/schemas/manni-terminology/) | `label`, `definition`, `abstract`, `alt-labels`, `hidden-labels`, `broader`, `narrower`, `related-terms`, `see`, `scope-note`, `notation`, the five match fields, the TBX data categories, `concept-entry`, `designations`, `tbx-markup` | `label` on a `type: term` page | No | [`terminology/1.2.0.json`](/manni/schemas/terminology/1.2.0.json) |
+| [`manni:terminology:1.3.0`](/manni/meta/reference/schemas/manni-terminology/) | `label`, `definition`, `abstract`, `alt-labels`, `hidden-labels`, `broader`, `narrower`, `related-terms`, `see`, `scope-note`, `notation`, the five match fields, the TBX data categories, `casing-exempt-scopes`, `casing`, `allowed-phrases`, `concept-entry`, `designations`, `tbx-markup` | `label` on a `type: term` page | No | [`terminology/1.3.0.json`](/manni/schemas/terminology/1.3.0.json) |
+| [`manni:terminology:1.2.0`](/manni/meta/reference/schemas/manni-terminology/#version-120) | `label`, `definition`, `abstract`, `alt-labels`, `hidden-labels`, `broader`, `narrower`, `related-terms`, `see`, `scope-note`, `notation`, the five match fields, the TBX data categories, `concept-entry`, `designations`, `tbx-markup` | `label` on a `type: term` page | No | [`terminology/1.2.0.json`](/manni/schemas/terminology/1.2.0.json) |
 | [`manni:terminology:1.1.0`](/manni/meta/reference/schemas/manni-terminology/#version-110) | `label`, `definition`, `abstract`, `alt-labels`, `hidden-labels`, `broader`, `narrower`, `related-terms`, `see`, `scope-note`, the TBX data categories, `concept-entry`, `designations`, `tbx-markup` | `label`, and `definition` or `see`, on a `type: term` page | No | [`terminology/1.1.0.json`](/manni/schemas/terminology/1.1.0.json) |
 | [`manni:terminology:1.0.0`](/manni/meta/reference/schemas/manni-terminology/#version-100) | `label`, `definition`, `abstract`, `alt-labels`, `hidden-labels`, `broader`, `narrower`, `related-terms`, `see`, `scope-note` | `label`, and `definition` or `see`, on a `type: term` page | No | [`terminology/1.0.0.json`](/manni/schemas/terminology/1.0.0.json) |
-| [`manni:terminology-strict:1.2.0`](/manni/meta/reference/schemas/manni-terminology/#strict-overlay) | the form of `label`, `see`, `subject-field`, `designations`, link targets, `tbx-elements`, and the TBX picklists | `definition` or `see` on a `type: term` page | No | [`terminology-strict/1.2.0.json`](/manni/schemas/terminology-strict/1.2.0.json) |
+| [`manni:terminology-strict:1.3.0`](/manni/meta/reference/schemas/manni-terminology/#strict-overlay) | the form of `label`, `see`, `subject-field`, `designations`, link targets, `tbx-elements`, and the TBX picklists | `definition` or `see` on a `type: term` page | No | [`terminology-strict/1.3.0.json`](/manni/schemas/terminology-strict/1.3.0.json) |
+| [`manni:terminology-strict:1.2.0`](/manni/meta/reference/schemas/manni-terminology/#version-120) | the form of `label`, `see`, `subject-field`, `designations`, link targets, `tbx-elements`, and the TBX picklists | `definition` or `see` on a `type: term` page | No | [`terminology-strict/1.2.0.json`](/manni/schemas/terminology-strict/1.2.0.json) |
 | [`manni:terminology-strict:1.1.0`](/manni/meta/reference/schemas/manni-terminology/#version-110) | the form of `label`, `see`, `subject-field`, `designations`, link targets, `tbx-elements`, and the TBX picklists | nothing | No | [`terminology-strict/1.1.0.json`](/manni/schemas/terminology-strict/1.1.0.json) |
 | [`manni:terminology-strict:1.0.0`](/manni/meta/reference/schemas/manni-terminology/#version-100) | the form of `label`, `see` | nothing | No | [`terminology-strict/1.0.0.json`](/manni/schemas/terminology-strict/1.0.0.json) |
 | [`manni:ai-context:1.2.0`](/manni/meta/reference/schemas/manni-ai-context/) | `provenance`, `meta-provenance`, `risks`, `sample-questions`, and the lines a sample question pins | nothing | **Yes** | [`ai-context/1.2.0.json`](/manni/schemas/ai-context/1.2.0.json) |
@@ -197,6 +199,8 @@ https://hawkeyexl.github.io/manni/schemas/terminology/1.1.0.json
 https://hawkeyexl.github.io/manni/schemas/terminology-strict/1.1.0.json
 https://hawkeyexl.github.io/manni/schemas/terminology/1.2.0.json
 https://hawkeyexl.github.io/manni/schemas/terminology-strict/1.2.0.json
+https://hawkeyexl.github.io/manni/schemas/terminology/1.3.0.json
+https://hawkeyexl.github.io/manni/schemas/terminology-strict/1.3.0.json
 https://hawkeyexl.github.io/manni/schemas/ai-context/1.0.0.json
 https://hawkeyexl.github.io/manni/schemas/ai-context-strict/1.0.0.json
 https://hawkeyexl.github.io/manni/schemas/ai-context/1.1.0.json

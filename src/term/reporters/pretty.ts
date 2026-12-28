@@ -110,6 +110,7 @@ const GET_FIELDS: readonly RowField[] = [
   "sources",
   "customer-subsets",
   "project-subsets",
+  "casing-exempt-scopes",
   "cross-references",
   "external-cross-references",
   "graphics",
@@ -148,6 +149,8 @@ function designationLine(designation: TermDesignation): string | undefined {
   }
   const comments = designation["transfer-comments"];
   if (comments !== undefined) parts.push(`transfer-comments ${valueText(comments)}`);
+  const phrases = designation["allowed-phrases"];
+  if (phrases !== undefined) parts.push(`allowed-phrases ${valueText(phrases)}`);
   for (const key of SHOWN_AUX) {
     const value = designation[key];
     if (value !== undefined) parts.push(`${key} ${valueText(value)}`);
@@ -295,10 +298,10 @@ function changeLine(change: WriteReport["changes"][number]): string {
   }
 }
 
-/** A generated Vale rule file's `swap:` entries. */
-function swapCount(content: string): number {
+/** A generated Vale rule file's `swap:` entries, or the entries under `key`. */
+function swapCount(content: string, key = "swap:"): number {
   const lines = content.split(/\r?\n/);
-  const start = lines.indexOf("swap:");
+  const start = lines.indexOf(key);
   if (start === -1) return 0;
   return lines.slice(start + 1).filter((line) => line.startsWith("  ")).length;
 }
@@ -307,7 +310,8 @@ function baseName(path: string): string {
   return path.split(/[\\/]/).pop() ?? path;
 }
 
-const CASING_RULES = new Set(["Casing.yml", "Lowercase.yml", "SentenceStart.yml"]);
+/** A casing rule file, unscoped or scoped (`Lowercase-heading-strong.yml`). An acronym file is all capitals, so never matches. */
+const CASING_RULE = /^(?:Casing|Lowercase|SentenceStart)(?:-[^.]+)?\.yml$/;
 
 /** What each file of a Vale style holds: rule files by name, the acronym files together. */
 function valeLines(report: WriteReport): string[] {
@@ -316,7 +320,8 @@ function valeLines(report: WriteReport): string[] {
   for (const file of report.files) {
     const name = baseName(file.path);
     // A casing rule swaps each label and alt-label, so what it counts is labels.
-    if (CASING_RULES.has(name)) rows.push([name, plural(swapCount(file.content), "label")]);
+    if (CASING_RULE.test(name)) rows.push([name, plural(swapCount(file.content), "label")]);
+    else if (name === "Banned.yml") rows.push([name, plural(swapCount(file.content, "tokens:"), "label")]);
     else if (name === "Deprecated.yml") rows.push([name, plural(swapCount(file.content), "swap")]);
     else acronyms.push(name);
   }

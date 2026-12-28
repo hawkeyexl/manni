@@ -673,3 +673,48 @@ describe("manni:terminology:1.2.0, validating pages", () => {
     expect(paths).toEqual(expect.arrayContaining(["/exact-matches", "/close-matches", "/broad-matches"]));
   });
 });
+
+/**
+ * `manni:terminology:1.3.0` (proposal 0131) adds the facts a Vale style
+ * reads: `casing-exempt-scopes` at every level, and a designation's `casing`
+ * and `allowed-phrases`. `casing` is manni's own field, so even the open
+ * vocabulary closes it to `exact` and `sentence-start`.
+ */
+const TERMINOLOGY_130 = "manni:terminology:1.3.0";
+const STRICT_130 = "manni:terminology-strict:1.3.0";
+
+describe("manni:terminology:1.3.0, validating pages", () => {
+  it("accepts a page carrying casing, allowed phrases and casing-exempt scopes, under strict", async () => {
+    const r = await check("vale-fields-term-1-3-0.md", [CORE, TERMINOLOGY_130, STRICT_130]);
+    expect(r.errors).toEqual([]);
+  });
+
+  it("accepts every 1.2.0 page", async () => {
+    for (const fixture of ["full-term.md", "full-term-1-1-0.md", "mapped-term-1-2-0.md", "redirect-term.md", "unrelated-page.md"]) {
+      const r = await check(fixture, [CORE, TERMINOLOGY_130, STRICT_130]);
+      expect(r.errors, fixture).toEqual([]);
+    }
+  });
+
+  it("rejects a casing outside exact and sentence-start, an empty allowed phrase and an empty scope", async () => {
+    const r = await checkStdin(
+      [
+        "type: term",
+        "label: API",
+        "casing-exempt-scopes: ['']",
+        "designations:",
+        "  - term: API",
+        "    casing: Exact",
+        "    allowed-phrases: ['']",
+      ].join("\n"),
+      [TERMINOLOGY_130],
+    );
+    expect(r.errors.map((e) => e.instancePath)).toEqual(
+      expect.arrayContaining([
+        "/designations/0/casing",
+        "/designations/0/allowed-phrases/0",
+        "/casing-exempt-scopes/0",
+      ]),
+    );
+  });
+});

@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<tbx type="TBX-Basic" style="dca" xml:lang="en" xmlns="urn:iso:std:iso:30042:ed-2">
+  <tbxHeader>
+    <fileDesc>
+      <sourceDesc>
+        <p>Concept-level project subsets.</p>
+      </sourceDesc>
+    </fileDesc>
+  </tbxHeader>
+  <text>
+    <body>
+      <conceptEntry id="endpoint">
+        <admin type="projectSubset">api-docs</admin>
+        <langSec xml:lang="en">
+          <descrip type="definition">A URL the API answers on.</descrip>
+          <termSec>
+            <term>endpoint</term>
+          </termSec>
+        </langSec>
+      </conceptEntry>
+      <conceptEntry id="lesson">
+        <admin type="projectSubset">guides</admin>
+        <langSec xml:lang="en">
+          <descrip type="definition">One part of a course.</descrip>
+          <termSec>
+            <term>lesson</term>
+          </termSec>
+        </langSec>
+      </conceptEntry>
+    </body>
+  </text>
+</tbx>

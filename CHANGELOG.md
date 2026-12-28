@@ -4,6 +4,20 @@
 4.13.1. Entries below that version are docmeta releases; the repository
 history is the same one.
 
+# [4.35.0](https://github.com/hawkeyexl/manni/compare/v4.34.0...v4.35.0) (2026-12-12)
+
+
+### Features
+
+* **test:** pass Doc Detective's own options through, and shard the docs-as-tests job ([#317](https://github.com/hawkeyexl/manni/issues/317)) ([bf7098f](https://github.com/hawkeyexl/manni/commit/bf7098f596a20ab7b54e154aa117dc3b7e19b4dd))
+
+# [4.34.0](https://github.com/hawkeyexl/manni/compare/v4.33.0...v4.34.0) (2026-12-11)
+
+
+### Features
+
+* **term:** write Vale rules from the whole term entry ([#314](https://github.com/hawkeyexl/manni/issues/314)) ([69d5a1b](https://github.com/hawkeyexl/manni/commit/69d5a1ba7fba21d27b2f67bfdf37dea650412e15))
+
 # [4.33.0](https://github.com/hawkeyexl/manni/compare/v4.32.0...v4.33.0) (2026-12-08)
 
 

@@ -1358,9 +1358,10 @@ describe("OPTIONAL_FIELD_PREDECESSORS (proposal 0098)", () => {
   // fixture without the added keys is such a document. An inline `meta`
   // statement (proposal 0099) sets them as JSON keys, and counts too.
   // citations 1.2.0 adds `source.repo` (proposal 0100), and 1.3.0 adds
-  // `claim.pointer` (proposal 0108).
-  const ADDED =
-    /^\s*-?\s*(last-verified|verified-by|repo|pointer)\s*:|"(last-verified|verified-by|repo|pointer)"\s*:/m;
+  // `claim.pointer` (proposal 0108). terminology 1.3.0 adds `casing`,
+  // `allowed-phrases` and `casing-exempt-scopes` (proposal 0131).
+  const KEYS = "last-verified|verified-by|repo|pointer|casing|allowed-phrases|casing-exempt-scopes";
+  const ADDED = new RegExp(String.raw`^\s*-?\s*(${KEYS})\s*:|"(${KEYS})"\s*:`, "m");
   const fixtures = (dir: string): string[] =>
     readdirSync(dir, { withFileTypes: true }).flatMap((e) => {
       const p = join(dir, e.name);
@@ -1389,6 +1390,7 @@ describe("OPTIONAL_FIELD_PREDECESSORS (proposal 0098)", () => {
       ["manni:citations-strict:1.1.0", "manni:citations-strict:1.0.0"],
       ["manni:citations:1.2.0", "manni:citations:1.1.0"],
       ["manni:citations:1.3.0", "manni:citations:1.2.0"],
+      ["manni:terminology:1.3.0", "manni:terminology:1.2.0"],
     ]);
     expect(documents.length).toBeGreaterThan(50);
   });
@@ -1418,6 +1420,8 @@ describe("OPTIONAL_FIELD_PREDECESSORS (proposal 0098)", () => {
     expect(baselineIdentity("manni:citations:1.3.0")).toBe("manni:citations:1.0.0");
     expect(baselineIdentity("manni:citations-strict:1.3.0")).toBe("manni:citations-strict:1.0.0");
     expect(ANNOTATION_ONLY_PREDECESSORS.get("manni:citations-strict:1.3.0")).toBe("manni:citations-strict:1.2.0");
+    expect(baselineIdentity("manni:terminology:1.3.0")).toBe("manni:terminology:1.2.0");
+    expect(baselineIdentity("manni:terminology-strict:1.3.0")).toBe("manni:terminology-strict:1.2.0");
     expect(baselineIdentity("manni:core:1.0.0")).toBe("manni:core:1.0.0");
   });
 });

@@ -40,7 +40,7 @@ docs/src/content/docs/term/index.mdx:
       integrity: sha256-32f1ca782b175a9d9f25a6bedcc4c196b8d5775b39ff1b67cb972320f61fd0f2
     - generated-by: Claude Opus 5.5
       lines: 36-39
-      integrity: sha256-1da20ae9140c48c0dd9aebb4ba7b3edced9ef4c9ed3ca8c39f728bbead2354eb
+      integrity: sha256-35c1cd2b72b6603bc388d1250082027f900bd8aa4136b0fc1f02e2837c519fdf
     - generated-by: Claude Opus 5
       lines: 40
       integrity: sha256-150ebed8747968d256ef60d06d4be894e155f37aa257147333e406d9f0049fbb

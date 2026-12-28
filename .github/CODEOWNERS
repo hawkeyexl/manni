@@ -1,0 +1,27 @@
+# The High risk tier (proposal 0134). The `main` ruleset requires a code owner's
+# approval, so a PR touching a path below needs the maintainer on top of the
+# Claude bot. Every other path merges on the bot's approval and green CI. Don't
+# add a catch-all `*` line: it would make every PR High.
+
+# CI and release: a bad change skips a gate or publishes a broken package.
+/.github/workflows/            @hawkeyexl
+/.github/CODEOWNERS            @hawkeyexl
+/.releaserc.json               @hawkeyexl
+/scripts/release-*.mjs         @hawkeyexl
+
+# The merge gate: what the bot may approve, and whether CI passed.
+/scripts/review-context.mjs    @hawkeyexl
+/scripts/all-checks.mjs        @hawkeyexl
+
+# Runs in other people's CI, and on users' machines.
+/action.yml                    @hawkeyexl
+/plugin/                       @hawkeyexl
+
+# Published schemas: a version's bytes can never change.
+/src/meta/schemas/             @hawkeyexl
+/docs/public/schemas/          @hawkeyexl
+
+# Encryption keys, and process spawning.
+/src/key/                      @hawkeyexl
+/src/shared/encryption*.ts     @hawkeyexl
+/src/shared/exec.ts            @hawkeyexl

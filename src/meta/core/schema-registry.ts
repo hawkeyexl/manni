@@ -88,6 +88,8 @@ import manniAiContextStrict110 from "../schemas/ai-context-strict/1.1.0.json" wi
 import manniAiContextStrict120 from "../schemas/ai-context-strict/1.2.0.json" with { type: "json" };
 import manniCitations130 from "../schemas/citations/1.3.0.json" with { type: "json" };
 import manniCitationsStrict130 from "../schemas/citations-strict/1.3.0.json" with { type: "json" };
+import manniTerminology130 from "../schemas/terminology/1.3.0.json" with { type: "json" };
+import manniTerminologyStrict130 from "../schemas/terminology-strict/1.3.0.json" with { type: "json" };
 import { errorMessage } from "../../shared/errors.js";
 
 export interface BuiltinInfo {
@@ -165,6 +167,8 @@ const BUILTINS = new Map<string, Record<string, unknown>>([
   ["manni:ai-context-strict:1.2.0", manniAiContextStrict120],
   ["manni:citations:1.3.0", manniCitations130],
   ["manni:citations-strict:1.3.0", manniCitationsStrict130],
+  ["manni:terminology:1.3.0", manniTerminology130],
+  ["manni:terminology-strict:1.3.0", manniTerminologyStrict130],
 ]);
 
 /**
@@ -184,6 +188,7 @@ export const ANNOTATION_ONLY_PREDECESSORS: ReadonlyMap<string, string> = new Map
   ["manni:ai-context-strict:1.1.0", "manni:ai-context-strict:1.0.0"],
   ["manni:ai-context-strict:1.2.0", "manni:ai-context-strict:1.1.0"],
   ["manni:citations-strict:1.3.0", "manni:citations-strict:1.2.0"],
+  ["manni:terminology-strict:1.3.0", "manni:terminology-strict:1.2.0"],
 ]);
 
 /**
@@ -202,6 +207,7 @@ export const OPTIONAL_FIELD_PREDECESSORS: ReadonlyMap<string, string> = new Map(
   ["manni:citations-strict:1.1.0", "manni:citations-strict:1.0.0"],
   ["manni:citations:1.2.0", "manni:citations:1.1.0"],
   ["manni:citations:1.3.0", "manni:citations:1.2.0"],
+  ["manni:terminology:1.3.0", "manni:terminology:1.2.0"],
 ]);
 
 /**
@@ -427,6 +433,8 @@ const PUBLISHED_PATHS: readonly (readonly [string, string])[] = [
   ["ai-context-strict/1.2.0.json", "manni:ai-context-strict:1.2.0"],
   ["citations/1.3.0.json", "manni:citations:1.3.0"],
   ["citations-strict/1.3.0.json", "manni:citations-strict:1.3.0"],
+  ["terminology/1.3.0.json", "manni:terminology:1.3.0"],
+  ["terminology-strict/1.3.0.json", "manni:terminology-strict:1.3.0"],
 ];
 
 /** Where each built-in's reference page lives on the docs site. */
@@ -495,9 +503,11 @@ const GUIDE_SLUGS: ReadonlyMap<string, string> = new Map([
   ["manni:terminology:1.0.0", "manni-terminology"],
   ["manni:terminology:1.1.0", "manni-terminology"],
   ["manni:terminology:1.2.0", "manni-terminology"],
+  ["manni:terminology:1.3.0", "manni-terminology"],
   ["manni:terminology-strict:1.0.0", "manni-terminology"],
   ["manni:terminology-strict:1.1.0", "manni-terminology"],
   ["manni:terminology-strict:1.2.0", "manni-terminology"],
+  ["manni:terminology-strict:1.3.0", "manni-terminology"],
   ["microsoft:learn:1.0", "microsoft-learn"],
   ["mkdocs:material:9.7", "mkdocs-material"],
   ["myst:frontmatter:1.10", "myst-frontmatter"],

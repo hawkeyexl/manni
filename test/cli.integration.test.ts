@@ -223,6 +223,8 @@ describe("docmeta CLI (built bin)", () => {
       "manni:ai-context-strict:1.2.0",
       "manni:citations:1.3.0",
       "manni:citations-strict:1.3.0",
+      "manni:terminology:1.3.0",
+      "manni:terminology-strict:1.3.0",
     ]);
   });
 

@@ -10,9 +10,9 @@
  * directory removed afterwards.
  */
 import { existsSync } from "node:fs";
-import { mkdtemp, readdir, readFile, rm } from "node:fs/promises";
+import { copyFile, mkdir, mkdtemp, readdir, readFile, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
-import { join, relative, resolve } from "node:path";
+import { dirname, join, relative, resolve } from "node:path";
 import fg from "fast-glob";
 import picomatch from "picomatch";
 import { selectCollections } from "../../shared/collections.js";
@@ -45,6 +45,10 @@ export interface RunProceduresOptions {
   allowEmpty?: boolean;
   /** Stream Doc Detective's output to stderr as it runs. */
   progress?: boolean;
+  /** `--out`: where to keep Doc Detective's results file, as it wrote it. */
+  out?: string;
+  /** Arguments for Doc Detective itself, such as `--shard 2/4`, appended as written. */
+  docDetectiveArgs?: string[];
   /** Test seam: how Doc Detective is started. */
   spawn?: DocDetectiveSpawn;
 }
@@ -71,6 +75,18 @@ function empty(results: DocDetectiveResults | null = null): ProceduresResult {
 }
 
 const toError = (message: string): Error => new TestError(message);
+
+/**
+ * Whether a sharded run's results say this shard got no specs of a run that
+ * has some. Doc Detective 5.14.0 writes `shard: { specs, runSpecs, ... }` on
+ * every sharded run.
+ */
+function emptyShard(results: DocDetectiveResults | null): boolean {
+  const shard = results?.["shard"];
+  if (typeof shard !== "object" || shard === null) return false;
+  const { specs, runSpecs } = shard as Record<string, unknown>;
+  return specs === 0 && typeof runSpecs === "number" && runSpecs > 0;
+}
 
 /** A sibling's `ToolError` (meta's walk, say) reported as this domain's. */
 async function asTestError<T>(work: () => Promise<T>): Promise<T> {
@@ -139,12 +155,16 @@ async function collectionInputs(
   return files.map((f) => relative(cwd, resolve(file.dir, f)).replace(/\\/g, "/"));
 }
 
-async function readResults(outDir: string): Promise<DocDetectiveResults | null> {
+async function readResults(outDir: string, keep: string | undefined): Promise<DocDetectiveResults | null> {
   const names = (await readdir(outDir)).filter((n) => /^testResults-.*\.json$/.test(n)).sort();
   const last = names.at(-1);
   if (last === undefined) throw new TestError(NO_RESULTS);
   const results = parseResults(await readFile(join(outDir, last), "utf8"));
   if (results === undefined) throw new TestError(NO_RESULTS);
+  if (keep !== undefined) {
+    await mkdir(dirname(keep), { recursive: true });
+    await copyFile(join(outDir, last), keep);
+  }
   return results;
 }
 
@@ -218,6 +238,9 @@ export async function runProcedures(opts: RunProceduresOptions = {}): Promise<Pr
       // and earlier releases write a named file there too.
       "-o",
       join(outDir, "testResults-manni.json"),
+      // Last, as written. Arguments reach only this process, never the
+      // environment, so the docs' own nested runs don't inherit them.
+      ...(opts.docDetectiveArgs ?? []),
     ];
     const run = await (opts.spawn ?? realSpawn)(args, { cwd, progress: opts.progress ?? false });
     if (run.spawnError !== undefined) throw new TestError(NOT_ON_PATH);
@@ -228,17 +251,18 @@ export async function runProcedures(opts: RunProceduresOptions = {}): Promise<Pr
       return new TestError(`Doc Detective failed (${how}):\n${outputTail(run)}`);
     };
     if (run.code !== 0 && run.code !== 1) throw failed();
+    const keep = opts.out === undefined ? undefined : resolve(cwd, opts.out);
     const results =
       run.code === 0
-        ? await readResults(outDir)
-        : await readResults(outDir).catch(() => {
+        ? await readResults(outDir, keep)
+        : await readResults(outDir, keep).catch(() => {
             throw failed();
           });
     const tests = testCounts(results);
     const total = tests.pass + tests.fail + tests.warning + tests.skipped;
     // A `null` results file counts as zero tests, so `total` covers it.
     if (total === 0) {
-      if (allowEmpty) return empty(results);
+      if (allowEmpty || emptyShard(results)) return empty(results);
       throw new TestError(
         "Doc Detective found no tests in the inputs. Pass --allow-empty if that is expected.",
       );

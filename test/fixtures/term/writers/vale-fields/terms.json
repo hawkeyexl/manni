@@ -1,0 +1,44 @@
+[
+  {
+    "id": "sign-in",
+    "record": {
+      "label": "sign in",
+      "hidden-labels": ["log in"],
+      "concept-entry": { "casing-exempt-scopes": ["heading"] },
+      "designations": [
+        { "term": "sign in", "term-location": "pushButton", "casing": "sentence-start" },
+        { "term": "log in" }
+      ]
+    }
+  },
+  {
+    "id": "api-key",
+    "record": {
+      "label": "API key",
+      "alt-labels": ["API keys"],
+      "hidden-labels": ["token", "tokens"],
+      "designations": [
+        { "term": "API key" },
+        { "term": "API keys" },
+        { "term": "token", "allowed-phrases": ["SAML token"] },
+        { "term": "tokens", "allowed-phrases": ["SAML tokens"] }
+      ]
+    }
+  },
+  {
+    "id": "project-falcon",
+    "record": {
+      "label": "Project Falcon",
+      "notes": ["The code name before launch. Say the product name instead."],
+      "designations": [{ "term": "Project Falcon", "administrative-status": "deprecated" }]
+    }
+  },
+  {
+    "id": "api",
+    "record": {
+      "label": "API",
+      "concept-entry": { "project-subsets": ["api-docs"] },
+      "designations": [{ "term": "API", "casing": "exact" }]
+    }
+  }
+]

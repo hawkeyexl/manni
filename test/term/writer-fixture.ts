@@ -15,8 +15,9 @@ interface FixtureEntry {
   record: TermRecord;
 }
 
-export function fixtureTerms(): Term[] {
-  const entries = JSON.parse(readFileSync(join(WRITERS_FIXTURES, "terms.json"), "utf8")) as FixtureEntry[];
+/** The set in `terms.json`, or in `<dir>/terms.json` below the writers fixtures. */
+export function fixtureTerms(...dir: string[]): Term[] {
+  const entries = JSON.parse(readFileSync(join(WRITERS_FIXTURES, ...dir, "terms.json"), "utf8")) as FixtureEntry[];
   return entries.map((entry, i) => term(entry.id, entry.record, entry.language, i + 1));
 }
 

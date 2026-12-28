@@ -52,6 +52,8 @@ export interface WriteOptions extends TermCommandOptions {
   dryRun?: boolean;
   /** `--sort <order>`: `label` (the default) or `file`. Needs `format`. */
   sort?: TermSort;
+  /** `--project-subset <name>`: only the entries in this subset, plus those in none. Needs `format`. */
+  projectSubset?: string;
   /** The writers to render with. Tests hand in their own. */
   writers?: readonly TermWriter[];
   /** `vale ls-config`. Tests hand in a stub. */
@@ -198,6 +200,15 @@ async function applyChanges(
   return changes;
 }
 
+/** True when `term` names no project subset at either level, or names `name` at one. */
+function inProjectSubset(term: Term, name: string): boolean {
+  const subsets = [
+    ...(term.record["project-subsets"] ?? []),
+    ...(term.record["concept-entry"]?.["project-subsets"] ?? []),
+  ];
+  return subsets.length === 0 || subsets.includes(name);
+}
+
 export async function runWrite(opts: WriteOptions): Promise<WriteReport> {
   const cwd = resolve(opts.cwd ?? process.cwd());
   const writers = opts.writers ?? TERM_WRITERS;
@@ -209,6 +220,11 @@ export async function runWrite(opts: WriteOptions): Promise<WriteReport> {
   if (opts.format === undefined) {
     if (opts.out !== undefined) throw new TermError("-o needs -f <format>.");
     if (opts.sort !== undefined) throw new TermError("--sort needs -f <format>.");
+    if (opts.projectSubset !== undefined) {
+      throw new TermError(
+        "--project-subset needs -f <format>. An in-place write would delete the entries it leaves out.",
+      );
+    }
     return writeInPlace({ ...opts, cwd, readers }, check, dryRun);
   }
   // Typed, but the CLI hands in whatever was typed after --sort.
@@ -225,6 +241,8 @@ export async function runWrite(opts: WriteOptions): Promise<WriteReport> {
   }
 
   const { run, set } = await loadTerms({ ...opts, cwd, readers });
+  const { projectSubset } = opts;
+  const terms = projectSubset === undefined ? set.terms : set.terms.filter((t) => inProjectSubset(t, projectSubset));
 
   // Where the render goes, and in which shape.
   let targetPath: string;
@@ -259,7 +277,7 @@ export async function runWrite(opts: WriteOptions): Promise<WriteReport> {
 
   let render;
   try {
-    render = writer.render(sortTerms(set.terms, sort), target, { existing });
+    render = writer.render(sortTerms(terms, sort), target, { existing });
   } catch (error) {
     if (error instanceof TermError) throw relativized(error, [...existing.keys(), targetPath], cwd);
     throw error;
@@ -273,7 +291,7 @@ export async function runWrite(opts: WriteOptions): Promise<WriteReport> {
     format,
     shape,
     target: shown,
-    terms: set.terms.length,
+    terms: terms.length,
     changes,
     files: render.files.map((file) => ({ path: displayPath(file.path, cwd), content: file.content })),
     // A Vale style holds designations only, by design; its dropped definitions are not news.
@@ -283,7 +301,7 @@ export async function runWrite(opts: WriteOptions): Promise<WriteReport> {
     ...(render.otherLanguages === undefined ? {} : { otherLanguages: render.otherLanguages }),
     ...(render.conflicts === undefined ? {} : { conflicts: render.conflicts }),
     // A Vale style is not a termbase, so a header it does not hold is not news either.
-    ...(format === "vale" ? {} : { droppedHeaders: render.droppedHeaders ?? tbxHeaderFiles(set.terms) }),
+    ...(format === "vale" ? {} : { droppedHeaders: render.droppedHeaders ?? tbxHeaderFiles(terms) }),
     check,
     dryRun,
     ...(wiring === undefined ? {} : { wiring }),

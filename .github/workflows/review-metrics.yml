@@ -1,0 +1,32 @@
+name: Review metrics
+
+# A weekly report on the review process, in the run's summary (proposal 0135).
+# The revert count is the guardrail for the risk tiers in proposal 0134. If it
+# climbs, move paths to High.
+
+on:
+  schedule:
+    - cron: "41 18 * * 1"
+  workflow_dispatch:
+    inputs:
+      days:
+        description: How many days back to measure
+        default: "30"
+
+permissions:
+  contents: read
+  pull-requests: read
+
+jobs:
+  metrics:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Measure
+        env:
+          GH_TOKEN: ${{ github.token }}
+          DAYS: ${{ inputs.days || '30' }}
+        run: node scripts/review-metrics.mjs "${{ github.repository }}" "$DAYS" >> "$GITHUB_STEP_SUMMARY"

@@ -14,6 +14,7 @@ import { tbxEntryLines, tbxSourceOf } from "../../src/term/core/readers/tbx-mode
 import { lineEnding } from "../../src/term/core/readers/splice.js";
 import { reindent } from "../../src/term/core/writers/markup.js";
 import { TermError } from "../../src/term/errors.js";
+import { renderGetPretty } from "../../src/term/reporters/pretty.js";
 import type { Term, TermInput, TermReader, TermRun } from "../../src/term/types.js";
 
 const DIR = resolve(__dirname, "../fixtures/term/readers/tbx");
@@ -31,6 +32,7 @@ const READABLE = [
   "dtd-entity",
   "no-term",
   "markup-collision",
+  "vale-fields",
 ] as const;
 
 function reader(): TermReader {
@@ -140,6 +142,15 @@ describe("tbx-entry reader", () => {
         pinned(before).map((t) => ({ ...(t as object), line: 0 })),
       );
     }
+  });
+
+  it("shows the casing, allowed phrases and casing-exempt scopes it reads in term get", () => {
+    const [signIn, apiKey] = reader().read(input("vale-fields")).terms;
+    if (signIn === undefined || apiKey === undefined) throw new Error("no terms");
+    const shown = (t: Term): string[] => renderGetPretty(t, { color: false }).split("\n").map((line) => line.trim().replace(/\s{2,}/g, "  "));
+    expect(shown(signIn)).toContain("concept-entry  casing-exempt-scopes: heading");
+    expect(shown(signIn)).toContain("designations  sign in: term-location pushButton, casing sentence-start");
+    expect(shown(apiKey)).toContain("token: allowed-phrases SAML token");
   });
 });
 
