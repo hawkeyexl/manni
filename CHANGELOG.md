@@ -4,6 +4,13 @@
 4.13.1. Entries below that version are docmeta releases; the repository
 history is the same one.
 
+## [4.35.1](https://github.com/hawkeyexl/manni/compare/v4.35.0...v4.35.1) (2026-12-28)
+
+
+### Bug Fixes
+
+* **term:** read TBX entries in linear time ([#313](https://github.com/hawkeyexl/manni/issues/313)) ([946e0c2](https://github.com/hawkeyexl/manni/commit/946e0c26032e770662691d8b788bc730b98e8c19))
+
 # [4.35.0](https://github.com/hawkeyexl/manni/compare/v4.34.0...v4.35.0) (2026-12-12)
 
 
