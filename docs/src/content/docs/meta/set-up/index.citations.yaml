@@ -33,9 +33,9 @@ docs/src/content/docs/meta/set-up/index.mdx:
         integrity: sha256-0a46ee5ce50526220582cbb1b40c4e9cfb1cb51b4b85ca7ee52b68094f53fe1b
       source:
         file: src/meta/commands/validate.ts
-        lines: 316-320
+        lines: 317-321
         integrity: sha256-73d56d153f0de0ed6e64cb6ade7318f324b35250a12838d444586b957050d6c4
-        commit-sha: cb74827009894c38f8646504ae9eb4a2745761a9
+        commit-sha: 3735df74674b6a8935d9bd1d445b93f8102a82f8
     - id: config-discovered-as-manni-config-yaml
       claim:
         lines: 65

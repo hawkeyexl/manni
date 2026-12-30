@@ -159,18 +159,18 @@ docs/src/content/docs/meta/set-up/retrofit.mdx:
         integrity: sha256-b434cb91645fc3c84066f41be4d26f16a21838ce807764daf2b443931b3738bd
       source:
         file: src/meta/commands/validate.ts
-        lines: 335-338
+        lines: 336-339
         integrity: sha256-7f1973d8b0245da7e1deff8552f047c5e989da046b9bd61a922b7a1d15eef004
-        commit-sha: cb74827009894c38f8646504ae9eb4a2745761a9
+        commit-sha: 3735df74674b6a8935d9bd1d445b93f8102a82f8
     - id: collection-exclude-applies-on-a-collection-run
       claim:
         lines: 155
         integrity: sha256-b434cb91645fc3c84066f41be4d26f16a21838ce807764daf2b443931b3738bd
       source:
         file: src/meta/commands/validate.ts
-        lines: 351-355
+        lines: 352-356
         integrity: sha256-3e37842784cbe6627a93f287b54a47f31340c33daf9a4e3749468d20cf91d6a2
-        commit-sha: cb74827009894c38f8646504ae9eb4a2745761a9
+        commit-sha: 3735df74674b6a8935d9bd1d445b93f8102a82f8
     - id: exclude-flag-filters-a-typed-path
       claim:
         lines: 155

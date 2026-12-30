@@ -91,9 +91,9 @@ docs/src/content/docs/meta/reference/cli.mdx:
         integrity: sha256-2be02cb46cf6cec4c6fc435f7dc74c0ea40706f1d76f14b363f7fa48523d6b98
       source:
         file: src/meta/commands/validate.ts
-        lines: 334
+        lines: 335
         integrity: sha256-aeb65dc1134acf9d0fd86659c5db6a88017066d8d6a4c77e22b2db7872bd6b00
-        commit-sha: cb74827009894c38f8646504ae9eb4a2745761a9
+        commit-sha: 3735df74674b6a8935d9bd1d445b93f8102a82f8
     - id: stdin-is-one-input-and-never-empty
       claim:
         integrity: sha256-f20910aebc64da0d5d021b16ca225947fe1173741737820384eeba71781b4b56
@@ -165,17 +165,17 @@ docs/src/content/docs/meta/reference/cli.mdx:
         integrity: sha256-889e30272bc0ba164e2793fb4381c2521ddf2579075f036f7ea5b15382b747ac
       source:
         file: src/meta/commands/validate.ts
-        lines: 1152
+        lines: 1157
         integrity: sha256-51dc62ff89b273353548a734b86b9b95258fea7466e4ec62400c27795cf97d0c
-        commit-sha: cb74827009894c38f8646504ae9eb4a2745761a9
+        commit-sha: 3735df74674b6a8935d9bd1d445b93f8102a82f8
     - id: corpus-checks-need-the-whole-corpus
       claim:
         integrity: sha256-94bc10f0cc98ff302677c52a21ebdf0a0f0fdaca35fd782c82fbb228e9890a4e
       source:
         file: src/meta/commands/validate.ts
-        lines: 672-681
+        lines: 673-682
         integrity: sha256-c46b52724c36336a98dbbabf4db48b4ce3f0dbc8ce81ab7ee3b4ac65b9c32fa5
-        commit-sha: cb74827009894c38f8646504ae9eb4a2745761a9
+        commit-sha: 3735df74674b6a8935d9bd1d445b93f8102a82f8
     - id: membership-measured-from-the-config-dir
       claim:
         integrity: sha256-4982d9daa0a5286e793ec39c76f9b579c6515984bb6bfc2408e5d66682e778c8
@@ -197,9 +197,9 @@ docs/src/content/docs/meta/reference/cli.mdx:
         integrity: sha256-4982d9daa0a5286e793ec39c76f9b579c6515984bb6bfc2408e5d66682e778c8
       source:
         file: src/meta/commands/validate.ts
-        lines: 312-313
+        lines: 313-314
         integrity: sha256-0e977d065a1b23f4325b62804d9c1df601cce6df251efba82601c4c6dc8ca544
-        commit-sha: cb74827009894c38f8646504ae9eb4a2745761a9
+        commit-sha: 3735df74674b6a8935d9bd1d445b93f8102a82f8
     - id: stdin-is-a-member-of-nothing
       claim:
         integrity: sha256-4982d9daa0a5286e793ec39c76f9b579c6515984bb6bfc2408e5d66682e778c8
@@ -213,9 +213,9 @@ docs/src/content/docs/meta/reference/cli.mdx:
         integrity: sha256-c6634ed66c30ebc8e5d10d56ef0241b71d3a7e4284ae2289d74b7fca9db9f2d2
       source:
         file: src/meta/commands/validate.ts
-        lines: 316-320
+        lines: 317-321
         integrity: sha256-73d56d153f0de0ed6e64cb6ade7318f324b35250a12838d444586b957050d6c4
-        commit-sha: cb74827009894c38f8646504ae9eb4a2745761a9
+        commit-sha: 3735df74674b6a8935d9bd1d445b93f8102a82f8
     - id: the-verb-matches-the-command
       claim:
         integrity: sha256-c6634ed66c30ebc8e5d10d56ef0241b71d3a7e4284ae2289d74b7fca9db9f2d2
@@ -278,9 +278,9 @@ docs/src/content/docs/meta/reference/cli.mdx:
         integrity: sha256-865dee03cee6a26e8f0f3cf0fd553af38317bae06ef25e742333f22ddcf1da11
       source:
         file: src/meta/commands/validate.ts
-        lines: 804-805
+        lines: 809-810
         integrity: sha256-837a93ea034b7c39c864e6a27e444133094808aba59e04ddf5455e58ca93f527
-        commit-sha: cb74827009894c38f8646504ae9eb4a2745761a9
+        commit-sha: 3735df74674b6a8935d9bd1d445b93f8102a82f8
     - id: matching-no-files-is-also-an-error
       claim:
         lines: 1865-1867
@@ -296,9 +296,9 @@ docs/src/content/docs/meta/reference/cli.mdx:
         integrity: sha256-89087c4366ed77118cbb75b56e43bda400965de97b933ffc020a0d0f84a7d91c
       source:
         file: src/meta/commands/validate.ts
-        lines: 316-320
+        lines: 317-321
         integrity: sha256-73d56d153f0de0ed6e64cb6ade7318f324b35250a12838d444586b957050d6c4
-        commit-sha: cb74827009894c38f8646504ae9eb4a2745761a9
+        commit-sha: 3735df74674b6a8935d9bd1d445b93f8102a82f8
     - id: collections-are-the-fallback
       claim:
         lines: 1852-1860
@@ -332,9 +332,9 @@ docs/src/content/docs/meta/reference/cli.mdx:
         integrity: sha256-bdfb2b6b20d43390b109a9120dcdc9c57b1303c245bc97faaebfa421b202afad
       source:
         file: src/meta/commands/validate.ts
-        lines: 1067-1070
+        lines: 1072-1075
         integrity: sha256-e6543749701ab9d312659c052be04ac7257124d88d57b9fd371807a9de234581
-        commit-sha: cb74827009894c38f8646504ae9eb4a2745761a9
+        commit-sha: 3735df74674b6a8935d9bd1d445b93f8102a82f8
     - id: derive-refuses-stdin
       claim:
         lines: 1846-1851
@@ -350,9 +350,9 @@ docs/src/content/docs/meta/reference/cli.mdx:
         integrity: sha256-bdfb2b6b20d43390b109a9120dcdc9c57b1303c245bc97faaebfa421b202afad
       source:
         file: src/meta/commands/validate.ts
-        lines: 1072-1077
+        lines: 1077-1082
         integrity: sha256-025bd8bf3b5083e1376f12f7048ced310a42a1a36bf4a7431501d5103269c7b3
-        commit-sha: cb74827009894c38f8646504ae9eb4a2745761a9
+        commit-sha: 3735df74674b6a8935d9bd1d445b93f8102a82f8
     - id: directory-walk-filtered-by-ext
       claim:
         lines: 1841-1845
@@ -419,9 +419,9 @@ docs/src/content/docs/meta/reference/cli.mdx:
         integrity: sha256-7aaa8505212c4817999ddb9a905f11375df05070f898de6009196df49439b3d9
       source:
         file: src/meta/commands/validate.ts
-        lines: 355
+        lines: 356
         integrity: sha256-6aa21a84b00caf708e8ab2fa9e36ee4e9398277ebe111bc1a754483c2e96f724
-        commit-sha: cb74827009894c38f8646504ae9eb4a2745761a9
+        commit-sha: 3735df74674b6a8935d9bd1d445b93f8102a82f8
     - id: membership-is-paths-minus-exclude
       claim:
         integrity: sha256-4982d9daa0a5286e793ec39c76f9b579c6515984bb6bfc2408e5d66682e778c8
@@ -435,9 +435,9 @@ docs/src/content/docs/meta/reference/cli.mdx:
         integrity: sha256-94bc10f0cc98ff302677c52a21ebdf0a0f0fdaca35fd782c82fbb228e9890a4e
       source:
         file: src/meta/commands/validate.ts
-        lines: 1139-1145
+        lines: 1144-1150
         integrity: sha256-baf3d3eea37f07238de63794d6147d10b76328d8971cf9d3c43efc681f070ec1
-        commit-sha: cb74827009894c38f8646504ae9eb4a2745761a9
+        commit-sha: 3735df74674b6a8935d9bd1d445b93f8102a82f8
     - id: vendor-writes-file-and-config-entry
       claim:
         integrity: sha256-a34b902aebd6b2e24ffbb1fdbb4d80cc2534e41d205ee736ab528088e829ceef
@@ -461,9 +461,9 @@ docs/src/content/docs/meta/reference/cli.mdx:
         integrity: sha256-4501ad518a1207232f617c6f3d3e1801257bfe6079c1f8d40b4159391f27bc7e
       source:
         file: src/meta/commands/validate.ts
-        lines: 1278
+        lines: 1283
         integrity: sha256-6bac61a580faaa01963fcd703ada8144201b8f08bd8f04b6beeba014778cd1f5
-        commit-sha: cb74827009894c38f8646504ae9eb4a2745761a9
+        commit-sha: 3735df74674b6a8935d9bd1d445b93f8102a82f8
     - id: gitignore-count-is-after-the-ext-filter
       claim:
         lines: 2081-2089
@@ -2134,9 +2134,9 @@ docs/src/content/docs/meta/reference/cli.mdx:
         integrity: sha256-e7ae049893ce9fb87bb732e4aa3eb04eae9101ae4751b4f3bbea38a772a92be6
       source:
         file: src/meta/commands/validate.ts
-        lines: 463-468
+        lines: 464-469
         integrity: sha256-322c785e2c90e19dccc0203214bfcfda36622ae1d2bf7b2715ee0fb9e978d19a
-        commit-sha: cb74827009894c38f8646504ae9eb4a2745761a9
+        commit-sha: 3735df74674b6a8935d9bd1d445b93f8102a82f8
     - id: location-warning-does-not-move-the-exit-code
       claim:
         integrity: sha256-e7ae049893ce9fb87bb732e4aa3eb04eae9101ae4751b4f3bbea38a772a92be6
@@ -2150,17 +2150,17 @@ docs/src/content/docs/meta/reference/cli.mdx:
         integrity: sha256-e7ae049893ce9fb87bb732e4aa3eb04eae9101ae4751b4f3bbea38a772a92be6
       source:
         file: src/meta/commands/validate.ts
-        lines: 471-486
+        lines: 472-487
         integrity: sha256-9b51204e0e2f22bae36f3eba98c0b13543f5f4a3979ccf6a8ec49a11d48b11fe
-        commit-sha: cb74827009894c38f8646504ae9eb4a2745761a9
+        commit-sha: 3735df74674b6a8935d9bd1d445b93f8102a82f8
     - id: location-page-sits-at-the-manifest-line
       claim:
         integrity: sha256-e7ae049893ce9fb87bb732e4aa3eb04eae9101ae4751b4f3bbea38a772a92be6
       source:
         file: src/meta/commands/validate.ts
-        lines: 490-502
+        lines: 491-503
         integrity: sha256-93392e408e2f1bdaf0fc290e07355b5cd0d3dfd4ba20e6f58eee10ea65cb8d40
-        commit-sha: cb74827009894c38f8646504ae9eb4a2745761a9
+        commit-sha: 3735df74674b6a8935d9bd1d445b93f8102a82f8
     - id: validate-offers-relocate-once-per-collection
       claim:
         integrity: sha256-e7ae049893ce9fb87bb732e4aa3eb04eae9101ae4751b4f3bbea38a772a92be6
@@ -2190,25 +2190,25 @@ docs/src/content/docs/meta/reference/cli.mdx:
         integrity: sha256-08b89aff65e9b914b2f2673ecc7883f46a02e45e395be9fec30be612f6fc4d78
       source:
         file: src/meta/commands/validate.ts
-        lines: 859-862
+        lines: 864-867
         integrity: sha256-c602f128fe1b6c4d4795856d67a58fa00e402aa187013922172a5041def459a2
-        commit-sha: cb74827009894c38f8646504ae9eb4a2745761a9
+        commit-sha: 3735df74674b6a8935d9bd1d445b93f8102a82f8
     - id: external-owned-finding-per-owned-key
       claim:
         integrity: sha256-08b89aff65e9b914b2f2673ecc7883f46a02e45e395be9fec30be612f6fc4d78
       source:
         file: src/meta/commands/validate.ts
-        lines: 1045-1054
+        lines: 1050-1059
         integrity: sha256-14227a995cb09b16ba9d2f16f1a4cdd0089e1106899cd2ebe69239864da10893
-        commit-sha: cb74827009894c38f8646504ae9eb4a2745761a9
+        commit-sha: 3735df74674b6a8935d9bd1d445b93f8102a82f8
     - id: manifest-entry-for-an-unloaded-document-refused
       claim:
         integrity: sha256-08b89aff65e9b914b2f2673ecc7883f46a02e45e395be9fec30be612f6fc4d78
       source:
         file: src/meta/commands/validate.ts
-        lines: 699-703
-        integrity: sha256-fe32c17b4f014caa0d4a3c6e515b8a1eb495f2f97d1a06b098f7bd5c59a1bb3f
-        commit-sha: cb74827009894c38f8646504ae9eb4a2745761a9
+        lines: 700-708
+        integrity: sha256-e327b4b8b918067155f28cd8f69b2c8f4d0df41a777651eac173dc435b1cbc2b
+        commit-sha: 3735df74674b6a8935d9bd1d445b93f8102a82f8
     - id: repeatable-flags-accumulate
       claim:
         lines: 99-100
@@ -2323,9 +2323,9 @@ docs/src/content/docs/meta/reference/cli.mdx:
         integrity: sha256-425c8c0bec8e70cde5c9a00d42c44f4e0b32c3c070aff57835b3b11974e4cd36
       source:
         file: src/meta/commands/validate.ts
-        lines: 1134-1144
+        lines: 1139-1149
         integrity: sha256-2037032c54aa9c135d8a0c24958012e0cda95731caada072e12843b1f5b02c21
-        commit-sha: cb74827009894c38f8646504ae9eb4a2745761a9
+        commit-sha: 3735df74674b6a8935d9bd1d445b93f8102a82f8
     - id: review-cache-covers-two-fields-only
       claim:
         lines: 95
@@ -2341,9 +2341,9 @@ docs/src/content/docs/meta/reference/cli.mdx:
         integrity: sha256-5508dbccabd5aefc27f172e20b838d5bdf7cba4078eb0122dd5dc4ea1a044d4b
       source:
         file: src/meta/commands/validate.ts
-        lines: 727-730
+        lines: 732-735
         integrity: sha256-04d27509eee57479898e277a34a58dae178496e1ca9cfd82c999ebc78b4a9937
-        commit-sha: cb74827009894c38f8646504ae9eb4a2745761a9
+        commit-sha: 3735df74674b6a8935d9bd1d445b93f8102a82f8
     - id: validate-is-the-default-command
       claim:
         integrity: sha256-af0bdd6e37e2fa89ab5a3e844bff252142ebbd03a1d8e320632b10d44dc99347
@@ -2426,9 +2426,9 @@ docs/src/content/docs/meta/reference/cli.mdx:
         integrity: sha256-8daf5fbd74109621b1ecf8dc05c685e7ee77298d73d71cfbe6ea96f75612c1ba
       source:
         file: src/meta/commands/validate.ts
-        lines: 1067-1071
+        lines: 1072-1076
         integrity: sha256-5a1f28469e671a892d17d3635018646acee2b9cd30fcf3fcfabf101d94cf5f3a
-        commit-sha: cb74827009894c38f8646504ae9eb4a2745761a9
+        commit-sha: 3735df74674b6a8935d9bd1d445b93f8102a82f8
     - id: validate-config-must-exist
       claim:
         lines: 83-84

@@ -30,9 +30,9 @@ docs/src/content/docs/meta/schemas/encrypted-fields.mdx:
         integrity: sha256-c3e09a4eb152037e2465c346d0c138fed65606504e8311614ceb8d51e629aeb4
       source:
         file: src/meta/commands/validate.ts
-        lines: 463-470
+        lines: 464-471
         integrity: sha256-1973f37dd5436ece748c776b24dbfea838d2cad07428841d9036551a77a89caa
-        commit-sha: cb74827009894c38f8646504ae9eb4a2745761a9
+        commit-sha: 3735df74674b6a8935d9bd1d445b93f8102a82f8
     - id: sarif-rule-id-for-encrypted-plain
       claim:
         lines: 197

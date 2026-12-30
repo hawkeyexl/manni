@@ -141,44 +141,44 @@ docs/src/content/docs/key/set-up/index.mdx:
         integrity: sha256-8371aae72036debefa3d6a991bef512665abcd4c5a84416b459b0584e1f4cb96
       source:
         file: src/key/commands/rotate.ts
-        lines: 673-678
+        lines: 676-681
         integrity: sha256-5e9d429885c50bf125fcb5ec3ed862f7337ace9eeaef13d5642ad77027a9488f
-        commit-sha: ddba7252337859626421b6060ae8952f93f61653
+        commit-sha: 3735df74674b6a8935d9bd1d445b93f8102a82f8
     - id: env-key-replaced-by-you
       claim:
         integrity: sha256-8371aae72036debefa3d6a991bef512665abcd4c5a84416b459b0584e1f4cb96
       source:
         file: src/key/commands/rotate.ts
-        lines: 481
+        lines: 482
         integrity: sha256-d5e1fc9f01fa9e06e6b5e3685957b987ba7770881d8333f822983a13cccd6dd5
-        commit-sha: ddba7252337859626421b6060ae8952f93f61653
+        commit-sha: 3735df74674b6a8935d9bd1d445b93f8102a82f8
     - id: maya-no-key-nothing-fails
       claim:
         lines: 136
         integrity: sha256-fbeb9ddb2e039a42356e1a2b1292ea0343dbda7a72457e2a09ac8747e1971419
       source:
         file: src/meta/commands/validate.ts
-        lines: 1080-1082
+        lines: 1085-1087
         integrity: sha256-beeb884d4016a47d5cd408fecc74625687215f383f3e39ea7f02a956d976deb6
-        commit-sha: cb74827009894c38f8646504ae9eb4a2745761a9
+        commit-sha: 3735df74674b6a8935d9bd1d445b93f8102a82f8
     - id: rotation-needs-key
       claim:
         lines: 139
         integrity: sha256-51c0a7e6864fb35b61948b1aba9d2133c6383cb2cc42a7533dabd9754cdb68e8
       source:
         file: src/key/commands/rotate.ts
-        lines: 468
+        lines: 469
         integrity: sha256-ea09b213d678bc8b0ce802b2d88944e023680d8f3cbdadcb7ea0700dbc61c239
-        commit-sha: ddba7252337859626421b6060ae8952f93f61653
+        commit-sha: 3735df74674b6a8935d9bd1d445b93f8102a82f8
     - id: no-key-validate-row
       claim:
         lines: 152
         integrity: sha256-458eddbe3a56cb469cba12206aa9f0c92a454f818fee184c8c048a77a3860901
       source:
         file: src/meta/commands/validate.ts
-        lines: 1080-1082
+        lines: 1085-1087
         integrity: sha256-beeb884d4016a47d5cd408fecc74625687215f383f3e39ea7f02a956d976deb6
-        commit-sha: cb74827009894c38f8646504ae9eb4a2745761a9
+        commit-sha: 3735df74674b6a8935d9bd1d445b93f8102a82f8
     - id: no-key-write-row-terminal
       claim:
         lines: 154
@@ -212,26 +212,26 @@ docs/src/content/docs/key/set-up/index.mdx:
         integrity: sha256-1e4d5dc51de09f4c9af3b85874ec53c736205ae21eff8c328fc4047f0926ee1d
       source:
         file: src/key/commands/rotate.ts
-        lines: 111-112
+        lines: 112-113
         integrity: sha256-599a401053717f92c7ca599bf6ba334a10a730cab799c6cd6876b5fa91bd3a9c
-        commit-sha: ddba7252337859626421b6060ae8952f93f61653
+        commit-sha: 3735df74674b6a8935d9bd1d445b93f8102a82f8
     - id: no-key-rotate-row-check
       claim:
         lines: 156
         integrity: sha256-1e4d5dc51de09f4c9af3b85874ec53c736205ae21eff8c328fc4047f0926ee1d
       source:
         file: src/key/commands/rotate.ts
-        lines: 468
+        lines: 469
         integrity: sha256-ea09b213d678bc8b0ce802b2d88944e023680d8f3cbdadcb7ea0700dbc61c239
-        commit-sha: ddba7252337859626421b6060ae8952f93f61653
+        commit-sha: 3735df74674b6a8935d9bd1d445b93f8102a82f8
     - id: warning-counts-values
       claim:
         integrity: sha256-f4a8a2e924e3f64c26d73d939e06b5df0e1fa04f12c9854daa8b5f9a3550c385
       source:
         file: src/meta/commands/validate.ts
-        lines: 1080-1082
+        lines: 1085-1087
         integrity: sha256-beeb884d4016a47d5cd408fecc74625687215f383f3e39ea7f02a956d976deb6
-        commit-sha: cb74827009894c38f8646504ae9eb4a2745761a9
+        commit-sha: 3735df74674b6a8935d9bd1d445b93f8102a82f8
     - id: unverified-warning-message
       claim:
         lines: 165
@@ -282,9 +282,9 @@ docs/src/content/docs/key/set-up/index.mdx:
         integrity: sha256-d98bd90a010051a355ca4c55da5e9aa61e7c299b2b4a5ee53c559e527bb4757a
       source:
         file: src/key/commands/rotate.ts
-        lines: 468
+        lines: 469
         integrity: sha256-ea09b213d678bc8b0ce802b2d88944e023680d8f3cbdadcb7ea0700dbc61c239
-        commit-sha: ddba7252337859626421b6060ae8952f93f61653
+        commit-sha: 3735df74674b6a8935d9bd1d445b93f8102a82f8
     - id: write-offers-on-terminal
       claim:
         integrity: sha256-e40f565920e7f6b46bf45b7b6f233258bea1a8ddaf7e5b2904b1cbf6d51b4ca2
@@ -306,6 +306,6 @@ docs/src/content/docs/key/set-up/index.mdx:
         integrity: sha256-2163aff8d9d07248d59fa7a519cab79b4e9950a7f12e26dc58442ef67ecd7c30
       source:
         file: src/key/commands/rotate.ts
-        lines: 468
+        lines: 469
         integrity: sha256-ea09b213d678bc8b0ce802b2d88944e023680d8f3cbdadcb7ea0700dbc61c239
-        commit-sha: ddba7252337859626421b6060ae8952f93f61653
+        commit-sha: 3735df74674b6a8935d9bd1d445b93f8102a82f8

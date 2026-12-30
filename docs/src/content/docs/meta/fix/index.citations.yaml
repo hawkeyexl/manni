@@ -179,9 +179,9 @@ docs/src/content/docs/meta/fix/index.mdx:
         integrity: sha256-aaa718e4387400f40c085ef29f7d77eab6d31f497b2f9ab4fca7422a7393bed7
       source:
         file: src/meta/commands/validate.ts
-        lines: 246
+        lines: 247
         integrity: sha256-8f9a593b5a19e02ab19d9c188e11f60930c4d5f7d4e7a4dd35dc8d021de14d4d
-        commit-sha: cb74827009894c38f8646504ae9eb4a2745761a9
+        commit-sha: 3735df74674b6a8935d9bd1d445b93f8102a82f8
     - id: frontmatter-must-be-first
       claim:
         lines: 186-188
