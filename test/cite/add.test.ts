@@ -276,6 +276,74 @@ describe("runAdd", () => {
     });
   });
 
+  // Creating the block puts a blank line between it and a body that does not
+  // start with one, so the body itself gains a line.
+  describe("a page with no frontmatter", () => {
+    const BODY = ["# Limits", "", CLAIM];
+    /** The file line the claim's text is on, as an editor numbers it. */
+    const lineOf = (content: string): number => content.split(/\r?\n/).indexOf(CLAIM) + 1;
+
+    it.each([
+      ["starts with text", BODY, "\n", 3, 4],
+      ["starts with a blank line", ["", ...BODY], "\n", 4, 4],
+      ["is CRLF", BODY, "\r\n", 3, 4],
+      ["starts with a byte-order mark", ["\uFEFF# Limits", "", CLAIM], "\n", 3, 4],
+    ])("stores the line the claim lands on when the page %s", async (_, body, eol, at, stored) => {
+      const label = write("bare.md", []);
+      writeFileSync(join(cwd, label), body.join(eol) + eol, "utf8");
+      const result = await add({
+        page: label,
+        src: "src/limits.ts:2",
+        pageLines: { start: at, end: at },
+      });
+      const landed = lineOf(result.content);
+      expect(result.citation.claim).toEqual({ lines: stored, integrity: CLAIM_PIN });
+      expect(result.claimLines).toEqual({ start: landed, end: landed });
+      expect(readPage(label, onDisk(label)).citations[0]?.citation).toEqual(result.citation);
+      expect(await recheck(label)).toEqual(CURRENT);
+    });
+
+    it("stores a range the same way, and says so under --dry-run", async () => {
+      const label = write("bare.md", ["Intro.", "", "The fetch timeout is 10 seconds. It is", "not configurable."]);
+      const before = onDisk(label);
+      const asked = { page: label, src: "src/limits.ts:2", pageLines: { start: 3, end: 4 } };
+      const dry = await add({ ...asked, dryRun: true });
+      expect(onDisk(label)).toBe(before);
+      expect(dry.citation.claim).toEqual({ lines: "4-5", integrity: WRAPPED_PIN });
+      const result = await add(asked);
+      expect(result.content).toBe(dry.content);
+      expect(await recheck(label)).toEqual(CURRENT);
+    });
+
+    it("reports where the marker and its claim landed", async () => {
+      const label = write("bare.md", BODY);
+      const result = await add({
+        page: label,
+        src: "src/limits.ts:2",
+        pageLines: { start: 3, end: 3 },
+        marker: true,
+        id: "timeout",
+      });
+      const landed = lineOf(result.content);
+      expect(result.claimLines).toEqual({ start: landed, end: landed });
+      expect(result.markerLine).toBe(landed - 1);
+      expect(await recheck(label)).toEqual(CURRENT);
+    });
+
+    it("names the other copy of the claim where it landed", async () => {
+      const label = write("bare.md", [...BODY, "", CLAIM]);
+      const notices: string[] = [];
+      const result = await add({
+        page: label,
+        src: "src/limits.ts:2",
+        pageLines: { start: 3, end: 3 },
+        onNotice: (message) => notices.push(message),
+      });
+      const other = result.content.split("\n").lastIndexOf(CLAIM) + 1;
+      expect(notices.join("\n")).toContain(`also appears at line ${String(other)},`);
+    });
+  });
+
   describe("--marker", () => {
     it("writes the marker above the lines and pins what it anchors, with no claim lines", async () => {
       workspace("no-citations.md");
