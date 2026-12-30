@@ -381,8 +381,8 @@ docs/src/content/docs/cite/reference/cli.mdx:
       lines: 693
       integrity: sha256-f1b901847390b0ed7e374e7c1e464ec17b46a427c487a5ad6cbd2906405083d5
     - generated-by: Claude Opus 5
-      lines: 699-704
-      integrity: sha256-c57c96c8f9677c3a61c6546c16776367cfd7d008bf628f1b1c0917a99b07c40b
+      lines: 699-702
+      integrity: sha256-d82407c85ade36c3de20734588d7d208539642fcd0462b16d65c1ee7dc551dc3
     - generated-by: Claude Fable 5.1
       lines: 705-707
       integrity: sha256-df99fb10d6458600f2b1094a83025e9c935addda6dcbafce1f69d67d08cf2bfb
