@@ -153,6 +153,7 @@ export { runAdd } from "./commands/add.js";
 export { runRemove } from "./commands/remove.js";
 export { runUpdate } from "./commands/update.js";
 export { runHistory } from "./commands/history.js";
+export { runShow } from "./commands/show.js";
 export { reencryptCitationEntries, reencryptCitations } from "./core/reencrypt.js";
 export type { ReencryptEntriesResult, ReencryptOptions } from "./core/reencrypt.js";
 export {

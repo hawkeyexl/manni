@@ -81,6 +81,7 @@ import {
   spliceManifestValue,
 } from "../../meta/internal.js";
 import { isMember, selectCollections, type CollectionConfig } from "../../shared/collections.js";
+import { CITE_ONLY_EXTENSIONS, isCiteOnly } from "../../shared/cite-only.js";
 import type { ConfigFile } from "../../shared/config-file.js";
 import { resolveEncryptionKey, writeEncryptionKey } from "../../shared/encryption-key.js";
 import { generateEncryptionKey, isValidEncryptionKey } from "../../shared/encryption.js";
@@ -511,7 +512,8 @@ export async function runKeyRotate(opts: KeyRotateOptions): Promise<KeyRotateRes
   ];
   const { files, gitignoreSkipped } = await resolveTargetSet({
     inputs,
-    exts,
+    // A Word file's encrypted sources live in its manifest, and rotate with it.
+    exts: exts ?? [...supportedExtensions(), ...CITE_ONLY_EXTENSIONS],
     exclude,
     cwd: base,
     allowEmpty: opts.allowEmpty,
@@ -572,7 +574,8 @@ export async function runKeyRotate(opts: KeyRotateOptions): Promise<KeyRotateRes
   let wantsHistory = false;
   for (const rel of files) {
     const path = resolve(base, rel);
-    const before = await readFile(path, "utf8");
+    // A Word file holds no ciphertext itself, so it is not opened.
+    const before = isCiteOnly(rel) ? "" : await readFile(path, "utf8");
     const page = { file: rel, content: before, ...(format === undefined ? {} : { format }) };
     // A page's own values first, then the entries its manifest holds.
     const sidecarWork = await rotateManifestCitations(sidecars, manifests, page, {

@@ -583,6 +583,27 @@ export interface CheckImpact {
   serves: Map<string, string>;
 }
 
+/** `manni cite show` (proposal 0138): one file, and the lines of it to print. */
+export interface ShowOptions {
+  /** A path, resolved from `cwd`, or `-`. */
+  page: string;
+  /** File lines. Absent shows every line. */
+  lines?: PageLines;
+  /** Force the format. Required with `-`. */
+  as?: string;
+  cwd?: string;
+  stdinContent?: string;
+}
+
+/** A file as `cite` reads it. */
+export interface ShowResult {
+  /** The file, posix, relative to the working directory. */
+  page: string;
+  /** The line number of `lines[0]`. */
+  firstLine: number;
+  lines: string[];
+}
+
 /** `manni cite history` (proposal 0092): `check`'s input surface, and the walk's bound. */
 export interface HistoryOptions
   extends Pick<

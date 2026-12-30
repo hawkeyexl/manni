@@ -12,7 +12,6 @@ import { readFile } from "node:fs/promises";
 import { resolve } from "node:path";
 import {
   isErrorSeverity,
-  supportedExtensions,
   type FieldError,
   type FingerprintContext,
   type MetadataExtractor,
@@ -21,7 +20,6 @@ import {
 } from "../../meta/index.js";
 import {
   assertNonEmpty,
-  extractorByName,
   gitignoreOptions,
   resolveBaselineRequest,
   resolveTargetSet,
@@ -32,6 +30,7 @@ import {
 import { toValidationResult } from "../core/adapt.js";
 import { checkCitations } from "../core/check-page.js";
 import { DEFAULT_CITE_BASELINE_PATH, resolveCiteRun } from "../core/config.js";
+import { isReadOnly, pageExtensions, pageFormat, refuseStdin, requireText } from "../readers/index.js";
 import { GIT_UNAVAILABLE_HISTORY, checkoutNotice, gitClient } from "../core/git.js";
 import {
   duplicateJoinRefusal,
@@ -80,6 +79,8 @@ export interface PreparedRun {
    * call per page, so a page named by path still finds its sidecar.
    */
   setupFor: (label: string, content: string) => Promise<PageSetup>;
+  /** A resolved target's text, as `cite` reads it. */
+  readTarget: (file: string) => Promise<string>;
   /** Whether a flag reshaped the input set, which turns the corpus checks off. */
   scopedByFlags: boolean;
   /** The collections a `--collection` run narrowed to; `undefined` for a whole corpus. */
@@ -181,15 +182,16 @@ export async function prepareRun(
   }
 
   const usingStdin = inputs.includes(STDIN_TOKEN);
-  const forced = opts.as === undefined ? undefined : extractorByName(opts.as);
+  const forced = opts.as === undefined ? undefined : pageFormat(opts.as);
   if (opts.as !== undefined && forced === undefined) {
     throw new CiteError(
-      `Unknown format "${opts.as}". Supported extensions: ${supportedExtensions().join(", ")}.`,
+      `Unknown format "${opts.as}". Supported extensions: ${pageExtensions().join(", ")}.`,
     );
   }
   if (usingStdin && forced === undefined) {
     throw new CiteError(STDIN_REQUIRES_AS);
   }
+  if (usingStdin) refuseStdin(forced?.name);
 
   const exts = opts.exts ?? forced?.extensions;
   const fileInputs = inputs.filter((input) => input !== STDIN_TOKEN);
@@ -205,7 +207,9 @@ export async function prepareRun(
   ];
   const { files, gitignoreSkipped } = await resolveTargetSet({
     inputs: fileInputs,
-    exts,
+    // Every page cite reads, so a directory of Word files is not skipped. The
+    // empty-set message below names extensions only when somebody chose them.
+    exts: exts ?? pageExtensions(),
     exclude,
     cwd: base,
     allowEmpty,
@@ -259,6 +263,13 @@ export async function prepareRun(
     };
   };
 
+  // A Word file nothing cites is never opened. A directory may hold one that
+  // is locked, encrypted or damaged, and it has no claim to check.
+  const readTarget = async (file: string): Promise<string> => {
+    if (isReadOnly(file, forced?.name) && (await setupFor(file, "")).options.citations === undefined) return "";
+    return requireText(file, await readFile(resolve(base, file)), forced?.name);
+  };
+
   // The corpus invariant meta's orphan checks use: any CLI reshaping of the
   // input set means the operator chose to look at part of the corpus, and an
   // entry for the rest is expected rather than orphaned. `--collection` is
@@ -285,6 +296,7 @@ export async function prepareRun(
     git,
     sidecars,
     setupFor,
+    readTarget,
     scopedByFlags,
     ...(covered === undefined ? {} : { covered }),
   };
@@ -338,11 +350,6 @@ export function assertNoOrphanJoins(prepared: PreparedRun, hits: JoinHits): void
   if (orphans.length > 0) throw orphanRefusal(orphans);
 }
 
-/** Read a resolved target, as the run labelled it. */
-export function readTarget(run: CiteRun, file: string): Promise<string> {
-  return readFile(resolve(run.base, file), "utf8");
-}
-
 /**
  * Run-level notices are said once per run, however many pages raised them.
  * `also` is what the run has to say beyond its pages: said after them, and
@@ -376,7 +383,7 @@ export async function runCheck(opts: CheckOptions): Promise<CheckRun> {
     pages.push(await checkCitations({ file: label, content, format: forced?.name }, setup.options));
   };
   if (usingStdin) await checkOne(STDIN_LABEL, opts.stdinContent ?? "");
-  for (const file of files) await checkOne(file, await readTarget(run, file));
+  for (const file of files) await checkOne(file, await prepared.readTarget(file));
   assertNoOrphanJoins(prepared, hits);
   // `--show-diff` wants history whatever the pages carry, from the root and
   // from each checkout an entry named. With the sources off nothing is

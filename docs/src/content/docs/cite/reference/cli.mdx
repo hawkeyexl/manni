@@ -1,6 +1,6 @@
 ---
 title: CLI reference
-description: Every manni cite command, argument, and flag (check, add, update, remove, and history), with exit codes, the citation baseline, and the two-checkout layout for private sources.
+description: Every manni cite command, argument, and flag (check, add, update, remove, history, and show), with exit codes, the citation baseline, and the two-checkout layout for private sources.
 sidebar:
   order: 1
 type: reference
@@ -12,6 +12,7 @@ keywords:
   - cite update
   - cite remove
   - cite history
+  - cite show
 language: en
 audiences:
   - docs-engineers
@@ -30,6 +31,7 @@ sample-questions:
   - What exit codes does manni cite return?
   - How do I remove a citation with manni cite remove?
   - How long did a citation stand stale, and which releases shipped it?
+  - How do I find the line numbers of a Word document?
 graph:
   label: CLI reference
   type: reference
@@ -74,14 +76,18 @@ Reach for this page when a CI step needs an exact flag or exit code, or before
 a verb writes to your pages.
 
 {/* cite bare-cite-exits-2 */}
-manni cite exposes five verbs, [`check`](#cite-check), [`add`](#cite-add),
-[`update`](#cite-update), [`remove`](#cite-remove) and
-[`history`](#cite-history). There is no default. A bare `manni cite` prints
+manni cite exposes six verbs, [`check`](#cite-check), [`add`](#cite-add),
+[`update`](#cite-update), [`remove`](#cite-remove),
+[`history`](#cite-history) and [`show`](#cite-show). There is no default. A bare `manni cite` prints
 usage and exits `2`, so nothing runs by accident. `check` can fail a build,
 three verbs write to pages, and `history` walks the whole git history.
 `check`, `update`, `remove` and `history` take paths and share the metadata
 tool's [input model](/manni/meta/reference/cli/#shared-input-model); `add`
-takes one page and one source.
+takes one page and one source, and `show` takes one file.
+
+A page may be any [format](/manni/meta/reference/formats/) manni meta reads,
+or a [Word document](/manni/cite/reference/citations/#word-documents). The
+verbs that write never change a Word document. They write its manifest.
 
 ```sh
 manni cite [options] <command> [command options] [arguments]
@@ -662,8 +668,8 @@ manni cite add <page>[:L|:L1-L2] <src> [options]
 | Option | Argument | Default | Description |
 |---|---|---|---|
 | `--id` | `<id>` | n/a | A kebab-case name for the entry, unique within the page. What a marker names, and what `update --only` and every finding are reported under. Required with `--marker`; optional otherwise, including on a bare pin. An id another entry uses is refused. |
-| `--marker` | n/a | off | Write a `cite <id>` marker instead of storing claim lines, and pin the text it anchors. A marker that already [names the id](#a-marker-can-come-first) needs no flag, and stays as it is. When a marker already anchors that text, the id joins its list instead, and no line is written. The marker joined is the nearest one. That is the marker on the text's own line when there is one, else the last marker line above it. The id goes last, so nothing another citation wrote is reordered. A join adds no line, so no claim below it moves. When the nearest marker holds 25 ids, or names an entry of the other kind, quote or plain, a new marker line is written instead. A written marker goes directly above the paragraph or fenced block that holds the page lines, below any markers already there. It takes the indentation of the first line of that paragraph or block, so a marker in a list item stays in the item. In markdown and MDX, above a list item that follows another, it is indented to the item's text, which keeps the list whole. In asciidoc it stays at column 0, where a comment must start. The lines must all sit in that one paragraph or block, of at most 5,000 lines. A heading, a section title, an adornment and a lone tag are each a block of their own. Above a line that follows one, the marker goes below it. Entries whose claim lines sit below a written marker have them moved down in the same write. The marker travels with its sentence. Needs the page lines and `--id`. |
-| `--quote` | n/a | off | The page lines are a fenced block, fences included, that reproduces the cited lines. The block is pinned whole, and its contents are compared with the source, so a quoted snippet that drifts is `quote-drift` even while the pin holds. Needs the page lines, and a format with a fence the tool can locate: `markdown`, `mdx` or `asciidoc`. |
+| `--marker` | n/a | off | Write a `cite <id>` marker instead of storing claim lines, and pin the text it anchors. A marker that already [names the id](#a-marker-can-come-first) needs no flag, and stays as it is. When a marker already anchors that text, the id joins its list instead, and no line is written. The marker joined is the nearest one. That is the marker on the text's own line when there is one, else the last marker line above it. The id goes last, so nothing another citation wrote is reordered. A join adds no line, so no claim below it moves. When the nearest marker holds 25 ids, or names an entry of the other kind, quote or plain, a new marker line is written instead. A written marker goes directly above the paragraph or fenced block that holds the page lines, below any markers already there. It takes the indentation of the first line of that paragraph or block, so a marker in a list item stays in the item. In markdown and MDX, above a list item that follows another, it is indented to the item's text, which keeps the list whole. In asciidoc it stays at column 0, where a comment must start. The lines must all sit in that one paragraph or block, of at most 5,000 lines. A heading, a section title, an adornment and a lone tag are each a block of their own. Above a line that follows one, the marker goes below it. Entries whose claim lines sit below a written marker have them moved down in the same write. The marker travels with its sentence. Needs the page lines and `--id`. Refused on a Word document, which manni never writes. |
+| `--quote` | n/a | off | The page lines are a fenced block, fences included, that reproduces the cited lines. The block is pinned whole, and its contents are compared with the source, so a quoted snippet that drifts is `quote-drift` even while the pin holds. Needs the page lines, and a format with a fence the tool can locate: `markdown`, `mdx` or `asciidoc`. A Word document has no fences, so its page lines are the quoted lines themselves. |
 | `--encrypt` | n/a | off | Write `source.file` encrypted, with an `hmac-sha256-` pin, so the page carries neither the path nor a verifier for the line. An available encryption key, a top-level `encryptionKey:` or `MANNI_ENCRYPTION_KEY`, encrypts every `add` without the flag. With no key, on a terminal, `add` offers to generate one and write it to `manni.config.yaml`. Off a terminal, or on a no, it refuses (exit 2) and writes nothing. |
 | `--no-commit-sha` | n/a | on | Do not record `HEAD` as the entry's `commit-sha`. Without it, a later check can still say the lines changed, but not since when, nor whether the pin was ever true. It cannot follow the source into another file either, nor name the span a changed range now covers. Off a git checkout no commit is recorded either way. |
 | `--dry-run` | n/a | off | Print the unified diff of the page and write nothing. The report line goes to stderr. |
@@ -1406,3 +1412,60 @@ manni cite history --collection site --ext md,mdx --exclude "**/proposals/**" \
 
 The [stale-window journey](/manni/cite/ci/stale-windows/) runs it from a
 scheduled job to the number.
+
+## `cite show`
+
+Print a file as `cite` reads it, with the line numbers [`add`](#cite-add)
+takes. A Word document has no line numbers of its own, so this is where you
+find them. A Markdown page or a source prints with its file lines.
+
+```sh
+manni cite show <page>[:L|:L1-L2] [options]
+```
+
+```
+$ manni cite show handbook/spec.docx
+handbook/spec.docx
+     1  Service limits
+     2  Requests time out after 30 seconds.
+     3  Failed requests are retried.
+```
+
+It reads one file, writes nothing and needs no config.
+
+### Arguments
+
+| Argument | Description |
+|---|---|
+| `<page>[:L\|:L1-L2]` | The file to print, relative to the working directory. `page:L` or `page:L1-L2` prints those lines alone, under their own numbers. `-` reads stdin, and needs `--as`. A Word document can't be read from stdin. |
+
+### Options
+
+| Option | Argument | Default | Description |
+|---|---|---|---|
+| `--as` | `<format>` | n/a | Force the [format](/manni/meta/reference/formats/), or `docx`. Required with `-`. |
+| `-f, --format` | `<pretty\|json>` | `pretty` | Output format. `json` prints `page`, `firstLine` and `lines`, where `firstLine` is the number of the first line printed. |
+
+### Exit codes
+
+| Code | Meaning |
+|---|---|
+| `0` | The lines were printed. |
+| `2` | The file could not be shown. The messages are below. |
+
+```
+manni: File not found: "handbook/nope.docx". Check the path. Named paths resolve from the working directory.
+manni: handbook is not a file. Name one file to show.
+manni: handbook/spec.docx is not a Word document manni can read.
+manni: handbook/spec.docx has 3 lines; line 9 is out of range.
+manni: A Word document cannot be read from stdin. Pass its path.
+```
+
+### Examples
+
+```sh
+manni cite show handbook/spec.docx
+manni cite show handbook/spec.docx:2-3
+manni cite show handbook/spec.docx:2 -f json | jq -r '.lines[0]'
+cat page.md | manni cite show -:1-9 --as markdown -f json
+```

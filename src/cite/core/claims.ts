@@ -31,6 +31,7 @@ import {
   type MisplacedMarker,
 } from "./reanchor.js";
 import { pointerClaimEnd } from "./pointer.js";
+import { isLinePerBlock } from "../readers/index.js";
 import {
   anchoredLines,
   fenceAround,
@@ -298,6 +299,13 @@ function unitOrWhy(
   if (line < page.bodyLine || line > lines.length) return "outside";
   const own = lines[line - 1] ?? "";
   if (own.trim() === "") return "blank";
+  // Every line is a block, and no blank line ends a paragraph, so the walk
+  // below would run to the end of the document. The claim keeps its lines.
+  if (isLinePerBlock(page.format)) {
+    const span = spanOf(line, recorded);
+    if (span.end > lines.length) return "outside";
+    return { lines: span, kind: "paragraph", text: lines.slice(span.start - 1, span.end) };
+  }
   // A line that is one marker and nothing else is another entry's anchor, not
   // claim text. Reading it as text is how a shifted claim gets a confident pin
   // over a comment.

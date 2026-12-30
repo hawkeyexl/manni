@@ -13,6 +13,7 @@ import type {
   CitationAnchor,
   CitationResult,
   HistoryRun,
+  ShowResult,
   MarkerEnd,
   OriginKind,
   PageCitationReport,
@@ -145,6 +146,11 @@ export function renderRemoveJson(run: RemoveRun): string {
 /** `{ summary, pages }` for `history`: the run itself, which carries nothing pretty-only. */
 export function renderHistoryJson(run: HistoryRun): string {
   return JSON.stringify(run, null, 2);
+}
+
+/** The result of `show`, as it is. */
+export function renderShowJson(result: ShowResult): string {
+  return JSON.stringify(result, null, 2);
 }
 
 export function renderUpdateJson(run: UpdateRun): string {

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body>
+<w:p><w:r><w:t xml:space="preserve">Requests time out after </w:t></w:r><w:del w:id="1" w:author="a"><w:r><w:delText>30</w:delText></w:r></w:del><w:ins w:id="2" w:author="a"><w:r><w:t>60</w:t></w:r></w:ins><w:r><w:t xml:space="preserve"> seconds.</w:t></w:r></w:p>
+<w:p><w:pPr><w:rPr><w:del w:id="3" w:author="a"/></w:rPr></w:pPr><w:r><w:t xml:space="preserve">Joined </w:t></w:r></w:p>
+<w:p><w:r><w:t xml:space="preserve">to this.</w:t></w:r></w:p>
+<w:p><w:moveFrom w:id="4"><w:r><w:t>Moved away.</w:t></w:r></w:moveFrom></w:p>
+<w:p><w:moveTo w:id="5"><w:r><w:t>Moved here.</w:t></w:r></w:moveTo></w:p>
+<w:tbl><w:tr><w:trPr><w:del w:id="6" w:author="a"/></w:trPr><w:tc><w:p><w:r><w:t xml:space="preserve">gone</w:t></w:r></w:p></w:tc></w:tr><w:tr><w:tc><w:p><w:r><w:t xml:space="preserve">kept</w:t></w:r></w:p></w:tc></w:tr></w:tbl>
+<w:sectPr/></w:body></w:document>

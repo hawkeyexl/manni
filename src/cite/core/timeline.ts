@@ -30,6 +30,7 @@ import { classifyCitation } from "./classify.js";
 import { parseCiteConfig, readCiteConfigFile } from "./config.js";
 import { blobReader, firstParentLog, gitClient, type BlobReader, type WalkCommit } from "./git.js";
 import { readPage } from "./page.js";
+import { decodeText, requireText } from "../readers/index.js";
 import { parseSrc, sourceRange, spellSource } from "./range.js";
 import { CITATIONS_KEY, loadCitationSidecars } from "./sidecar.js";
 import { createSourceCache, resolveSourcePath } from "./sources.js";
@@ -290,7 +291,7 @@ class Walk {
       return;
     }
     // Through meta's write, so a parse cached for the path's old bytes is dropped.
-    await writeFileAtomic(abs, await this.blobs.read(blob), { createParents: true });
+    await writeFileAtomic(abs, (await this.blobs.read(blob)).toString("utf8"), { createParents: true });
     this.written.set(path, blob);
   }
 
@@ -353,7 +354,7 @@ class Walk {
       const label = toPosix(relative(base, join(this.snap, page.path)));
       const before = this.pages.get(page.label)?.entries ?? [];
       try {
-        const content = await this.blobs.read(page.blob);
+        const content = requireText(page.path, await this.blobs.read(page.blob), this.input.format);
         const setup = await sidecars?.forPage(label, content, this.input.format);
         const owner = setup?.owner;
         const read = readPage(label, content, {
@@ -390,7 +391,7 @@ class Walk {
         const found = leaf(path);
         if (found === undefined) return undefined;
         try {
-          return await this.blobs.read(found.blob);
+          return decodeText(path, await this.blobs.read(found.blob));
         } catch {
           return undefined;
         }

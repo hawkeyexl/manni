@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body>
+<w:p><w:r><w:t xml:space="preserve">Set it here:</w:t></w:r></w:p>
+<w:p><w:pPr><w:pStyle w:val="SourceCode"/></w:pPr><w:r><w:t xml:space="preserve">if (slow) {</w:t></w:r><w:r><w:br/></w:r><w:r><w:t xml:space="preserve">  stop(30);</w:t></w:r><w:r><w:br/><w:br/></w:r><w:r><w:t>}</w:t></w:r></w:p>
+<w:sectPr/></w:body></w:document>

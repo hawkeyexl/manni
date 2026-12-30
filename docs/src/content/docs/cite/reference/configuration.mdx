@@ -113,6 +113,22 @@ because two branches that edit two pages then touch two files.
 [A manifest per page](/manni/meta/reference/configuration/#a-manifest-per-page)
 has the full rule and its refusals.
 
+A [Word document](/manni/cite/reference/citations/#word-documents) has no
+frontmatter, so its citations need a manifest. `add` refuses one that no
+collection covers. Give the documents a collection of their own:
+
+```yaml title="manni.config.yaml"
+collections:
+  - name: handbook
+    paths: ["handbook/**/*.docx"]
+    externalMetadata:
+      - file: "{page}.citations.yaml"
+        keys: [citations]
+```
+
+Only `cite` reads those pages. Every other command leaves them out, and
+`meta validate` accepts a manifest entry for one that is there.
+
 A `file` without `{page}`, such as `docs-citations.yaml`, keeps every page's
 entries in one manifest for the collection instead.
 

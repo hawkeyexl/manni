@@ -34,18 +34,20 @@ import { runAdd } from "./commands/add.js";
 import { runCheck } from "./commands/check.js";
 import { runHistory } from "./commands/history.js";
 import { runRemove } from "./commands/remove.js";
+import { runShow } from "./commands/show.js";
 import { runUpdate } from "./commands/update.js";
 import { parseRepoFlags } from "./core/config.js";
 import { CiteError, asCiteError } from "./errors.js";
 import { spellSource } from "./core/range.js";
 import { shortCommit, shortLine, shortPin, shortSrc } from "./core/spell.js";
 import { renderCheckGithub } from "./reporters/github.js";
-import { renderCheckJson, renderHistoryJson, renderRemoveJson, renderUpdateJson } from "./reporters/json.js";
+import { renderCheckJson, renderHistoryJson, renderRemoveJson, renderShowJson, renderUpdateJson } from "./reporters/json.js";
 import { renderCheckJunit } from "./reporters/junit.js";
 import {
   renderCheckPretty,
   renderHistoryPretty,
   renderRemovePretty,
+  renderShowPretty,
   renderUpdatePretty,
 } from "./reporters/pretty.js";
 import { renderCheckSarif } from "./reporters/sarif.js";
@@ -56,6 +58,8 @@ type UpdateFormat = (typeof UPDATE_FORMATS)[number];
 /** The same two `update` has: a removal is a write, and writes report alike. */
 const REMOVE_FORMATS = UPDATE_FORMATS;
 type RemoveFormat = UpdateFormat;
+/** The same two for a file's lines. */
+const SHOW_FORMATS = UPDATE_FORMATS;
 /** The same two again: a window is not a finding, so the finding sinks are left out. */
 const HISTORY_FORMATS = UPDATE_FORMATS;
 
@@ -170,6 +174,11 @@ interface RemoveCliOptions extends Omit<InputCliOptions, "root"> {
   /** `--only <id>`, repeatable; commander's default value is `[]`. */
   only: string[];
   dryRun?: boolean;
+  format: string;
+}
+
+interface ShowCliOptions {
+  as?: string;
   format: string;
 }
 
@@ -795,6 +804,49 @@ export function buildProgram(): Command {
             : renderHistoryPretty(run, { color: colorFor(command, process.stdout.isTTY) });
         process.stdout.write(`${text}\n`);
         // A report, not a gate: whatever the walk found, it exits 0.
+        process.exitCode = 0;
+      } catch (err) {
+        fail(err);
+      }
+    });
+
+  program
+    .command("show")
+    .description("Print a file as cite reads it, with the line numbers add takes")
+    .argument(
+      "<page>",
+      "the file to print, with the lines to print: page:L or page:L1-L2; a source works too (use - for stdin, with --as)",
+    )
+    .option("--as <format>", "force the format")
+    .option(
+      "-f, --format <format>",
+      `output: ${SHOW_FORMATS.join(" | ")}`,
+      "pretty",
+    )
+    .addHelpText(
+      "after",
+      [
+        "",
+        "Examples:",
+        "  manni cite show handbook/spec.docx                # every line, numbered",
+        "  manni cite show handbook/spec.docx:7-9            # three of them",
+        "  manni cite show handbook/spec.docx -f json | jq -r '.lines[]'",
+      ].join("\n"),
+    )
+    .action(async (argument: string, options: ShowCliOptions) => {
+      try {
+        const { format } = options;
+        if (format !== "pretty" && format !== "json") {
+          throw new CiteError(`Unknown --format "${format}". Use ${COMMON_FORMAT_LIST}.`);
+        }
+        const { page, lines } = splitPageArgument(argument);
+        const result = await runShow({
+          page,
+          lines,
+          as: options.as,
+          stdinContent: page === STDIN_TOKEN ? await readStdin() : undefined,
+        });
+        process.stdout.write(`${format === "json" ? renderShowJson(result) : renderShowPretty(result)}\n`);
         process.exitCode = 0;
       } catch (err) {
         fail(err);

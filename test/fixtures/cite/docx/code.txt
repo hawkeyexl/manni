@@ -1,0 +1,5 @@
+Set it here:
+if (slow) {
+  stop(30);
+
+}

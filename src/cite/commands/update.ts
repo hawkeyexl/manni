@@ -45,6 +45,7 @@ import { claimWords, sharesSentence, wordShare } from "../core/history.js";
 import { mintSource } from "../core/mint.js";
 import { ManifestSet } from "../core/manifest.js";
 import { readPage } from "../core/page.js";
+import { isLinePerBlock } from "../readers/index.js";
 import { valueAt, valueText } from "../core/pointer.js";
 import { valuePin } from "../../shared/pin.js";
 import {
@@ -89,7 +90,6 @@ import {
   assertNoOrphans,
   joinHits,
   prepareRun,
-  readTarget,
   sayNotices,
 } from "./check.js";
 
@@ -1216,7 +1216,7 @@ export async function runUpdate(opts: UpdateOptions): Promise<UpdateRun> {
       const named = only !== undefined;
       const unit: ClaimUnit | undefined =
         at === undefined ? undefined : unitAt(page, at, lines, held, named);
-      const wantsBlock = entry.citation.quote === true;
+      const wantsBlock = entry.citation.quote === true && !isLinePerBlock(page.format);
       const pin = unit === undefined ? undefined : pinOfLines(lines, unit.lines);
       // A unit past the range limit would pin more than a citation may hold.
       const wide = unit === undefined ? undefined : tooWide(unit.lines);
@@ -1630,7 +1630,7 @@ export async function runUpdate(opts: UpdateOptions): Promise<UpdateRun> {
   const reports: PageCitationReport[] = [];
   if (usingStdin) reports.push(await updateOne(STDIN_LABEL, opts.stdinContent ?? ""));
   for (const file of files) {
-    reports.push(await updateOne(file, await readTarget(run, file), resolve(run.base, file)));
+    reports.push(await updateOne(file, await prepared.readTarget(file), resolve(run.base, file)));
   }
   assertNoOrphanJoins(prepared, hits);
 

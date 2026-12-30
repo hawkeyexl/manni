@@ -35,7 +35,9 @@ import { resolveCiteRun } from "../core/config.js";
 import { GIT_UNAVAILABLE_COMMIT, checkoutNotice, gitClient } from "../core/git.js";
 import { sliceLines, splitLines } from "../core/hash.js";
 import { mintSource } from "../core/mint.js";
+import { insideOf } from "../core/check-page.js";
 import { bodyLineOf, isStrategyRecord, pickExtractor, readPage } from "../core/page.js";
+import { isLinePerBlock, isReadOnly, refuseStdin, requireText } from "../readers/index.js";
 import { isPointer, pointerAtLine, underCitations, valueAt } from "../core/pointer.js";
 import { valuePin } from "../../shared/pin.js";
 import {
@@ -98,13 +100,15 @@ function isEnoent(error: unknown): boolean {
   return typeof error === "object" && error !== null && "code" in error && error.code === "ENOENT";
 }
 
-async function readPageFile(path: string, label: string): Promise<string> {
+async function readPageFile(path: string, label: string, as: string | undefined): Promise<string> {
+  let bytes: Buffer;
   try {
-    return await readFile(path, "utf8");
+    bytes = await readFile(path);
   } catch (error) {
     if (isEnoent(error)) throw new CiteError(`File not found: "${label}". Check the path. Named paths resolve from the working directory.`);
     throw error;
   }
+  return requireText(label, bytes, as);
 }
 
 /** Whether a page's own metadata makes it a strategy record. A page no extractor reads is not one. */
@@ -296,10 +300,11 @@ export async function runAdd(opts: AddOptions): Promise<AddResult> {
       pointer = opts.page.slice(cut + 1);
     }
   }
+  if (usingStdin) refuseStdin(opts.as);
   // `-` names no file: nothing to resolve, and nothing to write back to.
   const path = usingStdin ? undefined : resolve(cwd, pagePath);
   const label = path === undefined ? STDIN_LABEL : toPosix(relative(cwd, path));
-  const content = path === undefined ? (opts.stdinContent ?? "") : await readPageFile(path, label);
+  const content = path === undefined ? (opts.stdinContent ?? "") : await readPageFile(path, label, opts.as);
   // A pointer on a page that is not a record reads as today: the whole
   // argument is a path, and no file has that name.
   if (pointer !== undefined && !recordContent(label, content, opts.as)) {
@@ -340,6 +345,18 @@ export async function runAdd(opts: AddOptions): Promise<AddResult> {
   const marker = opts.marker === true;
   const quote = opts.quote === true;
   const at = pageLines === undefined ? "" : `${label}:${spellLines(pageLines)}`;
+
+  // A page manni only reads has nowhere of its own to keep an entry or a marker.
+  if (!usingStdin && isReadOnly(label, opts.as)) {
+    if (marker) {
+      throw new CiteError(`--marker writes into the page, and manni only reads ${label}. Drop --marker.`);
+    }
+    if (owner === undefined) {
+      throw new CiteError(
+        `${label} has nowhere to keep citations. Add a collection whose paths cover it and whose externalMetadata owns citations.`,
+      );
+    }
+  }
 
   // Composition first: these need no source and no search.
   if (marker && pointer !== undefined) {
@@ -417,7 +434,7 @@ export async function runAdd(opts: AddOptions): Promise<AddResult> {
           : `${at} is in the frontmatter. Cite the value there as ${label}#${named}.`,
       );
     }
-    if (quote) {
+    if (quote && !isLinePerBlock(format)) {
       const span = fenceSpanAt(content, pageLines.start, format);
       if (span === undefined || span.end !== pageLines.end) {
         throw new CiteError(`${at} is not a fenced block, so it cannot be a quote.`);
@@ -629,7 +646,7 @@ export async function runAdd(opts: AddOptions): Promise<AddResult> {
   if (quote && claimSpan !== undefined) {
     // The lines inside the fences are what the source has to match.
     const cited = await citedText(checkout, srcRange, run.key);
-    const inside = splitLines(body).slice(claimSpan.start, claimSpan.end - 1).join("\n");
+    const inside = insideOf(splitLines(body), claimSpan, format);
     if (!blockMatches(inside, cited)) {
       throw new CiteError(`The block at ${at} does not reproduce ${opts.src}.`);
     }

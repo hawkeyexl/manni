@@ -7,8 +7,13 @@
  * against the schema's hex pattern by the caller before it reaches here.
  */
 import { execFile, spawn } from "node:child_process";
+import { readFile } from "node:fs/promises";
+import { join } from "node:path";
 import { CiteError } from "../errors.js";
 import type { GitClient, PageCommit, PageHistory, ShownFile } from "../types.js";
+import { isCiteOnly } from "../../shared/cite-only.js";
+import { decodeText } from "../readers/index.js";
+import { unifiedDiff } from "./write.js";
 
 const MAX_BUFFER = 32 * 1024 * 1024;
 
@@ -24,26 +29,32 @@ const NO_COMMIT = /invalid object name|bad revision|unknown revision|bad object/
  */
 const NO_PATH = /does not exist in|exists on disk, but not in|path .* does not exist/i;
 
-type Outcome =
-  | { ok: true; stdout: string }
+type Outcome<T = string> =
+  | { ok: true; stdout: T }
   /** `code` is git's exit status; absent when git could not be run at all. */
   | { ok: false; stderr: string; message: string; code?: number };
 
-function run(root: string, args: readonly string[], maxBuffer = MAX_BUFFER): Promise<Outcome> {
+/** One git call, its output left as bytes: a file at a commit may not be text. */
+function runBytes(root: string, args: readonly string[], maxBuffer = MAX_BUFFER): Promise<Outcome<Buffer>> {
   return new Promise((resolve) => {
     execFile(
       "git",
       ["-c", "core.quotepath=false", ...args],
-      { cwd: root, windowsHide: true, maxBuffer, encoding: "utf8" },
+      { cwd: root, windowsHide: true, maxBuffer, encoding: "buffer" },
       (error, stdout, stderr) => {
         if (error) {
-          const failure: Outcome = { ok: false, stderr, message: error.message };
+          const failure: Outcome<Buffer> = { ok: false, stderr: stderr.toString("utf8"), message: error.message };
           if (typeof error.code === "number") failure.code = error.code;
           resolve(failure);
         } else resolve({ ok: true, stdout });
       },
     );
   });
+}
+
+async function run(root: string, args: readonly string[], maxBuffer = MAX_BUFFER): Promise<Outcome> {
+  const out = await runBytes(root, args, maxBuffer);
+  return out.ok ? { ok: true, stdout: out.stdout.toString("utf8") } : out;
 }
 
 /**
@@ -94,6 +105,31 @@ export function gitClient(root: string, rev = "HEAD"): GitClient {
       throw failed("rev-parse", out);
     });
 
+  const showFile = (commit: string, path: string): Promise<ShownFile> =>
+    once(`show\0${commit}\0${path}`, async (): Promise<ShownFile> => {
+      const out = await runBytes(root, ["show", "--end-of-options", `${commit}:./${path}`]);
+      if (out.ok) {
+        const text = decodeText(path, out.stdout);
+        // Bytes that are not what the extension says hold nothing to compare.
+        return text === undefined ? { missing: "path" } : { text };
+      }
+      if (NO_COMMIT.test(out.stderr)) return { missing: "commit" };
+      if (NO_PATH.test(out.stderr)) {
+        return (await hasCommit(commit)) ? { missing: "path" } : { missing: "commit" };
+      }
+      throw failed("show", out);
+    });
+
+  /** git calls a Word file binary and shows no diff, so its text is compared instead. */
+  const textDiff = async (commit: string, path: string): Promise<string> => {
+    const was = await showFile(commit, path);
+    const now =
+      rev === "HEAD"
+        ? await readFile(join(root, path)).then((bytes) => decodeText(path, bytes), () => undefined)
+        : await showFile(rev, path).then((shown) => ("text" in shown ? shown.text : undefined));
+    return "text" in was && now !== undefined && was.text !== now ? unifiedDiff(path, was.text, now) : "";
+  };
+
   return {
     available,
 
@@ -129,16 +165,7 @@ export function gitClient(root: string, rev = "HEAD"): GitClient {
         return out.stdout.split("\0").filter((entry) => entry !== "");
       }),
 
-    showFile: (commit, path) =>
-      once(`show\0${commit}\0${path}`, async (): Promise<ShownFile> => {
-        const out = await run(root, ["show", "--end-of-options", `${commit}:./${path}`]);
-        if (out.ok) return { text: out.stdout };
-        if (NO_COMMIT.test(out.stderr)) return { missing: "commit" };
-        if (NO_PATH.test(out.stderr)) {
-          return (await hasCommit(commit)) ? { missing: "path" } : { missing: "commit" };
-        }
-        throw failed("show", out);
-      }),
+    showFile,
 
     subjectsSince: (commit, path) =>
       once(`log\0${commit}\0${path}`, async () => {
@@ -161,6 +188,7 @@ export function gitClient(root: string, rev = "HEAD"): GitClient {
 
     diffSince: (commit, path) =>
       once(`diff\0${commit}\0${path}`, async () => {
+        if (isCiteOnly(path)) return textDiff(commit, path);
         const against = rev === "HEAD" ? [commit] : [commit, rev];
         const out = await run(root, ["diff", "--end-of-options", ...against, "--", path]);
         if (!out.ok) throw failed("diff", out);
@@ -390,7 +418,7 @@ export async function tagCommits(root: string): Promise<{ name: string; commit: 
 
 /** Blobs read through one long-running `git cat-file --batch`, in request order. */
 export interface BlobReader {
-  read(blob: string): Promise<string>;
+  read(blob: string): Promise<Buffer>;
   close(): void;
 }
 
@@ -400,7 +428,7 @@ export function blobReader(root: string): BlobReader {
     windowsHide: true,
     stdio: ["pipe", "pipe", "ignore"],
   });
-  const waiting: { resolve: (text: string) => void; reject: (error: Error) => void }[] = [];
+  const waiting: { resolve: (bytes: Buffer) => void; reject: (error: Error) => void }[] = [];
   let buffer = Buffer.alloc(0);
   const drain = (): void => {
     for (;;) {
@@ -416,10 +444,10 @@ export function blobReader(root: string): BlobReader {
         continue;
       }
       if (buffer.length < nl + 2 + size) return;
-      const text = buffer.subarray(nl + 1, nl + 1 + size).toString("utf8");
+      const bytes = buffer.subarray(nl + 1, nl + 1 + size);
       buffer = buffer.subarray(nl + 2 + size);
       waiting.shift();
-      next.resolve(text);
+      next.resolve(bytes);
     }
   };
   const failAll = (error: Error): void => {

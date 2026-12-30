@@ -306,7 +306,7 @@ describe("manni cite (usage errors)", () => {
   it("check --as foo", () => {
     usage(
       ["check", "--as", "foo", "pages/", "--root", "."],
-      `Unknown format "foo". Supported extensions: ${supportedExtensions().join(", ")}.`,
+      `Unknown format "foo". Supported extensions: ${[...supportedExtensions(), ".docx"].join(", ")}.`,
     );
   });
 

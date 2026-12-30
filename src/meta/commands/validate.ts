@@ -124,6 +124,7 @@ import {
   type DeriveInput,
 } from "../core/derive/types.js";
 import { errorMessage } from "../../shared/errors.js";
+import { isCiteOnlyFile } from "../../shared/cite-only.js";
 import { STDIN_REQUIRES_AS } from "../../shared/cli-options.js";
 
 export interface ValidateOptions {
@@ -698,7 +699,11 @@ export async function runValidate(
   // the check it relies on. Entries of unselected collections are skipped.
   if (!scopedByFlags) {
     const covered = scopedToCollections ? collections.map((c) => c.name) : undefined;
-    const orphans = orphanEntries(externalMetadata, files, base, covered);
+    // A Word file that is there is `cite`'s to read, so its entry is no orphan
+    // of this run (proposal 0138). One whose file is gone still is.
+    const orphans = orphanEntries(externalMetadata, files, base, covered).filter(
+      (entry) => entry.abs === undefined || !isCiteOnlyFile(entry.abs),
+    );
     if (orphans.length > 0) throw orphanError(orphans);
   }
   const checksWillRun =

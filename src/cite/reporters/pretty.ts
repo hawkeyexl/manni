@@ -1,5 +1,5 @@
 /**
- * Pretty output for `check`, `update`, `remove` and `history`.
+ * Pretty output for `check`, `update`, `remove`, `history` and `show`.
  *
  * A citation is one row: its name, its claim end, its source end, and, when a
  * manifest owns the entry, where that is. Both ends read in file lines, the
@@ -26,6 +26,7 @@ import type {
   StaleWindow,
   Removal,
   RemoveRun,
+  ShowResult,
   UpdateRewrite,
   UpdateRun,
 } from "../types.js";
@@ -798,4 +799,13 @@ export function renderHistoryPretty(run: HistoryRun, opts: Pick<PrettyOptions, "
   }
   lines.push(walked);
   return lines.join("\n");
+}
+
+/** `show`: the page, then each line under its number, right-aligned so the text lines up. */
+export function renderShowPretty(result: ShowResult): string {
+  const width = Math.max(6, String(result.firstLine + result.lines.length).length + 2);
+  return [
+    result.page,
+    ...result.lines.map((line, i) => `${String(result.firstLine + i).padStart(width)}  ${line}`.trimEnd()),
+  ].join("\n");
 }

@@ -44,6 +44,7 @@ import {
 import { claimHistory, refineClaim } from "./history.js";
 import { hashLines, sliceLines, splitLines } from "./hash.js";
 import { readPage } from "./page.js";
+import { isLinePerBlock } from "../readers/index.js";
 import { STDIN_LABEL } from "../../meta/internal.js";
 import { parseSrc, sourceRange, spellSource } from "./range.js";
 import { buildSourceIndex, readSource } from "./sources.js";
@@ -102,8 +103,12 @@ function faithful(
   return hashLines(splitLines(blockText).join("\n"), key) === pin || (now !== undefined && blockMatches(blockText, now));
 }
 
-/** The lines inside a block's fences, joined as the hashing rule joins them. */
-function insideOf(lines: readonly string[], block: PageLines): string {
+/**
+ * The lines inside a block's fences, joined as the hashing rule joins them.
+ * A format with no fences quotes the claim's lines whole.
+ */
+export function insideOf(lines: readonly string[], block: PageLines, format: string): string {
+  if (isLinePerBlock(format)) return lines.slice(block.start - 1, block.end).join("\n");
   return lines.slice(block.start, block.end - 1).join("\n");
 }
 
@@ -140,7 +145,7 @@ async function quoteFindings(
   } else {
     const at = result.claim === null ? undefined : claimLinesNow(result.claim);
     if (at === undefined) return [];
-    const span = fenceSpanAt(page.content, at.start, page.format);
+    const span = isLinePerBlock(page.format) ? at : fenceSpanAt(page.content, at.start, page.format);
     if (span === undefined || span.end !== at.end) {
       return [
         {
@@ -158,7 +163,7 @@ async function quoteFindings(
   if (!input.checkSources || result.source.status === "missing") return [];
   const key = sourceRange(citation.source).encrypted ? input.key : undefined;
   const now = await citedNow(input, result.source, entry);
-  const inside = insideOf(input.lines, block);
+  const inside = insideOf(input.lines, block, page.format);
   if (faithful(inside, citation.source.integrity, key, now)) return [];
   return [
     {

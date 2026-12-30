@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body>
+<w:p><w:r><w:t xml:space="preserve">Requests </w:t></w:r><w:r><w:rPr><w:b/><w:color w:val="FF0000"/></w:rPr><w:t>time out</w:t></w:r><w:hyperlink><w:r><w:t xml:space="preserve"> after</w:t></w:r></w:hyperlink><w:r><w:t xml:space="preserve"> 30   seconds.</w:t></w:r></w:p>
+<w:p><w:r><w:t>One</w:t><w:tab/><w:t>two</w:t><w:br/><w:t>three</w:t><w:noBreakHyphen/><w:t>four</w:t></w:r></w:p>
+<w:sectPr/></w:body></w:document>

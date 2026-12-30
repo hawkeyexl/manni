@@ -393,6 +393,38 @@ CRLF and a byte-order mark are not changes, so a Windows checkout under
 `core.autocrlf` reads every pin as current. A trailing space is a change,
 because it is one.
 
+### Word documents
+
+A `.docx` file has no lines, so manni reads it as lines of text and pins those.
+The rule holds at both ends, for a Word page and for a Word source. Print the
+lines with [`cite show`](/manni/cite/reference/cli/#cite-show).
+
+| In the document | Read as |
+|---|---|
+| A heading, a paragraph or a list item | One line |
+| A table row | One line, with its cells joined by ` \| ` |
+| A paragraph whose style name holds `Code` or `Preformatted` | Its own lines, with every space kept |
+| Bold, links, colors, bullets and heading levels | Dropped, so restyling a sentence changes no pin |
+| A run of spaces, a tab, or a line break inside a paragraph | One space |
+| An empty paragraph | Skipped |
+| A tracked change | As if accepted |
+| A header, a footer, a comment, a footnote, a picture or a text box | Dropped |
+
+manni only reads a Word document. Its entries live in a
+[citations manifest](/manni/cite/reference/configuration/#the-citations-manifest),
+and it takes no markers. An `update --accept` re-pins the lines the entry
+already names, since each one is a block of its own.
+
+A Word document that nothing cites is never opened. One that is cited and
+can't be read stops the run (exit 2):
+
+```
+manni: handbook/spec.docx is not a Word document manni can read.
+```
+
+A password-protected document is not readable. An older `.doc` file is not a
+Word document in this sense either.
+
 ## Markers
 
 A marker is one comment in the body, naming one or more entries by id, written

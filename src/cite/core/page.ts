@@ -22,11 +22,10 @@ import { RECORD_TYPES } from "../../strategy/types.js";
 import {
   extractorForExtension,
   locateFrontmatter,
-  supportedExtensions,
   type ExtractedMetadata,
   type MetadataExtractor,
 } from "../../meta/index.js";
-import { extractorByName, hasFrontmatterFence } from "../../meta/internal.js";
+import { hasFrontmatterFence } from "../../meta/internal.js";
 import { isEncryptedValue } from "../../shared/encryption.js";
 import { CiteError } from "../errors.js";
 import type {
@@ -43,14 +42,16 @@ import { parseLines, spellSource, tooWide } from "./range.js";
 import { DEFAULT_SEVERITY, ruleId } from "./severity.js";
 import { bodyLineOf } from "../../shared/pin.js";
 import { parseStatements } from "./statements.js";
+import { isCiteOnly } from "../../shared/cite-only.js";
+import { DOCX, pageExtensions, pageFormat } from "../readers/index.js";
 
 export { MAX_IDS_PER_MARKER } from "./statements.js";
 export { bodyLineOf };
 
 export const MAX_MARKERS_PER_PAGE = 500;
 
-/** Formats whose leading fenced block is frontmatter meta would read. */
-const ELEMENT_BACKED = new Set(["html", "xml"]);
+/** Formats whose leading fenced block, if any, is not frontmatter. */
+const ELEMENT_BACKED = new Set(["html", "xml", DOCX.name]);
 /** Formats whose only metadata channel is a fenced block. */
 const FENCE_ONLY = new Set(["markdown", "mdx"]);
 
@@ -189,19 +190,19 @@ function subjectOf(entry: unknown): Pick<FindingExtra, "id" | "src"> {
 
 export function pickExtractor(file: string, format: string | undefined): MetadataExtractor {
   if (format !== undefined) {
-    const forced = extractorByName(format);
+    const forced = pageFormat(format);
     if (forced === undefined) {
       throw new CiteError(
-        `Unknown format "${format}". Supported extensions: ${supportedExtensions().join(", ")}.`,
+        `Unknown format "${format}". Supported extensions: ${pageExtensions().join(", ")}.`,
       );
     }
     return forced;
   }
   const extension = extname(file);
-  const byExt = extractorForExtension(extension);
+  const byExt = isCiteOnly(file) ? DOCX : extractorForExtension(extension);
   if (!byExt) {
     throw new CiteError(
-      `Unsupported file type "${extension}" for "${file}". Supported: ${supportedExtensions().join(", ")}. Use --as to override.`,
+      `Unsupported file type "${extension}" for "${file}". Supported: ${pageExtensions().join(", ")}. Use --as to override.`,
     );
   }
   return byExt;
