@@ -310,6 +310,8 @@ describe("runAdd", () => {
       const dry = await add({ ...asked, dryRun: true });
       expect(onDisk(label)).toBe(before);
       expect(dry.citation.claim).toEqual({ lines: "4-5", integrity: WRAPPED_PIN });
+      const first = dry.content.split("\n").indexOf("The fetch timeout is 10 seconds. It is") + 1;
+      expect(dry.claimLines).toEqual({ start: first, end: first + 1 });
       const result = await add(asked);
       expect(result.content).toBe(dry.content);
       expect(await recheck(label)).toEqual(CURRENT);

@@ -186,9 +186,9 @@ docs/src/content/docs/cite/set-up/index.mdx:
         integrity: sha256-0a983049f2ef33fe50fb803b60faaf67673d973649f50d58b87d857c747b2dbd
       source:
         file: src/cite/commands/add.ts
-        lines: 717
-        integrity: sha256-02b9081f935fd087efc17ae5f3b2627313d9c17cf1b26aed3aced25c5db1edae
-        commit-sha: c3b1e71b4d3d623fe94ffb4c5159204821c25b89
+        lines: 726-727
+        integrity: sha256-70e326fb7c7de4521eb9fdfb8fc00f18bf9a27208b42847f9ee6f8a90048f525
+        commit-sha: 059832a46271d86289f835f013271d802aae6a7c
     - id: add-report-names-both-pins
       claim:
         lines: 107-108
