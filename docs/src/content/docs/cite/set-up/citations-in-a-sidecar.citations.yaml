@@ -123,9 +123,9 @@ docs/src/content/docs/cite/set-up/citations-in-a-sidecar.mdx:
         integrity: sha256-2977cf6675401bbcfea1fabe5d3ad2010064dfa709ec9b1639c746b214bcc7ff
       source:
         file: src/cite/commands/add.ts
-        lines: 692-697
-        integrity: sha256-a9f66060a0b6e07b3220f2b2e49f7c7140e3a1aa79c7962efb05b08c4808904e
-        commit-sha: debc3dea5aaf60801ff49aecaac43d26630fbb65
+        lines: 701-705
+        integrity: sha256-d49001b72610d0c6519e0c93c0c2dab455068930f76f7e34739aeb1290d3cbd8
+        commit-sha: 8f2bd7ac470cfb4358903f5eb3c643bc87e96755
     - id: update-writes-manifest-once
       claim:
         integrity: sha256-7d71b96f86296b130361168ab9c1b767db29471688a6687c270e431713685c18
