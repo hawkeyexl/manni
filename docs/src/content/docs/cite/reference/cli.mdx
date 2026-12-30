@@ -759,12 +759,12 @@ write time. Its whitespace is collapsed and it is cut to sixty characters. A
 whole-file pin quotes no line, and neither does an encrypted source, which no
 output spells in the open.
 
-{/* cite add-claim-line-after-write */}
+{/* cite add-claim-line-after-write add-gap-line-rule */}
 The claim's line in that first message is a file line, and it is where the
 sentence sits **after** the write. On a page whose entry went to the
 frontmatter, the new entry pushes the body down. So the number is larger than
 the one you typed, and the stored body line did not move. The exception is a
-page with no frontmatter whose first line holds text. It also gains a blank line
+page with no frontmatter whose first line is not empty. It also gains a blank line
 under the new block, so the stored body line moves down by one.
 
 One notice goes to stderr while the entry is still written. It fires when the
