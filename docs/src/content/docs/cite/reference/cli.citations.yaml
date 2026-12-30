@@ -402,7 +402,7 @@ docs/src/content/docs/cite/reference/cli.mdx:
         commit-sha: e104d8893a42fb936959cae6314e775b8f5a88d7
     - id: add-claim-line-after-write
       claim:
-        integrity: sha256-7ab68171671cc814d8e63241875365fee93818131e2cec7ac50ff4fb6f6c3cd1
+        integrity: sha256-b5a6cb305304a8aba734f0b22da512a8684609f545f5d81ef6950e6153f465cd
       source:
         file: src/cite/commands/add.ts
         lines: 692-722
