@@ -689,12 +689,20 @@ export async function runAdd(opts: AddOptions): Promise<AddResult> {
     };
   }
 
+  // A page with no frontmatter also gains a blank line between the new block
+  // and its text. That line is the body's, so stored claim lines move with it.
+  if (owner === undefined && claim?.lines !== undefined && pageLines !== undefined) {
+    const placed = appendFrontmatterCitation(body, format, citation, label);
+    const gained = bodyLength(placed) - bodyLength(body);
+    const { start, end } = toBodyLines(pageLines, page.bodyLine);
+    const lines = lineSpec({ start: start + gained, end: end + gained });
+    citation = { ...citation, claim: { ...claim, lines } };
+  }
   const after = owner === undefined ? appendFrontmatterCitation(body, format, citation, label) : body;
-  // The frontmatter append leaves the body's bytes alone, so every body line
-  // moves by exactly what the block grew. The marker sits in the body, so the
-  // page it was inserted into already has this page's body line. An entry
-  // written to a manifest grows no block, so nothing moves.
-  const shift = bodyLineOf(after, locateFrontmatter(after)?.closeEnd ?? 0) - page.bodyLine;
+  // The append only adds lines above the text, so every body line moves by
+  // exactly what the page grew. The marker sits in `body` already, so it is
+  // counted on both sides. An entry written to a manifest moves nothing.
+  const shift = splitLines(after).length - splitLines(body).length;
 
   const result: AddResult = {
     file: label,
@@ -748,4 +756,9 @@ export async function runAdd(opts: AddOptions): Promise<AddResult> {
     opts.onNotice?.(checkoutNotice(checkout.repo, GIT_UNAVAILABLE_COMMIT));
   }
   return result;
+}
+
+/** How many lines a page's body has, from the first line after its frontmatter. */
+function bodyLength(content: string): number {
+  return splitLines(content).length - bodyLineOf(content, locateFrontmatter(content)?.closeEnd ?? 0) + 1;
 }
