@@ -122,6 +122,10 @@ describe("show", () => {
     );
   });
 
+  it("needs no valid key, since it decrypts nothing", async () => {
+    expect((await runShow({ cwd: dir, env: env({ MANNI_ENCRYPTION_KEY: "short" }), page: "docs/guide.md" })).lines[1]).toBe("title: Guide");
+  });
+
   it("names a system nobody configured", async () => {
     write("manni.config.yaml", "collections:\n  - name: site\n    paths: [docs]\n");
     const asked = { cwd: dir, env: env(), page: "confluence", lines: { start: 12345, end: 12345 } };
@@ -316,6 +320,12 @@ describe("update and remove", () => {
     expect(site.requests).toEqual([]);
   });
 
+  it("removes an entry where the sources are not checked out", async () => {
+    config("", undefined);
+    write("manni.config.yaml", `cite:\n  root: ../nowhere\n${read("manni.config.yaml")}`);
+    expect((await runRemove({ cwd: dir, inputs: [PAGE], only: ["timeout"], env: {} })).removed).toBe(1);
+  });
+
   it("removes an entry without asking for the page", async () => {
     const run = await runRemove({ cwd: dir, inputs: [PAGE], only: ["timeout"], env: {} });
     expect(run.removed).toBe(1);
@@ -353,6 +363,28 @@ describe("key rotate", () => {
   });
 });
 
+describe("a run whose systems hold no cited page", () => {
+  const NOTHING = 'No files matched. Patterns tried: "confluence:**".';
+  it("is refused, as a glob that matches nothing is, unless it is allowed", async () => {
+    for (const run of [
+      (allowEmpty?: boolean) => check({ inputs: ["confluence:**"], allowEmpty }),
+      (allowEmpty?: boolean) => check({ collection: ["runbooks"], allowEmpty }),
+      (allowEmpty?: boolean) => update({ inputs: ["confluence:**"], allowEmpty }),
+      (allowEmpty?: boolean) =>
+        runKeyRotate({ cwd: dir, inputs: ["confluence:**"], to: NEXT, allowEmpty, env: env({ MANNI_ENCRYPTION_KEY: KEY }) }),
+    ]) {
+      expect(await refusal(run())).toContain(NOTHING);
+      expect(await refusal(run(true))).toBe("no refusal");
+    }
+    await add();
+    expect(await refusal(check({ inputs: ["confluence:**"], exclude: ["confluence:**"] }))).toContain("No files matched.");
+  });
+
+  it("is no matter beside files that are there", async () => {
+    expect((await check()).pages.map((p) => p.file)).toEqual(["docs/guide.md"]);
+  });
+});
+
 describe("the other tools", () => {
   it("leave the page to cite, and still report an entry that names nothing", async () => {
     await add();
@@ -386,6 +418,9 @@ describe("the config", () => {
     ["a missing url", (): void => { set(`    url: ${site.url}\n`, ""); }, "manni.config.yaml: tools.confluence.url is required."],
     ["a plain http url", (): void => { set(site.url, "http://acme.example/wiki"); }, "manni.config.yaml: tools.confluence.url must be an https URL."],
     ["a credential in the url", (): void => { set(site.url, "https://me:secret@acme.atlassian.net/wiki"); }, "manni.config.yaml: tools.confluence.url must be an https URL."],
+    ["a site that is no mapping", (): void => { set(`\n    url: ${site.url}\n    tokenEnv: CONFLUENCE_TOKEN`, " yes"); }, "manni.config.yaml: tools.confluence must be a mapping."],
+    ["an unknown key", (): void => { set("tokenEnv:", "token:"); }, 'manni.config.yaml: tools.confluence has unknown key "token". Supported keys: url, tokenEnv.'],
+    ["a blank tokenEnv", (): void => { set("tokenEnv: CONFLUENCE_TOKEN", 'tokenEnv: " "'); }, "manni.config.yaml: tools.confluence.tokenEnv must be the name of an environment variable."],
     ["an unknown system", (): void => { set('"confluence:**"', '"notion:**"'); }, "manni.config.yaml: collections[1].paths names notion, which tools: does not configure."],
     ["a {page} manifest", (): void => { set("file: runbooks.citations.yaml", 'file: "{page}.citations.yaml"'); }, "manni.config.yaml: collections[1].externalMetadata[0].file uses {page}, and confluence pages have no path. Name one file."],
     ["a repo with the system's name", (): void => { set("collections:", "cite:\n  repos: { confluence: ../x }\ncollections:"); }, "manni.config.yaml: cite.repos.confluence is also a system under tools. Rename the repo."],

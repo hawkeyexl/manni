@@ -38,6 +38,7 @@ export async function runShow(opts: ShowOptions): Promise<ShowResult> {
     noConfig: opts.noConfig,
     inputs: [],
     resolvesSources: false,
+    readsKey: false,
     env: opts.env,
     onConfigLoaded: opts.onConfigLoaded,
   });

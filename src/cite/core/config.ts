@@ -330,6 +330,8 @@ export interface CiteRunOptions {
   resolvesSources?: boolean;
   /** Defaults to `process.env`; a test hands in its own. */
   env?: NodeJS.ProcessEnv;
+  /** `false` for a run that decrypts nothing: no key is asked for, so a malformed one is no matter. */
+  readsKey?: boolean;
   /** `--offline`: no system is asked for a page. Absent on a command with no such flag. */
   offline?: boolean;
 }
@@ -440,11 +442,10 @@ export async function resolveCiteRun(opts: CiteRunOptions): Promise<CiteRun> {
 
   // The family key, from the environment or the file's top level. A
   // malformed one is refused here, before any page is read.
-  const { key, source: keySource } = resolveEncryptionKey({
-    env,
-    file,
-    toError: (message) => new CiteError(message),
-  });
+  const { key, source: keySource } =
+    opts.readsKey === false
+      ? { key: undefined, source: "none" as const }
+      : resolveEncryptionKey({ env, file, toError: (message) => new CiteError(message) });
 
   return {
     config,
