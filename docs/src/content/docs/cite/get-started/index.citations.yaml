@@ -124,7 +124,7 @@ docs/src/content/docs/cite/get-started/index.mdx:
         file: src/cite/commands/add.ts
         lines: 701-705
         integrity: sha256-d49001b72610d0c6519e0c93c0c2dab455068930f76f7e34739aeb1290d3cbd8
-        commit-sha: 8f2bd7ac470cfb4358903f5eb3c643bc87e96755
+        commit-sha: eba4c9bca25a858b6d6abe0225dc6e7af1caf136
     - id: entry-claim-block
       claim:
         lines: 119-120

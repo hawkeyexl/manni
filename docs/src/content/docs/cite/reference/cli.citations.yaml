@@ -407,7 +407,7 @@ docs/src/content/docs/cite/reference/cli.mdx:
         file: src/cite/commands/add.ts
         lines: 692-722
         integrity: sha256-523d2e0fa0f52f86998b9948c1d47e89ffe713f4766199133b518e24d9bc0375
-        commit-sha: 059832a46271d86289f835f013271d802aae6a7c
+        commit-sha: eba4c9bca25a858b6d6abe0225dc6e7af1caf136
     - id: refuse-marker-needs
       claim:
         lines: 730-731
@@ -1017,4 +1017,4 @@ docs/src/content/docs/cite/reference/cli.mdx:
         file: src/meta/extractors/frontmatter-write.ts
         lines: 197-200
         integrity: sha256-c0df32461533a1cb950d1a2ad3e6f9004943d8748b852e88384707f371bfc0e2
-        commit-sha: e2cd4a8a064e168384aaa03ef69d2947e951650f
+        commit-sha: 61af7d5c22359f6848e997d052b9cbf5854b3afe
