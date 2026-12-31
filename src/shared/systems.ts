@@ -35,6 +35,23 @@ export function isWholeSystem(pattern: string): boolean {
   return systemOf(pattern) !== undefined && pattern.endsWith(":**");
 }
 
+/**
+ * The pages a run covers in other systems, which every command that takes
+ * them selects by this one rule. `<system>:**` is each page a manifest cites.
+ * A page named by its id is itself, cited or not. A run with none of these and
+ * no file has nothing to read, and is empty.
+ */
+export function selectSystemPages(
+  inputs: readonly string[],
+  cited: readonly string[],
+  exclude: readonly string[] = [],
+): string[] {
+  const pages = inputs.flatMap((input) =>
+    isWholeSystem(input) ? cited.filter((label) => systemPatternCovers(input, label)) : [input],
+  );
+  return [...new Set(pages)].filter((label) => !exclude.some((pattern) => systemPatternCovers(pattern, label)));
+}
+
 /** Whether `<system>:**` or `<system>:<id>` covers the page `label`. */
 export function systemPatternCovers(pattern: string, label: string): boolean {
   if (pattern === label) return true;

@@ -28,7 +28,7 @@ import {
   listMembers,
   loadFamily,
   plural,
-  namesNoFiles,
+  citeAllowEmpty,
   readsNothing,
   tracevalsHooks,
   type Domain,
@@ -157,7 +157,7 @@ async function citedPages(cwd: string, family: Family): Promise<number> {
   const { prepareRun } = await import("../../cite/commands/check.js");
   const { readPage } = await import("../../cite/core/page.js");
   const prepared = await prepareRun(
-    { inputs: [], configPath: family.configPath, cwd, checkSources: false, allowEmpty: namesNoFiles(family) },
+    { inputs: [], configPath: family.configPath, cwd, checkSources: false, allowEmpty: citeAllowEmpty(family) },
     "checked",
     "check",
     { pages: false },
