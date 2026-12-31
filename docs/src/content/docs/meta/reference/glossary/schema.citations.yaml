@@ -7,4 +7,4 @@ docs/src/content/docs/meta/reference/glossary/schema.mdx:
         file: src/meta/core/schema-registry.ts
         lines: 639-650
         integrity: sha256-d90a35561f5a1fe78578e6f93047d7b1f1ceaa64bee2989b9729aa62642840a7
-        commit-sha: 6c17c033eb8b602cd1fd0776cad46004ff82b304
+        commit-sha: e0b5e148cc8618372e1b5cbed9d47f3bf217140f

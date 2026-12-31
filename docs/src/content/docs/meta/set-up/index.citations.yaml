@@ -35,7 +35,7 @@ docs/src/content/docs/meta/set-up/index.mdx:
         file: src/meta/commands/validate.ts
         lines: 318-322
         integrity: sha256-73d56d153f0de0ed6e64cb6ade7318f324b35250a12838d444586b957050d6c4
-        commit-sha: 6c2320c9c64c8e91593ffafb502b9b720a7c525a
+        commit-sha: 98ccb052794a89caca910983a8832a9f6bd6396b
     - id: config-discovered-as-manni-config-yaml
       claim:
         lines: 65
@@ -62,7 +62,7 @@ docs/src/content/docs/meta/set-up/index.mdx:
         file: src/meta/core/config.ts
         lines: 1905-1913
         integrity: sha256-a25173e88e325e9018ce01428895706356f063070cd986fe69698790dc264ad8
-        commit-sha: 6c2320c9c64c8e91593ffafb502b9b720a7c525a
+        commit-sha: 98ccb052794a89caca910983a8832a9f6bd6396b
     - id: every-file-satisfies-every-schema
       claim:
         lines: 53

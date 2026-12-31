@@ -15,4 +15,4 @@ docs/src/content/docs/meta/reference/glossary/extractor.mdx:
         file: src/meta/commands/validate.ts
         lines: 1071-1077
         integrity: sha256-0c3b3d2a1bb415917787bfb33df3ea75db73cf65e5d1affa71105f10bd5faa9d
-        commit-sha: 6c2320c9c64c8e91593ffafb502b9b720a7c525a
+        commit-sha: 98ccb052794a89caca910983a8832a9f6bd6396b

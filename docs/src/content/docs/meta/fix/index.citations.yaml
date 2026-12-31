@@ -93,7 +93,7 @@ docs/src/content/docs/meta/fix/index.mdx:
         file: src/meta/core/config.ts
         lines: 1905-1912
         integrity: sha256-e27d3a9f31a8d43f384c35833d5062ac05f23ffb968e2c52197d229b1df52a15
-        commit-sha: 6c2320c9c64c8e91593ffafb502b9b720a7c525a
+        commit-sha: 98ccb052794a89caca910983a8832a9f6bd6396b
     - id: schema-not-found-exits-2
       claim:
         integrity: sha256-48f335ff4af3d5711231bfc5537aa94edad45cd09be1e3a803e0a0583dc47956
@@ -117,7 +117,7 @@ docs/src/content/docs/meta/fix/index.mdx:
         file: src/meta/core/schema-registry.ts
         lines: 1354-1360
         integrity: sha256-32f532eec4d87ee764584428f50c80c02ce2af2b1bd3f803c01ccec9ae0daf6d
-        commit-sha: 6c17c033eb8b602cd1fd0776cad46004ff82b304
+        commit-sha: e0b5e148cc8618372e1b5cbed9d47f3bf217140f
     - id: moved-text-is-never-a-finding
       claim:
         integrity: sha256-2a92270a056121c9517f9f40032ce7b62e09aacc74668d10a25ea220748cdc48
@@ -181,7 +181,7 @@ docs/src/content/docs/meta/fix/index.mdx:
         file: src/meta/commands/validate.ts
         lines: 247
         integrity: sha256-8f9a593b5a19e02ab19d9c188e11f60930c4d5f7d4e7a4dd35dc8d021de14d4d
-        commit-sha: 3735df74674b6a8935d9bd1d445b93f8102a82f8
+        commit-sha: e0b5e148cc8618372e1b5cbed9d47f3bf217140f
     - id: frontmatter-must-be-first
       claim:
         lines: 186-188

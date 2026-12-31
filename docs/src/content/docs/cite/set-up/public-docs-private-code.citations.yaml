@@ -7,7 +7,7 @@ docs/src/content/docs/cite/set-up/public-docs-private-code.mdx:
         file: src/cite/commands/add.ts
         lines: 673-674
         integrity: sha256-84331a2268b973fe8ee4cac05b1f07081fa3ed54b3029a0ed6f22301437c012b
-        commit-sha: f56bf8179b825dbd6648e367e00232eb38b5aa60
+        commit-sha: be1dd280210ff2b16661a390cbe0683968996eef
     - id: add-encrypts-source-path
       claim:
         integrity: sha256-4b05619ee1dad6b4e245c704a98cb494c3ca4ecdf8f9c30bd746ca020c8bb867
@@ -15,7 +15,7 @@ docs/src/content/docs/cite/set-up/public-docs-private-code.mdx:
         file: src/cite/core/mint.ts
         lines: 155-157
         integrity: sha256-adf154ee2322e11c3aa5c1cab65e55121da2d4e5d9a0dd24045e0bd0b22a779f
-        commit-sha: f56bf8179b825dbd6648e367e00232eb38b5aa60
+        commit-sha: be1dd280210ff2b16661a390cbe0683968996eef
     - id: same-token-format
       claim:
         integrity: sha256-fa02a3c5d42164f051066b34b3a3c6dca1910ec1c585d665a982447c7ea6b4af
@@ -23,7 +23,7 @@ docs/src/content/docs/cite/set-up/public-docs-private-code.mdx:
         file: src/cite/core/sources.ts
         lines: 26-32
         integrity: sha256-9e543461c0724cf1775d73700d957c3efa4a5f0fd6986fc7ba38b33ff9dc63c3
-        commit-sha: f56bf8179b825dbd6648e367e00232eb38b5aa60
+        commit-sha: be1dd280210ff2b16661a390cbe0683968996eef
     - id: key-env-wins
       claim:
         integrity: sha256-b1f15ceeab43922172eaa60b38a20f78482b6771069cc95d3691470fadefe401
@@ -105,7 +105,7 @@ docs/src/content/docs/cite/set-up/public-docs-private-code.mdx:
         file: src/cite/core/sources.ts
         lines: 153-156
         integrity: sha256-1cbea6cbadaaf54bf7d4613b1dbdf543d9285c513e4e79471ec45b170434c2bc
-        commit-sha: f56bf8179b825dbd6648e367e00232eb38b5aa60
+        commit-sha: be1dd280210ff2b16661a390cbe0683968996eef
     - id: rotate-pages-and-manifests
       claim:
         integrity: sha256-31c2cdd1286ba74f030e9e665f3075981d548829ff2bccad6eb610c7dc970438
@@ -113,7 +113,7 @@ docs/src/content/docs/cite/set-up/public-docs-private-code.mdx:
         file: src/key/commands/rotate.ts
         lines: 738-751
         integrity: sha256-164ed6a3061b0eadee95679f54b5b874f47de026f25093a36129ca17aed4637d
-        commit-sha: e4a98e0b77b36b2b70d9666720bf8359727a9c28
+        commit-sha: 98ccb052794a89caca910983a8832a9f6bd6396b
     - id: rotate-metadata-same-run
       claim:
         integrity: sha256-31c2cdd1286ba74f030e9e665f3075981d548829ff2bccad6eb610c7dc970438
@@ -121,7 +121,7 @@ docs/src/content/docs/cite/set-up/public-docs-private-code.mdx:
         file: src/key/commands/rotate.ts
         lines: 655-670
         integrity: sha256-2a746e353dfd4f14e178ddcc10dcad0fcf9e5e135c29cc562fdedd0ba2f95975
-        commit-sha: e4a98e0b77b36b2b70d9666720bf8359727a9c28
+        commit-sha: 98ccb052794a89caca910983a8832a9f6bd6396b
     - id: rotate-rekeys-from-cited-lines
       claim:
         integrity: sha256-31c2cdd1286ba74f030e9e665f3075981d548829ff2bccad6eb610c7dc970438
@@ -129,7 +129,7 @@ docs/src/content/docs/cite/set-up/public-docs-private-code.mdx:
         file: src/cite/core/reencrypt.ts
         lines: 180-186
         integrity: sha256-4e181cbfbc5f61e1a171ba0cef53c0c432d245e66e343adc4a9e65ccc89d4c7d
-        commit-sha: 3ddd140da0ec2eeb79c5750493e88d05a9ea2fee
+        commit-sha: be1dd280210ff2b16661a390cbe0683968996eef
     - id: rotate-env-needs-to
       claim:
         integrity: sha256-b93bfc3e7a5ae697326e02c221131e27a7e85729925838e27b2c11432ae6b50e
@@ -137,7 +137,7 @@ docs/src/content/docs/cite/set-up/public-docs-private-code.mdx:
         file: src/key/commands/rotate.ts
         lines: 508
         integrity: sha256-d5e1fc9f01fa9e06e6b5e3685957b987ba7770881d8333f822983a13cccd6dd5
-        commit-sha: 6c2320c9c64c8e91593ffafb502b9b720a7c525a
+        commit-sha: 98ccb052794a89caca910983a8832a9f6bd6396b
     - id: rotate-env-config-not-written
       claim:
         integrity: sha256-b93bfc3e7a5ae697326e02c221131e27a7e85729925838e27b2c11432ae6b50e
@@ -145,7 +145,7 @@ docs/src/content/docs/cite/set-up/public-docs-private-code.mdx:
         file: src/key/commands/rotate.ts
         lines: 732-737
         integrity: sha256-5e9d429885c50bf125fcb5ec3ed862f7337ace9eeaef13d5642ad77027a9488f
-        commit-sha: e4a98e0b77b36b2b70d9666720bf8359727a9c28
+        commit-sha: 98ccb052794a89caca910983a8832a9f6bd6396b
     - id: rotate-env-message
       claim:
         lines: 144
@@ -154,7 +154,7 @@ docs/src/content/docs/cite/set-up/public-docs-private-code.mdx:
         file: src/key/reporters/pretty.ts
         lines: 21-22
         integrity: sha256-287c54c5fab9f37ac00adb89309f1b778be6a3e7c2e27ffbecc48b678c76752a
-        commit-sha: 6c17c033eb8b602cd1fd0776cad46004ff82b304
+        commit-sha: e0b5e148cc8618372e1b5cbed9d47f3bf217140f
     - id: rotate-narrowed-needs-to
       claim:
         integrity: sha256-4c83e28f59be1d556b9d28b63a49c999c0dcf99d0d441857a0e0c52931f14350
@@ -162,7 +162,7 @@ docs/src/content/docs/cite/set-up/public-docs-private-code.mdx:
         file: src/key/commands/rotate.ts
         lines: 496-509
         integrity: sha256-216404008d78a19bb750323130719ce3047555b4c01ffb329f3e2cfc353a32cb
-        commit-sha: 6c2320c9c64c8e91593ffafb502b9b720a7c525a
+        commit-sha: 98ccb052794a89caca910983a8832a9f6bd6396b
     - id: reveal-pretty-only
       claim:
         lines: 157-159
@@ -171,7 +171,7 @@ docs/src/content/docs/cite/set-up/public-docs-private-code.mdx:
         file: src/cite/reporters/pretty.ts
         lines: 214-225
         integrity: sha256-16a397b19266b59f14b0a5b24aedddd2ae177b948dd4142039774b326f97538c
-        commit-sha: 598d818a478f4f6b9e59a89f679a305afbb82781
+        commit-sha: 982ef84c1000e9faf7bb8cd6a12747ee40050762
     - id: output-rule-test
       claim:
         lines: 161-165
@@ -188,7 +188,7 @@ docs/src/content/docs/cite/set-up/public-docs-private-code.mdx:
         file: src/cite/core/config.ts
         lines: 409-411
         integrity: sha256-502386c4756422174c08608635278f93f93e50c30e240a1686b4d8cf7c0a4220
-        commit-sha: 6362979cb131a5474a589852162b9bee5ede2c6c
+        commit-sha: 98ccb052794a89caca910983a8832a9f6bd6396b
     - id: env-key-turns-encryption-on
       claim:
         lines: 182
@@ -197,7 +197,7 @@ docs/src/content/docs/cite/set-up/public-docs-private-code.mdx:
         file: src/cite/commands/add.ts
         lines: 673-674
         integrity: sha256-84331a2268b973fe8ee4cac05b1f07081fa3ed54b3029a0ed6f22301437c012b
-        commit-sha: f56bf8179b825dbd6648e367e00232eb38b5aa60
+        commit-sha: be1dd280210ff2b16661a390cbe0683968996eef
     - id: url-manifest-refused
       claim:
         lines: 196
@@ -206,7 +206,7 @@ docs/src/content/docs/cite/set-up/public-docs-private-code.mdx:
         file: src/cite/core/sidecar.ts
         lines: 218-221
         integrity: sha256-c05a70a897a67097d072cd86a70e60c2c668ea2ebb65ea203fe4f0bf4e66d881
-        commit-sha: 56a11419bf71450868df00180ed25fc556aa214d
+        commit-sha: 982ef84c1000e9faf7bb8cd6a12747ee40050762
     - id: key-set-256-bits
       claim:
         lines: 201
@@ -233,7 +233,7 @@ docs/src/content/docs/cite/set-up/public-docs-private-code.mdx:
         file: src/cite/commands/add.ts
         lines: 747-751
         integrity: sha256-d49001b72610d0c6519e0c93c0c2dab455068930f76f7e34739aeb1290d3cbd8
-        commit-sha: 6362979cb131a5474a589852162b9bee5ede2c6c
+        commit-sha: be1dd280210ff2b16661a390cbe0683968996eef
     - id: encrypt-flag-only-without-key
       claim:
         lines: 237-239
@@ -242,7 +242,7 @@ docs/src/content/docs/cite/set-up/public-docs-private-code.mdx:
         file: src/cite/commands/add.ts
         lines: 665-673
         integrity: sha256-cedccb85eea26a267080e4f0a7b547fa8b2e43dba7210bf423adb1907ac41cfe
-        commit-sha: f56bf8179b825dbd6648e367e00232eb38b5aa60
+        commit-sha: be1dd280210ff2b16661a390cbe0683968996eef
     - id: encrypt-refusal-message
       claim:
         lines: 242
@@ -269,7 +269,7 @@ docs/src/content/docs/cite/set-up/public-docs-private-code.mdx:
         file: src/cite/core/adapt.ts
         lines: 245-248
         integrity: sha256-c8251b3c5dbca0ab49abddaed5b0bfac37b79c1fc70aca2960c1125f255b35b7
-        commit-sha: f56bf8179b825dbd6648e367e00232eb38b5aa60
+        commit-sha: be1dd280210ff2b16661a390cbe0683968996eef
     - id: reveal-flag
       claim:
         integrity: sha256-911ede81723977ae3f40b8b17985a9407f4ed1e98738b92064200ce15d817dd8
@@ -277,7 +277,7 @@ docs/src/content/docs/cite/set-up/public-docs-private-code.mdx:
         file: src/cite/reporters/pretty.ts
         lines: 214-225
         integrity: sha256-16a397b19266b59f14b0a5b24aedddd2ae177b948dd4142039774b326f97538c
-        commit-sha: 598d818a478f4f6b9e59a89f679a305afbb82781
+        commit-sha: 982ef84c1000e9faf7bb8cd6a12747ee40050762
     - id: shallow-history-unavailable
       claim:
         integrity: sha256-07b21c8eebcd57bbb20ec490aac38407a11590ea4d2308dcd1eb2f16ef9d4bba
@@ -285,7 +285,7 @@ docs/src/content/docs/cite/set-up/public-docs-private-code.mdx:
         file: src/cite/core/adapt.ts
         lines: 111
         integrity: sha256-88b2520ba745587ecef4b5888ed0776e8745095991527a45e383882dad4de59d
-        commit-sha: f56bf8179b825dbd6648e367e00232eb38b5aa60
+        commit-sha: be1dd280210ff2b16661a390cbe0683968996eef
     - id: missing-says-why
       claim:
         integrity: sha256-bc5421118146515a46b03e4d1ae01d23f9724e82965916c114f39d4702495c67
@@ -293,7 +293,7 @@ docs/src/content/docs/cite/set-up/public-docs-private-code.mdx:
         file: src/cite/core/adapt.ts
         lines: 68-89
         integrity: sha256-1f99065032716d6dd07ff711a440dce4b2eae1d6187169fef549c838709b0567
-        commit-sha: 3ddd140da0ec2eeb79c5750493e88d05a9ea2fee
+        commit-sha: be1dd280210ff2b16661a390cbe0683968996eef
     - id: missing-no-key
       claim:
         lines: 509
@@ -302,7 +302,7 @@ docs/src/content/docs/cite/set-up/public-docs-private-code.mdx:
         file: src/cite/core/adapt.ts
         lines: 76-77
         integrity: sha256-4bb4e540128de49408ba0fcd8e405135183b05c4b43a90b053acd0349d435c29
-        commit-sha: f56bf8179b825dbd6648e367e00232eb38b5aa60
+        commit-sha: be1dd280210ff2b16661a390cbe0683968996eef
     - id: missing-undecryptable
       claim:
         lines: 510
@@ -311,7 +311,7 @@ docs/src/content/docs/cite/set-up/public-docs-private-code.mdx:
         file: src/cite/core/adapt.ts
         lines: 78-79
         integrity: sha256-4903c6904bda736ad8aa30316df1a471adc30654f75279b0d68c565809bbce38
-        commit-sha: f56bf8179b825dbd6648e367e00232eb38b5aa60
+        commit-sha: be1dd280210ff2b16661a390cbe0683968996eef
     - id: missing-untracked
       claim:
         lines: 511
@@ -320,7 +320,7 @@ docs/src/content/docs/cite/set-up/public-docs-private-code.mdx:
         file: src/cite/core/adapt.ts
         lines: 80-83
         integrity: sha256-bb0bcdbef2a40352102fc258e3e07773c26855cab6c1396ee41266d591fb5ebd
-        commit-sha: f56bf8179b825dbd6648e367e00232eb38b5aa60
+        commit-sha: be1dd280210ff2b16661a390cbe0683968996eef
     - id: tracked-files-or-walk
       claim:
         integrity: sha256-8d2f2ba100a12932e5cb3b46b096e12ea671bff47ce150e84f1518b9dbcc53e3
@@ -328,7 +328,7 @@ docs/src/content/docs/cite/set-up/public-docs-private-code.mdx:
         file: src/cite/core/sources.ts
         lines: 77-89
         integrity: sha256-b960a34be4d9a85928499280cb124a5134df47c5bd8ea8fd21b5534b3b5f215b
-        commit-sha: f56bf8179b825dbd6648e367e00232eb38b5aa60
+        commit-sha: be1dd280210ff2b16661a390cbe0683968996eef
     - id: realpath-containment
       claim:
         integrity: sha256-8d2f2ba100a12932e5cb3b46b096e12ea671bff47ce150e84f1518b9dbcc53e3
@@ -336,7 +336,7 @@ docs/src/content/docs/cite/set-up/public-docs-private-code.mdx:
         file: src/cite/core/sources.ts
         lines: 65-75
         integrity: sha256-a5a497574dde56bb912c6b50b76cc6ccbde1b56bd7545000ddb405e96f2312bd
-        commit-sha: f56bf8179b825dbd6648e367e00232eb38b5aa60
+        commit-sha: be1dd280210ff2b16661a390cbe0683968996eef
     - id: claim-current-row-mark
       claim:
         lines: 267-268
@@ -345,7 +345,7 @@ docs/src/content/docs/cite/set-up/public-docs-private-code.mdx:
         file: src/cite/reporters/pretty.ts
         lines: 380-387
         integrity: sha256-262e6afb0d4c5ba60d3304d8b39325522959012c6666ee4c80561afe41f248a1
-        commit-sha: 6efa40bc08226e5c8c1f9f341da7ce8312f735ad
+        commit-sha: be1dd280210ff2b16661a390cbe0683968996eef
     - id: no-key-reports-missing
       claim:
         lines: 273-274
@@ -354,7 +354,7 @@ docs/src/content/docs/cite/set-up/public-docs-private-code.mdx:
         file: src/cite/core/sources.ts
         lines: 153-154
         integrity: sha256-0b53e992b95d921e6e89f2b2a33c668f790dd3275c538f21024be0510ce6e0b5
-        commit-sha: f56bf8179b825dbd6648e367e00232eb38b5aa60
+        commit-sha: be1dd280210ff2b16661a390cbe0683968996eef
     - id: source-missing-is-error
       claim:
         lines: 273-274
@@ -372,7 +372,7 @@ docs/src/content/docs/cite/set-up/public-docs-private-code.mdx:
         file: src/cite/commands/check.ts
         lines: 183
         integrity: sha256-967888f703b7f5b60bd0f842e101bb63b94d885534dcf2c70481f47e9d95c274
-        commit-sha: f56bf8179b825dbd6648e367e00232eb38b5aa60
+        commit-sha: be1dd280210ff2b16661a390cbe0683968996eef
     - id: output-rule-findings-test
       claim:
         lines: 163-164
@@ -399,7 +399,7 @@ docs/src/content/docs/cite/set-up/public-docs-private-code.mdx:
         file: src/cite/core/check-page.ts
         lines: 302-336
         integrity: sha256-2238b6c92162da820366717b37d488aa37d89361340704edba98c0ea329cfc96
-        commit-sha: 6efa40bc08226e5c8c1f9f341da7ce8312f735ad
+        commit-sha: be1dd280210ff2b16661a390cbe0683968996eef
     - id: decrypt-then-tracked
       claim:
         integrity: sha256-a584cb8f38343bb9035516da440060c85f945385029785a8166bf29d6ad9076a
@@ -407,4 +407,4 @@ docs/src/content/docs/cite/set-up/public-docs-private-code.mdx:
         file: src/cite/core/sources.ts
         lines: 189-192
         integrity: sha256-92001ef0371b72498fceb47314164da1f20161649cf6e47ab3b721cfd09ac17e
-        commit-sha: f56bf8179b825dbd6648e367e00232eb38b5aa60
+        commit-sha: be1dd280210ff2b16661a390cbe0683968996eef

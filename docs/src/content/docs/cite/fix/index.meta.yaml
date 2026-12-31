@@ -321,166 +321,166 @@ docs/src/content/docs/cite/fix/index.mdx:
       lines: 504-511
       integrity: sha256-e7532e622b8f0a5d16755c9fdb5b65fd744fc7fe809a4f8cf3d8cc9e08d521cb
     - generated-by: Claude Fable 5.1
-      lines: 536-541
+      lines: 546-551
       integrity: sha256-08bbc4d7a4cfab8be21b182bb4c0bfbb923553163141f9e952f8b5db372969d6
     - generated-by: Claude Opus 5.5
-      lines: 542
+      lines: 552
       integrity: sha256-92822de13c2a2ea5b38250ad847fbd3faad82e31a02a1e1db7fce18aa90c4371
     - generated-by: Claude Fable 5.1
-      lines: 543-545
+      lines: 553-555
       integrity: sha256-fdb5b2feb80edc9278a208825e4579da2d76f91f6a67e08f28423af2e7f63f60
     - generated-by: Claude Opus 5
-      lines: 548
+      lines: 558
       integrity: sha256-88a58db038652f6bc8d72220511f21e5dba51d07d95ec0fe1d59d39b0ac0f738
     - generated-by: Claude Fable 5.1
-      lines: 549
+      lines: 559
       integrity: sha256-919b82192104a97d0dc5ca14e80d5ac17e3642a5fdaca7c8331deaa06ef3063d
     - generated-by: Claude Opus 5
-      lines: 550-554
+      lines: 560-564
       integrity: sha256-1f5f3dcc5e72b49ed07b898a2fbaf3ec5600f6d1f584cc6bdeba07d2d7cdf2ca
     - generated-by: Claude Fable 5.1
-      lines: 564-567
+      lines: 574-577
       integrity: sha256-cda5d7594423ae658304c9280e12a863903037253a1e967471cfe18691db9e1a
     - generated-by: Claude Opus 5.5
-      lines: 568
+      lines: 578
       integrity: sha256-e9265396705605013105cc1c192277cdbe8460f80771972907682bd52e547b90
     - generated-by: Claude Fable 5.1
-      lines: 569
+      lines: 579
       integrity: sha256-f1b901847390b0ed7e374e7c1e464ec17b46a427c487a5ad6cbd2906405083d5
     - generated-by: Claude Opus 5
-      lines: 571-576
+      lines: 581-586
       integrity: sha256-e570a1f2f94ab06bcdd906327ac8b060d24ca266ad9212907184a33c25921b81
     - generated-by: Claude Fable 5.1
-      lines: 577
+      lines: 587
       integrity: sha256-af633fe16fcb17d894ee312243d6c14d6e1d094dd9f66c51474b0433ebe537d1
     - generated-by: Claude Opus 5
-      lines: 579
+      lines: 589
       integrity: sha256-04454c5d3f30fc087bf1000579c0396fe025cc3ba4357594f1fd46d468cf547a
     - generated-by: Claude Fable 5.1
-      lines: 580-586
+      lines: 590-596
       integrity: sha256-8abc1ab792708f6ee72008ae95d72df5c57ddf0a7da2737da27be32834fbadd9
     - generated-by: Claude Opus 5.5
-      lines: 587
+      lines: 597
       integrity: sha256-7243e21ad2e7f62e3c76fda8f24c9cf9491435072e1ee9d50a2a58da948eacf6
     - generated-by: Claude Fable 5.1
-      lines: 588
+      lines: 598
       integrity: sha256-f1b901847390b0ed7e374e7c1e464ec17b46a427c487a5ad6cbd2906405083d5
     - generated-by: Claude Opus 5
-      lines: 590
+      lines: 600
       integrity: sha256-ad7abd7143cfd74782de66c993840da099e961300e6f612cce85f6f11a80816f
     - generated-by: Claude Fable 5.1
-      lines: 591-595
+      lines: 601-605
       integrity: sha256-30185007459452d183ba24d147c47d9e487de3742012f0e33b39028cb0fad260
     - generated-by: Claude Opus 5
-      lines: 597-601
+      lines: 607-611
       integrity: sha256-b5ba89bd1ebdcdc7348b2e9c7fb3aed32a38c6fac688d0128558d556d21aeb1a
     - generated-by: Claude Opus 5.5
-      lines: 602
+      lines: 612
       integrity: sha256-43438232d1f370b30f3b38109c37406cc5c16a770a6e0d3a63a618c680d2d2ac
     - generated-by: Claude Opus 5
-      lines: 603-625
+      lines: 613-635
       integrity: sha256-2ed6af27b90fb130b51f99408d2b24d73351be6c9faad97c6ba4c552e96a2e46
     - generated-by: Claude Fable 5.1
-      lines: 627-632
+      lines: 637-642
       integrity: sha256-1334630cffe876e55079031a05a75ea574f3d3350aba3ffd1f0674cea8601622
     - generated-by: Claude Opus 5
-      lines: 634
+      lines: 644
       integrity: sha256-1e6bd0f9d7c99464b470b50f3dbd707bafb389894d3a7f35c4c3b3ccc640bab9
     - generated-by: Claude Opus 5.5
-      lines: 635-636
+      lines: 645-646
       integrity: sha256-01875f4310f2ab53f00ab325a5215b3f41714ed80eccb6b6c1dcbdce131bd647
     - generated-by: Claude Fable 5.1
-      lines: 638-640
+      lines: 648-650
       integrity: sha256-a383987f9ade057008b83a1d1efb6e2564b76a5b9c0482c45d9df79b1a5fbc55
     - generated-by: Claude Opus 5.5
-      lines: 641-644
+      lines: 651-654
       integrity: sha256-06f730b8efdee8dcdb66da1898eccdded94e3ebc39dbcec9ad153a5fac5a1c09
     - generated-by: Claude Opus 5
-      lines: 646
+      lines: 656
       integrity: sha256-09a900d91be8db47824478c27ac9b1af94ead0b922401cf7b0d8fc07cf1a66d8
     - generated-by: Claude Fable 5.1
-      lines: 647-652
+      lines: 657-662
       integrity: sha256-719877ef0f75934c0902226789b2a53e99850b756acab67d705d5bc907cc144f
     - generated-by: Claude Opus 5.5
-      lines: 654-658
+      lines: 664-668
       integrity: sha256-d1d6d2a4569f86cc4ffc1f0758ede52f345eb1fd89399e42ba3e81dfbc95b1f2
     - generated-by: Claude Fable 5.1
-      lines: 660-664
+      lines: 670-674
       integrity: sha256-5f95c35b1a2571f80d7dd78e7729bec899ff6d642a9d737cbde1431d83b08517
     - generated-by: Claude Opus 5.5
-      lines: 665
+      lines: 675
       integrity: sha256-d4b8a84d1ac3117126e9ecd494d7a91f360efaddae96bd11ac0f54bcf1792e28
     - generated-by: Claude Fable 5.1
-      lines: 666
+      lines: 676
       integrity: sha256-f1b901847390b0ed7e374e7c1e464ec17b46a427c487a5ad6cbd2906405083d5
     - generated-by: Claude Opus 5
-      lines: 668-669
+      lines: 678-679
       integrity: sha256-26c625e432129afc328aff2ff374a56bdb71bdebc545c0e135aa054833788811
     - generated-by: Claude Fable 5.1
-      lines: 670
+      lines: 680
       integrity: sha256-37ae8de081320cf472f126f8079a06117f3bf69dce7ab8dec7bbff1d9eba412b
     - generated-by: Claude Opus 5
-      lines: 671-672
+      lines: 681-682
       integrity: sha256-17cb24b6cec6102eb838db4007d5049a37b8c2fe81e8bbd81bacbe24ed5d67be
     - generated-by: Claude Fable 5.1
-      lines: 673
+      lines: 683
       integrity: sha256-5c10412937e542d9fb68be281366eee1fc18bb37d75f5c81180a04ee84ae88be
     - generated-by: Claude Opus 5
-      lines: 675
+      lines: 685
       integrity: sha256-95cd7ae997103cb86c8f4c6226e875abc13997a6762aecd5cc5bb257c4030b07
     - generated-by: Claude Fable 5.1
-      lines: 676-681
+      lines: 686-691
       integrity: sha256-15a0affbce71ccc7cab56d689c86dcb55867c0d5020abb8df58e6d7dc42441ec
     - generated-by: Claude Opus 5
-      lines: 683
+      lines: 693
       integrity: sha256-178fd341fbbb1f754e47d6c621258a6f656a28858a808ca3e086d478663df654
     - generated-by: Claude Fable 5.1
-      lines: 684-685
+      lines: 694-695
       integrity: sha256-da07459718c795768fc0e4a42f5701e9b4806bba711913324b4b7a65cb1bb833
     - generated-by: Claude Opus 5.5
-      lines: 687-691
+      lines: 697-701
       integrity: sha256-e244f8093d41b8b14932738c193f45d57deae3f0ae1b7f8e27aab8272a88b771
     - generated-by: Claude Opus 5
-      lines: 693-702
+      lines: 703-712
       integrity: sha256-0a6960212332c847cf18f957fd656efbf6d0db990cf622a07e7efa4f6804b14f
     - generated-by: Claude Fable 5.1
-      lines: 704-708
+      lines: 714-718
       integrity: sha256-52302e375e7e4a28f77b38f0ccadeb79b466e08edaf719bc7a8f1e5ff27d864f
     - generated-by: Claude Opus 5.5
-      lines: 709
+      lines: 719
       integrity: sha256-60cec10c72b515c4ee1a01f4b72ff66c6f995a65dcef36e96905b003ca507005
     - generated-by: Claude Fable 5.1
-      lines: 710
+      lines: 720
       integrity: sha256-f1b901847390b0ed7e374e7c1e464ec17b46a427c487a5ad6cbd2906405083d5
     - generated-by: Claude Opus 5
-      lines: 712
+      lines: 722
       integrity: sha256-8f20109ad1229bfd6df889c40be316812fcf66c3ca527d1cb7cafe7deb478b00
     - generated-by: Claude Fable 5.1
-      lines: 713-753
+      lines: 723-763
       integrity: sha256-e9fd66ea7912d681888860c145ac085c10ff4c9afbe773668ab29bac73598d21
     - generated-by: Claude Opus 5.5
-      lines: 754-755
+      lines: 764-765
       integrity: sha256-3d362f64c815576c6b4bb90a8da8ada0c0fa7cbc6e82635025ab3ed3830f8a9a
     - generated-by: Claude Fable 5.1
-      lines: 756-764
+      lines: 766-774
       integrity: sha256-b99b3ac59219685c7adb4baf9000590e2e79444f3b32c8e5188a4001fce0f887
     - generated-by: Claude Opus 5.5
-      lines: 765
+      lines: 775
       integrity: sha256-9376722537811cfca897d9bc690d4e54c97fc8378300ab84f3f9eb78c51f4b16
     - generated-by: Claude Fable 5.1
-      lines: 767-788
+      lines: 777-798
       integrity: sha256-271630c830d7f799ab99af4333e8637d1154f9e8b426fc061ec2c4250502a95a
     - generated-by: Claude Fable 5.1
-      lines: 790
+      lines: 800
       integrity: sha256-e5844b4fbe1ddccbb01f7307ee6ffcbdf34996f723cbccd026507d6ecd0800f4
     - generated-by: Claude Fable 5.1
-      lines: 794
+      lines: 804
       integrity: sha256-718f8304ce30f88d8df204504c138017789de0f340e7985665b5b2f831648760
     - generated-by: Claude Opus 5.5
-      lines: 795
+      lines: 805
       integrity: sha256-f0c00db929c420992bc1d74105d09906ab95d01ff9ea3b7867dc57b42eb2b7ab
     - generated-by: Claude Fable 5.1
-      lines: 796-800
+      lines: 806-810
       integrity: sha256-7faffb5e64906a6f3bbc834d4f69f77d6e20cd50b2add8b6d577cc71cb3ae685
   owner:
     - "@hawkeyexl"

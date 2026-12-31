@@ -86,7 +86,7 @@ docs/src/content/docs/meta/reference/element-metadata.mdx:
         file: src/meta/core/config.ts
         lines: 165-171
         integrity: sha256-6f6c6ca2da2e0586ecbbe09b93f9bb9a18342ddffd5ec62ed37a1dc1b0df4fcf
-        commit-sha: 6c2320c9c64c8e91593ffafb502b9b720a7c525a
+        commit-sha: 98ccb052794a89caca910983a8832a9f6bd6396b
     - id: element-a-named-path-lifts-an-empty-element
       claim:
         lines: 182-183

@@ -887,7 +887,7 @@ docs/src/content/docs/meta/reference/query.mdx:
         file: src/shared/collections.ts
         lines: 196-199
         integrity: sha256-bdf13e40c4340179283556639aaff3253115043de0b9c8bf269a776202030cb2
-        commit-sha: 56a11419bf71450868df00180ed25fc556aa214d
+        commit-sha: 982ef84c1000e9faf7bb8cd6a12747ee40050762
     - id: resolved-write-is-refused
       claim:
         integrity: sha256-6b0545ee0b79501abca7ff766ea4c621a3639a3b6981067156cd11f38debd637
@@ -961,7 +961,7 @@ docs/src/content/docs/meta/reference/query.mdx:
         file: src/shared/collections.ts
         lines: 196-199
         integrity: sha256-bdf13e40c4340179283556639aaff3253115043de0b9c8bf269a776202030cb2
-        commit-sha: 56a11419bf71450868df00180ed25fc556aa214d
+        commit-sha: 982ef84c1000e9faf7bb8cd6a12747ee40050762
     - id: collection-name-clash-is-case-folded
       claim:
         integrity: sha256-7132a0420f107ba8fa71e1a67f3c1b36b69521ba07308b2b06770d104ced5307
@@ -969,7 +969,7 @@ docs/src/content/docs/meta/reference/query.mdx:
         file: src/shared/collections.ts
         lines: 186
         integrity: sha256-bc38e027010a5112baa72b985de469e0fe580f3ef445ee513ff124e61994500b
-        commit-sha: 56a11419bf71450868df00180ed25fc556aa214d
+        commit-sha: 982ef84c1000e9faf7bb8cd6a12747ee40050762
     - id: derived-write-is-refused
       claim:
         integrity: sha256-b00d6f69a7488a827fcbabe475097795d730b4ed703dbf1c92fc39fe4eddfb85
@@ -1092,7 +1092,7 @@ docs/src/content/docs/meta/reference/query.mdx:
         file: src/shared/collections.ts
         lines: 655-663
         integrity: sha256-e2dc0f2dd13f109506ccfc8b1a061fb9bed44ce0c059addffc166818a94490ea
-        commit-sha: 56a11419bf71450868df00180ed25fc556aa214d
+        commit-sha: 982ef84c1000e9faf7bb8cd6a12747ee40050762
     - id: views-may-overlap
       claim:
         lines: 168-169
@@ -1101,7 +1101,7 @@ docs/src/content/docs/meta/reference/query.mdx:
         file: src/meta/core/collections.ts
         lines: 66
         integrity: sha256-f3a34caec41afd8636ee81507287481852e63f8926717183a928f99f0f08f391
-        commit-sha: 56a11419bf71450868df00180ed25fc556aa214d
+        commit-sha: 982ef84c1000e9faf7bb8cd6a12747ee40050762
     - id: every-declared-collection-has-a-view
       claim:
         lines: 170-173
@@ -1110,7 +1110,7 @@ docs/src/content/docs/meta/reference/query.mdx:
         file: src/meta/core/collections.ts
         lines: 162
         integrity: sha256-1c1de4caaa132f743318306da520a37492bc008a1e336d3ae61a0c4dfd7da64c
-        commit-sha: 56a11419bf71450868df00180ed25fc556aa214d
+        commit-sha: 982ef84c1000e9faf7bb8cd6a12747ee40050762
     - id: views-are-read-only
       claim:
         lines: 174-176
@@ -1127,7 +1127,7 @@ docs/src/content/docs/meta/reference/query.mdx:
         file: src/meta/core/collections.ts
         lines: 189-196
         integrity: sha256-e3f8f0dbdff5bda64e43ef7dd63d1c82d66575f851051e0d622a75cb9b50a350
-        commit-sha: 56a11419bf71450868df00180ed25fc556aa214d
+        commit-sha: 982ef84c1000e9faf7bb8cd6a12747ee40050762
     - id: line-for-function
       claim:
         lines: 135

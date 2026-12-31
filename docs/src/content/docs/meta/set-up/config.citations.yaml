@@ -26,7 +26,7 @@ docs/src/content/docs/meta/set-up/config.mdx:
         file: src/shared/collections.ts
         lines: 602
         integrity: sha256-4c122a9104135ababd403fb8ad12965858226a24b861d98132dbeda32b828b95
-        commit-sha: 56a11419bf71450868df00180ed25fc556aa214d
+        commit-sha: 982ef84c1000e9faf7bb8cd6a12747ee40050762
     - id: positional-paths-replace-collection-targets
       claim:
         lines: 249
@@ -35,7 +35,7 @@ docs/src/content/docs/meta/set-up/config.mdx:
         file: src/meta/core/config.ts
         lines: 1905-1913
         integrity: sha256-a25173e88e325e9018ce01428895706356f063070cd986fe69698790dc264ad8
-        commit-sha: 6c2320c9c64c8e91593ffafb502b9b720a7c525a
+        commit-sha: 98ccb052794a89caca910983a8832a9f6bd6396b
     - id: typed-file-still-tested-for-membership
       claim:
         lines: 249
@@ -44,7 +44,7 @@ docs/src/content/docs/meta/set-up/config.mdx:
         file: src/meta/core/config.ts
         lines: 1886-1892
         integrity: sha256-601251d9ac541ba3265a3c024786bad92054e282f3356bf9f5c5b4c98d56eb1e
-        commit-sha: 6c2320c9c64c8e91593ffafb502b9b720a7c525a
+        commit-sha: 98ccb052794a89caca910983a8832a9f6bd6396b
     - id: schema-resolution-precedence-order
       claim:
         integrity: sha256-71fb9633c05ac7b0988669d49e3ab4acc8ee7c4184e5dfdf697b704d508a1952
@@ -69,7 +69,7 @@ docs/src/content/docs/meta/set-up/config.mdx:
         file: src/meta/core/config.ts
         lines: 1255-1257
         integrity: sha256-29ae09532d20bada5bfd0f7422ad146653064fa6d1d1c97bce736e0f6c93906d
-        commit-sha: 6c2320c9c64c8e91593ffafb502b9b720a7c525a
+        commit-sha: 98ccb052794a89caca910983a8832a9f6bd6396b
     - id: override-collection-must-be-a-name
       claim:
         lines: 173
@@ -78,7 +78,7 @@ docs/src/content/docs/meta/set-up/config.mdx:
         file: src/meta/core/config.ts
         lines: 1260-1265
         integrity: sha256-41f268d51230e371ff945339a88a10eb7c95367691b329b19b2c391ee3ef2922
-        commit-sha: 6c2320c9c64c8e91593ffafb502b9b720a7c525a
+        commit-sha: 98ccb052794a89caca910983a8832a9f6bd6396b
     - id: override-collection-name-must-exist
       claim:
         lines: 173
@@ -87,7 +87,7 @@ docs/src/content/docs/meta/set-up/config.mdx:
         file: src/meta/core/config.ts
         lines: 834-842
         integrity: sha256-606cb4743b5f5b85d189e48b7bfdf70b1e58ff8c8b65d2bcb03bd93f63450fbf
-        commit-sha: 6c2320c9c64c8e91593ffafb502b9b720a7c525a
+        commit-sha: 98ccb052794a89caca910983a8832a9f6bd6396b
     - id: override-carries-exactly-one-of-files-or-collection
       claim:
         integrity: sha256-ea6b0ffe5b2a56975e093f4331e12297d99c0997204b6e147b3a28ec39383abe
@@ -95,7 +95,7 @@ docs/src/content/docs/meta/set-up/config.mdx:
         file: src/meta/core/config.ts
         lines: 1248-1254
         integrity: sha256-a617e4baa07e2514b23c646b164d13ab8bc95d76e2f57f092d2e55ea33d1a713
-        commit-sha: 6c2320c9c64c8e91593ffafb502b9b720a7c525a
+        commit-sha: 98ccb052794a89caca910983a8832a9f6bd6396b
     - id: schema-ref-can-be-a-url
       claim:
         lines: 153
@@ -104,7 +104,7 @@ docs/src/content/docs/meta/set-up/config.mdx:
         file: src/meta/core/schema-registry.ts
         lines: 640
         integrity: sha256-73916bbbc37290e31b41fcefb00183d8f66b200197926e0860d5a1138e8b6204
-        commit-sha: 6c17c033eb8b602cd1fd0776cad46004ff82b304
+        commit-sha: e0b5e148cc8618372e1b5cbed9d47f3bf217140f
     - id: schema-ref-can-be-a-local-file
       claim:
         lines: 150
@@ -113,7 +113,7 @@ docs/src/content/docs/meta/set-up/config.mdx:
         file: src/meta/core/schema-registry.ts
         lines: 649
         integrity: sha256-54d3ca5663d01b67211e96f23c07ea217f315568bb05c0fed1a575a471062a52
-        commit-sha: 6c17c033eb8b602cd1fd0776cad46004ff82b304
+        commit-sha: e0b5e148cc8618372e1b5cbed9d47f3bf217140f
     - id: builtin-id-shape
       claim:
         lines: 149
@@ -122,7 +122,7 @@ docs/src/content/docs/meta/set-up/config.mdx:
         file: src/meta/core/schema-registry.ts
         lines: 637
         integrity: sha256-f5e3a939a781ffcfd02b1e0b1fc055d28d3a1ed1a39efbe53a978870587c0b1d
-        commit-sha: 6c17c033eb8b602cd1fd0776cad46004ff82b304
+        commit-sha: e0b5e148cc8618372e1b5cbed9d47f3bf217140f
     - id: every-schema-in-the-set-is-applied
       claim:
         integrity: sha256-981a7d04d5bb404e8d68c177c9cf1de8f0b015d97b4bfaa854c4464b79fd7b15
@@ -139,7 +139,7 @@ docs/src/content/docs/meta/set-up/config.mdx:
         file: src/meta/commands/validate.ts
         lines: 337-340
         integrity: sha256-7f1973d8b0245da7e1deff8552f047c5e989da046b9bd61a922b7a1d15eef004
-        commit-sha: 6c2320c9c64c8e91593ffafb502b9b720a7c525a
+        commit-sha: 98ccb052794a89caca910983a8832a9f6bd6396b
     - id: exclude-flag-filters-a-typed-path
       claim:
         lines: 119
@@ -155,9 +155,9 @@ docs/src/content/docs/meta/set-up/config.mdx:
         integrity: sha256-6db4d5d084e63d6301555a29399627c768a89ea90219446ce59f29e70f534908
       source:
         file: CHANGELOG.md
-        lines: 1346-1349
+        lines: 1357-1360
         integrity: sha256-45e8f8c4528f6e8164bb9f060cb05f911f235aec5b19ef2d7c4001423d3c47e5
-        commit-sha: d126ab2bf22c14950545fc9a8cbf1ec7687b0890
+        commit-sha: 895c03ee6834c4210e37eb1fed5265115763ad9b
     - id: collection-flag-refuses-positional-paths
       claim:
         integrity: sha256-733c0b2524ed1903bd3560cdcfd64a88195eabb411d4f725708cc91cfbf30146
@@ -165,7 +165,7 @@ docs/src/content/docs/meta/set-up/config.mdx:
         file: src/meta/core/config.ts
         lines: 1868-1872
         integrity: sha256-f6e52c1599511310259e1d366365c79a3563e4ca9a5ad654fb0566d26fb21369
-        commit-sha: 6c2320c9c64c8e91593ffafb502b9b720a7c525a
+        commit-sha: 98ccb052794a89caca910983a8832a9f6bd6396b
     - id: moved-key-refusal-exits-2
       claim:
         integrity: sha256-244b7342a7d355fd945d035b427fe754cb19e49ca91df01b77faacce4a0c29e8
@@ -182,7 +182,7 @@ docs/src/content/docs/meta/set-up/config.mdx:
         file: src/meta/core/config.ts
         lines: 780-785
         integrity: sha256-8e5d40f0acbc792c4665143365cb368c0db610ba821e5178d481d7a3305965c8
-        commit-sha: 6c2320c9c64c8e91593ffafb502b9b720a7c525a
+        commit-sha: 98ccb052794a89caca910983a8832a9f6bd6396b
     - id: meta-paths-and-exclude-refused-with-remedy
       claim:
         integrity: sha256-9e38a14fbe5003608217edcebd8f29255868318145cf9c0b5bb8297305332095
@@ -190,7 +190,7 @@ docs/src/content/docs/meta/set-up/config.mdx:
         file: src/meta/core/config.ts
         lines: 754-762
         integrity: sha256-57e24d12f57c7077ae301633839ff43baf01de358df8a9b44db784a9ced5675c
-        commit-sha: 6c2320c9c64c8e91593ffafb502b9b720a7c525a
+        commit-sha: 98ccb052794a89caca910983a8832a9f6bd6396b
     - id: collections-belongs-to-no-tool
       claim:
         integrity: sha256-971df716fe18bbab3896dec2f55a90701ce4e0c49689ed3d0b2688d9889e3f7f
@@ -206,7 +206,7 @@ docs/src/content/docs/meta/set-up/config.mdx:
         file: src/meta/core/config.ts
         lines: 1874-1877
         integrity: sha256-dd02831fa9e80b39ee4543d483c919d0cd8ee6fe0025263d5baf33cff765a947
-        commit-sha: 6c2320c9c64c8e91593ffafb502b9b720a7c525a
+        commit-sha: 98ccb052794a89caca910983a8832a9f6bd6396b
     - id: scoped-run-skips-corpus-checks
       claim:
         integrity: sha256-733c0b2524ed1903bd3560cdcfd64a88195eabb411d4f725708cc91cfbf30146
@@ -214,7 +214,7 @@ docs/src/content/docs/meta/set-up/config.mdx:
         file: src/meta/commands/validate.ts
         lines: 1141-1151
         integrity: sha256-a534dc72a969d7026f974ba01d23c808d84e76f62ccb179329f8412cb4fcd8e4
-        commit-sha: 6c2320c9c64c8e91593ffafb502b9b720a7c525a
+        commit-sha: 98ccb052794a89caca910983a8832a9f6bd6396b
     - id: notices-go-to-stderr
       claim:
         integrity: sha256-733c0b2524ed1903bd3560cdcfd64a88195eabb411d4f725708cc91cfbf30146
@@ -230,7 +230,7 @@ docs/src/content/docs/meta/set-up/config.mdx:
         file: src/shared/collections.ts
         lines: 626
         integrity: sha256-84ff935c5a5f70ea0feb9816b3d2ce2f5e0aa48128e595fd5ae923f5f6e4f19f
-        commit-sha: 56a11419bf71450868df00180ed25fc556aa214d
+        commit-sha: 982ef84c1000e9faf7bb8cd6a12747ee40050762
     - id: collection-flag-repeatable-never-splits-commas
       claim:
         integrity: sha256-d62b4523a574d28e463d38b5a0181fb8f81e5b6a584fbebe0baa7cea61bb53a2
@@ -247,7 +247,7 @@ docs/src/content/docs/meta/set-up/config.mdx:
         file: src/shared/collections.ts
         lines: 187-190
         integrity: sha256-0da13e578deaebdfc76954c97e7f2ee25cd30173948091734bf88e28eabe00df
-        commit-sha: 56a11419bf71450868df00180ed25fc556aa214d
+        commit-sha: 982ef84c1000e9faf7bb8cd6a12747ee40050762
     - id: query-builds-a-docs-table
       claim:
         lines: 83
@@ -265,7 +265,7 @@ docs/src/content/docs/meta/set-up/config.mdx:
         file: src/meta/core/collections.ts
         lines: 189-196
         integrity: sha256-e3f8f0dbdff5bda64e43ef7dd63d1c82d66575f851051e0d622a75cb9b50a350
-        commit-sha: 56a11419bf71450868df00180ed25fc556aa214d
+        commit-sha: 982ef84c1000e9faf7bb8cd6a12747ee40050762
     - id: collection-external-metadata-is-optional
       claim:
         lines: 78
@@ -274,7 +274,7 @@ docs/src/content/docs/meta/set-up/config.mdx:
         file: src/shared/collections.ts
         lines: 246-250
         integrity: sha256-8f5c2f4db37928f5f5ea553bee0738a8df9558f1ee0e69dd0ca80b88fb4c79d7
-        commit-sha: 56a11419bf71450868df00180ed25fc556aa214d
+        commit-sha: 982ef84c1000e9faf7bb8cd6a12747ee40050762
     - id: collection-url-must-be-http
       claim:
         lines: 77
@@ -283,7 +283,7 @@ docs/src/content/docs/meta/set-up/config.mdx:
         file: src/shared/collections.ts
         lines: 237-242
         integrity: sha256-0ad8154f7c220a298e5134fc68b6824f4b04227f4d1e2ead3c649c696a39ff30
-        commit-sha: 56a11419bf71450868df00180ed25fc556aa214d
+        commit-sha: 982ef84c1000e9faf7bb8cd6a12747ee40050762
     - id: a11y-seeds-from-collection-url
       claim:
         lines: 77
@@ -301,7 +301,7 @@ docs/src/content/docs/meta/set-up/config.mdx:
         file: src/shared/collections.ts
         lines: 227-234
         integrity: sha256-7a07debe9c4e6fa4b3098bac4eb6dd54a2410fcaa877a2027c0cfc6ce6ca9fcf
-        commit-sha: 75de4fa053ab0245d4ca8f900ef1a15d130a65d4
+        commit-sha: 982ef84c1000e9faf7bb8cd6a12747ee40050762
     - id: node-modules-and-git-always-ignored
       claim:
         lines: 76
@@ -319,7 +319,7 @@ docs/src/content/docs/meta/set-up/config.mdx:
         file: src/shared/collections.ts
         lines: 661-663
         integrity: sha256-7e8f57d13d402129e6de2c07218481070458e0f773c01308bf1cecc60fe98256
-        commit-sha: 56a11419bf71450868df00180ed25fc556aa214d
+        commit-sha: 982ef84c1000e9faf7bb8cd6a12747ee40050762
     - id: collection-paths-required-non-empty-list
       claim:
         lines: 75
@@ -328,7 +328,7 @@ docs/src/content/docs/meta/set-up/config.mdx:
         file: src/shared/collections.ts
         lines: 214-221
         integrity: sha256-b5d2e2d9379acbf4877dbe4aa40eb9856197f2c09d081efd574ce0e95f38eb16
-        commit-sha: 56a11419bf71450868df00180ed25fc556aa214d
+        commit-sha: 982ef84c1000e9faf7bb8cd6a12747ee40050762
     - id: collection-name-required-non-empty-string
       claim:
         lines: 74
@@ -337,7 +337,7 @@ docs/src/content/docs/meta/set-up/config.mdx:
         file: src/shared/collections.ts
         lines: 182-184
         integrity: sha256-b3bfabe6d6d52dbba56da3171c11312a34e5668d89e5b73d02a5d6a484153a26
-        commit-sha: 56a11419bf71450868df00180ed25fc556aa214d
+        commit-sha: 982ef84c1000e9faf7bb8cd6a12747ee40050762
     - id: collection-names-compared-case-insensitively
       claim:
         lines: 74
@@ -346,7 +346,7 @@ docs/src/content/docs/meta/set-up/config.mdx:
         file: src/shared/collections.ts
         lines: 206-211
         integrity: sha256-de44146ab41809d9ae75cf1c8b845b2c70b169427d93214f925b19b10a880312
-        commit-sha: 56a11419bf71450868df00180ed25fc556aa214d
+        commit-sha: 982ef84c1000e9faf7bb8cd6a12747ee40050762
     - id: bare-run-reads-collections-in-declaration-order
       claim:
         integrity: sha256-f7db02cf2f85945405dc2844c240b1d1f9afda7f5706dfe7e492e53ca94f43f7
@@ -354,7 +354,7 @@ docs/src/content/docs/meta/set-up/config.mdx:
         file: src/meta/core/config.ts
         lines: 1906-1913
         integrity: sha256-ccc4bdd0a960115c0a193af9df8f1e76a1745a69b610f760c1f7bc630376254b
-        commit-sha: 6c2320c9c64c8e91593ffafb502b9b720a7c525a
+        commit-sha: 98ccb052794a89caca910983a8832a9f6bd6396b
     - id: collections-declared-once-for-every-tool
       claim:
         integrity: sha256-9528311aab85a1e51dea15091fdae06a6d82b172cd843a87c87d76d133ea3167
@@ -362,7 +362,7 @@ docs/src/content/docs/meta/set-up/config.mdx:
         file: src/shared/config-file.ts
         lines: 228-238
         integrity: sha256-5286ddfba2816c62e6330c712464c94834a1b609098f8d6c141f51b58eb850b8
-        commit-sha: 75de4fa053ab0245d4ca8f900ef1a15d130a65d4
+        commit-sha: 982ef84c1000e9faf7bb8cd6a12747ee40050762
     - id: collection-paths-resolve-from-config-dir
       claim:
         lines: 46
@@ -371,7 +371,7 @@ docs/src/content/docs/meta/set-up/config.mdx:
         file: src/meta/core/config.ts
         lines: 1914-1917
         integrity: sha256-90f2bc205453126074633aeb7e9ab621eb32bde325afa21f03e68eeb620487ef
-        commit-sha: 6c2320c9c64c8e91593ffafb502b9b720a7c525a
+        commit-sha: 98ccb052794a89caca910983a8832a9f6bd6396b
     - id: manifest-file-resolves-from-config-dir
       claim:
         lines: 46
@@ -380,7 +380,7 @@ docs/src/content/docs/meta/set-up/config.mdx:
         file: src/meta/core/external-metadata.ts
         lines: 410-412
         integrity: sha256-55e40b5ece9b5bcb3bdd7db7bd7e794020e74c28c0090585286392b7d038d0fa
-        commit-sha: 56a11419bf71450868df00180ed25fc556aa214d
+        commit-sha: 982ef84c1000e9faf7bb8cd6a12747ee40050762
     - id: local-schema-ref-rebased-to-config-dir
       claim:
         lines: 46
@@ -405,7 +405,7 @@ docs/src/content/docs/meta/set-up/config.mdx:
         file: src/meta/core/config.ts
         lines: 1874
         integrity: sha256-14002548a93664362d92d7b649fd6bef862a924c8cbb94c667cf5b926bd29e4f
-        commit-sha: 6c2320c9c64c8e91593ffafb502b9b720a7c525a
+        commit-sha: 98ccb052794a89caca910983a8832a9f6bd6396b
     - id: deprecated-config-names-warn-on-stderr
       claim:
         integrity: sha256-d8198c5f9fa42e52a97c7781d08119589544c1b5c7391c5547fcdcada176b2ca
@@ -421,7 +421,7 @@ docs/src/content/docs/meta/set-up/config.mdx:
         file: src/meta/core/config.ts
         lines: 517-524
         integrity: sha256-cba54668ae5ef0e864ef4932544aab89a3b5e9037ebaafd941112d8f1bd579df
-        commit-sha: 6c2320c9c64c8e91593ffafb502b9b720a7c525a
+        commit-sha: 98ccb052794a89caca910983a8832a9f6bd6396b
     - id: legacy-file-carries-no-collections
       claim:
         integrity: sha256-d8198c5f9fa42e52a97c7781d08119589544c1b5c7391c5547fcdcada176b2ca
@@ -429,7 +429,7 @@ docs/src/content/docs/meta/set-up/config.mdx:
         file: src/shared/config-file.ts
         lines: 380-381
         integrity: sha256-986539f40464f4e109d5c33931d4476a5208993e8572e799980ded3ff15b48c5
-        commit-sha: 56a11419bf71450868df00180ed25fc556aa214d
+        commit-sha: 982ef84c1000e9faf7bb8cd6a12747ee40050762
     - id: collections-only-file-is-metas-config
       claim:
         integrity: sha256-1fd2da588ebc850d336b70d59570375cb29bb737955af0e8033d4350b932b944
@@ -455,7 +455,7 @@ docs/src/content/docs/meta/set-up/config.mdx:
         file: src/shared/config-file.ts
         lines: 389-391
         integrity: sha256-5e17e4ff25b3a8ee58a5bd0454614f01c22883f4c08539bb949156a08a2025e2
-        commit-sha: 56a11419bf71450868df00180ed25fc556aa214d
+        commit-sha: 982ef84c1000e9faf7bb8cd6a12747ee40050762
     - id: discovery-walks-cwd-then-parents
       claim:
         lines: 30
@@ -464,7 +464,7 @@ docs/src/content/docs/meta/set-up/config.mdx:
         file: src/shared/config-file.ts
         lines: 327-333
         integrity: sha256-9bc2ff2b7c6670f3861b09fd3fc6412ffc60e2bac57fa156889d9c1919eac384
-        commit-sha: 56a11419bf71450868df00180ed25fc556aa214d
+        commit-sha: 982ef84c1000e9faf7bb8cd6a12747ee40050762
     - id: manni-yaml-tried-before-yml
       claim:
         lines: 30
@@ -517,7 +517,7 @@ docs/src/content/docs/meta/set-up/config.mdx:
         file: src/meta/core/config.ts
         lines: 515
         integrity: sha256-42986532c6c1b0f7e52427512589c3a23b87af91af0f0749b16daec2f0b51e90
-        commit-sha: 6c2320c9c64c8e91593ffafb502b9b720a7c525a
+        commit-sha: 98ccb052794a89caca910983a8832a9f6bd6396b
     - id: one-family-config-file-per-repo
       claim:
         integrity: sha256-6223f513312c70f1b2021b26bc3c91394b43b8f8786e79e4cd4f16bf1a35663c
@@ -525,4 +525,4 @@ docs/src/content/docs/meta/set-up/config.mdx:
         file: src/shared/config-file.ts
         lines: 311-317
         integrity: sha256-e5ad51dc293c20aaeb79c2fc64603212c43ad5bc7dae984ab1cb9f37e4a1e63b
-        commit-sha: 56a11419bf71450868df00180ed25fc556aa214d
+        commit-sha: 982ef84c1000e9faf7bb8cd6a12747ee40050762

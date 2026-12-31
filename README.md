@@ -132,7 +132,7 @@ actually reads rather than hand-written:
 ```yaml
 repos:
   - repo: https://github.com/hawkeyexl/manni
-    rev: v4.35.3
+    rev: v4.36.0
     hooks:
       - id: manni-meta
 ```

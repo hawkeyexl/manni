@@ -33,7 +33,7 @@ docs/src/content/docs/term/set-up/index.mdx:
         file: src/shared/tools.ts
         lines: 166-220
         integrity: sha256-78e05557492f933b999a6ff4242b994eb5154d363cc49bb9a8162c0067559a03
-        commit-sha: de8eb840e996c9f8f8d24c63ccbeece3b69e730c
+        commit-sha: 895c03ee6834c4210e37eb1fed5265115763ad9b
     - id: no-tools-vale-config-vale-finds-own
       claim:
         lines: 62-63
@@ -42,7 +42,7 @@ docs/src/content/docs/term/set-up/index.mdx:
         file: src/shared/tools.ts
         lines: 380-389
         integrity: sha256-825c348e3e8fa3b182253fae34b3d332fe6fe52aec666e2dd5d14cc9ffba29b1
-        commit-sha: de8eb840e996c9f8f8d24c63ccbeece3b69e730c
+        commit-sha: 895c03ee6834c4210e37eb1fed5265115763ad9b
     - id: no-o-asks-vale-styles-path
       claim:
         lines: 65-66

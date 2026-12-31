@@ -161,7 +161,7 @@ docs/src/content/docs/meta/set-up/retrofit.mdx:
         file: src/meta/commands/validate.ts
         lines: 337-340
         integrity: sha256-7f1973d8b0245da7e1deff8552f047c5e989da046b9bd61a922b7a1d15eef004
-        commit-sha: 6c2320c9c64c8e91593ffafb502b9b720a7c525a
+        commit-sha: 98ccb052794a89caca910983a8832a9f6bd6396b
     - id: collection-exclude-applies-on-a-collection-run
       claim:
         lines: 155
@@ -170,7 +170,7 @@ docs/src/content/docs/meta/set-up/retrofit.mdx:
         file: src/meta/commands/validate.ts
         lines: 353-357
         integrity: sha256-3e37842784cbe6627a93f287b54a47f31340c33daf9a4e3749468d20cf91d6a2
-        commit-sha: 6c2320c9c64c8e91593ffafb502b9b720a7c525a
+        commit-sha: 98ccb052794a89caca910983a8832a9f6bd6396b
     - id: exclude-flag-filters-a-typed-path
       claim:
         lines: 155
@@ -186,9 +186,9 @@ docs/src/content/docs/meta/set-up/retrofit.mdx:
         integrity: sha256-b434cb91645fc3c84066f41be4d26f16a21838ce807764daf2b443931b3738bd
       source:
         file: CHANGELOG.md
-        lines: 1346-1349
+        lines: 1357-1360
         integrity: sha256-45e8f8c4528f6e8164bb9f060cb05f911f235aec5b19ef2d7c4001423d3c47e5
-        commit-sha: d126ab2bf22c14950545fc9a8cbf1ec7687b0890
+        commit-sha: 895c03ee6834c4210e37eb1fed5265115763ad9b
     - id: collection-exclude-removes-from-paths
       claim:
         lines: 138
@@ -197,7 +197,7 @@ docs/src/content/docs/meta/set-up/retrofit.mdx:
         file: src/shared/collections.ts
         lines: 661-663
         integrity: sha256-7e8f57d13d402129e6de2c07218481070458e0f773c01308bf1cecc60fe98256
-        commit-sha: 56a11419bf71450868df00180ed25fc556aa214d
+        commit-sha: 982ef84c1000e9faf7bb8cd6a12747ee40050762
     - id: builtin-ignores-node-modules-and-git
       claim:
         lines: 138
@@ -224,7 +224,7 @@ docs/src/content/docs/meta/set-up/retrofit.mdx:
         file: src/meta/core/config.ts
         lines: 1909-1913
         integrity: sha256-c1073b37482c4ef603d5aa2fdb9f74e8f729af80021b238d65433942c1e5995a
-        commit-sha: 6c2320c9c64c8e91593ffafb502b9b720a7c525a
+        commit-sha: 98ccb052794a89caca910983a8832a9f6bd6396b
     - id: collections-supply-inputs-for-a-bare-run
       claim:
         integrity: sha256-ce6cb10426c10dee729abc094d8e5acb8f6bcf2b388a525828a581ba33c23ab5
@@ -232,7 +232,7 @@ docs/src/content/docs/meta/set-up/retrofit.mdx:
         file: src/meta/core/config.ts
         lines: 1905-1908
         integrity: sha256-97e2c7153041a93dd1f1732aff7f763b2e640bb922d7ea45555d856d7aacb622
-        commit-sha: 6c2320c9c64c8e91593ffafb502b9b720a7c525a
+        commit-sha: 98ccb052794a89caca910983a8832a9f6bd6396b
     - id: github-format-emits-workflow-annotations
       claim:
         integrity: sha256-1b191f0f554deba2bbab4959b821b4e2fa0752c14aba132edf90c01756d180a2

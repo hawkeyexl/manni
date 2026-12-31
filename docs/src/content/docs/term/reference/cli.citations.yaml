@@ -95,7 +95,7 @@ docs/src/content/docs/term/reference/cli.mdx:
         file: src/shared/config-file.ts
         lines: 386-391
         integrity: sha256-df01b927ccc74e05bab4e536bbffacb8f056cb5e7c31cbad458ced8ec06de796
-        commit-sha: 56a11419bf71450868df00180ed25fc556aa214d
+        commit-sha: 982ef84c1000e9faf7bb8cd6a12747ee40050762
     - id: no-color-tty
       claim:
         lines: 138
@@ -594,7 +594,7 @@ docs/src/content/docs/term/reference/cli.mdx:
         file: src/shared/collections.ts
         lines: 620-623
         integrity: sha256-cf34a629a869a2b153f7a1ef735b5b70a34e7f64102e745168365ca677431257
-        commit-sha: 56a11419bf71450868df00180ed25fc556aa214d
+        commit-sha: 982ef84c1000e9faf7bb8cd6a12747ee40050762
     - id: err-config-not-found
       claim:
         lines: 993
@@ -603,7 +603,7 @@ docs/src/content/docs/term/reference/cli.mdx:
         file: src/shared/config-file.ts
         lines: 402-404
         integrity: sha256-93f531b04c37b874a3558be21947d9f2f221e59c8e412fe7206542e70c4c46d8
-        commit-sha: 56a11419bf71450868df00180ed25fc556aa214d
+        commit-sha: 982ef84c1000e9faf7bb8cd6a12747ee40050762
     - id: err-unknown-check-format
       claim:
         lines: 994

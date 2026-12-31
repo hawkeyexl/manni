@@ -26,7 +26,7 @@ docs/src/content/docs/meta/ci/consume-results.mdx:
         file: src/meta/core/config.ts
         lines: 1868-1872
         integrity: sha256-f6e52c1599511310259e1d366365c79a3563e4ca9a5ad654fb0566d26fb21369
-        commit-sha: 6c2320c9c64c8e91593ffafb502b9b720a7c525a
+        commit-sha: 98ccb052794a89caca910983a8832a9f6bd6396b
     - id: empty-inputs-fall-back-to-collections
       claim:
         lines: 272-274
@@ -35,7 +35,7 @@ docs/src/content/docs/meta/ci/consume-results.mdx:
         file: src/meta/core/config.ts
         lines: 1905-1913
         integrity: sha256-a25173e88e325e9018ce01428895706356f063070cd986fe69698790dc264ad8
-        commit-sha: 6c2320c9c64c8e91593ffafb502b9b720a7c525a
+        commit-sha: 98ccb052794a89caca910983a8832a9f6bd6396b
     - id: get-quiet-drops-all-unset-files
       claim:
         lines: 233-234

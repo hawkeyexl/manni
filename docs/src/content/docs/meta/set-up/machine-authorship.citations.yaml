@@ -316,7 +316,7 @@ docs/src/content/docs/meta/set-up/machine-authorship.mdx:
         file: src/meta/commands/validate.ts
         lines: 727-736
         integrity: sha256-6f9df11dc130841f621a9207a00e82ce264cc4ac92855aad30d05ff540127df1
-        commit-sha: 6c2320c9c64c8e91593ffafb502b9b720a7c525a
+        commit-sha: 98ccb052794a89caca910983a8832a9f6bd6396b
     - id: changed-pin-finding-at-first-file-line
       claim:
         integrity: sha256-6fedd5181bee831ead0082f85c35f9fc1c3fa914171509b11b5e96544abcce95
@@ -332,7 +332,7 @@ docs/src/content/docs/meta/set-up/machine-authorship.mdx:
         file: src/meta/core/config.ts
         lines: 281-289
         integrity: sha256-0ddd495eb726949ac3f3b3188fb2f5f6f9fac79f1394b142f11f08bcb225ac46
-        commit-sha: 6c2320c9c64c8e91593ffafb502b9b720a7c525a
+        commit-sha: 98ccb052794a89caca910983a8832a9f6bd6396b
     - id: provenance-entry-names-machine-lines-integrity
       claim:
         integrity: sha256-6fedd5181bee831ead0082f85c35f9fc1c3fa914171509b11b5e96544abcce95

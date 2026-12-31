@@ -4,6 +4,17 @@
 4.13.1. Entries below that version are docmeta releases; the repository
 history is the same one.
 
+# [4.36.0](https://github.com/hawkeyexl/manni/compare/v4.35.3...v4.36.0) (2026-12-31)
+
+
+### Features
+
+* **cite:** cite a page in another system as a source ([#341](https://github.com/hawkeyexl/manni/issues/341)) ([be1dd28](https://github.com/hawkeyexl/manni/commit/be1dd280210ff2b16661a390cbe0683968996eef))
+* **cite:** cite claims in Confluence pages ([#339](https://github.com/hawkeyexl/manni/issues/339)) ([982ef84](https://github.com/hawkeyexl/manni/commit/982ef84c1000e9faf7bb8cd6a12747ee40050762))
+* **cite:** cite claims in Word files, and encrypt a claim's hash on request ([#334](https://github.com/hawkeyexl/manni/issues/334)) ([e0b5e14](https://github.com/hawkeyexl/manni/commit/e0b5e148cc8618372e1b5cbed9d47f3bf217140f))
+* **cite:** read any other format or system through a command ([#340](https://github.com/hawkeyexl/manni/issues/340)) ([98ccb05](https://github.com/hawkeyexl/manni/commit/98ccb052794a89caca910983a8832a9f6bd6396b))
+* **cite:** read Notion pages without a script ([#342](https://github.com/hawkeyexl/manni/issues/342)) ([895c03e](https://github.com/hawkeyexl/manni/commit/895c03ee6834c4210e37eb1fed5265115763ad9b))
+
 ## [4.35.3](https://github.com/hawkeyexl/manni/compare/v4.35.2...v4.35.3) (2026-12-31)
 
 
