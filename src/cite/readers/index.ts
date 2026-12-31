@@ -6,6 +6,7 @@
  * per block first, so both ends of a citation see the same lines wherever the
  * bytes came from.
  */
+import { extname } from "node:path";
 import { extractorByName, supportedExtensions } from "../../meta/internal.js";
 import type { MetadataExtractor } from "../../meta/index.js";
 import { CITE_ONLY_EXTENSIONS, isCiteOnly } from "../../shared/cite-only.js";
@@ -19,9 +20,6 @@ import { docxText } from "./docx.js";
  * in a manifest.
  */
 export const DOCX: MetadataExtractor = textOnly("docx", [...CITE_ONLY_EXTENSIONS]);
-
-/** The same for a page another system holds. Its format is named after the system. */
-const SYSTEM_FORMATS: readonly MetadataExtractor[] = [textOnly("confluence", [])];
 
 function textOnly(name: string, extensions: string[]): MetadataExtractor {
   return {
@@ -37,10 +35,17 @@ function textOnly(name: string, extensions: string[]): MetadataExtractor {
   };
 }
 
-/** The format of a page another system holds, by the page's name or the format's. */
-export function systemFormat(label: string): MetadataExtractor | undefined {
-  const name = systemPage(label)?.system ?? label;
-  return SYSTEM_FORMATS.find((format) => format.name === name);
+/**
+ * The format of a page manni reads as plain lines of text through a system or
+ * a reader's command, named after either. `format` is the reader's name when
+ * the caller found one for the file's extension.
+ */
+export function textFormat(label: string, format: string | undefined): MetadataExtractor | undefined {
+  const system = systemPage(label)?.system;
+  if (system !== undefined) return textOnly(system, []);
+  return format !== undefined && `.${format}` === extname(label).toLowerCase() && pageFormat(format) === undefined
+    ? textOnly(format, [])
+    : undefined;
 }
 
 /** Every extension a page may have. */
@@ -84,5 +89,5 @@ export function refuseStdin(format: string | undefined): void {
  * holds exactly the lines its author gave it.
  */
 export function isLinePerBlock(format: string): boolean {
-  return format === DOCX.name || systemFormat(format) !== undefined;
+  return extractorByName(format) === undefined;
 }

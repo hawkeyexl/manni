@@ -141,6 +141,8 @@ export function joinHits(): JoinHits {
 
 /** What a command's sources mean to it, where that is not `check`'s answer. */
 export interface SourceNeeds {
+  /** `false` for a run that needs only the entries: a page manni can only read is not read. */
+  pages?: boolean;
   /** The run cannot work without them: `--no-check-sources` is refused (`update`). */
   require?: boolean;
   /** The run resolves `src:` paths at all. `false` for `remove`, which edits the page. */
@@ -214,7 +216,7 @@ export async function prepareRun(
     inputs: fileInputs,
     // Every page cite reads, so a directory of Word files is not skipped. The
     // empty-set message below names extensions only when somebody chose them.
-    exts: exts ?? pageExtensions(),
+    exts: exts ?? [...pageExtensions(), ...run.systems.extensions()],
     exclude,
     cwd: base,
     allowEmpty,
@@ -265,7 +267,8 @@ export async function prepareRun(
   );
   /** Each page another system holds, once this run has read it. */
   const states = new Map<string, SystemPageState>();
-  const formatOf = (label: string): string | undefined => (systemPage(label) === undefined ? forced?.name : undefined);
+  const formatOf = (label: string): string | undefined => 
+    systemPage(label) === undefined ? (forced?.name ?? run.systems.readerOf(label)) : undefined;
 
   const setupFor = async (label: string, content: string): Promise<PageSetup> => {
     const page = await sidecars?.forPage(label, content, formatOf(label));
@@ -287,8 +290,9 @@ export async function prepareRun(
   // is locked, encrypted or damaged, and it has no claim to check.
   const readTarget = async (file: string): Promise<string> => {
     if (isReadOnly(file, formatOf(file)) && (await setupFor(file, "")).options.citations === undefined) return "";
-    if (systemPage(file) !== undefined) {
-      const state = await run.systems.read(file);
+    if (systemPage(file) !== undefined || (forced === undefined && run.systems.readerOf(file) !== undefined)) {
+      const state: SystemPageState =
+        sources.pages === false ? { content: "", unread: "offline" } : await run.systems.read(file, resolve(base, file));
       states.set(file, state);
       return state.content;
     }

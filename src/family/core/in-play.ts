@@ -24,6 +24,8 @@
  */
 import { relative, resolve, sep } from "node:path";
 import { parse as parseYaml } from "yaml";
+import { isCiteOnly } from "../../shared/cite-only.js";
+import { readerOf } from "../../shared/tools.js";
 import type { CollectionConfig } from "../../shared/collections.js";
 import {
   findFamilyConfigFile,
@@ -101,13 +103,17 @@ export const NEXT: Readonly<Record<Domain, string>> = {
   graph: "Run manni graph init to add a starter graph: section.",
 };
 
-/** Why every domain but `cite` has nothing to read when each collection names only pages in another system (0138). */
-export const NO_FILES = "no collection holds files";
-export const NO_FILES_NEXT = "Add a collection whose paths name files.";
+/** Why every domain but `cite` has nothing to read when each collection names only pages `cite` alone reads (0138). */
+export const NO_FILES = "no collection holds pages it reads";
+export const NO_FILES_NEXT = "Add a collection of pages such as Markdown or HTML.";
 
-/** Whether `domain` has anything to read. Only `cite` reads a page another system holds. */
+/**
+ * Whether `domain` has nothing to read. Only `cite` reads a page another
+ * system holds, a Word file, or a file a reader in `tools:` takes.
+ */
 export function readsNothing(family: Family, domain: Domain): boolean {
-  return domain !== "cite" && family.collections.length > 0 && family.collections.every((c) => c.paths.length === 0);
+  const citeOnly = (path: string): boolean => isCiteOnly(path) || readerOf(family.file.tools, path) !== undefined;
+  return domain !== "cite" && family.collections.length > 0 && family.collections.every((c) => c.paths.every(citeOnly));
 }
 
 /** Why every domain is not set up when the config declares no collections, and what to do. */

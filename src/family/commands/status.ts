@@ -155,12 +155,13 @@ async function citedPages(cwd: string, configPath: string): Promise<number> {
   // Imported where they run, so `manni check` never loads them.
   const { prepareRun } = await import("../../cite/commands/check.js");
   const { readPage } = await import("../../cite/core/page.js");
-  const prepared = await prepareRun({ inputs: [], configPath, cwd, checkSources: false, offline: true }, "checked", "check");
+  const prepared = await prepareRun({ inputs: [], configPath, cwd, checkSources: false }, "checked", "check", { pages: false });
   let n = 0;
   for (const file of prepared.files) {
     const content = await prepared.readTarget(file);
     const { citations } = (await prepared.setupFor(file, content)).options;
-    const read = readPage(file, content, { markers: false, ...(citations === undefined ? {} : { citations }) });
+    const format = prepared.formatOf(file);
+    const read = readPage(file, content, { markers: false, ...(format === undefined ? {} : { format }), ...(citations === undefined ? {} : { citations }) });
     if (read.citations.length > 0) n++;
   }
   return n;

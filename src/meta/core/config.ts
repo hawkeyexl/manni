@@ -22,6 +22,7 @@ import {
   selectCollections,
   type CollectionConfig,
 } from "../../shared/collections.js";
+import type { ToolsConfig } from "../../shared/tools.js";
 import { FILE_SCHEMA_KEY, rebaseConfigSchemaRefs } from "./resolve-schema.js";
 import { classifyRef, type RegisteredSchemas } from "./schema-registry.js";
 import { loadRegisteredSchemas } from "./register.js";
@@ -1592,6 +1593,8 @@ export interface LoadedConfig {
    * order. `[]` for a legacy per-tool file, which carries no family-wide keys.
    */
   collections: CollectionConfig[];
+  /** The family file's top-level `tools:` (proposal 0052). `{}` for a legacy per-tool file. */
+  tools: ToolsConfig;
   /**
    * The family file's top-level `encryptionKey:` (proposal 0045), when it has
    * one. `MANNI_ENCRYPTION_KEY` wins over it: read the run's key through
@@ -1709,6 +1712,7 @@ async function loadedFrom(file: ConfigFile): Promise<LoadedConfig> {
     dir: file.dir,
     source: file.source,
     collections: file.collections,
+    tools: file.tools,
     ...(section !== undefined ? { section } : {}),
     ...(file.encryptionKey !== undefined ? { encryptionKey: file.encryptionKey } : {}),
     configFile: file,
@@ -1824,6 +1828,8 @@ export interface RunConfig {
    * rule 11), so a statement naming one the run did not select still answers.
    */
   declaredCollections: CollectionConfig[];
+  /** The family file's top-level `tools:`, for the readers it configures (proposal 0138). */
+  tools: ToolsConfig;
   /**
    * Whether the collections supplied `inputs` rather than the command line.
    * The corpus invariant every scoped check reads: a positional path means the
@@ -1916,6 +1922,7 @@ export async function resolveRunConfig(
     base,
     collections,
     declaredCollections: loaded ? [...loaded.collections] : [],
+    tools: loaded?.tools ?? {},
     fromCollections,
     ...(loaded
       ? {

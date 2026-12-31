@@ -325,7 +325,7 @@ export interface CitationFinding {
   guidance?: Guidance | null;
 }
 
-/** A page another system holds, as a run read it (proposal 0138). */
+/** A page another system holds, or a file a reader's command read, as a run read it (proposal 0138). */
 export interface SystemPageState {
   /** Its text, one line per block. Empty when it was not read. */
   content: string;
@@ -338,6 +338,8 @@ export interface SystemPageState {
   tokenEnv?: string;
   /** Its earlier versions, in the shape the history walk reads commits in. */
   history?: GitClient;
+  /** The reader whose command printed it, which has no earlier versions to give. */
+  reader?: string;
 }
 
 export interface PageCitationReport {

@@ -43,7 +43,7 @@ import { DEFAULT_SEVERITY, ruleId } from "./severity.js";
 import { bodyLineOf } from "../../shared/pin.js";
 import { parseStatements } from "./statements.js";
 import { isCiteOnly } from "../../shared/cite-only.js";
-import { DOCX, isLinePerBlock, pageExtensions, pageFormat, systemFormat } from "../readers/index.js";
+import { DOCX, isLinePerBlock, pageExtensions, pageFormat, textFormat } from "../readers/index.js";
 
 export { MAX_IDS_PER_MARKER } from "./statements.js";
 export { bodyLineOf };
@@ -190,7 +190,7 @@ function subjectOf(entry: unknown): Pick<FindingExtra, "id" | "src"> {
 }
 
 export function pickExtractor(file: string, format: string | undefined): MetadataExtractor {
-  const held = systemFormat(file);
+  const held = textFormat(file, format);
   if (held !== undefined) return held;
   if (format !== undefined) {
     const forced = pageFormat(format);

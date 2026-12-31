@@ -82,8 +82,9 @@ export async function runRemove(opts: RemoveOptions): Promise<RemoveRun> {
   // Nothing here resolves a source: the run builds no index, and says
   // nothing about where `src:` paths would have come from.
   // Removing an entry needs its manifest and never its page, so nothing is fetched.
-  const prepared = await prepareRun({ ...opts, offline: true }, "removed", "remove", {
+  const prepared = await prepareRun(opts, "removed", "remove", {
     resolve: false,
+    pages: false,
   });
   const { run, files, usingStdin } = prepared;
   await assertNoOrphans(prepared);

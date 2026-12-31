@@ -6,18 +6,54 @@
  */
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
+import { supportedExtensions } from "../../src/meta/internal.js";
 import {
+  PAGE_EXTENSIONS,
   claudeCliMcpConfigPath,
+  configuredSystems,
   ditaOtHome,
   docDetectiveConfigPath,
   flareHome,
   parseTools,
+  readerExtensions,
+  readerOf,
   valeConfigPath,
 } from "../../src/shared/tools.js";
 
 const SOURCE = "manni.config.yaml";
 const toError = (message: string): Error => new Error(message);
 const parse = (raw: unknown) => parseTools(raw, SOURCE, toError);
+
+describe("a reader of the operator's own (proposal 0138)", () => {
+  it("is any other key with a command", () => {
+    const command = ["pandoc", "--to", "plain", "{input}"];
+    const tools = parse({ odt: { command }, notion: { command: ["node", "n.mjs", "--id={input}"] } });
+    expect(tools).toEqual({ readers: { odt: command, notion: ["node", "n.mjs", "--id={input}"] } });
+    expect(configuredSystems(tools)).toEqual(["odt", "notion"]);
+    expect(readerExtensions(tools)).toEqual([".odt", ".notion"]);
+    expect(readerOf(tools, "a/B.ODT")).toBe("odt");
+    expect(readerOf(tools, "a/b.md")).toBeUndefined();
+    expect(readerOf(tools, "a/constructor")).toBeUndefined();
+  });
+
+  it("cannot take over a format manni reads as a page", () => {
+    // The literals the shared layer repeats, held to what the metadata tool reads.
+    expect([...PAGE_EXTENSIONS].sort()).toEqual(supportedExtensions().map((e) => e.slice(1)).sort());
+    expect(() => parse({ md: { command: ["x", "{input}"] } })).toThrow(`${SOURCE}: tools.md cannot be set. manni reads md pages itself.`);
+  });
+
+  it.each([
+    ["an extension with its dot", { ".odt": { command: ["x", "{input}"] } }, 'tools has unknown key ".odt". Write the extension without its dot: odt.'],
+    ["a misspelled tool", { confluense: { url: "https://x" } }, 'tools has unknown key "confluense". Supported keys: vale, dita-ot, doc-detective, claude-cli, flare, confluence. A reader of your own needs a command.'],
+    ["a key that is no name", { "My Reader": { command: ["x", "{input}"] } }, 'tools has unknown key "My Reader".'],
+    ["another key", { odt: { command: ["x", "{input}"], url: "y" } }, 'tools.odt has unknown key "url". Supported keys: command.'],
+    ["a string", { odt: { command: "pandoc {input}" } }, "tools.odt.command must be a list of strings: the program, then its arguments."],
+    ["no {input}", { odt: { command: ["pandoc"] } }, "tools.odt.command must hold {input} exactly once."],
+    ["{input} twice", { odt: { command: ["x", "{input}", "{input}"] } }, "tools.odt.command must hold {input} exactly once."],
+  ])("refuses %s", (_, raw, message) => {
+    expect(() => parse(raw)).toThrow(`${SOURCE}: ${message}`);
+  });
+});
 
 describe("parseTools", () => {
   it("reads Vale's config path", () => {
@@ -47,7 +83,7 @@ describe("parseTools", () => {
 
   it("refuses a tool it does not know, naming the ones it does", () => {
     expect(() => parse({ prettier: {} })).toThrow(
-      `${SOURCE}: tools has unknown key "prettier". Supported keys: vale, dita-ot, doc-detective, claude-cli, flare, confluence.`,
+      `${SOURCE}: tools has unknown key "prettier". Supported keys: vale, dita-ot, doc-detective, claude-cli, flare, confluence. A reader of your own needs a command.`,
     );
   });
 

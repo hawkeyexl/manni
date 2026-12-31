@@ -7,9 +7,10 @@
  * into a path asks here first.
  *
  * A system's name has two characters or more, so a Windows drive is not one.
- * An id has no dot and no slash, so a page file is never taken for one.
+ * An id has no dot and no slash, so a page file is never taken for one, and
+ * never starts with a dash, so a reader's command never takes one for an option.
  */
-const PAGE = /^([a-z][a-z0-9-]+):([A-Za-z0-9_-]+)$/;
+const PAGE = /^([a-z][a-z0-9-]+):([A-Za-z0-9][A-Za-z0-9_-]*)$/;
 /** `<system>:` and anything after it, but not a URL. */
 const NAMED = /^([a-z][a-z0-9-]+):(?!\/\/)/;
 
