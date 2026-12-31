@@ -1017,4 +1017,4 @@ docs/src/content/docs/cite/reference/cli.mdx:
         file: src/meta/extractors/frontmatter-write.ts
         lines: 197-200
         integrity: sha256-c0df32461533a1cb950d1a2ad3e6f9004943d8748b852e88384707f371bfc0e2
-        commit-sha: e2cd4a8a064e168384aaa03ef69d2947e951650f
+        commit-sha: 61af7d5c22359f6848e997d052b9cbf5854b3afe

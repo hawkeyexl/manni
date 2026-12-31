@@ -4,6 +4,13 @@
 4.13.1. Entries below that version are docmeta releases; the repository
 history is the same one.
 
+## [4.35.2](https://github.com/hawkeyexl/manni/compare/v4.35.1...v4.35.2) (2026-12-31)
+
+
+### Bug Fixes
+
+* **cite:** record where a claim lands on a page with no frontmatter ([#333](https://github.com/hawkeyexl/manni/issues/333)) ([eba4c9b](https://github.com/hawkeyexl/manni/commit/eba4c9bca25a858b6d6abe0225dc6e7af1caf136))
+
 ## [4.35.1](https://github.com/hawkeyexl/manni/compare/v4.35.0...v4.35.1) (2026-12-28)
 
 
