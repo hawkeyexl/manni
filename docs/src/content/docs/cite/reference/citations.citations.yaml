@@ -682,7 +682,7 @@ docs/src/content/docs/cite/reference/citations.mdx:
     - id: source-moved-meaning
       claim:
         lines: 771-775
-        integrity: sha256-46956248ac107df35cdbe53cc14173df497a58749257e4a81747ea3e3fa6fda7
+        integrity: sha256-b1bc7a2f2d61d3feb018300d9d74cfcd059bbebd6f73248d6dcd3925f9db8a66
       source:
         file: src/cite/core/classify.ts
         lines: 281-298
@@ -691,7 +691,7 @@ docs/src/content/docs/cite/reference/citations.mdx:
     - id: source-moved-message
       claim:
         lines: 771-775
-        integrity: sha256-46956248ac107df35cdbe53cc14173df497a58749257e4a81747ea3e3fa6fda7
+        integrity: sha256-b1bc7a2f2d61d3feb018300d9d74cfcd059bbebd6f73248d6dcd3925f9db8a66
       source:
         file: src/cite/core/adapt.ts
         lines: 96-97
@@ -700,7 +700,7 @@ docs/src/content/docs/cite/reference/citations.mdx:
     - id: source-moved-default
       claim:
         lines: 771-775
-        integrity: sha256-46956248ac107df35cdbe53cc14173df497a58749257e4a81747ea3e3fa6fda7
+        integrity: sha256-b1bc7a2f2d61d3feb018300d9d74cfcd059bbebd6f73248d6dcd3925f9db8a66
       source:
         file: src/cite/core/severity.ts
         lines: 22
@@ -709,7 +709,7 @@ docs/src/content/docs/cite/reference/citations.mdx:
     - id: source-moved-ambiguous-meaning
       claim:
         lines: 772-775
-        integrity: sha256-c1e39aeda5747b85f87cfef24e6f8cdafc9125a1a210d6dc91ce574f1bf265a2
+        integrity: sha256-ef435c868dbabd8ca6e9e2cc154a69d8ef21beead9b3e85d47eb52171bea7636
       source:
         file: src/cite/core/classify.ts
         lines: 446-450
@@ -718,7 +718,7 @@ docs/src/content/docs/cite/reference/citations.mdx:
     - id: source-moved-ambiguous-message
       claim:
         lines: 772-775
-        integrity: sha256-c1e39aeda5747b85f87cfef24e6f8cdafc9125a1a210d6dc91ce574f1bf265a2
+        integrity: sha256-ef435c868dbabd8ca6e9e2cc154a69d8ef21beead9b3e85d47eb52171bea7636
       source:
         file: src/cite/core/adapt.ts
         lines: 98-101
@@ -727,7 +727,7 @@ docs/src/content/docs/cite/reference/citations.mdx:
     - id: source-moved-ambiguous-default
       claim:
         lines: 772-775
-        integrity: sha256-c1e39aeda5747b85f87cfef24e6f8cdafc9125a1a210d6dc91ce574f1bf265a2
+        integrity: sha256-ef435c868dbabd8ca6e9e2cc154a69d8ef21beead9b3e85d47eb52171bea7636
       source:
         file: src/cite/core/severity.ts
         lines: 23
@@ -736,16 +736,16 @@ docs/src/content/docs/cite/reference/citations.mdx:
     - id: source-never-true-meaning
       claim:
         lines: 774-775
-        integrity: sha256-f3da805ff076ceddd0a4dca305456f5f630968452a69298246f42d11413e86a8
+        integrity: sha256-bce5997f39bdab62ce4f1e51a25e1605ef89fc8b09319a1d21d66d399485689e
       source:
         file: src/cite/core/classify.ts
-        lines: 182-200
-        integrity: sha256-fdf5acb97bedf2f35a25a487e4940b54a5a47a7d2b2fffb39536db7fba469e10
-        commit-sha: b9712a2920c49c2b7e247108d80b629a4dc6ef9b
+        lines: 185-207
+        integrity: sha256-dad72d261e9ddcb0cab2098b4acc654241db118d004900858cce7dfa608edb03
+        commit-sha: 13aa24c443749ea4c9ce0c75f16c433ec6ecf15c
     - id: source-never-true-message
       claim:
         lines: 774-775
-        integrity: sha256-f3da805ff076ceddd0a4dca305456f5f630968452a69298246f42d11413e86a8
+        integrity: sha256-bce5997f39bdab62ce4f1e51a25e1605ef89fc8b09319a1d21d66d399485689e
       source:
         file: src/cite/core/adapt.ts
         lines: 117-118
@@ -754,7 +754,7 @@ docs/src/content/docs/cite/reference/citations.mdx:
     - id: source-never-true-default
       claim:
         lines: 774-775
-        integrity: sha256-f3da805ff076ceddd0a4dca305456f5f630968452a69298246f42d11413e86a8
+        integrity: sha256-bce5997f39bdab62ce4f1e51a25e1605ef89fc8b09319a1d21d66d399485689e
       source:
         file: src/cite/core/severity.ts
         lines: 25
@@ -1027,7 +1027,7 @@ docs/src/content/docs/cite/reference/citations.mdx:
     - id: source-changed-meaning
       claim:
         lines: 773-775
-        integrity: sha256-b464ff19cbb82860cf1ee16702b6ff463d5d8de140951f140d5f4a1be9976a3c
+        integrity: sha256-bccc1f631ec6ec376431ab300610cf647e901042afebf4e8e4da19eaf8e91eae
       source:
         file: src/cite/core/classify.ts
         lines: 310-317
@@ -1036,7 +1036,7 @@ docs/src/content/docs/cite/reference/citations.mdx:
     - id: source-changed-message
       claim:
         lines: 773-775
-        integrity: sha256-b464ff19cbb82860cf1ee16702b6ff463d5d8de140951f140d5f4a1be9976a3c
+        integrity: sha256-bccc1f631ec6ec376431ab300610cf647e901042afebf4e8e4da19eaf8e91eae
       source:
         file: src/cite/core/adapt.ts
         lines: 104-115
@@ -1045,7 +1045,7 @@ docs/src/content/docs/cite/reference/citations.mdx:
     - id: source-changed-run-notices
       claim:
         lines: 773-775
-        integrity: sha256-b464ff19cbb82860cf1ee16702b6ff463d5d8de140951f140d5f4a1be9976a3c
+        integrity: sha256-bccc1f631ec6ec376431ab300610cf647e901042afebf4e8e4da19eaf8e91eae
       source:
         file: src/cite/core/check-page.ts
         lines: 393-431
@@ -1054,7 +1054,7 @@ docs/src/content/docs/cite/reference/citations.mdx:
     - id: source-changed-default
       claim:
         lines: 773-775
-        integrity: sha256-b464ff19cbb82860cf1ee16702b6ff463d5d8de140951f140d5f4a1be9976a3c
+        integrity: sha256-bccc1f631ec6ec376431ab300610cf647e901042afebf4e8e4da19eaf8e91eae
       source:
         file: src/cite/core/severity.ts
         lines: 24
@@ -1326,9 +1326,9 @@ docs/src/content/docs/cite/reference/citations.mdx:
         integrity: sha256-e408f6d2944b8093d86ce92150e94c7a9f841390ebff06f573352ca438774df7
       source:
         file: src/cite/core/adapt.ts
-        lines: 187-218
-        integrity: sha256-842a8708aefff87efb6a39cb38d7d9e83ac95365d17fedb1482406f479a5dfea
-        commit-sha: 75de4fa053ab0245d4ca8f900ef1a15d130a65d4
+        lines: 187-219
+        integrity: sha256-ecb05497d30578c43a0d3632a628d55ce6e4e21be611c276936358905932b769
+        commit-sha: 13aa24c443749ea4c9ce0c75f16c433ec6ecf15c
     - id: claim-changed-meaning
       claim:
         lines: 822

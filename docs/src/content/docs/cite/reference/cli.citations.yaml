@@ -948,9 +948,9 @@ docs/src/content/docs/cite/reference/cli.mdx:
         integrity: sha256-9ff000a762a050ac95d6cd4b45bd3d6a16c436133f9831d4fab052240483d41a
       source:
         file: src/cite/core/adapt.ts
-        lines: 187-218
-        integrity: sha256-842a8708aefff87efb6a39cb38d7d9e83ac95365d17fedb1482406f479a5dfea
-        commit-sha: 75de4fa053ab0245d4ca8f900ef1a15d130a65d4
+        lines: 187-219
+        integrity: sha256-ecb05497d30578c43a0d3632a628d55ce6e4e21be611c276936358905932b769
+        commit-sha: 13aa24c443749ea4c9ce0c75f16c433ec6ecf15c
     - id: junit-carries-serves
       claim:
         integrity: sha256-445d5cc1bb332dd7b7b599797c5b4224e2324bea14551cf62be0ba3e2e8a439a
