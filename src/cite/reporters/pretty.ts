@@ -197,6 +197,7 @@ function pointerColumn(claim: NonNullable<CitationResult["claim"]> & { pointer: 
 
 /** How a changed claim's column says since when, as the source column does. */
 function changedText(claim: NonNullable<CitationResult["claim"]>): string {
+  if (claim.versionsRead !== undefined) return `changed, more than ${String(claim.versionsRead)} versions ago`;
   if (claim.historyAvailable === false) return "changed (history unavailable; fetch-depth: 0)";
   const from = claim.commitSha ?? claim.baselineVersion;
   if (from === undefined) return "changed";

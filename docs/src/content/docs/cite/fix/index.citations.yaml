@@ -66,9 +66,9 @@ docs/src/content/docs/cite/fix/index.mdx:
         integrity: sha256-41160be69446d503db8ce9ed539889d7eb0c658b2a7721e7750f5097b6e206be
       source:
         file: src/cite/commands/update.ts
-        lines: 1448-1455
+        lines: 1451-1458
         integrity: sha256-535aac257ddceae27e75edc0057e31215e9a9b59ed606733a44d108745141df5
-        commit-sha: 6c17c033eb8b602cd1fd0776cad46004ff82b304
+        commit-sha: 96a9b90fac43c135bd4bf196bdb851aa481df9b6
     - id: current-skipped-not-findings
       claim:
         integrity: sha256-95dedee1dd0def2ce001dc967da6056bf4e29f01a73056b8801a2a892e1797af
@@ -99,9 +99,9 @@ docs/src/content/docs/cite/fix/index.mdx:
         integrity: sha256-46fec0030000b3dc89fc67477a68641baf4a152e9f463b00c072c6c5d6c760f5
       source:
         file: src/cite/core/classify.ts
-        lines: 281-290
+        lines: 288-297
         integrity: sha256-3b6ef5df3fb90c08544db53132e85f0cc3c3cfaaadc04364abea67bdcccb4ec9
-        commit-sha: b9712a2920c49c2b7e247108d80b629a4dc6ef9b
+        commit-sha: 96a9b90fac43c135bd4bf196bdb851aa481df9b6
     - id: source-moved-warning
       claim:
         integrity: sha256-46fec0030000b3dc89fc67477a68641baf4a152e9f463b00c072c6c5d6c760f5
@@ -141,25 +141,25 @@ docs/src/content/docs/cite/fix/index.mdx:
         integrity: sha256-732c7c0b3f26491131e034085073c53fe5744cdb69d911afc83be08efe04ae46
       source:
         file: src/cite/core/classify.ts
-        lines: 439-443
+        lines: 446-450
         integrity: sha256-16ca03786a8e73885968456b8c78a35e61ae70b57d6ea7bc4fe106517b2f2922
-        commit-sha: ddba7252337859626421b6060ae8952f93f61653
+        commit-sha: 96a9b90fac43c135bd4bf196bdb851aa481df9b6
     - id: update-skips-ambiguous-source
       claim:
         integrity: sha256-732c7c0b3f26491131e034085073c53fe5744cdb69d911afc83be08efe04ae46
       source:
         file: src/cite/commands/update.ts
-        lines: 1062-1067
+        lines: 1065-1070
         integrity: sha256-056eed2796a9f523b030d6f97dcb42409ff970b61ee24356a06ff8843ac8d9cb
-        commit-sha: 6c17c033eb8b602cd1fd0776cad46004ff82b304
+        commit-sha: 96a9b90fac43c135bd4bf196bdb851aa481df9b6
     - id: source-changed-classify
       claim:
         integrity: sha256-89b79d4330b36cd3b9e077cd50667fc63792d49958b67811eecbd5d8f3cc4fd3
       source:
         file: src/cite/core/classify.ts
-        lines: 299-310
+        lines: 306-317
         integrity: sha256-e1f61e84a9a5885bd07e64f5d56f18eb79c6441ca3d3cae2c700edd1c623c34f
-        commit-sha: b9712a2920c49c2b7e247108d80b629a4dc6ef9b
+        commit-sha: 96a9b90fac43c135bd4bf196bdb851aa481df9b6
     - id: show-diff-subjects-diff
       claim:
         integrity: sha256-89b79d4330b36cd3b9e077cd50667fc63792d49958b67811eecbd5d8f3cc4fd3
@@ -199,9 +199,9 @@ docs/src/content/docs/cite/fix/index.mdx:
         integrity: sha256-fe40c0025284199aa6563508418b1a528e6ed220537796b8c3fd4309d1579e70
       source:
         file: src/cite/core/git.ts
-        lines: 194-195
+        lines: 196-197
         integrity: sha256-6678e0368536531e163b31932db28fbc814981d4aa9aa46c38e7d9817d408322
-        commit-sha: 3735df74674b6a8935d9bd1d445b93f8102a82f8
+        commit-sha: 96a9b90fac43c135bd4bf196bdb851aa481df9b6
     - id: accept-output-sample
       claim:
         lines: 194-196
@@ -242,25 +242,25 @@ docs/src/content/docs/cite/fix/index.mdx:
         integrity: sha256-808cbc1e219a82e597880bacbf227a6af8d4006a6e96a71040f9ac08b62420e1
       source:
         file: src/cite/core/classify.ts
-        lines: 182-198
-        integrity: sha256-94de85637c7ffc457cdcfc117ed503edaf7c177b13eeadeb4d30522b1fa0513c
-        commit-sha: b9712a2920c49c2b7e247108d80b629a4dc6ef9b
+        lines: 185-203
+        integrity: sha256-1b619ef743d1b3e3cfcb21506b280d8a362aefb703bfcba7f5db1efd632cb444
+        commit-sha: 96a9b90fac43c135bd4bf196bdb851aa481df9b6
     - id: never-true-not-move
       claim:
         integrity: sha256-808cbc1e219a82e597880bacbf227a6af8d4006a6e96a71040f9ac08b62420e1
       source:
         file: src/cite/core/classify.ts
-        lines: 114-117
+        lines: 117-120
         integrity: sha256-665e75cd92a969a1aa9183edf50819bb6811f44fe0d70613276f16ef380bde60
-        commit-sha: b9712a2920c49c2b7e247108d80b629a4dc6ef9b
+        commit-sha: 96a9b90fac43c135bd4bf196bdb851aa481df9b6
     - id: never-true-remint-head
       claim:
         integrity: sha256-92208f459b65ae2d293800b1dcf7920e5e845ddee0a8b3538e469b266160a600
       source:
         file: src/cite/commands/update.ts
-        lines: 1261-1280
-        integrity: sha256-136d143f4484fed998a971d745f6e2e1b69120182ce9077d0ce8e38bce43ced3
-        commit-sha: 6c17c033eb8b602cd1fd0776cad46004ff82b304
+        lines: 1264-1283
+        integrity: sha256-a3a604f9d8af555e55cebf2cd138c6b7a2bf8768f2981ae3bd63977d3c3998bd
+        commit-sha: 96a9b90fac43c135bd4bf196bdb851aa481df9b6
     - id: never-true-both-pins
       claim:
         integrity: sha256-92208f459b65ae2d293800b1dcf7920e5e845ddee0a8b3538e469b266160a600
@@ -383,9 +383,9 @@ docs/src/content/docs/cite/fix/index.mdx:
         integrity: sha256-b32d784d53f230bb5ab605a6ac272c58d0466befb83b7fdf472911c8c1c06077
       source:
         file: src/cite/commands/update.ts
-        lines: 1032-1037
+        lines: 1035-1040
         integrity: sha256-5f7aab4c96de6d6a090851b249d66a30c645a6fbf2a5529996eba6c5cfe40396
-        commit-sha: 6c17c033eb8b602cd1fd0776cad46004ff82b304
+        commit-sha: 96a9b90fac43c135bd4bf196bdb851aa481df9b6
     - id: marker-cannot-be-ambiguous
       claim:
         integrity: sha256-b41ceb00f6f89032a7a0d0dafea630b7d147ae93c87e50e7e874cacafe0cca86
@@ -683,9 +683,9 @@ docs/src/content/docs/cite/fix/index.mdx:
         integrity: sha256-045efe64a562de93f7bf62d08ababbce49159b7992227362e697e0941bed547f
       source:
         file: src/cite/commands/update.ts
-        lines: 1448-1455
+        lines: 1451-1458
         integrity: sha256-535aac257ddceae27e75edc0057e31215e9a9b59ed606733a44d108745141df5
-        commit-sha: 6c17c033eb8b602cd1fd0776cad46004ff82b304
+        commit-sha: 96a9b90fac43c135bd4bf196bdb851aa481df9b6
     - id: exit-table-two-prefix
       claim:
         lines: 757

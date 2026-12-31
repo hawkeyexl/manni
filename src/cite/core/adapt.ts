@@ -205,6 +205,7 @@ export function claimMessageFor(result: CitationResult): string {
 
 /** How a changed claim says since when, which is what its history could say. */
 function claimChange(claim: ClaimEnd): string {
+  if (claim.versionsRead !== undefined) return `changed since it was pinned, more than ${String(claim.versionsRead)} versions ago.`;
   if (claim.historyAvailable === false) {
     return "changed since it was pinned (history unavailable; fetch-depth: 0).";
   }
@@ -414,7 +415,9 @@ const NO_KEY_REMEDY = "Set MANNI_ENCRYPTION_KEY, or encryptionKey: at the top of
  */
 function wrongKeyHint(result: CitationResult): string {
   const keyed = isKeyedPin(result.citation.claim?.integrity ?? "");
-  return keyed && result.claim?.commitSha === undefined && result.claim?.baselineVersion === undefined
+  // A history cut short may hold the version that would confirm the key.
+  const { commitSha, baselineVersion, historyAvailable } = result.claim ?? {};
+  return keyed && commitSha === undefined && baselineVersion === undefined && historyAvailable !== false
     ? " If the key was rotated, update MANNI_ENCRYPTION_KEY."
     : "";
 }

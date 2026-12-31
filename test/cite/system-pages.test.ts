@@ -200,6 +200,16 @@ describe("check", () => {
     expect(JSON.parse(renderCheckJson(run))).toMatchObject({ pages: [{}, { citations: [{ claim: { baselineVersion: "1" } }] }] });
   });
 
+  it("says how far back it looked, in versions, for a claim older than that", async () => {
+    pinnedAt(10);
+    site.pages["12345"]?.versions.push(...Array.from({ length: 30 }, () => body(30)));
+    const run = await check();
+    const message = pageOf(run).findings[0]?.message;
+    expect(message).toContain("has changed since it was pinned, more than 25 versions ago.");
+    expect(message).not.toContain("fetch-depth");
+    expect(renderCheckPretty(run, { color: false })).toContain("changed, more than 25 versions ago");
+  });
+
   it("finds a claim the page moved", async () => {
     site.pages["12345"]?.versions.push(`<p>New first line.</p>${body(30)}`);
     const run = await check();

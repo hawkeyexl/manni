@@ -211,6 +211,8 @@ export interface ClaimEnd {
   commitSha?: string;
   /** In place of `commitSha` for a page another system holds: the version that last held the pin (0138). */
   baselineVersion?: string;
+  /** How many versions were read when none held the pin and older ones remain. Pretty-only. */
+  versionsRead?: number;
   /** For `changed`: `false` when the walk hit a shallow boundary or its cap. */
   historyAvailable?: boolean;
   /** Subjects of the commits that touched the page since the baseline. Pretty-only. */
@@ -349,8 +351,12 @@ export interface PageCitationReport {
   notices: string[];
 }
 
-/** What `showFile` answers: the bytes, or why it could not. */
-export type ShownFile = { text: string } | { missing: "commit" | "path" };
+/**
+ * What `showFile` answers: the text, or why it could not. `unreadable` is a
+ * file that is there and is not what its extension says, such as the pointer
+ * Git LFS commits in place of a Word document. It tells nothing about a pin.
+ */
+export type ShownFile = { text: string } | { missing: "commit" | "path" | "unreadable" };
 
 /** One commit that touched a path. */
 export interface PageCommit {

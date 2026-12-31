@@ -828,8 +828,14 @@ function unconfirmed(claim: ClaimEnd, key: string | undefined): boolean {
   return key !== undefined && claim.commitSha === undefined && claim.baselineVersion === undefined;
 }
 
-function unconfirmedWhy(id: string | undefined): string {
+function unconfirmedWhy(id: string | undefined, claim: ClaimEnd): string {
   const anyway = id === undefined ? "" : ` Re-run with --only ${id} to accept it anyway.`;
+  if (claim.versionsRead !== undefined) {
+    return `Not re-pinned: none of the page's last ${String(claim.versionsRead)} versions holds this encrypted hash, so nothing confirms it.${anyway}`;
+  }
+  if (claim.historyAvailable === false) {
+    return `Not re-pinned: the page's history is cut short, so nothing confirms this encrypted hash. Fetch it all with fetch-depth: 0.${anyway}`;
+  }
   return `Not re-pinned: no version of the page holds this encrypted hash, so the key may be the wrong one.${anyway}`;
 }
 
@@ -1261,7 +1267,7 @@ export async function runUpdate(opts: UpdateOptions): Promise<UpdateRun> {
           why: "Not re-pinned: quote: true, and the line no longer opens a fenced block.",
         });
       } else if (!named && unconfirmed(claim, pinKey)) {
-        declined.set(result.origin.index, { rule: "claim-changed", why: unconfirmedWhy(result.citation.id) });
+        declined.set(result.origin.index, { rule: "claim-changed", why: unconfirmedWhy(result.citation.id, claim) });
       } else if (pin !== undefined) {
         // Where else the same text sits. A pin cannot tell two copies apart,
         // so re-pinning over one of them writes a claim that is
@@ -1490,7 +1496,7 @@ export async function runUpdate(opts: UpdateOptions): Promise<UpdateRun> {
             } else if (only === undefined && unconfirmed(result.claim, pinKey)) {
               declined.set(result.origin.index, {
                 rule: "claim-changed",
-                why: unconfirmedWhy(result.citation.id),
+                why: unconfirmedWhy(result.citation.id, result.claim),
               });
             } else {
               const replaced = replacementAt(result.claim, unitText, format);

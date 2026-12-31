@@ -494,6 +494,7 @@ function unreadClaim(entry: PageCitation, label: string, system: SystemPageState
 
 /** A claim end whose baseline is a version of the page rather than a commit. */
 function versioned(claim: ClaimEnd | null): ClaimEnd | null {
+  if (claim?.historyAvailable === false) return { ...claim, versionsRead: MAX_PAGE_VERSIONS };
   if (claim?.commitSha === undefined) return claim;
   const { commitSha, ...rest } = claim;
   return { ...rest, baselineVersion: commitSha };

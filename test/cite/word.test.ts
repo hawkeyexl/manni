@@ -4,6 +4,7 @@
  * source, and the rest of the family leaving one alone.
  */
 import { afterEach, describe, expect, it } from "vitest";
+import { randomBytes } from "node:crypto";
 import { mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { runAdd } from "../../src/cite/commands/add.js";
@@ -12,6 +13,7 @@ import { runHistory } from "../../src/cite/commands/history.js";
 import { runRemove } from "../../src/cite/commands/remove.js";
 import { runShow } from "../../src/cite/commands/show.js";
 import { runUpdate } from "../../src/cite/commands/update.js";
+import { gitClient } from "../../src/cite/core/git.js";
 import { hashLines } from "../../src/cite/core/hash.js";
 import { decryptSourcePath } from "../../src/cite/core/sources.js";
 import { renderShowPretty } from "../../src/cite/reporters/pretty.js";
@@ -291,5 +293,35 @@ describe("show", () => {
   ])("refuses %s", async (_name, opts, message) => {
     repo();
     await expect(runShow({ ...opts, cwd: dir })).rejects.toThrow(message);
+  });
+});
+
+describe.skipIf(!gitAvailable())("a Word document at a commit", () => {
+  const SPEC = "specs/limits.docx";
+
+  it("is read whole, however many pictures it holds", async () => {
+    repo({ init: true, page: docx(TEXT, { media: randomBytes(33 * 1024 * 1024) }) });
+    commitAll(dir ?? "", "a handbook of screenshots");
+    expect(await gitClient(dir ?? "").showFile("HEAD", PAGE)).toEqual({ text: TEXT.join("\n") });
+  });
+
+  // Git LFS commits a pointer and puts the document in the working tree.
+  it("that is not a readable document says nothing about the pin", async () => {
+    repo({ init: true });
+    const pointer = (n: number): string => `version https://git-lfs.github.com/spec/v1\nsize ${String(n)}\n`;
+    put(PAGE, pointer(1));
+    put(SPEC, pointer(1));
+    commitAll(dir ?? "", "pointers");
+    put(PAGE, docx(TEXT));
+    put(SPEC, docx(["The timeout is 30."]));
+    await add({ src: `${SPEC}:1` });
+    put(PAGE, docx(["Service limits", "Requests time out after 60 seconds."]));
+    put(SPEC, docx(["The timeout is 60."]));
+    const { claim, source } = ends(await check());
+    expect(source).toMatchObject({ status: "changed" });
+    expect(source.historyAvailable).toBeUndefined();
+    expect(source.truncatedSearch).toBeUndefined();
+    expect(claim).toMatchObject({ status: "changed" });
+    expect(claim.historyAvailable).toBeUndefined();
   });
 });
