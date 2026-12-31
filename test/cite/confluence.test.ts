@@ -189,7 +189,7 @@ describe("a page's address", () => {
     ["/spaces/ENG/pages/12345", "12345"],
     ["/spaces/ENG/pages/edit-v2/12345", "12345"],
     ["/pages/viewpage.action?pageId=12345", "12345"],
-    ["/spaces/ENG/overview", undefined],
+    ["/spaces/ENG/overview", null],
   ])("reads the id from %s", (path, id) => {
     const read = confluenceReader({ url: "https://acme.atlassian.net/wiki" }, { env: {} });
     expect(read.idOf(`https://acme.atlassian.net/wiki${path}`)).toBe(id);

@@ -28,8 +28,12 @@ export interface GetOptions {
   /** The `Authorization` header, sent to the URL's own origin only. */
   authorization?: string;
   timeoutMs?: number;
+  /** Headers that hold no credential, sent wherever the request goes. */
+  headers?: Record<string, string>;
   /** Also retry a 429, after its `Retry-After`. */
   retryLimited?: boolean;
+  /** The longest `Retry-After` this request waits for. */
+  maxRetryAfterMs?: number;
 }
 
 /** The answer, or the `Error` a network failure or timeout raised. */
@@ -48,7 +52,7 @@ export async function get(url: string, given: GetOptions): Promise<Response | Er
   let wait = RETRY_DELAY_MS;
   if (!(first instanceof Error)) {
     const after = Number(first.headers.get("retry-after") ?? "0") * 1000;
-    if (limited && Number.isFinite(after)) wait = Math.min(Math.max(after, wait), MAX_RETRY_AFTER_MS);
+    if (limited && Number.isFinite(after)) wait = Math.min(Math.max(after, wait), opts.maxRetryAfterMs ?? MAX_RETRY_AFTER_MS);
     await first.body?.cancel();
   }
   await new Promise((r) => setTimeout(r, wait));
@@ -67,7 +71,7 @@ async function requestWithRedirects(url: string, opts: GetOptions): Promise<Resp
   let current = url;
   for (let hop = 0; hop <= MAX_REDIRECTS; hop++) {
     const sameOrigin = new URL(current).origin === origin;
-    const headers: Record<string, string> = { accept: opts.accept };
+    const headers: Record<string, string> = { ...opts.headers, accept: opts.accept };
     if (opts.authorization !== undefined && sameOrigin) headers.authorization = opts.authorization;
     let res: Response;
     try {
@@ -99,8 +103,11 @@ export function isHeaderValue(value: string): boolean {
   return /^[\t\x20-\x7e\x80-\xff]*$/.test(value);
 }
 
-/** A body as text, or undefined once it exceeds `maxBytes`; content-length is advisory. */
-export async function readCapped(res: Response, maxBytes: number = HTTP_MAX_BYTES): Promise<string | undefined> {
+/**
+ * A body as text, undefined once it exceeds `maxBytes`, or the `Error` that cut
+ * it short: the request's timeout covers the body too. Content-length is advisory.
+ */
+export async function readCapped(res: Response, maxBytes: number = HTTP_MAX_BYTES): Promise<string | undefined | Error> {
   const body = res.body;
   if (!body) return "";
   // `Response.body` is typed `ReadableStream<any>`; name the chunk type once
@@ -109,16 +116,21 @@ export async function readCapped(res: Response, maxBytes: number = HTTP_MAX_BYTE
   const reader = body.getReader() as ReadableStreamDefaultReader<Uint8Array>;
   const chunks: Uint8Array[] = [];
   let total = 0;
-  for (;;) {
-    const { done, value }: { done: boolean; value?: Uint8Array } =
-      await reader.read();
-    if (done || value === undefined) break;
-    total += value.byteLength;
-    if (total > maxBytes) {
-      await reader.cancel();
-      return undefined;
+  try {
+    for (;;) {
+      const { done, value }: { done: boolean; value?: Uint8Array } =
+        await reader.read();
+      if (done || value === undefined) break;
+      total += value.byteLength;
+      if (total > maxBytes) {
+        await reader.cancel();
+        return undefined;
+      }
+      chunks.push(value);
     }
-    chunks.push(value);
+  } catch (err) {
+    if (err instanceof Error && err.name === "TimeoutError") return new Error("timed out before the whole answer arrived");
+    return new Error(err instanceof Error ? err.message : String(err));
   }
   return Buffer.concat(chunks).toString("utf8");
 }

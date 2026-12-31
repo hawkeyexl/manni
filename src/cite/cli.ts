@@ -296,7 +296,7 @@ export function buildProgram(): Command {
     .description("Check every citation in the given pages against its source")
     .argument(
       "[paths...]",
-      "files, directories, globs, or pages in another system, as confluence:<id> or the page's address, to check (use - for stdin)",
+      "files, directories, globs, or pages in another system, as <system>:<id> or the page's address, to check (use - for stdin)",
     )
     .option(
       "--collection <name>",
@@ -437,11 +437,11 @@ export function buildProgram(): Command {
     .description("Mint a citation for a source range and write it to a page")
     .argument(
       "<page>",
-      "the page to cite from, with the claim: page:L or page:L1-L2 for body lines, or record#/pointer for a value on an audience, persona or journey record; a page in another system is confluence:<id> or its address (use - for stdin, with --as)",
+      "the page to cite from, with the claim: page:L or page:L1-L2 for body lines, or record#/pointer for a value on an audience, persona or journey record; a page in another system is <system>:<id> or its address (use - for stdin, with --as)",
     )
     .argument(
       "<src>",
-      "path, path:L or path:L1-L2 relative to --root, or repo:path with the same line forms for a checkout in cite.repos, or an encrypted ~source; a page in another system is confluence:<id> or its address, with the same line forms",
+      "path, path:L or path:L1-L2 relative to --root, or repo:path with the same line forms for a checkout in cite.repos, or an encrypted ~source; a page in another system is <system>:<id> or its address, with the same line forms",
     )
     .option("--id <id>", "kebab-case id, unique on the page; required with --marker")
     .option("--marker", "write a cite <id> marker above the paragraph holding the page lines and pin the text it anchors; a marker already naming the id is adopted without this flag")
@@ -542,7 +542,7 @@ export function buildProgram(): Command {
     .description("Rewrite moved citations in place; with --accept, re-mint changed ones")
     .argument(
       "[paths...]",
-      "files, directories, globs, or pages in another system, as confluence:<id> or the page's address, to update (use - for stdin)",
+      "files, directories, globs, or pages in another system, as <system>:<id> or the page's address, to update (use - for stdin)",
     )
     .option(
       "--collection <name>",
@@ -661,7 +661,7 @@ export function buildProgram(): Command {
     .description("Remove the named citations from the given pages, markers and all")
     .argument(
       "[paths...]",
-      "files, directories, globs, or pages in another system, as confluence:<id> or the page's address, to remove from (use - for stdin)",
+      "files, directories, globs, or pages in another system, as <system>:<id> or the page's address, to remove from (use - for stdin)",
     )
     .option(
       "--collection <name>",
@@ -832,7 +832,7 @@ export function buildProgram(): Command {
     .description("Print a page as cite reads it, with the line numbers add takes")
     .argument(
       "<page>",
-      "the file to print, or a page in another system, as confluence:<id> or the page's address, with the lines to print: page:L or page:L1-L2; a source works too (use - for stdin, with --as)",
+      "the file to print, or a page in another system, as <system>:<id> or the page's address, with the lines to print: page:L or page:L1-L2; a source works too (use - for stdin, with --as)",
     )
     .option("--as <format>", "force the format")
     .option(

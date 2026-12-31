@@ -350,6 +350,18 @@ export interface SystemPageState {
   reader?: string;
 }
 
+/** A system manni reads itself: where its pages are, and what each one says. */
+export interface SystemReader {
+  /** The environment variable the token comes from. */
+  tokenEnv?: string;
+  /** The page, or undefined when it is not there, or is not there for this token. */
+  page(id: string): Promise<{ text: string; title: string; url: string; version?: string } | undefined>;
+  /** The page's versions, in the shape the history walk reads commits in. Absent where there are none to read. */
+  history?(id: string): GitClient;
+  /** The id `input` names, null for an address of the system that names no page, undefined for anything else. */
+  idOf(input: string): string | null | undefined;
+}
+
 export interface PageCitationReport {
   file: string;
   /** A page another system holds: its title, address and version there (0138). */

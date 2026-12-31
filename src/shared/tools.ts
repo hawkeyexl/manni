@@ -79,6 +79,12 @@ export interface ConfluenceToolConfig {
   tokenEnv?: string;
 }
 
+/** Notion under `tools.notion`, as manni reads it itself (proposal 0139). */
+export interface NotionToolConfig {
+  /** The environment variable holding the connection's token. Notion answers no anonymous request. */
+  tokenEnv: string;
+}
+
 /** The synthetic user's turn limit when `tools.claude-cli.maxTurns` is unset. */
 export const DEFAULT_CLAUDE_CLI_MAX_TURNS = 50;
 
@@ -90,6 +96,7 @@ export interface ToolsConfig {
   "claude-cli"?: ClaudeCliToolConfig;
   flare?: FlareToolConfig;
   confluence?: ConfluenceToolConfig;
+  notion?: NotionToolConfig;
   /**
    * The readers of the operator's own, by the system or extension each one
    * reads: any other key of `tools:`, with a `command` (proposal 0138).
@@ -113,13 +120,15 @@ export function readerExtensions(tools: ToolsConfig): string[] {
 
 /** The systems `tools:` configures, whose pages are named `<system>:<id>`. */
 export function configuredSystems(tools: ToolsConfig): string[] {
-  return [...(tools.confluence === undefined ? [] : ["confluence"]), ...Object.keys(tools.readers ?? {})];
+  const builtIn = (["confluence", "notion"] as const).filter((name) => tools[name] !== undefined);
+  return [...builtIn, ...Object.keys(tools.readers ?? {})];
 }
 
-const TOOL_KEYS = ["vale", "dita-ot", "doc-detective", "claude-cli", "flare", "confluence"] as const;
+const TOOL_KEYS = ["vale", "dita-ot", "doc-detective", "claude-cli", "flare", "confluence", "notion"] as const;
 const CLAUDE_CODE_KEYS = ["model", "maxTurns", "mcpConfig"] as const;
 const FLARE_KEYS = ["target", "home"] as const;
 const CONFLUENCE_KEYS = ["url", "tokenEnv"] as const;
+const NOTION_KEYS = ["tokenEnv", "command"] as const;
 
 /** A reader's key: a system's name, or an extension without its dot. */
 const READER_KEY = /^[a-z0-9][a-z0-9-]*$/;
@@ -169,7 +178,12 @@ export function parseTools(
     throw toError(`${source}: "tools" must be a mapping.`);
   }
   const tools: ToolsConfig = {};
-  const readers = Object.entries(raw).filter(([key]) => !(TOOL_KEYS as readonly string[]).includes(key));
+  // Notion is read by manni, unless a command of the operator's own reads it.
+  const notion = raw["notion"];
+  const ownNotion = isMapping(notion) && Object.hasOwn(notion, "command");
+  const readers = Object.entries(raw).filter(
+    ([key]) => !(TOOL_KEYS as readonly string[]).includes(key) || (key === "notion" && ownNotion),
+  );
   if (readers.length > 0) {
     tools.readers = Object.fromEntries(
       readers.map(([key, value]) => [key, parseReader(key, value, source, toError)]),
@@ -198,6 +212,9 @@ export function parseTools(
   }
   if (Object.hasOwn(raw, "confluence")) {
     tools.confluence = parseConfluence(raw["confluence"], source, toError);
+  }
+  if (Object.hasOwn(raw, "notion") && !ownNotion) {
+    tools.notion = parseNotion(notion, source, toError);
   }
   return tools;
 }
@@ -232,6 +249,18 @@ function parseReader(
     throw toError(`${source}: tools.${key}.command must hold ${READER_INPUT} exactly once.`);
   }
   return parts;
+}
+
+/** `tools.notion`: where the token is. */
+function parseNotion(raw: unknown, source: string, toError: (message: string) => Error): NotionToolConfig {
+  if (!isMapping(raw)) throw toError(`${source}: tools.notion must be a mapping.`);
+  rejectUnknownKeys(raw, NOTION_KEYS, "tools.notion", source, toError);
+  const { tokenEnv } = raw;
+  if (tokenEnv === undefined || tokenEnv === null) throw toError(`${source}: tools.notion.tokenEnv is required.`);
+  if (typeof tokenEnv !== "string" || tokenEnv.trim() === "") {
+    throw toError(`${source}: tools.notion.tokenEnv must be the name of an environment variable.`);
+  }
+  return { tokenEnv };
 }
 
 /** `tools.confluence`: the site, and where its token is. */

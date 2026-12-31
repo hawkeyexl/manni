@@ -502,6 +502,46 @@ page. An encrypted source is never named, so its finding sits on the entry too.
 [`cite history`](/manni/cite/reference/cli/#cite-history) walks git, so it
 leaves these pages out and says so.
 
+### Notion pages
+
+Once [`tools.notion`](/manni/cite/reference/configuration/#notion) names a token, a
+Notion page is `notion:<id>`. The id is the 32 digits that end the page's address.
+It stays the same when the page is renamed or moved. A command takes the address
+too.
+
+manni reads the page as lines of text and pins those:
+
+| On the page | Read as |
+|---|---|
+| A heading, a paragraph, a list item, a to-do, a quote, a callout or an equation | One line |
+| A table row | One line, with its cells joined by ` \| ` |
+| A code block | Its own lines, with every space kept |
+| A toggle, a column, a tab or a synced block | Its contents, in order, after its own text |
+| A mention of a page or a person, a date, or a link in the text | Its text, in the line it sits in |
+| Bold, links, colors, bullets, heading levels, icons and whether a to-do is done | Dropped, so restyling a sentence changes no pin |
+| A run of spaces, or a line break inside a paragraph | One space |
+| An empty block or a divider | Skipped |
+| An image, a file, an embed or a bookmark, with its caption | Dropped |
+| A page or a database inside the page, a "Link to page" block, or AI meeting notes | Dropped. Cite an inner page by its own id |
+
+manni only reads the page. Its entries live in a
+[citations manifest](/manni/cite/reference/configuration/#the-citations-manifest),
+and it takes no markers. Only a page the manifest cites is asked for.
+
+- **It has no history.** Notion's API gives no earlier version of a page, so a
+  changed claim reads `changed`, with no baseline and no diff. The run says so
+  once on stderr.
+- **A page nobody shared looks deleted.** Notion gives one answer for both, so the
+  `claim-missing` finding names both. A page in the trash gives it too:
+
+```
+timeout: notion:4472dc6740bc8159a139d142577ef202 is not there, or is not shared with the connection NOTION_TOKEN belongs to. Check the page and the token before removing the entry.
+```
+
+- **A long page takes longer to read.** manni makes one request for the page, one
+  for each 100 blocks, and one for each block with others inside it. When Notion
+  asks it to slow down, manni waits up to a minute.
+
 ### Any other format or system
 
 A [reader of your own](/manni/cite/reference/configuration/#a-reader-of-your-own)
@@ -550,8 +590,8 @@ works as it does for a file, with these differences:
   `changed since version 14, 2 versions`. The `json` report carries it as
   `source.baselineVersion`. Past the 25 versions manni reads, it reads
   `changed, more than 25 versions ago`. A pin no version ever held reads
-  `never true: the pin held at no version of confluence:12345`. A system read by a command has no versions, so its
-  source reads `changed`.
+  `never true: the pin held at no version of confluence:12345`. Notion and a
+  system read by a command have no versions, so their sources read `changed`.
 - **A page that is not there** is `source-missing`, and the message names the token
   as the other explanation. A refused token or an outage stops the run (exit 2).
 - **`--offline` skips it.** The claim is still checked.

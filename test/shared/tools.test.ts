@@ -44,7 +44,12 @@ describe("a reader of the operator's own (proposal 0138)", () => {
 
   it.each([
     ["an extension with its dot", { ".odt": { command: ["x", "{input}"] } }, 'tools has unknown key ".odt". Write the extension without its dot: odt.'],
-    ["a misspelled tool", { confluense: { url: "https://x" } }, 'tools has unknown key "confluense". Supported keys: vale, dita-ot, doc-detective, claude-cli, flare, confluence. A reader of your own needs a command.'],
+    ["a misspelled tool", { confluense: { url: "https://x" } }, 'tools has unknown key "confluense". Supported keys: vale, dita-ot, doc-detective, claude-cli, flare, confluence, notion. A reader of your own needs a command.'],
+    ["Notion with no token named", { notion: {} }, "tools.notion.tokenEnv is required."],
+    ["Notion as no mapping", { notion: "yes" }, "tools.notion must be a mapping."],
+    ["a blank Notion tokenEnv", { notion: { tokenEnv: " " } }, "tools.notion.tokenEnv must be the name of an environment variable."],
+    ["an unknown Notion key", { notion: { url: "https://x" } }, 'tools.notion has unknown key "url". Supported keys: tokenEnv, command.'],
+    ["Notion read both ways", { notion: { tokenEnv: "T", command: ["x", "{input}"] } }, 'tools.notion has unknown key "tokenEnv". Supported keys: command.'],
     ["a key with a capital", { ODT: { command: ["x", "{input}"] } }, "tools.ODT cannot name a reader. Use lowercase letters, digits and dashes, starting with a letter or digit."],
     ["a key with an underscore", { my_wiki: { command: ["x", "{input}"] } }, "tools.my_wiki cannot name a reader. Use lowercase letters, digits and dashes, starting with a letter or digit."],
     ["a key that is no name and has no command", { "My Reader": {} }, 'tools has unknown key "My Reader".'],
@@ -85,7 +90,7 @@ describe("parseTools", () => {
 
   it("refuses a tool it does not know, naming the ones it does", () => {
     expect(() => parse({ prettier: {} })).toThrow(
-      `${SOURCE}: tools has unknown key "prettier". Supported keys: vale, dita-ot, doc-detective, claude-cli, flare, confluence. A reader of your own needs a command.`,
+      `${SOURCE}: tools has unknown key "prettier". Supported keys: vale, dita-ot, doc-detective, claude-cli, flare, confluence, notion. A reader of your own needs a command.`,
     );
   });
 

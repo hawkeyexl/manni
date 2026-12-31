@@ -104,6 +104,19 @@ describe("manifest URLs: fetching", () => {
     expect(auth).toBeUndefined();
   });
 
+  it("names the manifest when its answer stops halfway", async () => {
+    const real = globalThis.fetch;
+    const body = new ReadableStream({ pull: (c) => { c.error(new Error("socket closed")); } });
+    globalThis.fetch = () => Promise.resolve(new Response(body, { status: 200 }));
+    try {
+      await expect(fetchExternalMetadata("https://example.com/m.yaml")).rejects.toThrow(
+        "Manifest https://example.com/m.yaml could not be fetched: socket closed",
+      );
+    } finally {
+      globalThis.fetch = real;
+    }
+  });
+
   it("sends a token saved with a line break after it, and refuses one with a break inside, unsaid and at once", async () => {
     server = await startSchemaServer({ "/m.yaml": { body: MANIFEST, contentType: "text/plain" } });
     const from = (token: string): Promise<string> =>

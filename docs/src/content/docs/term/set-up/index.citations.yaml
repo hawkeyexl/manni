@@ -31,18 +31,18 @@ docs/src/content/docs/term/set-up/index.mdx:
         integrity: sha256-a3a6fe110a24469b15c1c320a475de94a333ea351ecdf5f2979c81f8a76bcf99
       source:
         file: src/shared/tools.ts
-        lines: 157-203
-        integrity: sha256-cbec67f0a4e0a057832c1adc02772390da0a54e726e19e57ef468d5a9a24dede
-        commit-sha: 6c2320c9c64c8e91593ffafb502b9b720a7c525a
+        lines: 166-220
+        integrity: sha256-78e05557492f933b999a6ff4242b994eb5154d363cc49bb9a8162c0067559a03
+        commit-sha: de8eb840e996c9f8f8d24c63ccbeece3b69e730c
     - id: no-tools-vale-config-vale-finds-own
       claim:
         lines: 62-63
         integrity: sha256-6fd6e0343f14cf4c389fe0e6975610db2e14cca6d6b6b708a4f2649973352c8b
       source:
         file: src/shared/tools.ts
-        lines: 351-360
+        lines: 380-389
         integrity: sha256-825c348e3e8fa3b182253fae34b3d332fe6fe52aec666e2dd5d14cc9ffba29b1
-        commit-sha: 39820eb8fb6c870700be8734e2d36a0196aa3772
+        commit-sha: de8eb840e996c9f8f8d24c63ccbeece3b69e730c
     - id: no-o-asks-vale-styles-path
       claim:
         lines: 65-66

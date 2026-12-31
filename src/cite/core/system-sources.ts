@@ -31,7 +31,7 @@ export function systemCheckout(systems: Systems, name: string): Checkout {
   const versions = (id: string): GitClient | undefined => (known(id) ? systems.history(label(id)) : undefined);
   const git: GitClient = {
     ...noGit(),
-    available: () => Promise.resolve(!systems.runsCommand(name)),
+    available: () => Promise.resolve(systems.keepsVersions(name)),
     pageCommits: (id, cap) =>
       versions(id)?.pageCommits?.(id, cap) ?? Promise.resolve({ commits: [], shallow: false, truncated: false }),
     showFile: (version, id) => versions(id)?.showFile(version, id) ?? Promise.resolve({ missing: "path" }),
@@ -48,7 +48,7 @@ export function systemCheckout(systems: Systems, name: string): Checkout {
     git,
     repo: name,
     system: { offline: systems.offline, ...(token === undefined ? {} : { tokenEnv: token }) },
-    reader: () => (systems.runsCommand(name) ? name : undefined),
+    reader: () => (systems.keepsVersions(name) ? undefined : name),
   };
 }
 
@@ -126,7 +126,7 @@ export function asSystemEnd(source: SourceEnd, checkout: Checkout, encrypted: bo
   if (source.status === "never-true") end.page = page;
   if (source.status === "missing" && (source.missingReason === "unreadable" || source.missingReason === "untracked")) {
     end.missingReason = "not-found";
-    end.notThere = notThere(page, system.tokenEnv);
+    end.notThere = notThere(page, system.tokenEnv, checkout.repo);
   }
   return end;
 }
