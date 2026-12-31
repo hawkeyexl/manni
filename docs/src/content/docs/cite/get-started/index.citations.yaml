@@ -113,18 +113,18 @@ docs/src/content/docs/cite/get-started/index.mdx:
         integrity: sha256-0a983049f2ef33fe50fb803b60faaf67673d973649f50d58b87d857c747b2dbd
       source:
         file: src/cite/commands/add.ts
-        lines: 726-727
+        lines: 717-718
         integrity: sha256-70e326fb7c7de4521eb9fdfb8fc00f18bf9a27208b42847f9ee6f8a90048f525
-        commit-sha: c3b1e71b4d3d623fe94ffb4c5159204821c25b89
+        commit-sha: 0e473f100baea05421763b5027e9f055411e1028
     - id: add-body-untouched
       claim:
         lines: 118-119
         integrity: sha256-05e0c8cf3129a702961263107637336af2afebfabf5c87286aee876eaa66ff36
       source:
         file: src/cite/commands/add.ts
-        lines: 701-705
+        lines: 692-696
         integrity: sha256-d49001b72610d0c6519e0c93c0c2dab455068930f76f7e34739aeb1290d3cbd8
-        commit-sha: eba4c9bca25a858b6d6abe0225dc6e7af1caf136
+        commit-sha: 0e473f100baea05421763b5027e9f055411e1028
     - id: entry-claim-block
       claim:
         lines: 119-120
@@ -158,9 +158,9 @@ docs/src/content/docs/cite/get-started/index.mdx:
         integrity: sha256-e73eb45bdf3e869e5df355248e7b506e810e7b1ab6d5f0a2e6c9d693d02c57be
       source:
         file: src/cite/commands/add.ts
-        lines: 717-722
+        lines: 708-713
         integrity: sha256-2b8a421cdbeb485c4b6b7e0d432997a5bf74121a81f1958c5485a69d03336862
-        commit-sha: c3b1e71b4d3d623fe94ffb4c5159204821c25b89
+        commit-sha: 0e473f100baea05421763b5027e9f055411e1028
     - id: key-encrypts-source-file
       claim:
         lines: 130-131
