@@ -111,17 +111,17 @@ docs/src/content/docs/cite/set-up/public-docs-private-code.mdx:
         integrity: sha256-31c2cdd1286ba74f030e9e665f3075981d548829ff2bccad6eb610c7dc970438
       source:
         file: src/key/commands/rotate.ts
-        lines: 742-755
+        lines: 743-756
         integrity: sha256-164ed6a3061b0eadee95679f54b5b874f47de026f25093a36129ca17aed4637d
-        commit-sha: 6362979cb131a5474a589852162b9bee5ede2c6c
+        commit-sha: 6efa40bc08226e5c8c1f9f341da7ce8312f735ad
     - id: rotate-metadata-same-run
       claim:
         integrity: sha256-31c2cdd1286ba74f030e9e665f3075981d548829ff2bccad6eb610c7dc970438
       source:
         file: src/key/commands/rotate.ts
-        lines: 659-674
+        lines: 660-675
         integrity: sha256-2a746e353dfd4f14e178ddcc10dcad0fcf9e5e135c29cc562fdedd0ba2f95975
-        commit-sha: 6362979cb131a5474a589852162b9bee5ede2c6c
+        commit-sha: 6efa40bc08226e5c8c1f9f341da7ce8312f735ad
     - id: rotate-rekeys-from-cited-lines
       claim:
         integrity: sha256-31c2cdd1286ba74f030e9e665f3075981d548829ff2bccad6eb610c7dc970438
@@ -143,9 +143,9 @@ docs/src/content/docs/cite/set-up/public-docs-private-code.mdx:
         integrity: sha256-b93bfc3e7a5ae697326e02c221131e27a7e85729925838e27b2c11432ae6b50e
       source:
         file: src/key/commands/rotate.ts
-        lines: 736-741
+        lines: 737-742
         integrity: sha256-5e9d429885c50bf125fcb5ec3ed862f7337ace9eeaef13d5642ad77027a9488f
-        commit-sha: 6362979cb131a5474a589852162b9bee5ede2c6c
+        commit-sha: 6efa40bc08226e5c8c1f9f341da7ce8312f735ad
     - id: rotate-env-message
       claim:
         lines: 144
@@ -343,9 +343,9 @@ docs/src/content/docs/cite/set-up/public-docs-private-code.mdx:
         integrity: sha256-67d452a939980549a1c22e37457215ae7429de652262e830f489278cd0c48775
       source:
         file: src/cite/reporters/pretty.ts
-        lines: 378-385
+        lines: 380-387
         integrity: sha256-262e6afb0d4c5ba60d3304d8b39325522959012c6666ee4c80561afe41f248a1
-        commit-sha: 598d818a478f4f6b9e59a89f679a305afbb82781
+        commit-sha: 6efa40bc08226e5c8c1f9f341da7ce8312f735ad
     - id: no-key-reports-missing
       claim:
         lines: 273-274
@@ -397,9 +397,9 @@ docs/src/content/docs/cite/set-up/public-docs-private-code.mdx:
         integrity: sha256-3cf1aabb1881e5b742de39489576a364437316055db8b7ab362d22598de53dbf
       source:
         file: src/cite/core/check-page.ts
-        lines: 302-332
-        integrity: sha256-dcd92b7e4a04d9254d396d9a7cd08bb31ae11e042414c1c522c07ba2c9e6f24b
-        commit-sha: 6362979cb131a5474a589852162b9bee5ede2c6c
+        lines: 302-336
+        integrity: sha256-2238b6c92162da820366717b37d488aa37d89361340704edba98c0ea329cfc96
+        commit-sha: 6efa40bc08226e5c8c1f9f341da7ce8312f735ad
     - id: decrypt-then-tracked
       claim:
         integrity: sha256-a584cb8f38343bb9035516da440060c85f945385029785a8166bf29d6ad9076a

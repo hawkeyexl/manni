@@ -37,7 +37,13 @@ export interface GetOptions {
 }
 
 /** The answer, or the `Error` a network failure or timeout raised. */
-export async function get(url: string, opts: GetOptions): Promise<Response | Error> {
+export async function get(url: string, given: GetOptions): Promise<Response | Error> {
+  // A header is sent without the whitespace around it. What is left is checked
+  // apart from the request, because the runtime's own refusal quotes the value,
+  // and the value is the credential. No retry would heal it.
+  const authorization = given.authorization?.trim();
+  if (!isHeaderValue(authorization ?? "")) return new Error("the credential is not a valid header value");
+  const opts = authorization === undefined ? given : { ...given, authorization };
   const first = await requestWithRedirects(url, opts);
   // One retry, on the failures that can heal. A 4xx will not, and retrying it
   // only doubles the time to the same answer.
@@ -67,9 +73,6 @@ async function requestWithRedirects(url: string, opts: GetOptions): Promise<Resp
     const sameOrigin = new URL(current).origin === origin;
     const headers: Record<string, string> = { ...opts.headers, accept: opts.accept };
     if (opts.authorization !== undefined && sameOrigin) headers.authorization = opts.authorization;
-    // Checked apart from the request, because the runtime's own refusal quotes
-    // the value, and the value is the credential.
-    if (!isHeaderValue(headers.authorization ?? "")) return new Error("the credential is not a valid header value");
     let res: Response;
     try {
       res = await fetch(current, {

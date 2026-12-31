@@ -184,7 +184,7 @@ were edited reads `claim-changed`, and says since when.
 | `--offline` | n/a | off | Read nothing over the network. A claim on a page in another system is `skipped`, which is not a finding, and so is a source there. The other end is still checked. Such a run needs no token. |
 | `--root` | `<dir>` | n/a | The directory `source.file` paths resolve from, relative to the working directory. It may point at another checkout. Without it: config `root:`, else the nearest git root above the working directory, else the working directory with a notice on stderr. See [where sources resolve from](#where-sources-resolve-from). |
 | `--repo` | `<name=dir>` | `[]` | A checkout an entry's `source.repo` may name, as `name=dir` relative to the working directory. Repeatable, one pair per occurrence, never comma-separated. It overrides config `cite.repos` for that name only, and works with `--no-config`. A pair without `=`, a bad name or a repeated name is an error (exit 2). |
-| `--show-diff` | n/a | off | In `pretty` output, print the commit subjects and the diff since the baseline under each `source-changed`, `claim-changed` and `claim-reanchored` row. A source's baseline is its `commit-sha`, and a claim's is the newest commit whose page held the pin. A claim with no baseline gets the page lines it covers now. Every block is capped at 60 lines, and the row says how many were left out. |
+| `--show-diff` | n/a | off | In `pretty` output, print the commit subjects and the diff since the baseline under each `source-changed`, `claim-changed` and `claim-reanchored` row. An encrypted source is not named: its subjects and its diff's header are left out. A source's baseline is its `commit-sha`, and a claim's is the newest commit whose page held the pin. A claim with no baseline gets the page lines it covers now. Every block is capped at 60 lines, and the row says how many were left out. |
 | `--reveal` | n/a | off | In `pretty` output, print the decrypted path beside an encrypted source. Nothing else ever prints it; see the [output rule](/manni/cite/reference/citations/#the-output-rule). |
 
 ### Output
@@ -384,7 +384,8 @@ baseline, as the full hash, and `historyAvailable` is `false` where the walk
 hit a shallow boundary or its cap. On a source end `commitSha` is the entry's
 recorded value. A source end adds `baselineSha`, the full hash its verdict was
 read against, whenever its history found one. A source end whose entry names a
-checkout adds `repo`, and its `src` carries the same prefix. A claim `status` may read `reanchored`, and
+checkout or a system adds `repo`, and its `src` carries the same prefix. A
+system's page adds `baselineVersion` in place of `baselineSha`. A claim `status` may read `reanchored`, and
 a reanchored claim with its own lines adds `newLines`, as a moved one does.
 The diff, the commit subjects and the page text are in no machine format.
 
@@ -1248,6 +1249,7 @@ another system is left out. One notice for each on stderr names what was left ou
 ```
 manni: cite history walks one repository, so 2 citations that name a repo are left out: retries, timeout.
 manni: cite history walks git, so 1 citation of a page in another system is left out: limit.
+manni: cite history cannot read a reader's files at older commits, so 1 citation of a file a reader takes is left out: free-plan.
 ```
 
 <Aside type="note" title="It needs the full history">

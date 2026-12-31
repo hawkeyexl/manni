@@ -281,6 +281,6 @@ docs/src/content/docs/cite/set-up/index.mdx:
         integrity: sha256-c905ef3979ee3f597f558b13a77517cc6c5826c642a83f44af90fea0d29340b5
       source:
         file: src/cite/reporters/pretty.ts
-        lines: 356-358
+        lines: 358-360
         integrity: sha256-429405b163b60574ddbbf8a502bcfd693b74d01b0f7ef9efabfb681c417403b5
-        commit-sha: 598d818a478f4f6b9e59a89f679a305afbb82781
+        commit-sha: 6efa40bc08226e5c8c1f9f341da7ce8312f735ad
