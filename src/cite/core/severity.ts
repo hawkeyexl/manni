@@ -57,7 +57,7 @@ export const RULE_DESCRIPTIONS: Readonly<Record<CiteRule, string>> = {
   "claim-moved-ambiguous": "The pinned page text now occurs in more than one place.",
   "claim-reanchored": "The pinned words are unchanged, and only the layout around them moved.",
   "claim-changed": "The sentence was edited since it was pinned.",
-  "claim-missing": "The claim's hash is encrypted, and there is no key to check it.",
+  "claim-missing": "The claim's hash is encrypted, and there is no key to check it. The page is not in its system.",
   "marker-orphan": "A marker names an id no entry has.",
   "marker-invalid": "A marker the tool cannot read, including one carrying JSON.",
   "marker-repeated": "Two markers name one id.",

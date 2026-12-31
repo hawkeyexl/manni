@@ -256,9 +256,9 @@ docs/src/content/docs/a11y/reference/cli.mdx:
         integrity: sha256-0b48364247fc2a4bb4cf83d724cdc64c50970395942c867cc13e29ac523e4eb9
       source:
         file: src/shared/config-file.ts
-        lines: 397-402
+        lines: 399-404
         integrity: sha256-385abcd79702ff04016086391cb2c38ab007fef93c6fbbbe1f200eab26662f8a
-        commit-sha: f669b5ccf1a8740d9a11baf709e1d7c6c127e166
+        commit-sha: 56a11419bf71450868df00180ed25fc556aa214d
     - id: no-config-same-option
       claim:
         lines: 85
@@ -300,9 +300,9 @@ docs/src/content/docs/a11y/reference/cli.mdx:
         integrity: sha256-1519ce2934c2092329db219ea86d6cfa27a0a1993e464fb7293ae5e0024d2ddb
       source:
         file: src/shared/collections.ts
-        lines: 568
+        lines: 626
         integrity: sha256-84ff935c5a5f70ea0feb9816b3d2ce2f5e0aa48128e595fd5ae923f5f6e4f19f
-        commit-sha: bf72da9029a7ad0f3800a37939ab3c91afa944c1
+        commit-sha: 56a11419bf71450868df00180ed25fc556aa214d
     - id: seed-rung-config-urls
       claim:
         lines: 102
@@ -1006,9 +1006,9 @@ docs/src/content/docs/a11y/reference/cli.mdx:
         integrity: sha256-286807e221c0bff7082d81523c4667ae0547e433e2b3ffc9d72b379e8cf7bd79
       source:
         file: src/shared/collections.ts
-        lines: 568
+        lines: 626
         integrity: sha256-84ff935c5a5f70ea0feb9816b3d2ce2f5e0aa48128e595fd5ae923f5f6e4f19f
-        commit-sha: bf72da9029a7ad0f3800a37939ab3c91afa944c1
+        commit-sha: 56a11419bf71450868df00180ed25fc556aa214d
     - id: usage-msg-not-http
       claim:
         lines: 637
@@ -1068,9 +1068,9 @@ docs/src/content/docs/a11y/reference/cli.mdx:
         integrity: sha256-29d5bc17af955399250282a978488d3d9daa2c35b4904591cebebb63c6dd1525
       source:
         file: src/shared/config-file.ts
-        lines: 334-339
+        lines: 336-341
         integrity: sha256-f4faec34c0d49f7cb56d6e9f798afd3f6d922a3d8fb41d6b52403e84f1ccab40
-        commit-sha: f669b5ccf1a8740d9a11baf709e1d7c6c127e166
+        commit-sha: 56a11419bf71450868df00180ed25fc556aa214d
     - id: config-flag-wins
       claim:
         lines: 664-668

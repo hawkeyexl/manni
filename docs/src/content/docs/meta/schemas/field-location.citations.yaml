@@ -22,9 +22,9 @@ docs/src/content/docs/meta/schemas/field-location.mdx:
         integrity: sha256-5103fa868d137b1ae86f359fa98f2e775eff1d6954349c489f5ff967682b1c16
       source:
         file: src/meta/core/external-metadata.ts
-        lines: 945-951
+        lines: 969-975
         integrity: sha256-ec1f4494ff206c8d5bb37b8464603f8558df039b62f69eced8ee01a0ccbe2f08
-        commit-sha: bf72da9029a7ad0f3800a37939ab3c91afa944c1
+        commit-sha: 56a11419bf71450868df00180ed25fc556aa214d
     - id: no-config-is-not-offered
       claim:
         lines: 428
@@ -39,9 +39,9 @@ docs/src/content/docs/meta/schemas/field-location.mdx:
         integrity: sha256-17527dfc7a5041e193437b538b86d9d82d1cb1d63e920236c88d410cab33dd59
       source:
         file: src/meta/core/relocation.ts
-        lines: 169-171
+        lines: 170-172
         integrity: sha256-7a696206a70ac73d552cbdd045807425eb62dce4386440c38ece54ccbc8549ef
-        commit-sha: bf72da9029a7ad0f3800a37939ab3c91afa944c1
+        commit-sha: 56a11419bf71450868df00180ed25fc556aa214d
     - id: relocate-moves-values-to-their-mark
       claim:
         integrity: sha256-dceab7481b0a784d6b82d7a3872734c62f96ee035efa4ee64a69386e670a3e2c
@@ -123,9 +123,9 @@ docs/src/content/docs/meta/schemas/field-location.mdx:
         integrity: sha256-c91d48f71c9158c367af6b22fd2928fe1a799315a2ec9e58042474478b5373dc
       source:
         file: src/meta/core/external-metadata.ts
-        lines: 79-86
+        lines: 81-88
         integrity: sha256-566b9a706afeb0ee880f0c31afa7d72f1fcfe64177535f1dc04f72deff372a88
-        commit-sha: bf72da9029a7ad0f3800a37939ab3c91afa944c1
+        commit-sha: 56a11419bf71450868df00180ed25fc556aa214d
     - id: url-manifest-write-is-refused
       claim:
         lines: 367
@@ -140,6 +140,6 @@ docs/src/content/docs/meta/schemas/field-location.mdx:
         integrity: sha256-2af7623b88a73d6c3b90872aec898d8f117cdcc3f4b515795866d9a4b5a1425f
       source:
         file: src/shared/collections.ts
-        lines: 385-391
+        lines: 443-449
         integrity: sha256-bb34eb54b93975df25155299599631892503a8779ac51578da6316e798b1a3fc
-        commit-sha: bf72da9029a7ad0f3800a37939ab3c91afa944c1
+        commit-sha: 56a11419bf71450868df00180ed25fc556aa214d
