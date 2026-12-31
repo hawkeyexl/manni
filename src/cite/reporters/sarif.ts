@@ -15,8 +15,8 @@ import { renderSarif, type FieldError, type ValidationResult } from "../../meta/
 import { guidanceLines } from "../../shared/guidance.js";
 import { errorSite } from "../core/adapt.js";
 import { RULE_ID_PREFIX, guidanceFor, isCiteRule } from "../core/severity.js";
-import type { CheckRun, CitationFinding } from "../types.js";
-import { findingMessage } from "./github.js";
+import type { CheckRun, CitationFinding, PageCitationReport } from "../types.js";
+import { claimedBy, findingMessage } from "./github.js";
 
 const INFORMATION_URI = "https://hawkeyexl.github.io/manni/cite/";
 
@@ -51,7 +51,7 @@ export interface SarifLog {
  */
 export function withFindingMessages(
   run: CheckRun,
-  compose: (finding: CitationFinding, serves?: string) => string = findingMessage,
+  compose: (finding: CitationFinding, serves: string | undefined, page: PageCitationReport) => string = findingMessage,
   paired?: (error: FieldError, finding: CitationFinding) => void,
 ): ValidationResult[] {
   return run.results.map((result) => {
@@ -67,7 +67,7 @@ export function withFindingMessages(
           (errorSite(f).line ?? null) === (error.line ?? null),
       );
       if (finding === undefined) return error;
-      const rewritten = { ...error, message: compose(finding, serves) };
+      const rewritten = { ...error, message: compose(finding, serves, page) };
       paired?.(rewritten, finding);
       return rewritten;
     });
@@ -93,7 +93,8 @@ export function renderCheckSarif(run: CheckRun, opts: { onNotice?: (message: str
   const origin = new Map<FieldError, CitationFinding>();
   const results = withFindingMessages(
     run,
-    (finding, serves) => [findingMessage(finding, serves), ...guidanceLines(finding.guidance)].join("\n"),
+    (finding, serves, page) =>
+      [findingMessage(finding, serves), ...guidanceLines(finding.guidance), ...claimedBy(page)].join("\n"),
     (error, finding) => origin.set(error, finding),
   );
   const log = JSON.parse(

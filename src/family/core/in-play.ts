@@ -101,6 +101,15 @@ export const NEXT: Readonly<Record<Domain, string>> = {
   graph: "Run manni graph init to add a starter graph: section.",
 };
 
+/** Why every domain but `cite` has nothing to read when each collection names only pages in another system (0138). */
+export const NO_FILES = "no collection holds files";
+export const NO_FILES_NEXT = "Add a collection whose paths name files.";
+
+/** Whether `domain` has anything to read. Only `cite` reads a page another system holds. */
+export function readsNothing(family: Family, domain: Domain): boolean {
+  return domain !== "cite" && family.collections.length > 0 && family.collections.every((c) => c.paths.length === 0);
+}
+
 /** Why every domain is not set up when the config declares no collections, and what to do. */
 export const NO_COLLECTIONS = "no collections: in manni.config.yaml";
 export const NO_COLLECTIONS_NEXT = "Add a collections: entry that names your docs.";

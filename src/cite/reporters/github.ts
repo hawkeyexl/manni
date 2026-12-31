@@ -11,6 +11,7 @@ import {
   escapeWorkflowCommandProperty,
 } from "../../meta/internal.js";
 import { guidanceLines } from "../../shared/guidance.js";
+import { systemPage } from "../../shared/systems.js";
 import { errorSite } from "../core/adapt.js";
 import type { CheckRun, CitationFinding, CiteRule } from "../types.js";
 import { resultFor, splitBaselined } from "./pretty.js";
@@ -52,6 +53,12 @@ function subjectMessage(finding: CitationFinding): string {
   return `${subject}${where}: ${finding.message}`;
 }
 
+/** Names the page a finding is about, where the annotation cannot sit on it (proposal 0138). */
+export function claimedBy(page: { file: string; title?: string }): string[] {
+  if (systemPage(page.file) === undefined) return [];
+  return [`Claimed by ${page.file}${page.title === undefined ? "" : ` (${page.title})`}`];
+}
+
 export function renderCheckGithub(run: CheckRun): string {
   const lines: string[] = [];
   run.pages.forEach((page, index) => {
@@ -65,7 +72,7 @@ export function renderCheckGithub(run: CheckRun): string {
       const params = [`file=${escapeWorkflowCommandProperty(site.file ?? page.file)}`];
       if (site.line !== undefined) params.push(`line=${String(site.line)}`);
       params.push(`title=${escapeWorkflowCommandProperty(finding.ruleId)}`);
-      const message = [findingMessage(finding, serves), ...guidanceLines(finding.guidance)].join("\n");
+      const message = [findingMessage(finding, serves), ...guidanceLines(finding.guidance), ...claimedBy(page)].join("\n");
       lines.push(`::${finding.severity} ${params.join(",")}::${escapeWorkflowCommandMessage(message)}`);
     }
   });

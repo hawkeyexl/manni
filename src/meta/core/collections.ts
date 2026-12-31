@@ -26,7 +26,7 @@
  */
 import type { DatabaseSync } from "node:sqlite";
 import { isAbsolute, relative, resolve as resolvePath, sep } from "node:path";
-import { isMember, type CollectionConfig } from "../../shared/collections.js";
+import { coversSystemPage, isMember, type CollectionConfig } from "../../shared/collections.js";
 import { STDIN_LABEL } from "./load-files.js";
 import { quoteIdent, type ProjectionEntry } from "./projection.js";
 
@@ -52,6 +52,9 @@ export function memberOf(
 ): string[] {
   if (collections.length === 0) return [];
   if (label === STDIN_LABEL) return [];
+  // A page in another system has no path to measure (proposal 0138).
+  const covering = collections.filter((c) => coversSystemPage(c, label));
+  if (covering.length > 0) return covering.map((c) => c.name);
   const rel = relative(configDir, resolvePath(base, label))
     .split(sep)
     .join("/");

@@ -148,6 +148,7 @@ interface CheckCliOptions extends InputCliOptions {
   writeBaseline?: string | boolean;
   /** `--no-check-sources`. */
   checkSources: boolean;
+  offline?: boolean;
   showDiff?: boolean;
   reveal?: boolean;
   /** `--repo <name=dir>`, repeatable; commander's default value is `[]`. */
@@ -181,6 +182,7 @@ interface RemoveCliOptions extends Omit<InputCliOptions, "root"> {
 
 interface ShowCliOptions {
   as?: string;
+  config?: string | boolean;
   format: string;
 }
 
@@ -193,6 +195,7 @@ interface HistoryCliOptions extends InputCliOptions {
 interface UpdateCliOptions extends InputCliOptions {
   /** `--no-check-sources`: declared so the refusal names the flag rather than commander rejecting it. */
   checkSources: boolean;
+  offline?: boolean;
   accept?: boolean;
   recommit?: boolean;
   /** `--only <id>`, repeatable; commander's default value is `[]`. */
@@ -293,7 +296,7 @@ export function buildProgram(): Command {
     .description("Check every citation in the given pages against its source")
     .argument(
       "[paths...]",
-      "files, directories, or globs to check (use - for stdin)",
+      "files, directories, globs, or pages in another system, as confluence:<id> or the page's address, to check (use - for stdin)",
     )
     .option(
       "--collection <name>",
@@ -330,6 +333,7 @@ export function buildProgram(): Command {
     )
     .option("--no-baseline", "ignore a baseline configured by `baseline:`")
     .option("--no-check-sources", "page-side rules only; every source status is skipped")
+    .option("--offline", "read nothing over the network; an end that needs it is skipped")
     .option(
       "--root <dir>",
       "directory src: paths resolve from (default: cite.root from config, else the git root, else the current directory)",
@@ -352,6 +356,7 @@ export function buildProgram(): Command {
         '  manni cite check "docs/**/*.md" -f github        # CI annotations',
         "  manni cite check --show-diff docs/limits.md      # see what changed",
         "  manni cite check --baseline                      # fail only on new findings",
+        "  manni cite check --offline                       # needs no token",
         "  cat page.md | manni cite check - --as markdown",
       ].join("\n"),
     )
@@ -383,6 +388,7 @@ export function buildProgram(): Command {
           baseline: options.baseline,
           writeBaseline: options.writeBaseline,
           checkSources: explicitFalse(options.checkSources),
+          offline: options.offline ? true : undefined,
           // Only so the run can say git is not there to give diffs; the diffs
           // themselves are the pretty reporter's.
           showDiff: options.showDiff ? true : undefined,
@@ -431,7 +437,7 @@ export function buildProgram(): Command {
     .description("Mint a citation for a source range and write it to a page")
     .argument(
       "<page>",
-      "the page to cite from, with the claim: page:L or page:L1-L2 for body lines, or record#/pointer for a value on an audience, persona or journey record (use - for stdin, with --as)",
+      "the page to cite from, with the claim: page:L or page:L1-L2 for body lines, or record#/pointer for a value on an audience, persona or journey record; a page in another system is confluence:<id> or its address (use - for stdin, with --as)",
     )
     .argument(
       "<src>",
@@ -536,7 +542,7 @@ export function buildProgram(): Command {
     .description("Rewrite moved citations in place; with --accept, re-mint changed ones")
     .argument(
       "[paths...]",
-      "files, directories, or globs to update (use - for stdin)",
+      "files, directories, globs, or pages in another system, as confluence:<id> or the page's address, to update (use - for stdin)",
     )
     .option(
       "--collection <name>",
@@ -552,6 +558,7 @@ export function buildProgram(): Command {
     .option("--allow-empty", "treat zero matched files as success")
     .option("--no-gitignore", "update files .gitignore covers")
     .option("--no-check-sources", "refused: update needs the sources")
+    .option("--offline", "read nothing over the network; an end that needs it is skipped")
     .option("--root <dir>", "directory src: paths resolve from (as check)")
     .option(
       "--repo <name=dir>",
@@ -620,6 +627,7 @@ export function buildProgram(): Command {
           repos: parseRepoFlags(options.repo, (message) => new CiteError(message)),
           accept: options.accept ? true : undefined,
           recommit: options.recommit ? true : undefined,
+          offline: options.offline ? true : undefined,
           only: options.only.length > 0 ? options.only : undefined,
           dryRun,
         });
@@ -653,7 +661,7 @@ export function buildProgram(): Command {
     .description("Remove the named citations from the given pages, markers and all")
     .argument(
       "[paths...]",
-      "files, directories, or globs to remove from (use - for stdin)",
+      "files, directories, globs, or pages in another system, as confluence:<id> or the page's address, to remove from (use - for stdin)",
     )
     .option(
       "--collection <name>",
@@ -821,10 +829,10 @@ export function buildProgram(): Command {
 
   program
     .command("show")
-    .description("Print a file as cite reads it, with the line numbers add takes")
+    .description("Print a page as cite reads it, with the line numbers add takes")
     .argument(
       "<page>",
-      "the file to print, with the lines to print: page:L or page:L1-L2; a source works too (use - for stdin, with --as)",
+      "the file to print, or a page in another system, as confluence:<id> or the page's address, with the lines to print: page:L or page:L1-L2; a source works too (use - for stdin, with --as)",
     )
     .option("--as <format>", "force the format")
     .option(
@@ -832,6 +840,8 @@ export function buildProgram(): Command {
       `output: ${SHOW_FORMATS.join(" | ")}`,
       "pretty",
     )
+    .option("-c, --config <path>", "path to a manni config file")
+    .option("--no-config", "ignore any discovered config file")
     .addHelpText(
       "after",
       [
@@ -839,6 +849,7 @@ export function buildProgram(): Command {
         "Examples:",
         "  manni cite show handbook/spec.docx                # every line, numbered",
         "  manni cite show handbook/spec.docx:7-9            # three of them",
+        "  manni cite show confluence:12345                  # a Confluence page",
         "  manni cite show handbook/spec.docx -f json | jq -r '.lines[]'",
       ].join("\n"),
     )
@@ -853,6 +864,7 @@ export function buildProgram(): Command {
           page,
           lines,
           as: options.as,
+          ...configOption(options.config),
           stdinContent: page === STDIN_TOKEN ? await readStdin() : undefined,
         });
         process.stdout.write(`${format === "json" ? renderShowJson(result) : renderShowPretty(result)}\n`);

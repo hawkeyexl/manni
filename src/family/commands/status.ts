@@ -22,10 +22,13 @@ import {
   NOT_SET_UP,
   NO_COLLECTIONS,
   NO_COLLECTIONS_NEXT,
+  NO_FILES,
+  NO_FILES_NEXT,
   collectionsOf,
   listMembers,
   loadFamily,
   plural,
+  readsNothing,
   tracevalsHooks,
   type Domain,
   type Family,
@@ -152,7 +155,7 @@ async function citedPages(cwd: string, configPath: string): Promise<number> {
   // Imported where they run, so `manni check` never loads them.
   const { prepareRun } = await import("../../cite/commands/check.js");
   const { readPage } = await import("../../cite/core/page.js");
-  const prepared = await prepareRun({ inputs: [], configPath, cwd, checkSources: false }, "checked", "check");
+  const prepared = await prepareRun({ inputs: [], configPath, cwd, checkSources: false, offline: true }, "checked", "check");
   let n = 0;
   for (const file of prepared.files) {
     const content = await prepared.readTarget(file);
@@ -229,6 +232,10 @@ async function statusUnshared(opts: StatusOptions): Promise<StatusReport> {
     // domain has nothing to check, whatever sections the config carries.
     if (family.collections.length === 0) {
       domains.push({ name: domain, status: "not-set-up", reason: NO_COLLECTIONS, next: NO_COLLECTIONS_NEXT });
+      continue;
+    }
+    if (readsNothing(family, domain)) {
+      domains.push({ name: domain, status: "not-set-up", reason: NO_FILES, next: NO_FILES_NEXT });
       continue;
     }
     try {

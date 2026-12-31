@@ -43,7 +43,7 @@ import { DEFAULT_SEVERITY, ruleId } from "./severity.js";
 import { bodyLineOf } from "../../shared/pin.js";
 import { parseStatements } from "./statements.js";
 import { isCiteOnly } from "../../shared/cite-only.js";
-import { DOCX, pageExtensions, pageFormat } from "../readers/index.js";
+import { DOCX, isLinePerBlock, pageExtensions, pageFormat, systemFormat } from "../readers/index.js";
 
 export { MAX_IDS_PER_MARKER } from "./statements.js";
 export { bodyLineOf };
@@ -51,7 +51,7 @@ export { bodyLineOf };
 export const MAX_MARKERS_PER_PAGE = 500;
 
 /** Formats whose leading fenced block, if any, is not frontmatter. */
-const ELEMENT_BACKED = new Set(["html", "xml", DOCX.name]);
+const ELEMENT_BACKED = new Set(["html", "xml"]);
 /** Formats whose only metadata channel is a fenced block. */
 const FENCE_ONLY = new Set(["markdown", "mdx"]);
 
@@ -190,6 +190,8 @@ function subjectOf(entry: unknown): Pick<FindingExtra, "id" | "src"> {
 }
 
 export function pickExtractor(file: string, format: string | undefined): MetadataExtractor {
+  const held = systemFormat(file);
+  if (held !== undefined) return held;
   if (format !== undefined) {
     const forced = pageFormat(format);
     if (forced === undefined) {
@@ -254,7 +256,7 @@ export function readPage(
   }
   const extracted = extractor.extract(content, file);
   const data = extracted.data;
-  const bodyOffset = ELEMENT_BACKED.has(format)
+  const bodyOffset = (ELEMENT_BACKED.has(format) || isLinePerBlock(format))
     ? 0
     : (locateFrontmatter(content)?.closeEnd ?? 0);
   const bodyLine = bodyLineOf(content, bodyOffset);

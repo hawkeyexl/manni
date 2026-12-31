@@ -17,6 +17,7 @@
  * whether the file exists is a question for the run that needs it.
  */
 import { isAbsolute, resolve } from "node:path";
+import { externalMetadataUrlProblem } from "./collections.js";
 
 /** Vale's settings under `tools.vale`. */
 export interface ValeToolConfig {
@@ -70,6 +71,14 @@ export interface FlareToolConfig {
   home?: string;
 }
 
+/** One Confluence Cloud site under `tools.confluence` (proposal 0138). */
+export interface ConfluenceToolConfig {
+  /** The site's base URL, with no trailing slash: `https://acme.atlassian.net/wiki`. */
+  url: string;
+  /** The environment variable holding the token. Unset means anonymous requests. */
+  tokenEnv?: string;
+}
+
 /** The synthetic user's turn limit when `tools.claude-cli.maxTurns` is unset. */
 export const DEFAULT_CLAUDE_CLI_MAX_TURNS = 50;
 
@@ -80,11 +89,18 @@ export interface ToolsConfig {
   "doc-detective"?: DocDetectiveToolConfig;
   "claude-cli"?: ClaudeCliToolConfig;
   flare?: FlareToolConfig;
+  confluence?: ConfluenceToolConfig;
 }
 
-const TOOL_KEYS = ["vale", "dita-ot", "doc-detective", "claude-cli", "flare"] as const;
+/** The systems `tools:` configures, whose pages are named `<system>:<id>`. */
+export function configuredSystems(tools: ToolsConfig): string[] {
+  return tools.confluence === undefined ? [] : ["confluence"];
+}
+
+const TOOL_KEYS = ["vale", "dita-ot", "doc-detective", "claude-cli", "flare", "confluence"] as const;
 const CLAUDE_CODE_KEYS = ["model", "maxTurns", "mcpConfig"] as const;
 const FLARE_KEYS = ["target", "home"] as const;
+const CONFLUENCE_KEYS = ["url", "tokenEnv"] as const;
 
 function isMapping(value: unknown): value is Record<string, unknown> {
   return typeof value === "object" && value !== null && !Array.isArray(value);
@@ -144,7 +160,40 @@ export function parseTools(
   if (Object.hasOwn(raw, "flare")) {
     tools.flare = parseFlare(raw["flare"], source, toError);
   }
+  if (Object.hasOwn(raw, "confluence")) {
+    tools.confluence = parseConfluence(raw["confluence"], source, toError);
+  }
   return tools;
+}
+
+/** `tools.confluence`: the site, and where its token is. */
+function parseConfluence(
+  raw: unknown,
+  source: string,
+  toError: (message: string) => Error,
+): ConfluenceToolConfig {
+  if (!isMapping(raw)) {
+    throw toError(`${source}: tools.confluence must be a mapping.`);
+  }
+  rejectUnknownKeys(raw, CONFLUENCE_KEYS, "tools.confluence", source, toError);
+  const { url, tokenEnv } = raw;
+  if (url === undefined || url === null) {
+    throw toError(`${source}: tools.confluence.url is required.`);
+  }
+  // The rule a manifest's URL follows: https, or http to this machine only.
+  // The value is not repeated, because it may hold a credential.
+  if (typeof url !== "string" || externalMetadataUrlProblem(url) !== null) {
+    throw toError(`${source}: tools.confluence.url must be an https URL.`);
+  }
+  const { origin, pathname } = new URL(url);
+  const out: ConfluenceToolConfig = { url: `${origin}${pathname}`.replace(/\/+$/, "") };
+  if (tokenEnv !== undefined) {
+    if (typeof tokenEnv !== "string" || tokenEnv.trim() === "") {
+      throw toError(`${source}: tools.confluence.tokenEnv must be the name of an environment variable.`);
+    }
+    out.tokenEnv = tokenEnv;
+  }
+  return out;
 }
 
 /** `tools.flare`, two string keys. */

@@ -47,12 +47,14 @@ import {
   DOMAINS,
   META_DEFAULTS_ONLY,
   NOT_SET_UP,
+  NO_FILES,
   collectionsOf,
   labelFrom,
   listMembers,
   loadFamily,
   nothingSetUpError,
   plural,
+  readsNothing,
   tracevalsHooks,
   type Domain,
   type Family,
@@ -184,7 +186,8 @@ async function runDomain(domain: Domain, ctx: Context): Promise<Outcome> {
         import("../../cite/reporters/github.js"),
         import("../../cite/reporters/sarif.js"),
       ]);
-      const run = await runCite({ inputs, configPath, cwd, onNotice });
+      // This runs inside agent hooks, so it never asks another system for a page.
+      const run = await runCite({ inputs, configPath, cwd, onNotice, offline: true });
       if (!run.pages.some((p) => p.citations.length > 0 || p.findings.length > 0)) {
         return { skipped: NOT_SET_UP.cite };
       }
@@ -424,6 +427,10 @@ async function checkUnshared(opts: FamilyCheckOptions): Promise<FamilyCheckRun> 
 
   const checks: CheckOutcome[] = [];
   for (const domain of domains) {
+    if (readsNothing(family, domain)) {
+      checks.push({ command: COMMANDS[domain], status: "skipped", message: NO_FILES });
+      continue;
+    }
     // The set-wide checks run bare, over every collection, whatever the scope.
     const setWide =
       domain === "term" ||

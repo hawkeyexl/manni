@@ -45,7 +45,7 @@ import { parseCollections, type CollectionConfig } from "./collections.js";
 import { isValidEncryptionKey } from "./encryption.js";
 import { PROVIDERS_KEY, parseProviders, type ProvidersConfig } from "./providers.js";
 import { searchPath } from "./git-root.js";
-import { parseTools, type ToolsConfig } from "./tools.js";
+import { configuredSystems, parseTools, type ToolsConfig } from "./tools.js";
 import { warn } from "./warn.js";
 import { errorMessage } from "./errors.js";
 
@@ -232,7 +232,9 @@ function collectionsOf(
 ): CollectionConfig[] {
   const { doc } = document;
   if (doc === null || !Object.hasOwn(doc, COLLECTIONS_KEY)) return [];
-  return parseCollections(doc[COLLECTIONS_KEY], source, toError);
+  // Which systems a collection may name is what `tools:` configures.
+  const systems = configuredSystems(toolsOf(document, source, toError));
+  return parseCollections(doc[COLLECTIONS_KEY], source, toError, systems);
 }
 
 /**

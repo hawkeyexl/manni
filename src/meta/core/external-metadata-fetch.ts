@@ -13,19 +13,14 @@
  * never appears in a message: every error here names the URL and the status,
  * and the URL was checked at config time to carry no userinfo.
  */
+import { HTTP_MAX_BYTES, HTTP_TIMEOUT_MS, get, readCapped } from "../../shared/http.js";
 import { DocmetaError } from "../types.js";
 
 /** Default network timeout, matching the schema fetch. */
-export const EXTERNAL_METADATA_FETCH_TIMEOUT_MS = 10_000;
+export const EXTERNAL_METADATA_FETCH_TIMEOUT_MS = HTTP_TIMEOUT_MS;
 
 /** Body cap, matching the schema fetch. */
-export const EXTERNAL_METADATA_FETCH_MAX_BYTES = 5 * 1024 * 1024;
-
-/** Redirects followed before giving up. */
-const MAX_REDIRECTS = 5;
-
-/** Backoff before the single retry. */
-const RETRY_DELAY_MS = 500;
+export const EXTERNAL_METADATA_FETCH_MAX_BYTES = HTTP_MAX_BYTES;
 
 export interface ExternalMetadataFetchOptions {
   /** Environment variable holding a bearer token. Absent means an anonymous request. */
@@ -61,13 +56,11 @@ export async function fetchExternalMetadata(
     }
   }
 
-  let res = await requestWithRedirects(url, token, timeoutMs);
-  // One retry, on the failures that can heal: a network error or a 5xx. A
-  // 4xx will not, and retrying it only doubles the time to the same answer.
-  if (res instanceof Error || res.status >= 500) {
-    await new Promise((r) => setTimeout(r, RETRY_DELAY_MS));
-    res = await requestWithRedirects(url, token, timeoutMs);
-  }
+  const res = await get(url, {
+    accept: "text/plain, application/x-yaml, */*",
+    timeoutMs,
+    ...(token === undefined ? {} : { authorization: `Bearer ${token}` }),
+  });
   if (res instanceof Error) {
     throw new DocmetaError(
       `Manifest ${url} could not be fetched: ${res.message}`,
@@ -84,80 +77,11 @@ export async function fetchExternalMetadata(
       `Manifest ${url} could not be fetched: HTTP ${res.status}${hint}.`,
     );
   }
-  return readCapped(url, res, maxBytes);
-}
-
-/**
- * GET with manual redirect handling, so the bearer token follows only a
- * same-origin redirect. A cross-origin hop is followed without it, the way
- * browsers and curl behave; if the manifest lives where the token does not
- * reach, the 401 that results is reported rather than the token leaked.
- *
- * Resolves to the final `Response`, or to the `Error` a network failure or
- * timeout raised, so the caller can decide what to retry.
- */
-async function requestWithRedirects(
-  url: string,
-  token: string | undefined,
-  timeoutMs: number,
-): Promise<Response | Error> {
-  const origin = new URL(url).origin;
-  let current = url;
-  for (let hop = 0; hop <= MAX_REDIRECTS; hop++) {
-    const sameOrigin = new URL(current).origin === origin;
-    const headers: Record<string, string> = { accept: "text/plain, application/x-yaml, */*" };
-    if (token !== undefined && sameOrigin) headers.authorization = `Bearer ${token}`;
-    let res: Response;
-    try {
-      res = await fetch(current, {
-        headers,
-        redirect: "manual",
-        signal: AbortSignal.timeout(timeoutMs),
-      });
-    } catch (err) {
-      const isAbort = err instanceof Error && err.name === "TimeoutError";
-      return isAbort
-        ? new Error(`timed out after ${timeoutMs}ms`)
-        : new Error(err instanceof Error ? err.message : String(err));
-    }
-    if (res.status >= 300 && res.status < 400) {
-      const location = res.headers.get("location");
-      if (location === null) return res;
-      await res.body?.cancel();
-      current = new URL(location, current).toString();
-      continue;
-    }
-    return res;
+  const text = await readCapped(res, maxBytes);
+  if (text === undefined) {
+    throw new DocmetaError(
+      `Manifest ${url} is too large: the response exceeds the ${maxBytes}-byte limit.`,
+    );
   }
-  return new Error(`more than ${MAX_REDIRECTS} redirects`);
-}
-
-/** Read a body, aborting once it exceeds `maxBytes`; content-length is advisory. */
-async function readCapped(
-  url: string,
-  res: Response,
-  maxBytes: number,
-): Promise<string> {
-  const body = res.body;
-  if (!body) return "";
-  // `Response.body` is typed `ReadableStream<any>`; name the chunk type once
-  // at the boundary, as the schema fetch does, so the cap is counted in
-  // numbers rather than `any` arithmetic.
-  const reader = body.getReader() as ReadableStreamDefaultReader<Uint8Array>;
-  const chunks: Uint8Array[] = [];
-  let total = 0;
-  for (;;) {
-    const { done, value }: { done: boolean; value?: Uint8Array } =
-      await reader.read();
-    if (done || value === undefined) break;
-    total += value.byteLength;
-    if (total > maxBytes) {
-      await reader.cancel();
-      throw new DocmetaError(
-        `Manifest ${url} is too large: the response exceeds the ${maxBytes}-byte limit.`,
-      );
-    }
-    chunks.push(value);
-  }
-  return Buffer.concat(chunks).toString("utf8");
+  return text;
 }

@@ -24,7 +24,7 @@ import {
 } from "../../shared/providers.js";
 import { BASE_IRI_KEY, parseBaseIri, resolveBaseIri } from "../../shared/base-iri.js";
 import { errorMessage } from "../../shared/errors.js";
-import { parseTools, type ToolsConfig } from "../../shared/tools.js";
+import { configuredSystems, parseTools, type ToolsConfig } from "../../shared/tools.js";
 // meta's budget, shared rather than copied, as `term fill` shares it.
 import { DEFAULT_CHUNK_CHARS } from "../../meta/commands/fill-prompt.js";
 import type { Severity } from "../../shared/severity.js";
@@ -516,8 +516,9 @@ export function parseConfig(text: string, configPath: string): GraphConfig {
   // The family keys, parsed as the shared loader parses them, so a config
   // built from text selects from the same collections, and the same
   // providers, a discovered file would.
+  const tools = wrapped ? parseTools(doc.tools, configPath, toError) : {};
   const collections = Object.hasOwn(doc, COLLECTIONS_KEY)
-    ? parseCollections(doc[COLLECTIONS_KEY], configPath, toError)
+    ? parseCollections(doc[COLLECTIONS_KEY], configPath, toError, configuredSystems(tools))
     : [];
   const providers = Object.hasOwn(doc, PROVIDERS_KEY)
     ? parseProviders(
@@ -527,7 +528,6 @@ export function parseConfig(text: string, configPath: string): GraphConfig {
         toError,
       )
     : {};
-  const tools = wrapped ? parseTools(doc.tools, configPath, toError) : {};
   const baseIri = Object.hasOwn(doc, BASE_IRI_KEY)
     ? { baseIri: parseBaseIri(doc[BASE_IRI_KEY], configPath, toError) }
     : {};

@@ -31,6 +31,7 @@ import { toValidationResult } from "../core/adapt.js";
 import { checkCitations } from "../core/check-page.js";
 import { DEFAULT_CITE_BASELINE_PATH, resolveCiteRun } from "../core/config.js";
 import { isReadOnly, pageExtensions, pageFormat, refuseStdin, requireText } from "../readers/index.js";
+import { isWholeSystem, systemPage, systemPatternCovers } from "../../shared/systems.js";
 import { GIT_UNAVAILABLE_HISTORY, checkoutNotice, gitClient } from "../core/git.js";
 import {
   duplicateJoinRefusal,
@@ -55,6 +56,7 @@ import type {
   CiteRun,
   GitClient,
   PageCitationReport,
+  SystemPageState,
 } from "../types.js";
 import { STDIN_REQUIRES_AS } from "../../shared/cli-options.js";
 
@@ -62,8 +64,10 @@ import { STDIN_REQUIRES_AS } from "../../shared/cli-options.js";
 export interface PreparedRun {
   cwd: string;
   run: CiteRun;
-  /** Files to process, posix and relative to `run.base`. */
+  /** Files to process, posix and relative to `run.base`, then the pages other systems hold, by name. */
   files: string[];
+  /** The `--as` format for this page, which a page another system holds has none of. */
+  formatOf: (label: string) => string | undefined;
   gitignoreSkipped: number;
   usingStdin: boolean;
   /** The `--as` extractor, validated. */
@@ -167,6 +171,7 @@ export async function prepareRun(
     onConfigLoaded: opts.onConfigLoaded,
     onNotice: opts.onNotice,
     env: opts.env,
+    offline: opts.offline === true,
     ...(sources.resolve === false ? { resolvesSources: false } : {}),
   });
   const { config, inputs, base } = run;
@@ -175,7 +180,7 @@ export async function prepareRun(
   if (requireSources && !checkSources) {
     throw new CiteError(`${verb} needs the sources: drop --no-check-sources (or \`checkSources: false\`).`);
   }
-  if (inputs.length === 0) {
+  if (inputs.length === 0 && run.systemInputs.length === 0) {
     throw new CiteError(
       `No files to ${verb}. Pass paths/globs, or declare a collection under \`collections:\` in manni.config.yaml.`,
     );
@@ -219,7 +224,9 @@ export async function prepareRun(
       onNotice: opts.onNotice,
     }),
   });
-  assertNonEmpty({ files, inputs: fileInputs, usingStdin, allowEmpty, exclude, exts, gitignoreSkipped, action });
+  // Pages other systems hold are found in the manifests below, not by a walk.
+  const onlySystems = inputs.length === 0;
+  if (!onlySystems) assertNonEmpty({ files, inputs: fileInputs, usingStdin, allowEmpty, exclude, exts, gitignoreSkipped, action });
 
   // Git is used whenever it is there: on PATH, with the root inside a work
   // tree. Where it is not, the index is a walk and history is off, and a page
@@ -249,14 +256,27 @@ export async function prepareRun(
   // finds the manifest that owns its citations.
   // A `{page}` manifest (0058) is read for exactly the pages this run checks.
   const sidecars = await sidecarsFor(run, { pages: files.map((file) => resolve(base, file)) });
+  const covered = (opts.collection?.length ?? 0) > 0 ? run.collections.map((c) => c.name) : undefined;
+  const cited = sidecars?.systemPages(covered) ?? [];
+  const systemFiles = new Set(
+    run.systemInputs
+      .flatMap((input) => (isWholeSystem(input) ? cited.filter((label) => systemPatternCovers(input, label)) : [input]))
+      .filter((label) => !(opts.exclude ?? []).some((pattern) => systemPatternCovers(pattern, label))),
+  );
+  /** Each page another system holds, once this run has read it. */
+  const states = new Map<string, SystemPageState>();
+  const formatOf = (label: string): string | undefined => (systemPage(label) === undefined ? forced?.name : undefined);
+
   const setupFor = async (label: string, content: string): Promise<PageSetup> => {
-    const page = await sidecars?.forPage(label, content, forced?.name);
-    if (page === undefined) return { options: pageOptions };
-    if (page.owner === undefined) return { options: pageOptions, sidecar: page };
+    const page = await sidecars?.forPage(label, content, formatOf(label));
+    const system = states.get(label);
+    const shared = system === undefined ? pageOptions : { ...pageOptions, system };
+    if (page === undefined) return { options: shared };
+    if (page.owner === undefined) return { options: shared, sidecar: page };
     return {
       sidecar: page,
       options: {
-        ...pageOptions,
+        ...shared,
         owned: { file: page.owner.file, collection: page.owner.collection },
         ...(page.citations === undefined ? {} : { citations: page.citations }),
       },
@@ -266,7 +286,12 @@ export async function prepareRun(
   // A Word file nothing cites is never opened. A directory may hold one that
   // is locked, encrypted or damaged, and it has no claim to check.
   const readTarget = async (file: string): Promise<string> => {
-    if (isReadOnly(file, forced?.name) && (await setupFor(file, "")).options.citations === undefined) return "";
+    if (isReadOnly(file, formatOf(file)) && (await setupFor(file, "")).options.citations === undefined) return "";
+    if (systemPage(file) !== undefined) {
+      const state = await run.systems.read(file);
+      states.set(file, state);
+      return state.content;
+    }
     return requireText(file, await readFile(resolve(base, file)), forced?.name);
   };
 
@@ -283,12 +308,12 @@ export async function prepareRun(
     opts.exts !== undefined ||
     (opts.exclude !== undefined && opts.exclude.length > 0) ||
     opts.respectGitignore !== undefined;
-  const covered = (opts.collection?.length ?? 0) > 0 ? run.collections.map((c) => c.name) : undefined;
 
   return {
     cwd,
     run,
-    files,
+    files: [...files, ...systemFiles],
+    formatOf,
     gitignoreSkipped,
     usingStdin,
     forced,
@@ -370,7 +395,7 @@ export function sayNotices(
 
 export async function runCheck(opts: CheckOptions): Promise<CheckRun> {
   const prepared = await prepareRun(opts, "checked", "check");
-  const { cwd, run, files, gitignoreSkipped, usingStdin, forced, pageOptions } = prepared;
+  const { cwd, run, files, gitignoreSkipped, usingStdin, pageOptions } = prepared;
   await assertNoOrphans(prepared);
   const hits = joinHits();
   // A check writes nothing, so a source read for one page is still true for the next.
@@ -380,7 +405,7 @@ export async function runCheck(opts: CheckOptions): Promise<CheckRun> {
   const checkOne = async (label: string, content: string): Promise<void> => {
     const setup = await prepared.setupFor(label, content);
     if (setup.sidecar !== undefined) hits.record(setup.sidecar, label);
-    pages.push(await checkCitations({ file: label, content, format: forced?.name }, setup.options));
+    pages.push(await checkCitations({ file: label, content, format: prepared.formatOf(label) }, setup.options));
   };
   if (usingStdin) await checkOne(STDIN_LABEL, opts.stdinContent ?? "");
   for (const file of files) await checkOne(file, await prepared.readTarget(file));

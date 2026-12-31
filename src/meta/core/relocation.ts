@@ -49,6 +49,7 @@ import {
   parseCollections,
   type CollectionConfig,
 } from "../../shared/collections.js";
+import { configuredSystems, parseTools } from "../../shared/tools.js";
 import { FAMILY_CONFIG_NAMES, type ConfigFile } from "../../shared/config-file.js";
 import { findGitRoot } from "../../shared/git-root.js";
 import { hasPagePlaceholder, pageManifestPath } from "../../shared/page-manifest.js";
@@ -1645,7 +1646,13 @@ function verifyConfig(
   if (typeof now !== "object" || now === null || Array.isArray(now)) return fail("The result is not a mapping.");
   const nowMap = now as Record<string, unknown>;
   const oldMap = typeof old === "object" && old !== null && !Array.isArray(old) ? (old as Record<string, unknown>) : {};
-  const parsed = parseCollections(nowMap["collections"], source, (m) => new DocmetaError(m));
+  const toError = (m: string): Error => new DocmetaError(m);
+  const parsed = parseCollections(
+    nowMap["collections"],
+    source,
+    toError,
+    configuredSystems(parseTools(nowMap["tools"], source, toError)),
+  );
   if (!deepEqual(parsed, expected)) return fail("The collections read back differently.");
   const rest = (m: Record<string, unknown>): Record<string, unknown> =>
     Object.fromEntries(Object.entries(m).filter(([k]) => k !== "collections"));

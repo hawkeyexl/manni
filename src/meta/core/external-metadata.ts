@@ -49,6 +49,7 @@ import {
 } from "yaml";
 import {
   externalMetadataOrigin,
+  coversSystemPage,
   isMember,
   matchesCollectionPaths,
   neverOwned,
@@ -56,6 +57,7 @@ import {
   type CollectionConfig,
   type ExternalMetadataConfig,
 } from "../../shared/collections.js";
+import { systemPage } from "../../shared/systems.js";
 import {
   PAGE_PLACEHOLDER,
   findPageManifests,
@@ -226,6 +228,12 @@ export interface ExternalMetadataIndex {
   byField: ReadonlyMap<string, ReadonlyMap<string, ReadonlyMap<string, ExternalMetadataValue>>>;
   /** Every manifest entry, in manifest order. */
   entries: readonly ExternalMetadataEntry[];
+  /**
+   * The entries for pages another system holds (proposal 0138), kept out of
+   * `entries` because no run that reads files could load one. Absent when
+   * there are none.
+   */
+  systemEntries?: readonly ExternalMetadataEntry[];
 }
 
 export interface LoadExternalMetadataOptions {
@@ -325,6 +333,11 @@ function reported<T extends { file: string }>(of: T, file: string): T {
   return of.file === file ? of : { ...of, file };
 }
 
+/** What a page is indexed by: its absolute path, or its own name when another system holds it. */
+function pageKey(dir: string, label: string): string {
+  return systemPage(label) === undefined ? resolve(dir, label) : label;
+}
+
 /** The join an external-metadata config asks for: `path` unless it names a field. */
 export function externalMetadataJoin(
   manifest: Pick<ExternalMetadataConfig, "join">,
@@ -354,6 +367,7 @@ export async function loadExternalMetadata(
   const byPath = new Map<string, Values>();
   const byField = new Map<string, Map<string, Values>>();
   const entries: ExternalMetadataEntry[] = [];
+  const systemEntries: ExternalMetadataEntry[] = [];
   /** Every `{page}` manifest resolved so far, and the page that resolved it. */
   const resolvedBy = new Map<string, string>();
   const rules: PerPageRule[] = [];
@@ -460,9 +474,19 @@ export async function loadExternalMetadata(
       for (const [key, value] of values) into.set(key, reported(value, file));
       target.set(indexKey, into);
     }
-    for (const entry of parsed.entries) entries.push(reported(entry, file));
+    for (const entry of parsed.entries) {
+      // Only a command that reads the system can say its page is gone.
+      const elsewhere = join === PATH_JOIN && declared !== undefined && coversSystemPage(declared, entry.spelled);
+      (elsewhere ? systemEntries : entries).push(reported(entry, file));
+    }
   }
-  const index: ExternalMetadataIndex = { owners, byPath, byField, entries };
+  const index: ExternalMetadataIndex = {
+    owners,
+    byPath,
+    byField,
+    entries,
+    ...(systemEntries.length === 0 ? {} : { systemEntries }),
+  };
   if (rules.length > 0) perPageRules.set(index, rules);
   if (implied.length > 0) impliedOwners.set(index, implied);
   return index;
@@ -740,7 +764,7 @@ function parseManifest(
     }
     // A path entry is indexed by its absolute path; a field entry by the
     // spelled value, which a document's field is compared to as a string.
-    const indexKey = join === PATH_JOIN ? resolve(configDir, spelled) : spelled;
+    const indexKey = join === PATH_JOIN ? pageKey(configDir, spelled) : spelled;
     const values = target.get(indexKey) ?? new Map<string, ExternalMetadataValue>();
     for (const kv of pair.value.items) {
       const key = isScalar(kv.key) ? String(kv.key.value) : String(kv.key);
@@ -924,10 +948,10 @@ function mergeWith(
   const entryOf = new Map<ReadonlyMap<string, ExternalMetadataValue>, (sv: ExternalMetadataValue) => ExternalMetadataEntry | undefined>();
   const joins: ExternalMetadataJoin[] = [];
   if (label !== STDIN_LABEL) {
-    const byPath = index.byPath.get(resolve(base, label));
+    const abs = pageKey(base, label);
+    const byPath = index.byPath.get(abs);
     if (byPath) {
       sources.push(byPath);
-      const abs = resolve(base, label);
       entryOf.set(byPath, (sv) => index.entries.find((e) => e.file === sv.file && e.abs === abs));
     }
   }

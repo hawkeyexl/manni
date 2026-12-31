@@ -13,7 +13,7 @@ import {
   type ConfigFileOptions,
 } from "../../shared/config-file.js";
 import { parseCollections, type CollectionConfig } from "../../shared/collections.js";
-import { parseTools, type ToolsConfig } from "../../shared/tools.js";
+import { configuredSystems, parseTools, type ToolsConfig } from "../../shared/tools.js";
 import { parse as parseYaml } from "yaml";
 import { Ajv2020 } from "ajv/dist/2020.js";
 import configSchema from "./config-schema.json" with { type: "json" };
@@ -424,13 +424,13 @@ export function parseConfig(text: string, configPath: string): DocevalsConfig {
   // The family keys, parsed as the shared loader parses them, so a config
   // built from text selects from the same collections, and the same
   // providers, a discovered file would.
+  const tools = wrapped ? parseTools(doc.tools, configPath, toError) : {};
   const collections = Object.hasOwn(doc, COLLECTIONS_KEY)
-    ? parseCollections(doc[COLLECTIONS_KEY], configPath, toError)
+    ? parseCollections(doc[COLLECTIONS_KEY], configPath, toError, configuredSystems(tools))
     : [];
   const providers = Object.hasOwn(doc, PROVIDERS_KEY)
     ? parseProviders(doc[PROVIDERS_KEY], configPath, dirname(resolve(configPath)), toError)
     : {};
-  const tools = wrapped ? parseTools(doc.tools, configPath, toError) : {};
   return parseConfigSection(wrapped ? doc[NAMESPACE] : doc, configPath, wrapped, {
     source: configPath,
     collections,

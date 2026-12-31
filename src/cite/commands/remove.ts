@@ -81,10 +81,11 @@ export async function runRemove(opts: RemoveOptions): Promise<RemoveRun> {
   }
   // Nothing here resolves a source: the run builds no index, and says
   // nothing about where `src:` paths would have come from.
-  const prepared = await prepareRun({ ...opts, checkSources: false }, "removed", "remove", {
+  // Removing an entry needs its manifest and never its page, so nothing is fetched.
+  const prepared = await prepareRun({ ...opts, offline: true }, "removed", "remove", {
     resolve: false,
   });
-  const { run, files, usingStdin, forced } = prepared;
+  const { run, files, usingStdin } = prepared;
   await assertNoOrphans(prepared);
   const hits = joinHits();
   const manifests = new ManifestSet();
@@ -98,12 +99,12 @@ export async function runRemove(opts: RemoveOptions): Promise<RemoveRun> {
     if (setup.sidecar !== undefined) hits.record(setup.sidecar, label);
     const owner = setup.sidecar?.owner;
     const page = readPage(label, content, {
-      ...(forced === undefined ? {} : { format: forced.name }),
+      ...(prepared.formatOf(label) === undefined ? {} : { format: prepared.formatOf(label) }),
       ...(setup.options.citations === undefined ? {} : { citations: setup.options.citations }),
       ...(owner === undefined ? {} : { owned: { file: owner.file, collection: owner.collection } }),
     });
     const { format } = page;
-    const extractor = pickExtractor(label, forced?.name);
+    const extractor = pickExtractor(label, prepared.formatOf(label));
     const inputs: CitationInput[] = citationInputs(
       label,
       extractor.extract(content, label),

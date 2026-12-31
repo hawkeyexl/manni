@@ -18,6 +18,7 @@
  */
 import picomatch from "picomatch";
 import { matchesFileGlob } from "./globs.js";
+import { isWholeSystem, systemOf, systemPage, systemPatternCovers } from "./systems.js";
 import { posix, win32 } from "node:path";
 import {
   PAGE_PLACEHOLDER,
@@ -46,6 +47,12 @@ export interface CollectionConfig {
   externalMetadata: ExternalMetadataConfig[];
   /** Where the collection is published; `manni a11y check` seeds from it. */
   url?: string;
+  /**
+   * The entries of `paths` and `exclude` that name pages in another system,
+   * `<system>:**` or `<system>:<id>` (proposal 0138). Kept apart, so a domain
+   * that reads files never meets one. Absent when there are none.
+   */
+  remote?: { paths: string[]; exclude: string[] };
 }
 
 const COLLECTION_KEYS = [
@@ -151,6 +158,8 @@ export function parseCollections(
   raw: unknown,
   source: string,
   toError: (message: string) => Error,
+  /** The systems `tools:` configures. */
+  systems: readonly string[] = [],
 ): CollectionConfig[] {
   if (!Array.isArray(raw)) {
     throw toError(`${source}: "collections" must be a list.`);
@@ -211,9 +220,10 @@ export function parseCollections(
         `${source}: ${where}.paths must be a non-empty list of files, directories or globs.`,
       );
     }
-    const paths = entry.paths as string[];
+    const [remotePaths, paths] = splitRemote(entry.paths as string[], `${where}.paths`, source, systems, toError);
 
     let exclude: string[] = [];
+    let remoteExclude: string[] = [];
     if (entry.exclude !== undefined) {
       if (
         !Array.isArray(entry.exclude) ||
@@ -221,7 +231,7 @@ export function parseCollections(
       ) {
         throw toError(`${source}: ${where}.exclude must be a list of globs.`);
       }
-      exclude = entry.exclude as string[];
+      [remoteExclude, exclude] = splitRemote(entry.exclude as string[], `${where}.exclude`, source, systems, toError);
     }
 
     let url: string | undefined;
@@ -245,14 +255,62 @@ export function parseCollections(
       );
     }
 
+    const [remote] = remotePaths;
+    if (remote !== undefined) {
+      const i = externalMetadata.findIndex((m) => hasPagePlaceholder(m.file));
+      if (i !== -1) {
+        throw toError(
+          `${source}: ${where}.externalMetadata[${String(i)}].file uses ${PAGE_PLACEHOLDER}, and ${systemOf(remote) ?? ""} pages have no path. Name one file.`,
+        );
+      }
+    }
+
     return {
       name,
       paths,
       exclude,
       externalMetadata,
       ...(url === undefined ? {} : { url }),
+      ...(remotePaths.length + remoteExclude.length === 0
+        ? {}
+        : { remote: { paths: remotePaths, exclude: remoteExclude } }),
     };
   });
+}
+
+/** Entries that name pages in another system, then the rest, each in its own order. */
+function splitRemote(
+  entries: readonly string[],
+  where: string,
+  source: string,
+  systems: readonly string[],
+  toError: (message: string) => Error,
+): [remote: string[], files: string[]] {
+  const remote: string[] = [];
+  const files: string[] = [];
+  for (const entry of entries) {
+    const system = systemOf(entry);
+    if (system === undefined) {
+      files.push(entry);
+      continue;
+    }
+    if (!systems.includes(system)) {
+      throw toError(`${source}: ${where} names ${system}, which tools: does not configure.`);
+    }
+    if (!isWholeSystem(entry) && systemPage(entry) === undefined) {
+      throw toError(`${source}: ${where} has "${entry}". Write ${system}:** or ${system}:<page id>.`);
+    }
+    remote.push(entry);
+  }
+  return [remote, files];
+}
+
+/** Whether the collection covers this page of another system. */
+export function coversSystemPage(collection: CollectionConfig, label: string): boolean {
+  const { remote } = collection;
+  if (remote === undefined || systemPage(label) === undefined) return false;
+  const covers = (pattern: string): boolean => systemPatternCovers(pattern, label);
+  return remote.paths.some(covers) && !remote.exclude.some(covers);
 }
 
 function isHttpUrl(value: string): boolean {

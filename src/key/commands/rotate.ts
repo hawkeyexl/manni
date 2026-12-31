@@ -59,6 +59,7 @@ import {
 } from "../../cite/index.js";
 import { holdsEncrypted } from "../../cite/core/reencrypt.js";
 import { requireText } from "../../cite/readers/index.js";
+import { Systems, requireSystemPage } from "../../cite/core/systems.js";
 import {
   PATH_JOIN,
   classifyRef,
@@ -84,6 +85,7 @@ import {
 import { isKeyedPin } from "../../shared/pin.js";
 import { isMember, selectCollections, type CollectionConfig } from "../../shared/collections.js";
 import { CITE_ONLY_EXTENSIONS, isCiteOnly } from "../../shared/cite-only.js";
+import { systemPatternCovers } from "../../shared/systems.js";
 import type { ConfigFile } from "../../shared/config-file.js";
 import { resolveEncryptionKey, writeEncryptionKey } from "../../shared/encryption-key.js";
 import { generateEncryptionKey, isValidEncryptionKey } from "../../shared/encryption.js";
@@ -441,7 +443,7 @@ async function planManifests(opts: {
     return plan;
   };
 
-  for (const entry of index.entries) {
+  for (const entry of [...index.entries, ...(index.systemEntries ?? [])]) {
     const plan = await planFor(`${entry.collection}\u0000${entry.file}\u0000${entry.join}`);
     if (plan === undefined) continue;
     const data: Record<string, unknown> = {};
@@ -513,8 +515,18 @@ export async function runKeyRotate(opts: KeyRotateOptions): Promise<KeyRotateRes
   const collections =
     file === null ? [] : selectCollections(file.collections, wanted, file.source, toKeyError);
   const fromCollections = opts.inputs.length === 0;
-  const inputs = fromCollections ? collections.flatMap((c) => c.paths) : opts.inputs;
-  if (inputs.length === 0) throw new KeyError(NO_FILES);
+  const systems = new Systems(file?.tools ?? {}, {
+    env,
+    offline: false,
+    unset: "Rotation reads every page with an encrypted claim. Nothing was written.",
+  });
+  const typed = opts.inputs.map((input) => systems.named(input));
+  const typedSystems = typed.filter((input) => systems.covers(input, cwd));
+  const systemInputs = fromCollections ? collections.flatMap((c) => c.remote?.paths ?? []) : typedSystems;
+  const inputs = fromCollections
+    ? collections.flatMap((c) => c.paths)
+    : typed.filter((input) => !typedSystems.includes(input));
+  if (inputs.length === 0 && systemInputs.length === 0) throw new KeyError(NO_FILES);
   // One base per run, as in cite and meta: typed paths from cwd, a
   // collection's `paths:` from the config's directory.
   const base = fromCollections && file !== null ? file.dir : cwd;
@@ -542,7 +554,7 @@ export async function runKeyRotate(opts: KeyRotateOptions): Promise<KeyRotateRes
     allowEmpty: opts.allowEmpty,
     ...gitignoreOptions({ flag: opts.respectGitignore, onNotice: opts.onNotice }),
   });
-  assertNonEmpty({
+  if (inputs.length > 0) assertNonEmpty({
     files,
     inputs,
     usingStdin: false,
@@ -595,27 +607,38 @@ export async function runKeyRotate(opts: KeyRotateOptions): Promise<KeyRotateRes
         });
   const manifests = new ManifestSet();
 
+  // The pages other systems hold (proposal 0138), by the manifests' entries.
+  const cited = sidecars?.systemPages(wanted.length > 0 ? collections.map((c) => c.name) : undefined) ?? [];
+  const systemFiles = cited.filter(
+    (label) =>
+      systemInputs.some((input) => systemPatternCovers(input, label)) &&
+      !(opts.exclude ?? []).some((pattern) => systemPatternCovers(pattern, label)),
+  );
+
   const planned: Planned[] = [];
   let wantsHistory = false;
-  for (const rel of files) {
+  for (const rel of [...files, ...systemFiles]) {
     const path = resolve(base, rel);
-    // A Word file holds no ciphertext itself. It is opened only for a claim
-    // whose hash is encrypted, since hashing it again needs its text.
+    // A Word file or a page in another system holds no ciphertext itself. It is
+    // read only for a claim whose hash is encrypted, since hashing it again
+    // needs its text.
+    const elsewhere = systems.history(rel);
     const wordFile = isCiteOnly(rel);
-    const before = wordFile ? "" : await readFile(path, "utf8");
-    const page = { file: rel, content: before, ...(format === undefined ? {} : { format }) };
+    const before = wordFile || elsewhere !== undefined ? "" : await readFile(path, "utf8");
+    const page = { file: rel, content: before, ...(format === undefined || elsewhere !== undefined ? {} : { format }) };
     // A page's own values first, then the entries its manifest holds.
     const sidecarWork = await rotateManifestCitations(sidecars, manifests, page, {
       root,
       fromKey,
       toKey,
       gitClient: client,
-      pageGitClient: pageClient,
+      pageGitClient: elsewhere ?? pageClient,
+      ...(elsewhere === undefined ? {} : { readText: async () => (await requireSystemPage(systems, rel)).content }),
       ...(wordFile ? { readText: async () => requireText(rel, await readFile(path)) } : {}),
       sourceIndex,
       checkouts,
     });
-    if (sidecarWork.wantsHistory) wantsHistory = true;
+    if (sidecarWork.wantsHistory && elsewhere === undefined) wantsHistory = true;
     if (!ANY_CIPHERTEXT.test(before)) {
       if (sidecarWork.rewritten.length === 0 && sidecarWork.skipped.length === 0) continue;
       planned.push({

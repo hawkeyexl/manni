@@ -74,6 +74,8 @@ import {
   spliceEntryField,
   unifiedDiff,
 } from "../core/write.js";
+import { systemPage } from "../../shared/systems.js";
+import { requireSystemPage } from "../core/systems.js";
 import { CiteError } from "../errors.js";
 import { checkoutResolver } from "./check.js";
 import type {
@@ -268,6 +270,11 @@ async function chooseCheckout(
   );
 }
 
+/** A page argument as `add` names its halves. */
+function renamed(arg: { page: string; lines?: PageLines }): { page: string; pageLines?: PageLines } {
+  return { page: arg.page, ...(arg.lines === undefined ? {} : { pageLines: arg.lines }) };
+}
+
 export async function runAdd(opts: AddOptions): Promise<AddResult> {
   const cwd = resolve(opts.cwd ?? process.cwd());
   const run = await resolveCiteRun({
@@ -284,6 +291,8 @@ export async function runAdd(opts: AddOptions): Promise<AddResult> {
   const { root } = run;
 
   const usingStdin = opts.page === STDIN_TOKEN;
+  const asked = usingStdin ? opts : { ...opts, pageLines: undefined, ...renamed(run.systems.argument(opts.page, opts.pageLines, cwd)) };
+  const system = systemPage(asked.page) !== undefined;
   if (usingStdin && opts.as === undefined) {
     throw new CiteError(STDIN_REQUIRES_AS);
   }
@@ -291,10 +300,10 @@ export async function runAdd(opts: AddOptions): Promise<AddResult> {
   // argument splits at its first `#/` only when no file has the whole name
   // and the file before it exists; whether that file is a record is asked
   // once it is read. Anything else is the path it always was.
-  let pagePath = opts.page;
+  let pagePath = asked.page;
   let pointer = opts.pagePointer;
   const cut = opts.page.indexOf("#/");
-  if (!usingStdin && pointer === undefined && cut > 0 && !existsSync(resolve(cwd, opts.page))) {
+  if (!usingStdin && !system && pointer === undefined && cut > 0 && !existsSync(resolve(cwd, opts.page))) {
     if (existsSync(resolve(cwd, opts.page.slice(0, cut)))) {
       pagePath = opts.page.slice(0, cut);
       pointer = opts.page.slice(cut + 1);
@@ -302,9 +311,13 @@ export async function runAdd(opts: AddOptions): Promise<AddResult> {
   }
   if (usingStdin) refuseStdin(opts.as);
   // `-` names no file: nothing to resolve, and nothing to write back to.
-  const path = usingStdin ? undefined : resolve(cwd, pagePath);
-  const label = path === undefined ? STDIN_LABEL : toPosix(relative(cwd, path));
-  const content = path === undefined ? (opts.stdinContent ?? "") : await readPageFile(path, label, opts.as);
+  const path = usingStdin || system ? undefined : resolve(cwd, pagePath);
+  const label = path !== undefined ? toPosix(relative(cwd, path)) : system ? pagePath : STDIN_LABEL;
+  const content = system
+    ? (await requireSystemPage(run.systems, label)).content
+    : path === undefined
+      ? (opts.stdinContent ?? "")
+      : await readPageFile(path, label, opts.as);
   // A pointer on a page that is not a record reads as today: the whole
   // argument is a path, and no file has that name.
   if (pointer !== undefined && !recordContent(label, content, opts.as)) {
@@ -341,7 +354,7 @@ export async function runAdd(opts: AddOptions): Promise<AddResult> {
   });
   const { format } = page;
 
-  const pageLines = opts.pageLines;
+  const { pageLines } = asked;
   const marker = opts.marker === true;
   const quote = opts.quote === true;
   const at = pageLines === undefined ? "" : `${label}:${spellLines(pageLines)}`;

@@ -31,7 +31,6 @@ import { readPage } from "./page.js";
 import { spellPointer, valueAt, valueText } from "./pointer.js";
 import { parseLines } from "./range.js";
 import { misplacedMarkerAt, movedUnit, unitText } from "./reanchor.js";
-import { shortCommit } from "./spell.js";
 import { ANY_FENCE, isMarkerLine } from "./statements.js";
 
 /**
@@ -480,7 +479,7 @@ export function claimDiff(input: {
     tail++;
   }
   const out = [
-    `--- ${input.file}@${shortCommit(input.commit)}:${input.was.at}`,
+    `--- ${input.file}@${input.commit.slice(0, 7)}:${input.was.at}`,
     `+++ ${input.file}:${input.now.at}`,
   ];
   for (const line of a.slice(0, head)) out.push(` ${line}`);

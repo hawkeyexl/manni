@@ -666,7 +666,7 @@ function replacementAt(
   format: string,
 ): Replacement | undefined {
   const was = claim.baselineText;
-  const commit = claim.commitSha;
+  const commit = claim.commitSha ?? claim.baselineVersion;
   if (was === undefined || commit === undefined) return undefined;
   const before = claimWords(was, format);
   const now = claimWords(text, format);
@@ -825,7 +825,7 @@ function anchoredNow(
  * blanket accept would then re-pin every such claim under that key.
  */
 function unconfirmed(claim: ClaimEnd, key: string | undefined): boolean {
-  return key !== undefined && claim.commitSha === undefined;
+  return key !== undefined && claim.commitSha === undefined && claim.baselineVersion === undefined;
 }
 
 function unconfirmedWhy(id: string | undefined): string {
@@ -907,7 +907,7 @@ function citationsIn(rows: readonly UpdateRewrite[]): number {
 
 export async function runUpdate(opts: UpdateOptions): Promise<UpdateRun> {
   const prepared = await prepareRun(opts, "updated", "update", { require: true });
-  const { run, files, usingStdin, forced, pageOptions, git } = prepared;
+  const { run, files, usingStdin, pageOptions, git } = prepared;
   await assertNoOrphans(prepared);
   const hits = joinHits();
   // Each manifest is read once and written once, however many of its pages
@@ -1371,11 +1371,11 @@ export async function runUpdate(opts: UpdateOptions): Promise<UpdateRun> {
   ): Promise<PageCitationReport> => {
     const setup = await prepared.setupFor(label, content);
     if (setup.sidecar !== undefined) hits.record(setup.sidecar, label);
-    const report = await checkCitations({ file: label, content, format: forced?.name }, setup.options);
+    const report = await checkCitations({ file: label, content, format: prepared.formatOf(label) }, setup.options);
     const { format } = report;
     const severity = resolveSeverity(setup.options.severity);
     const page = readPage(label, content, {
-      ...(forced === undefined ? {} : { format: forced.name }),
+      ...(prepared.formatOf(label) === undefined ? {} : { format: prepared.formatOf(label) }),
       ...(setup.options.citations === undefined ? {} : { citations: setup.options.citations }),
       ...(setup.options.owned === undefined ? {} : { owned: setup.options.owned }),
     });

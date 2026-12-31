@@ -32,12 +32,7 @@ import { isKeyedPin } from "./hash.js";
 import { spellPointer } from "./pointer.js";
 import { parseSrc } from "./range.js";
 import { RULE_ID_PREFIX, guidanceFor, ruleId } from "./severity.js";
-import { listOf, shortSrc } from "./spell.js";
-
-/** The seven characters a person reads a commit by. */
-function short(commit: string): string {
-  return commit.slice(0, 7);
-}
+import { listOf, shortCommit as short, shortSrc } from "./spell.js";
 
 function plural(n: number, noun: string): string {
   return `${String(n)} ${noun}${n === 1 ? "" : "s"}`;
@@ -178,7 +173,8 @@ export function claimMessageFor(result: CitationResult): string {
         `the claim at ${at(where ?? "?")} now appears at lines ${listOf(claim.candidateFileLines ?? [])}.`,
       );
     case "reanchored": {
-      const since = claim.commitSha === undefined ? "" : ` since ${short(claim.commitSha)}`;
+      const from = claim.commitSha ?? claim.baselineVersion;
+      const since = from === undefined ? "" : ` since ${short(from)}`;
       // A claim-lines entry moved onto its new run; a marker-anchored one
       // never moves, because the marker travels with its own text.
       const to =
@@ -197,8 +193,9 @@ export function claimMessageFor(result: CitationResult): string {
       }
       return named(id, `the claim at ${at(where)} has ${claimChange(claim)}`);
     // A pointer claim's `missing` is composed above, so this is a claim whose
-    // hash is encrypted.
+    // hash is encrypted, or one on a page its system does not have.
     case "missing":
+      if (claim.notThere !== undefined) return named(id, `${claim.notThere}.`);
       return named(id, "no encryption key is available to check this claim.");
     case "current":
     case "skipped":
@@ -211,12 +208,13 @@ function claimChange(claim: ClaimEnd): string {
   if (claim.historyAvailable === false) {
     return "changed since it was pinned (history unavailable; fetch-depth: 0).";
   }
-  if (claim.commitSha === undefined) return "changed since it was pinned.";
-  const at = short(claim.commitSha);
+  const from = claim.commitSha ?? claim.baselineVersion;
+  if (from === undefined) return "changed since it was pinned.";
+  const at = short(from);
   // Zero commits since would read as "just now". The working tree holding the
   // change is what it actually means, so it says that.
   const since = claim.commitsSince ?? [];
-  const count = since.length === 0 ? "uncommitted" : plural(since.length, "commit");
+  const count = since.length === 0 ? "uncommitted" : plural(since.length, claim.commitSha === undefined ? "version" : "commit");
   return `changed since ${at}, ${count}.`;
 }
 
@@ -252,7 +250,7 @@ function claimRuleOf(claim: ClaimEnd): CiteRule | undefined {
 }
 
 /** Where a finding about a whole entry sits: its own line, in its own file. */
-function entrySite(result: CitationResult): Pick<CitationFinding, "line" | "file"> {
+export function entrySite(result: CitationResult): Pick<CitationFinding, "line" | "file"> {
   const site: Pick<CitationFinding, "line" | "file"> = {};
   if (result.origin.line !== undefined) site.line = result.origin.line;
   if (result.origin.kind === "manifest") site.file = result.origin.file;
@@ -269,6 +267,12 @@ function anchorSite(result: CitationResult): Pick<CitationFinding, "line" | "fil
 export function findingsFor(
   results: readonly CitationResult[],
   severity: Readonly<Record<CiteRule, CiteSeverity>>,
+  /**
+   * For a page another system holds, where a finding about each source sits.
+   * No reporter can annotate such a page, so a finding about the claim sits on
+   * its entry, and one about the source on the source (proposal 0138).
+   */
+  sourceSite?: (result: CitationResult) => Pick<CitationFinding, "line" | "file"> | undefined,
 ): CitationFinding[] {
   const out: CitationFinding[] = [];
   const push = (
@@ -310,7 +314,7 @@ export function findingsFor(
       } else if (rule !== undefined) {
         // A claim pin that anchors nothing has no page line to sit on.
         const site =
-          claimLine(claim) === undefined && result.markerLine === undefined
+          sourceSite !== undefined || (claimLine(claim) === undefined && result.markerLine === undefined)
             ? entrySite(result)
             : { line: claimLine(claim) ?? result.markerLine };
         push(result, rule, withRemedy(claimMessageFor(result), remedyFor(rule, result)), site);
@@ -324,7 +328,7 @@ export function findingsFor(
       result,
       rule,
       withRemedy(messageFor(result.source), remedyFor(rule, result)),
-      anchorSite(result),
+      sourceSite === undefined ? anchorSite(result) : (sourceSite(result) ?? entrySite(result)),
       extra,
     );
   }
@@ -410,7 +414,7 @@ const NO_KEY_REMEDY = "Set MANNI_ENCRYPTION_KEY, or encryptionKey: at the top of
  */
 function wrongKeyHint(result: CitationResult): string {
   const keyed = isKeyedPin(result.citation.claim?.integrity ?? "");
-  return keyed && result.claim?.commitSha === undefined
+  return keyed && result.claim?.commitSha === undefined && result.claim?.baselineVersion === undefined
     ? " If the key was rotated, update MANNI_ENCRYPTION_KEY."
     : "";
 }
@@ -487,6 +491,7 @@ export function remedyFor(rule: CiteRule, result: CitationResult | undefined): s
       }
       return `Check it still matches the source, then run ${accept}.${wrongKeyHint(result)}`;
     case "claim-missing":
+      if (result.claim?.missingReason === "not-found") return "Check the page and the token before removing the entry.";
       return NO_KEY_REMEDY;
     default:
       return undefined;
