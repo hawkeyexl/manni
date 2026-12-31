@@ -380,6 +380,12 @@ describe("a run whose systems hold no cited page", () => {
     expect(await refusal(check({ inputs: ["confluence:**"], exclude: ["confluence:**"] }))).toContain("No files matched.");
   });
 
+  it("is not a page named by its id, which key rotate then has nothing to do for", async () => {
+    const run = await runKeyRotate({ cwd: dir, inputs: [PAGE], to: NEXT, env: env({ MANNI_ENCRYPTION_KEY: KEY }) });
+    expect(run.exitCode).toBe(0);
+    expect(site.requests).toEqual([]);
+  });
+
   it("is no matter beside files that are there", async () => {
     expect((await check()).pages.map((p) => p.file)).toEqual(["docs/guide.md"]);
   });
@@ -392,6 +398,16 @@ describe("the other tools", () => {
     expect((await runValidate({ cwd: dir, inputs: [] })).summary.files).toBe(1);
     write("runbooks.citations.yaml", `${read("runbooks.citations.yaml")}docs/gone.md:\n  citations: []\n`);
     expect(await refusal(runValidate({ cwd: dir, inputs: [] }))).toContain('names "docs/gone.md", which this run did not load');
+  });
+
+  it("manni check and manni status find cite not set up while no page is cited", async () => {
+    config("", "");
+    for (const scope of [{ kind: "all" }, { kind: "changed", ref: "HEAD" }] as const) {
+      // No domain is set up here, which is what it says, rather than that cite could not run.
+      expect(await refusal(runFamilyCheck({ cwd: dir, scope }))).toContain("Nothing is set up to check in manni.config.yaml.");
+    }
+    expect((await runStatus({ cwd: dir })).domains.find((d) => d.name === "cite")?.status).toBe("not-set-up");
+    expect(site.requests).toEqual([]);
   });
 
   it("manni check reads it offline, beside files or alone", async () => {

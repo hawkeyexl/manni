@@ -105,9 +105,14 @@ export const NEXT: Readonly<Record<Domain, string>> = {
 export const NO_FILES = "no collection holds files";
 export const NO_FILES_NEXT = "Add a collection whose paths name files.";
 
+/** Whether each collection names only pages in another system. */
+export function namesNoFiles(family: Family): boolean {
+  return family.collections.length > 0 && family.collections.every((c) => c.paths.length === 0);
+}
+
 /** Whether `domain` has anything to read. Only `cite` reads a page another system holds. */
 export function readsNothing(family: Family, domain: Domain): boolean {
-  return domain !== "cite" && family.collections.length > 0 && family.collections.every((c) => c.paths.length === 0);
+  return domain !== "cite" && namesNoFiles(family);
 }
 
 /** Why every domain is not set up when the config declares no collections, and what to do. */

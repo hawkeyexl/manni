@@ -85,7 +85,7 @@ import {
 import { isKeyedPin } from "../../shared/pin.js";
 import { isMember, selectCollections, type CollectionConfig } from "../../shared/collections.js";
 import { CITE_ONLY_EXTENSIONS, isCiteOnly } from "../../shared/cite-only.js";
-import { systemPatternCovers } from "../../shared/systems.js";
+import { isWholeSystem, systemPatternCovers } from "../../shared/systems.js";
 import type { ConfigFile } from "../../shared/config-file.js";
 import { resolveEncryptionKey, writeEncryptionKey } from "../../shared/encryption-key.js";
 import { generateEncryptionKey, isValidEncryptionKey } from "../../shared/encryption.js";
@@ -612,12 +612,13 @@ export async function runKeyRotate(opts: KeyRotateOptions): Promise<KeyRotateRes
 
   // The pages other systems hold (proposal 0138), by the manifests' entries.
   const cited = sidecars?.systemPages(wanted.length > 0 ? collections.map((c) => c.name) : undefined) ?? [];
+  const excluded = (label: string): boolean => (opts.exclude ?? []).some((pattern) => systemPatternCovers(pattern, label));
   const systemFiles = cited.filter(
-    (label) =>
-      systemInputs.some((input) => systemPatternCovers(input, label)) &&
-      !(opts.exclude ?? []).some((pattern) => systemPatternCovers(pattern, label)),
+    (label) => systemInputs.some((input) => systemPatternCovers(input, label)) && !excluded(label),
   );
-  if (systemInputs.length > 0) refuseEmpty([...files, ...systemFiles]);
+  // A page named by its id is there to rotate, even when nothing cites it.
+  const named = systemInputs.filter((input) => !isWholeSystem(input) && !excluded(input));
+  if (systemInputs.length > 0) refuseEmpty([...files, ...systemFiles, ...named]);
 
   const planned: Planned[] = [];
   let wantsHistory = false;
