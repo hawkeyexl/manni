@@ -33,9 +33,9 @@ docs/src/content/docs/cite/get-started/index.mdx:
         integrity: sha256-ebb876f939c27df3f6d82751d2fb89d27c065f610bee15f81baf79ce6d208694
       source:
         file: src/cite/commands/check.ts
-        lines: 409-420
+        lines: 405-416
         integrity: sha256-f5d72b7b89c8460408018e6f8979dfcc7d57a25f66d11ccea8b17ac59a2d9be7
-        commit-sha: 6362979cb131a5474a589852162b9bee5ede2c6c
+        commit-sha: e4a98e0b77b36b2b70d9666720bf8359727a9c28
     - id: no-git-notice
       claim:
         lines: 26

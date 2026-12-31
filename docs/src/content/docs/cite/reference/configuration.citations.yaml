@@ -206,17 +206,17 @@ docs/src/content/docs/cite/reference/configuration.mdx:
         integrity: sha256-32e04d8b6c6640a44eca79f44945bfed9c60f4e4e25705ee6d4fb419f238661a
       source:
         file: src/cite/commands/check.ts
-        lines: 443-453
+        lines: 439-449
         integrity: sha256-e79d3b2571410e49b53e530e13b534b1561c839783889543fbdbaccad4f7d849
-        commit-sha: 6362979cb131a5474a589852162b9bee5ede2c6c
+        commit-sha: e4a98e0b77b36b2b70d9666720bf8359727a9c28
     - id: history-notice-key-rotate
       claim:
         integrity: sha256-32e04d8b6c6640a44eca79f44945bfed9c60f4e4e25705ee6d4fb419f238661a
       source:
         file: src/key/commands/rotate.ts
-        lines: 698
+        lines: 693
         integrity: sha256-3b30a733a0353dc8e6e61975ff787ea3204ab57d2b8331fb96c59dbf932e4119
-        commit-sha: 6efa40bc08226e5c8c1f9f341da7ce8312f735ad
+        commit-sha: e4a98e0b77b36b2b70d9666720bf8359727a9c28
     - id: commit-notice-add
       claim:
         integrity: sha256-32e04d8b6c6640a44eca79f44945bfed9c60f4e4e25705ee6d4fb419f238661a
@@ -391,9 +391,9 @@ docs/src/content/docs/cite/reference/configuration.mdx:
         integrity: sha256-9924707f21479f4ffb6babb0142f92f6c4cbe2342dd31205f61a7ad4aac0a9a5
       source:
         file: src/cite/commands/check.ts
-        lines: 456-458
+        lines: 452-454
         integrity: sha256-8aaab865086d96a731433becc46559e3e1299ac52160f7d74765554664ace732
-        commit-sha: 6362979cb131a5474a589852162b9bee5ede2c6c
+        commit-sha: e4a98e0b77b36b2b70d9666720bf8359727a9c28
     - id: env-key-wins
       claim:
         integrity: sha256-843a46e6a090b80709a152e44d1a5a17fb0f1b45c38112e7e9195045700a0a57
@@ -423,9 +423,9 @@ docs/src/content/docs/cite/reference/configuration.mdx:
         integrity: sha256-843a46e6a090b80709a152e44d1a5a17fb0f1b45c38112e7e9195045700a0a57
       source:
         file: src/key/commands/rotate.ts
-        lines: 660-676
+        lines: 655-671
         integrity: sha256-7a1d51bcca5f3982c7eed73b1eb29641be43359241cd23a3cf7cd4f4cc39e1f8
-        commit-sha: 6efa40bc08226e5c8c1f9f341da7ce8312f735ad
+        commit-sha: e4a98e0b77b36b2b70d9666720bf8359727a9c28
     - id: rotate-manifest
       claim:
         integrity: sha256-843a46e6a090b80709a152e44d1a5a17fb0f1b45c38112e7e9195045700a0a57
