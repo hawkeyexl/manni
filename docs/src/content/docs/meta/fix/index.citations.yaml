@@ -91,9 +91,9 @@ docs/src/content/docs/meta/fix/index.mdx:
         integrity: sha256-bf9d70dd66236879cb684f86c905690882f7b7544535127fe19740c1e952c780
       source:
         file: src/meta/core/config.ts
-        lines: 1899-1906
+        lines: 1905-1912
         integrity: sha256-e27d3a9f31a8d43f384c35833d5062ac05f23ffb968e2c52197d229b1df52a15
-        commit-sha: b429d35469a6d2e511f3be0b04ed51277e1fb917
+        commit-sha: 6c2320c9c64c8e91593ffafb502b9b720a7c525a
     - id: schema-not-found-exits-2
       claim:
         integrity: sha256-48f335ff4af3d5711231bfc5537aa94edad45cd09be1e3a803e0a0583dc47956
