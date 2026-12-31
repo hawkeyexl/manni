@@ -255,9 +255,9 @@ docs/src/content/docs/cite/reference/citations.mdx:
         integrity: sha256-771c178e8f926df43c4c2fea4b782ec8d8b1e2ec53a8fab3a2d5f462350a957e
       source:
         file: src/cite/core/check-page.ts
-        lines: 541-547
+        lines: 543-549
         integrity: sha256-3849602b3122eb1b1b5b858d50850009800c2d3de6fd03fd5c74c397e3736a23
-        commit-sha: f56bf8179b825dbd6648e367e00232eb38b5aa60
+        commit-sha: 6362979cb131a5474a589852162b9bee5ede2c6c
     - id: hashing-rule-schema
       claim:
         integrity: sha256-3cd2c661c5edf040586cf145dfdd0a83f4b86a521f8392837af2a9b42526fab3
@@ -448,8 +448,8 @@ docs/src/content/docs/cite/reference/citations.mdx:
       source:
         file: src/cite/core/check-page.ts
         lines: 170-182
-        integrity: sha256-88e0dbd8fbcb93d5f43f2ca0eb199d5adaf9057bbdc6b13a27ba80a75d9a9076
-        commit-sha: f56bf8179b825dbd6648e367e00232eb38b5aa60
+        integrity: sha256-863c54f0ff741b202e990d26cb5ae13377ce34aca14a19c4a9fb9b9e98b030dc
+        commit-sha: 6362979cb131a5474a589852162b9bee5ede2c6c
     - id: quote-needs-anchor
       claim:
         integrity: sha256-a1335331d4d2317a89c52559f2c907c28d46c06b0199af3ece315a3708b2022d
@@ -668,9 +668,9 @@ docs/src/content/docs/cite/reference/citations.mdx:
         integrity: sha256-66d984dcd8078605eb968d29ba0bc1fb5e2a56ff6c01818d7ec244c342d57353
       source:
         file: src/cite/core/check-page.ts
-        lines: 541-547
+        lines: 543-549
         integrity: sha256-3849602b3122eb1b1b5b858d50850009800c2d3de6fd03fd5c74c397e3736a23
-        commit-sha: f56bf8179b825dbd6648e367e00232eb38b5aa60
+        commit-sha: 6362979cb131a5474a589852162b9bee5ede2c6c
     - id: severity-fourteen-rules
       claim:
         integrity: sha256-66d984dcd8078605eb968d29ba0bc1fb5e2a56ff6c01818d7ec244c342d57353
@@ -823,9 +823,9 @@ docs/src/content/docs/cite/reference/citations.mdx:
         integrity: sha256-3c10a1c91fb4d3b5bee120d2bb2d33286768b463c78185bbfadadd7c211e0480
       source:
         file: src/cite/core/check-page.ts
-        lines: 443-447
+        lines: 445-449
         integrity: sha256-af948ca69025b3dea34c93f6ff0ef86170c15b2303b5e5ed172e2c932e8c3fcb
-        commit-sha: f56bf8179b825dbd6648e367e00232eb38b5aa60
+        commit-sha: 6362979cb131a5474a589852162b9bee5ede2c6c
     - id: claim-moved-meaning
       claim:
         lines: 807-809
@@ -1048,9 +1048,9 @@ docs/src/content/docs/cite/reference/citations.mdx:
         integrity: sha256-bccc1f631ec6ec376431ab300610cf647e901042afebf4e8e4da19eaf8e91eae
       source:
         file: src/cite/core/check-page.ts
-        lines: 401-442
+        lines: 403-444
         integrity: sha256-e291d578ecc576094c3137f6f989e9e430fa17b99ca5c4fc43ae2fece65e96ad
-        commit-sha: 3ddd140da0ec2eeb79c5750493e88d05a9ea2fee
+        commit-sha: 6362979cb131a5474a589852162b9bee5ede2c6c
     - id: source-changed-default
       claim:
         lines: 831-833
@@ -1256,9 +1256,9 @@ docs/src/content/docs/cite/reference/citations.mdx:
         integrity: sha256-465887c1856e20c36e2f0ac2f43eec240f97fc5d2bcada9166781d46022e819e
       source:
         file: src/cite/core/check-page.ts
-        lines: 363-392
+        lines: 365-394
         integrity: sha256-efe8ecbdeecedfe397892eeacb1f776b8f974fdbef5944a16fc5c76a499fe9fa
-        commit-sha: f56bf8179b825dbd6648e367e00232eb38b5aa60
+        commit-sha: 6362979cb131a5474a589852162b9bee5ede2c6c
     - id: marker-misplaced-default
       claim:
         lines: 978-981
