@@ -129,6 +129,50 @@ collections:
 Only `cite` reads those pages. Every other command leaves them out, and
 `meta validate` accepts a manifest entry for one that is there.
 
+### Confluence
+
+A [Confluence page](/manni/cite/reference/citations/#confluence-pages) needs its
+site under the family's `tools:`, and a collection that names it:
+
+```yaml title="manni.config.yaml"
+tools:
+  confluence:
+    url: https://acme.atlassian.net/wiki
+    tokenEnv: CONFLUENCE_TOKEN
+collections:
+  - name: runbooks
+    paths: ["confluence:**"]
+    externalMetadata:
+      - file: runbooks.citations.yaml
+        keys: [citations]
+```
+
+| Key | Type | Required | Default | Description |
+|---|---|---|---|---|
+| `tools.confluence.url` | `string` | yes | none | The Confluence Cloud site's base URL, `https` only. |
+| `tools.confluence.tokenEnv` | `string` | no | none | The environment variable that holds the token. `email:token` is sent as Basic auth, and anything else as a bearer token. Absent, requests are anonymous. |
+
+`confluence:**` is every Confluence page the manifest cites, and
+`confluence:12345` is one page. `exclude` takes both. The manifest is one named
+file, because these pages have no path for `{page}` to stand for.
+
+The token goes to the site. When an `atlassian.net` site refuses it, manni
+tries Atlassian's API gateway once, which is where a token with scopes works. It
+is sent nowhere else, and no message holds it.
+
+These stop a run (exit 2):
+
+```
+manni: manni.config.yaml: tools.confluence.url is required.
+manni: manni.config.yaml: tools.confluence.url must be an https URL.
+manni: manni.config.yaml: collections[1].paths names confluence, which tools: does not configure.
+manni: manni.config.yaml: collections[1].externalMetadata[0].file uses {page}, and confluence pages have no path. Name one file.
+manni: manni.config.yaml: cite.repos.confluence is also a system under tools. Rename the repo.
+manni: confluence: the environment variable CONFLUENCE_TOKEN named by "tokenEnv" is not set. Set it, or pass --offline to skip what needs it.
+manni: confluence: the site refused CONFLUENCE_TOKEN (HTTP 401).
+manni: confluence:12345 could not be read: HTTP 503.
+```
+
 A `file` without `{page}`, such as `docs-citations.yaml`, keeps every page's
 entries in one manifest for the collection instead.
 

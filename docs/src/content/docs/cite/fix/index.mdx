@@ -122,7 +122,7 @@ the entry's own line, in the manifest when a sidecar owns it.
 | [`claim-moved-ambiguous`](#claim-moved-ambiguous) | warning | The pinned page text now occurs in more than one place. The pinned metadata value now occurs at more than one pointer. | Re-add over a range that occurs once, or `remove` and re-add the pointer |
 | [`claim-reanchored`](#claim-reanchored) | notice | The pinned words are unchanged, and only the layout around them moved. | `manni cite update` |
 | [`claim-changed`](#claim-changed) | warning | The sentence was edited since it was pinned. The metadata value was edited since it was pinned. | Read it, then `update --accept --only <id>` |
-| [`claim-missing`](#claim-missing) | warning | The claim's hash is encrypted, and there is no key to check it. The pinned metadata value is gone from the record. | Set the key, or `manni cite remove --only <id>` |
+| [`claim-missing`](#claim-missing) | warning | The claim's hash is encrypted, and there is no key to check it. The page is not in its system. The pinned metadata value is gone from the record. | Set the key, check the page, or `manni cite remove --only <id>` |
 | [`marker-orphan`](#marker-orphan) | error | A marker names an id no entry has. | Fix the id, or add the entry |
 | [`marker-invalid`](#marker-invalid) | error | A marker the tool cannot read, including one carrying JSON. | Write an id, and keep the entry out of the body |
 | [`marker-repeated`](#marker-repeated) | warning | Two markers name one id. | Delete one, or give the second entry its own id |
@@ -554,7 +554,7 @@ manni cite remove --only unknown-schema records/personas/theo.md
 If the claim still stands somewhere in the record, pin it at its pointer
 now with `cite add`.
 
-A body-line claim reads `missing` for one reason only. Its
+A body-line claim reads `missing` for two reasons. In the first, its
 [hash is encrypted](/manni/cite/reference/citations/#encrypted-claim-hashes),
 and the run has no key to check it:
 
@@ -565,6 +565,17 @@ and the run has no key to check it:
 ```
 
 **Fix.** Set the key where the check runs. The source is checked either way.
+
+In the second, the claim is on a
+[Confluence page](/manni/cite/reference/citations/#confluence-pages) the site
+does not have, or does not show this token:
+
+```
+timeout: confluence:12345 is not there, or CONFLUENCE_TOKEN cannot see it. Check the page and the token before removing the entry.
+```
+
+**Fix.** Open the page as the token's owner. If it is there, give the token
+access. If it is gone, `manni cite remove --only timeout` drops the entry.
 
 ## Anchor and entry rules
 

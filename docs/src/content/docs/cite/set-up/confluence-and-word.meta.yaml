@@ -1,0 +1,23 @@
+docs/src/content/docs/cite/set-up/confluence-and-word.mdx:
+  personas:
+    - maya
+    - devin
+  journeys:
+    - m36
+  visibility: public
+  review-interval: P180D
+  source-of-truth:
+    - path: src/cite/readers/confluence.ts
+    - path: src/cite/readers/docx.ts
+    - path: src/cite/core/systems.ts
+    - path: test/cite/system-pages.test.ts
+  eval-suite: cite
+  evals:
+    - id: connect-confluence
+      assertion: A reader can configure a Confluence site and a collection whose manifest holds its citations.
+      type: capability
+      grader: ai
+    - id: gate-without-token
+      assertion: A reader can add a pull request step that checks cited code with --offline and no Confluence token.
+      type: capability
+      grader: ai
