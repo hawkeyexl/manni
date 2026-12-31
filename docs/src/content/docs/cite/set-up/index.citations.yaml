@@ -6,9 +6,9 @@ docs/src/content/docs/cite/set-up/index.mdx:
         integrity: sha256-cec325de69bf693353861ae2bd7ae7eec24af313ce892f7a22108f475c331eab
       source:
         file: src/cite/core/config.ts
-        lines: 377-392
-        integrity: sha256-68e6a8d538d09914a70b3208fdf5b954e86110e1318954e1066d139891416e9e
-        commit-sha: ddba7252337859626421b6060ae8952f93f61653
+        lines: 380-404
+        integrity: sha256-fd99ac178f235343f2840c48745d0a8224f7fde0c1727426c0fcda10faa504f9
+        commit-sha: 75de4fa053ab0245d4ca8f900ef1a15d130a65d4
     - id: entry-written-to-frontmatter
       claim:
         lines: 24
@@ -51,9 +51,9 @@ docs/src/content/docs/cite/set-up/index.mdx:
         integrity: sha256-4ec87c8ea55fa4ce990393f81dd8477fed6b871248a097882ab85f71f3c281b9
       source:
         file: src/cite/core/config.ts
-        lines: 377-392
-        integrity: sha256-68e6a8d538d09914a70b3208fdf5b954e86110e1318954e1066d139891416e9e
-        commit-sha: ddba7252337859626421b6060ae8952f93f61653
+        lines: 380-404
+        integrity: sha256-fd99ac178f235343f2840c48745d0a8224f7fde0c1727426c0fcda10faa504f9
+        commit-sha: 75de4fa053ab0245d4ca8f900ef1a15d130a65d4
     - id: collection-exclude-config-relative
       claim:
         lines: 40
@@ -69,9 +69,9 @@ docs/src/content/docs/cite/set-up/index.mdx:
         integrity: sha256-4a1a300c1c811056c013f6769ba47191520738275cff7bece405ea95ea9c7696
       source:
         file: src/cite/core/config.ts
-        lines: 386-389
-        integrity: sha256-8d7a958a03f94a2a337b2eb233fb260a7aa334890e931b729c7289bdceec3dcc
-        commit-sha: ddba7252337859626421b6060ae8952f93f61653
+        lines: 389-401
+        integrity: sha256-7bef82c82ca13d5a80238d793376b5859d7b5a30acf7d2761173f27c9c44b5f8
+        commit-sha: 75de4fa053ab0245d4ca8f900ef1a15d130a65d4
     - id: collection-flag-narrows
       claim:
         lines: 42
@@ -87,9 +87,9 @@ docs/src/content/docs/cite/set-up/index.mdx:
         integrity: sha256-d13ac5d9e22d7b868f42d8e569af7ef55be3234a89518b5dd5422e18f2dc24be
       source:
         file: src/cite/core/config.ts
-        lines: 386-392
-        integrity: sha256-6645471fc70a60e3b0ce86eb2d80cd138f747f553be3a56600733f83778d1e9f
-        commit-sha: ddba7252337859626421b6060ae8952f93f61653
+        lines: 389-404
+        integrity: sha256-362ae92d841ad81966b0fb1b3dc2244598d44dcee097e98dd57650ad52a50ed0
+        commit-sha: 75de4fa053ab0245d4ca8f900ef1a15d130a65d4
     - id: six-cite-keys
       claim:
         lines: 47-49
@@ -168,9 +168,9 @@ docs/src/content/docs/cite/set-up/index.mdx:
         integrity: sha256-80151343b5cbf3a9aedad361bb81934b2e3cb0a672a90bf68088b71e5ac2860d
       source:
         file: src/cite/cli.ts
-        lines: 432-439
-        integrity: sha256-12f298c29666e061818796a3ea5b80f08d332e5ea7506de009d7f3226aa0cad1
-        commit-sha: 6c17c033eb8b602cd1fd0776cad46004ff82b304
+        lines: 438-445
+        integrity: sha256-1a3469b1dbb2ed388904e0a5348cfdbd3cf35bbc8a83691a19ba19ca9a4619c5
+        commit-sha: 75de4fa053ab0245d4ca8f900ef1a15d130a65d4
     - id: add-dry-run-prints-diff
       claim:
         lines: 83
@@ -230,9 +230,9 @@ docs/src/content/docs/cite/set-up/index.mdx:
         integrity: sha256-622dccd00088a07c45e856fc590b1d9b59c7df0e85b90e35f06dcc305d171bf2
       source:
         file: src/cite/commands/check.ts
-        lines: 178-182
-        integrity: sha256-dd1fd746781a236fa50aca4af4a370c3d18e06a6eb84ceda7b7eb3eb133f10cb
-        commit-sha: 3735df74674b6a8935d9bd1d445b93f8102a82f8
+        lines: 183-187
+        integrity: sha256-70bba528892fb21725f493b4bf053b0a472fb97dc4db9f78a2e4b4dead6c7d03
+        commit-sha: 75de4fa053ab0245d4ca8f900ef1a15d130a65d4
     - id: no-inputs-exits-2
       claim:
         integrity: sha256-622dccd00088a07c45e856fc590b1d9b59c7df0e85b90e35f06dcc305d171bf2
@@ -251,7 +251,7 @@ docs/src/content/docs/cite/set-up/index.mdx:
         commit-sha: 6c17c033eb8b602cd1fd0776cad46004ff82b304
     - id: default-entry-in-frontmatter
       claim:
-        integrity: sha256-8b133590d3d3304ede7ee0c9566716a6cb6bd1447daf8503dcd973de8e03e052
+        integrity: sha256-2f995dc27d16065761b3488ea015c7ffacbd9fba17cfb58fc91201ccefde5f4f
       source:
         file: src/cite/commands/add.ts
         lines: 748

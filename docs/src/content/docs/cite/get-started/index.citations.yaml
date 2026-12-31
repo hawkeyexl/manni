@@ -194,9 +194,9 @@ docs/src/content/docs/cite/get-started/index.mdx:
         integrity: sha256-b7b0efde6dec3badb6eebbd57de35a21097d1fc6215167c7ed38597d6961e07c
       source:
         file: src/cite/core/config.ts
-        lines: 386-392
-        integrity: sha256-6645471fc70a60e3b0ce86eb2d80cd138f747f553be3a56600733f83778d1e9f
-        commit-sha: ddba7252337859626421b6060ae8952f93f61653
+        lines: 389-404
+        integrity: sha256-362ae92d841ad81966b0fb1b3dc2244598d44dcee097e98dd57650ad52a50ed0
+        commit-sha: 75de4fa053ab0245d4ca8f900ef1a15d130a65d4
     - id: one-row-per-citation
       claim:
         integrity: sha256-90702f030711b7eb8082ab66cedfaf540d13df1a13dc94bc18e5e27747f82816
@@ -303,9 +303,9 @@ docs/src/content/docs/cite/get-started/index.mdx:
         integrity: sha256-c21cd69006a6aa11dac4db174375aa1381e5b7323ee898fb336799a6e933d96f
       source:
         file: src/cite/core/adapt.ts
-        lines: 319-329
-        integrity: sha256-7adae4e4c59ea788d442a4258a9d8cab5760f6281f8306406b860622b1a7a226
-        commit-sha: 6c17c033eb8b602cd1fd0776cad46004ff82b304
+        lines: 323-333
+        integrity: sha256-5c0d276b660740e4658eafe58e3ba122f03d93eaba430363e21a5294cc4b3fbc
+        commit-sha: 75de4fa053ab0245d4ca8f900ef1a15d130a65d4
     - id: commits-touching-file
       claim:
         integrity: sha256-c21cd69006a6aa11dac4db174375aa1381e5b7323ee898fb336799a6e933d96f
@@ -707,9 +707,9 @@ docs/src/content/docs/cite/get-started/index.mdx:
         integrity: sha256-ea02f22b05ec9a2ca0ce72a44ebd3410271e82db87e5835835e32e3e51313de9
       source:
         file: src/cite/reporters/pretty.ts
-        lines: 347-350
-        integrity: sha256-3e038ad23a4ceb1ef5bf2e72f7bf2d32eba551128c0c9a7350e4efea907d5d4f
-        commit-sha: 3735df74674b6a8935d9bd1d445b93f8102a82f8
+        lines: 349-353
+        integrity: sha256-3412d73c8c411e9faea83f22b8e5ab9aa99e26bbdf98f16b959c37980895ee7d
+        commit-sha: 75de4fa053ab0245d4ca8f900ef1a15d130a65d4
     - id: claim-column
       claim:
         lines: 193-195

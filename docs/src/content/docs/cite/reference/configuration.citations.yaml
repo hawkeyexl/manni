@@ -13,9 +13,9 @@ docs/src/content/docs/cite/reference/configuration.mdx:
         integrity: sha256-697d6df0842dbdc4e3131655c962b599e4a9983920c38df8029270b018007fdb
       source:
         file: src/cite/core/config.ts
-        lines: 377-392
-        integrity: sha256-68e6a8d538d09914a70b3208fdf5b954e86110e1318954e1066d139891416e9e
-        commit-sha: ddba7252337859626421b6060ae8952f93f61653
+        lines: 380-404
+        integrity: sha256-fd99ac178f235343f2840c48745d0a8224f7fde0c1727426c0fcda10faa504f9
+        commit-sha: 75de4fa053ab0245d4ca8f900ef1a15d130a65d4
     - id: collections-alone-is-cite-config
       claim:
         integrity: sha256-697d6df0842dbdc4e3131655c962b599e4a9983920c38df8029270b018007fdb
@@ -338,9 +338,9 @@ docs/src/content/docs/cite/reference/configuration.mdx:
         integrity: sha256-8c1d19f2af3d0319ad86dd5ffc2e9d5d1e3b154b15f3492f4ef40f9aac2b0020
       source:
         file: src/cite/core/config.ts
-        lines: 386-392
-        integrity: sha256-6645471fc70a60e3b0ce86eb2d80cd138f747f553be3a56600733f83778d1e9f
-        commit-sha: ddba7252337859626421b6060ae8952f93f61653
+        lines: 389-404
+        integrity: sha256-362ae92d841ad81966b0fb1b3dc2244598d44dcee097e98dd57650ad52a50ed0
+        commit-sha: 75de4fa053ab0245d4ca8f900ef1a15d130a65d4
     - id: rel-root-config
       claim:
         lines: 293
@@ -365,9 +365,9 @@ docs/src/content/docs/cite/reference/configuration.mdx:
         integrity: sha256-a6ff001cb94ff5525674b8c7f922b921f5c417e99fdcebefa7bdae19885bac59
       source:
         file: src/cite/core/config.ts
-        lines: 386-392
-        integrity: sha256-6645471fc70a60e3b0ce86eb2d80cd138f747f553be3a56600733f83778d1e9f
-        commit-sha: ddba7252337859626421b6060ae8952f93f61653
+        lines: 389-404
+        integrity: sha256-362ae92d841ad81966b0fb1b3dc2244598d44dcee097e98dd57650ad52a50ed0
+        commit-sha: 75de4fa053ab0245d4ca8f900ef1a15d130a65d4
     - id: rel-root-flag-cwd
       claim:
         lines: 295
@@ -596,9 +596,9 @@ docs/src/content/docs/cite/reference/configuration.mdx:
         integrity: sha256-b106b076e141f208eef8d8bc229bb773f3b5a03316755de2a01b86779d286f84
       source:
         file: src/cite/reporters/github.ts
-        lines: 67-69
-        integrity: sha256-25e5289c5ab9889a16c9e298a2dd4fd5956d83860c825bc32810c05253dcb9fe
-        commit-sha: 9bae0b61238cacda61d680ec39caf453fc235e1e
+        lines: 74-76
+        integrity: sha256-deb422b959464732dae64eb0f80f623e81d1d38c94b17f9a590b837df41548a5
+        commit-sha: 75de4fa053ab0245d4ca8f900ef1a15d130a65d4
     - id: render-sarif-level
       claim:
         integrity: sha256-b106b076e141f208eef8d8bc229bb773f3b5a03316755de2a01b86779d286f84

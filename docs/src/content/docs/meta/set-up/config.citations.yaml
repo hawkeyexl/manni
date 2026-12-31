@@ -299,9 +299,9 @@ docs/src/content/docs/meta/set-up/config.mdx:
         integrity: sha256-84cb8af7eb6ed17ab9c941ee72c296eae5faa41e0542cd5c7ed0c2f49e9cd226
       source:
         file: src/shared/collections.ts
-        lines: 217-224
-        integrity: sha256-5b0a95c319d72312d5e1640ab708452fec4840fc4403a535a2c87e7685f68f73
-        commit-sha: bf72da9029a7ad0f3800a37939ab3c91afa944c1
+        lines: 227-234
+        integrity: sha256-7a07debe9c4e6fa4b3098bac4eb6dd54a2410fcaa877a2027c0cfc6ce6ca9fcf
+        commit-sha: 75de4fa053ab0245d4ca8f900ef1a15d130a65d4
     - id: node-modules-and-git-always-ignored
       claim:
         lines: 76
@@ -360,9 +360,9 @@ docs/src/content/docs/meta/set-up/config.mdx:
         integrity: sha256-9528311aab85a1e51dea15091fdae06a6d82b172cd843a87c87d76d133ea3167
       source:
         file: src/shared/config-file.ts
-        lines: 228-236
-        integrity: sha256-6f57c384d5a5a8f84e8747112f0507f2229f11653725cac6c04b850059427be1
-        commit-sha: f669b5ccf1a8740d9a11baf709e1d7c6c127e166
+        lines: 228-238
+        integrity: sha256-5286ddfba2816c62e6330c712464c94834a1b609098f8d6c141f51b58eb850b8
+        commit-sha: 75de4fa053ab0245d4ca8f900ef1a15d130a65d4
     - id: collection-paths-resolve-from-config-dir
       claim:
         lines: 46

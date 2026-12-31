@@ -69,9 +69,9 @@ docs/src/content/docs/key/ci/index.mdx:
         integrity: sha256-5c7e75cc49376826a957cb6d84b7c7611cfe32dd0411b879cdc275260455e261
       source:
         file: src/key/commands/rotate.ts
-        lines: 513-516
-        integrity: sha256-9a062ba869e1a142e950a7e0d117f14ab89fca10449d8a8f00d941195b35c8ec
-        commit-sha: 6c17c033eb8b602cd1fd0776cad46004ff82b304
+        lines: 515-529
+        integrity: sha256-f7d3b7b0606f9a096413f7ce3db8123ba55f75c7eb31a3eabbd921ecd342be00
+        commit-sha: 75de4fa053ab0245d4ca8f900ef1a15d130a65d4
     - id: whole-run-generates-key
       claim:
         lines: 71-73

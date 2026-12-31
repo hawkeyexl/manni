@@ -288,9 +288,9 @@ docs/src/content/docs/cite/set-up/require-citations.mdx:
         integrity: sha256-c41a610a70e78b9a25d18bd86068ec60ba4bd672553e303f7606a36778ac4894
       source:
         file: src/cite/core/sidecar.ts
-        lines: 334-335
-        integrity: sha256-47c91ecc284dc08a70588617ecca95acd3e9d029aa5dce297a145f1b58e162c3
-        commit-sha: c4c8820ad03b39bd78625127e699a02af7e46588
+        lines: 340-341
+        integrity: sha256-e6d96afe9150d45cb84ca49f99b8ba52e97ee0ecc827e6f8c98c5f738636d53a
+        commit-sha: 75de4fa053ab0245d4ca8f900ef1a15d130a65d4
     - id: duplicate-id-entry-invalid
       claim:
         lines: 265-267

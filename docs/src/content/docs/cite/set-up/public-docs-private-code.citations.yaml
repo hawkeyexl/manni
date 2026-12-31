@@ -397,9 +397,9 @@ docs/src/content/docs/cite/set-up/public-docs-private-code.mdx:
         integrity: sha256-3cf1aabb1881e5b742de39489576a364437316055db8b7ab362d22598de53dbf
       source:
         file: src/cite/core/check-page.ts
-        lines: 289-306
-        integrity: sha256-1145a137be55bdd991e89a38aa4fbf17cc591a6f80105bc722753378cd025ff5
-        commit-sha: 6c17c033eb8b602cd1fd0776cad46004ff82b304
+        lines: 295-322
+        integrity: sha256-a0473c3133132552f49d147c92a239392f00dc144b2c7ff1a18f2bf38263d2f2
+        commit-sha: 75de4fa053ab0245d4ca8f900ef1a15d130a65d4
     - id: decrypt-then-tracked
       claim:
         integrity: sha256-a584cb8f38343bb9035516da440060c85f945385029785a8166bf29d6ad9076a

@@ -549,9 +549,9 @@ docs/src/content/docs/meta/set-up/external-metadata.mdx:
         integrity: sha256-aa5e0e468b46ce80cd762062d45fc9e8e65f6aa9adb435dea36d049f0af41108
       source:
         file: src/meta/core/external-metadata.ts
-        lines: 741-743
-        integrity: sha256-c830da9a82a3d838d794359a7f10387fcf5da64c0ce3f30e4c20af1307c9dc1c
-        commit-sha: bf72da9029a7ad0f3800a37939ab3c91afa944c1
+        lines: 765-767
+        integrity: sha256-e9add4df32cbeba0782caa8e72246aaa939af709c26a0c7095fd4372feb389de
+        commit-sha: 75de4fa053ab0245d4ca8f900ef1a15d130a65d4
     - id: external-finding-ids
       claim:
         lines: 46

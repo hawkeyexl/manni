@@ -107,9 +107,9 @@ docs/src/content/docs/key/index.mdx:
         integrity: sha256-04c43c6fe4c5fbd1b200f529d459f3598eeaa813331db6b3ee081039283ae8f2
       source:
         file: src/key/commands/rotate.ts
-        lines: 607-617
-        integrity: sha256-be1b549d74ef1135cd410e1bcffff4754d0c64fb53a8caa6728ce56d73ea6637
-        commit-sha: 6c17c033eb8b602cd1fd0776cad46004ff82b304
+        lines: 629-640
+        integrity: sha256-d62120ca842f3cd5de5767ad8c40176a84fdcf7a9282365fdbe396d747aa3270
+        commit-sha: 75de4fa053ab0245d4ca8f900ef1a15d130a65d4
     - id: proof-set-message
       claim:
         lines: 78

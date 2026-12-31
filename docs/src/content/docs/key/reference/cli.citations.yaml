@@ -301,9 +301,9 @@ docs/src/content/docs/key/reference/cli.mdx:
         integrity: sha256-dbeec715c19a55558ac7180d3efbf03255637e6a06f6a1faee07a32f56f6bd49
       source:
         file: src/key/commands/rotate.ts
-        lines: 513-516
-        integrity: sha256-9a062ba869e1a142e950a7e0d117f14ab89fca10449d8a8f00d941195b35c8ec
-        commit-sha: 6c17c033eb8b602cd1fd0776cad46004ff82b304
+        lines: 515-529
+        integrity: sha256-f7d3b7b0606f9a096413f7ce3db8123ba55f75c7eb31a3eabbd921ecd342be00
+        commit-sha: 75de4fa053ab0245d4ca8f900ef1a15d130a65d4
     - id: rotate-to-shape
       claim:
         lines: 171
@@ -391,9 +391,9 @@ docs/src/content/docs/key/reference/cli.mdx:
         integrity: sha256-e82c30506d4ae344145024fce284919d93fa959f5d5f9bfa65f56040b9306456
       source:
         file: src/key/commands/rotate.ts
-        lines: 545-554
-        integrity: sha256-f66db911f9243497741bbd385cd1ebb7257382af4238d2dffbc61b711fd822b9
-        commit-sha: 6c17c033eb8b602cd1fd0776cad46004ff82b304
+        lines: 557-566
+        integrity: sha256-8f7b5af93dc4f1550b34d872a0c2f678bf55d814a6d137ce0d1b2df63e17ee1e
+        commit-sha: 75de4fa053ab0245d4ca8f900ef1a15d130a65d4
     - id: rotate-no-gitignore
       claim:
         lines: 178
@@ -581,8 +581,8 @@ docs/src/content/docs/key/reference/cli.mdx:
         commit-sha: 56a11419bf71450868df00180ed25fc556aa214d
     - id: url-manifest-never-loaded
       claim:
-        lines: 240-241
-        integrity: sha256-d70bd22fdf8d10a3d0e8e407646348d8bb97f22a8a3dee2c75fc764fc9a77e0c
+        lines: 240-251
+        integrity: sha256-061dd5c9af8198c8059514362734a1b9edfc0ce80d2a9f10acaf31fd6c8d86c8
       source:
         file: src/key/commands/rotate.ts
         lines: 369-376
@@ -590,8 +590,8 @@ docs/src/content/docs/key/reference/cli.mdx:
         commit-sha: 56a11419bf71450868df00180ed25fc556aa214d
     - id: citations-key-left-alone
       claim:
-        lines: 243-249
-        integrity: sha256-0f3a8f6365a15d5099197b3b02383e56031e837c5f2dd08f07014d97cdcc65a2
+        lines: 243-251
+        integrity: sha256-58f513001d67a5a77a777103cfea961dd9a51a7ec862dd1d79f38e5b91d90fad
       source:
         file: src/meta/core/reencrypt.ts
         lines: 111-113
