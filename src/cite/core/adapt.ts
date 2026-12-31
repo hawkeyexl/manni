@@ -410,7 +410,8 @@ const NO_KEY_REMEDY = "Set MANNI_ENCRYPTION_KEY, or encryptionKey: at the top of
  */
 function wrongKeyHint(result: CitationResult): string {
   const keyed = isKeyedPin(result.citation.claim?.integrity ?? "");
-  return keyed && result.claim?.commitSha === undefined
+  // A history cut short may hold the version that would confirm the key.
+  return keyed && result.claim?.commitSha === undefined && result.claim?.historyAvailable !== false
     ? " If the key was rotated, update MANNI_ENCRYPTION_KEY."
     : "";
 }

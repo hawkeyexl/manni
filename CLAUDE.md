@@ -54,12 +54,16 @@ Key layers:
   - `src/a11y/reporters/`: output formatting (pretty / json / github).
   - `src/a11y/cli.ts`: thin commander wrapper exported as `buildProgram()` and
     mounted by `src/cli.ts`. No entry point of its own.
-- `src/cite/`: the citation tool, `manni cite check`, `add` and `update`
-  (proposal 0044). A citation pins a sentence to source lines by a hash and a
+- `src/cite/`: the citation tool, `manni cite check`, `add`, `update`,
+  `remove`, `history` and `show` (proposal 0044). A citation pins a sentence to source lines by a hash and a
   commit, and `check` classifies each pin from git alone.
   - `src/cite/core/`: page and inline-statement parsing, the claim search, the
     hashing rule, source resolution through git, the classifier, and the
     `cite:` config loader.
+  - `src/cite/readers/`: how a file's bytes become the text a pin covers. A Word
+    document is read as one line per block (proposal 0138). The formats only
+    `cite` reads are listed in `src/shared/cite-only.ts`, so the other tools
+    leave them alone.
   - `src/cite/commands/`: the command cores, free of CLI/IO plumbing.
   - `src/cite/reporters/`: output formatting (pretty / json / github).
   - `src/cite/cli.ts`: thin commander wrapper exported as `buildProgram()` and

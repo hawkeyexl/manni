@@ -325,8 +325,12 @@ export interface PageCitationReport {
   notices: string[];
 }
 
-/** What `showFile` answers: the bytes, or why it could not. */
-export type ShownFile = { text: string } | { missing: "commit" | "path" };
+/**
+ * What `showFile` answers: the text, or why it could not. `unreadable` is a
+ * file that is there and is not what its extension says, such as the pointer
+ * Git LFS commits in place of a Word document. It tells nothing about a pin.
+ */
+export type ShownFile = { text: string } | { missing: "commit" | "path" | "unreadable" };
 
 /** One commit that touched a path. */
 export interface PageCommit {

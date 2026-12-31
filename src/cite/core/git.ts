@@ -107,11 +107,13 @@ export function gitClient(root: string, rev = "HEAD"): GitClient {
 
   const showFile = (commit: string, path: string): Promise<ShownFile> =>
     once(`show\0${commit}\0${path}`, async (): Promise<ShownFile> => {
-      const out = await runBytes(root, ["show", "--end-of-options", `${commit}:./${path}`]);
+      // The cap is a text file's. A Word document is mostly pictures the reader
+      // skips, and the reader caps the part it does read.
+      const cap = isCiteOnly(path) ? Infinity : MAX_BUFFER;
+      const out = await runBytes(root, ["show", "--end-of-options", `${commit}:./${path}`], cap);
       if (out.ok) {
         const text = decodeText(path, out.stdout);
-        // Bytes that are not what the extension says hold nothing to compare.
-        return text === undefined ? { missing: "path" } : { text };
+        return text === undefined ? { missing: "unreadable" } : { text };
       }
       if (NO_COMMIT.test(out.stderr)) return { missing: "commit" };
       if (NO_PATH.test(out.stderr)) {

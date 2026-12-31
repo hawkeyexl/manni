@@ -422,6 +422,8 @@ export async function claimHistory(input: ClaimHistoryInput): Promise<ClaimHisto
     if (commit === undefined) continue;
     const shown = await git.showFile(commit.sha, path);
     if (!("text" in shown)) {
+      // It is no sign of the page's birth either, so the walk goes past it.
+      if (shown.missing === "unreadable") continue;
       // A commit git cannot show is a shallow boundary; a path absent there
       // is the page's own birth.
       ended = shown.missing === "commit" ? "unavailable" : "birth";

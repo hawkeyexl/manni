@@ -4,8 +4,11 @@
  * choice, so `check`, `update` and `key rotate` need no setting.
  */
 import { afterEach, describe, expect, it } from "vitest";
-import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { execFileSync } from "node:child_process";
+import { mkdirSync, mkdtempSync, readFileSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
+import { pathToFileURL } from "node:url";
 import { parse as parseYaml } from "yaml";
 import { runAdd } from "../../src/cite/commands/add.js";
 import { runCheck } from "../../src/cite/commands/check.js";
@@ -195,6 +198,30 @@ describe("check and update", () => {
     expect((await check()).result.claim?.status).toBe("changed");
     await update({ accept: true });
     expect(stored().claim?.integrity).toBe(KEYED);
+  });
+
+  it.skipIf(!gitAvailable())("in a shallow clone, names the missing history and not the key", async () => {
+    repo({ key: KEY, init: true });
+    commitAll(dir, "first");
+    await add({ encryptClaim: true, encrypt: false });
+    commitAll(dir, "cite it");
+    put(WORD, docx(["Service limits", "Requests time out after 60 seconds."]));
+    commitAll(dir, "reword");
+    const full = dir;
+    dir = mkdtempSync(join(tmpdir(), "manni-shallow-"));
+    execFileSync("git", ["clone", "-q", "--depth", "1", pathToFileURL(full).href, dir], { stdio: "pipe" });
+    try {
+      const { result, findings } = await check();
+      expect(result.claim).toMatchObject({ status: "changed", historyAvailable: false });
+      expect(findings[0]?.message).toContain("history unavailable; fetch-depth: 0");
+      expect(findings[0]?.message).not.toContain("MANNI_ENCRYPTION_KEY");
+      const blanket = JSON.stringify(await update({ accept: true }));
+      expect(blanket).toContain("Not re-pinned: the page's history is cut short, so nothing confirms this encrypted hash. Fetch it all with fetch-depth: 0. Re-run with --only timeout");
+      expect(blanket).not.toContain("wrong one");
+      expect(stored().claim?.integrity).toBe(KEYED);
+    } finally {
+      removeTempRepo(full);
+    }
   });
 
   it.skipIf(!gitAvailable())("finds the baseline in git, so a confirmed edit needs no name", async () => {

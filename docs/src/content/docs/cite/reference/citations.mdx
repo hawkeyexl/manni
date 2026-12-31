@@ -443,10 +443,10 @@ lines with [`cite show`](/manni/cite/reference/cli/#cite-show).
 |---|---|
 | A heading, a paragraph or a list item | One line |
 | A table row | One line, with its cells joined by ` \| ` |
-| A paragraph whose style name holds `Code` or `Preformatted` | Its own lines, with every space kept |
+| A paragraph whose style ID holds `code` or `preformatted`, such as `SourceCode` | Its own lines, with every space kept. An empty one is a blank line |
 | Bold, links, colors, bullets and heading levels | Dropped, so restyling a sentence changes no pin |
 | A run of spaces, a tab, or a line break inside a paragraph | One space |
-| An empty paragraph | Skipped |
+| An empty paragraph in any other style | Skipped |
 | A tracked change | As if accepted |
 | A header, a footer, a comment, a footnote, a picture or a text box | Dropped |
 
