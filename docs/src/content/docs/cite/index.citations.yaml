@@ -21,33 +21,33 @@ docs/src/content/docs/cite/index.mdx:
         integrity: sha256-3c334acf66c513f2b73cc29805693432ae81ed0a3a606ea17e2e04cf5c534136
       source:
         file: src/cite/core/classify.ts
-        lines: 255-266
+        lines: 262-273
         integrity: sha256-04d9e06a35ed6b02a63c035d059b9cd71b6abd1eaafb867d4f52b3748a6ec986
-        commit-sha: b9712a2920c49c2b7e247108d80b629a4dc6ef9b
+        commit-sha: 96a9b90fac43c135bd4bf196bdb851aa481df9b6
     - id: gained-neighbours-moved
       claim:
         integrity: sha256-3c334acf66c513f2b73cc29805693432ae81ed0a3a606ea17e2e04cf5c534136
       source:
         file: src/cite/core/classify.ts
-        lines: 275-291
+        lines: 282-298
         integrity: sha256-29073eebca3a72776183f8234723ce220649edf068646d29d3c7289dd12b68dd
-        commit-sha: b9712a2920c49c2b7e247108d80b629a4dc6ef9b
+        commit-sha: 96a9b90fac43c135bd4bf196bdb851aa481df9b6
     - id: moved-one-command
       claim:
         integrity: sha256-3c334acf66c513f2b73cc29805693432ae81ed0a3a606ea17e2e04cf5c534136
       source:
         file: src/cite/commands/update.ts
-        lines: 1062-1067
+        lines: 1065-1070
         integrity: sha256-056eed2796a9f523b030d6f97dcb42409ff970b61ee24356a06ff8843ac8d9cb
-        commit-sha: 6c17c033eb8b602cd1fd0776cad46004ff82b304
+        commit-sha: 96a9b90fac43c135bd4bf196bdb851aa481df9b6
     - id: changed-with-commits
       claim:
         integrity: sha256-3c334acf66c513f2b73cc29805693432ae81ed0a3a606ea17e2e04cf5c534136
       source:
         file: src/cite/core/classify.ts
-        lines: 303-310
+        lines: 310-317
         integrity: sha256-584e6a4a7e6dfec5d9a1c350480448cd50de744a5155ac8c39fddc1adfbbf5a4
-        commit-sha: b9712a2920c49c2b7e247108d80b629a4dc6ef9b
+        commit-sha: 96a9b90fac43c135bd4bf196bdb851aa481df9b6
     - id: add-frontmatter-or-manifest
       claim:
         lines: 58
@@ -90,9 +90,9 @@ docs/src/content/docs/cite/index.mdx:
         integrity: sha256-c1e212a1545a8e67a6fc0af124f75e696e0f0de6f7e48ec8dbf60d2166034fee
       source:
         file: src/cite/commands/update.ts
-        lines: 1261-1280
-        integrity: sha256-136d143f4484fed998a971d745f6e2e1b69120182ce9077d0ce8e38bce43ced3
-        commit-sha: 6c17c033eb8b602cd1fd0776cad46004ff82b304
+        lines: 1264-1283
+        integrity: sha256-a3a604f9d8af555e55cebf2cd138c6b7a2bf8768f2981ae3bd63977d3c3998bd
+        commit-sha: 96a9b90fac43c135bd4bf196bdb851aa481df9b6
     - id: stored-claim-body-lines
       claim:
         integrity: sha256-3eb8c6d7674c78611cc39fc4ef56db8ae2df750fd2d5e7df01d582cf16958f42
@@ -131,9 +131,9 @@ docs/src/content/docs/cite/index.mdx:
         integrity: sha256-28d0ed9219fee9fa477a450307e370591663ae34c37101dd16447577de722c16
       source:
         file: src/cite/core/classify.ts
-        lines: 255-266
+        lines: 262-273
         integrity: sha256-04d9e06a35ed6b02a63c035d059b9cd71b6abd1eaafb867d4f52b3748a6ec986
-        commit-sha: b9712a2920c49c2b7e247108d80b629a4dc6ef9b
+        commit-sha: 96a9b90fac43c135bd4bf196bdb851aa481df9b6
     - id: checks-claim-bytes
       claim:
         lines: 149-150
@@ -149,9 +149,9 @@ docs/src/content/docs/cite/index.mdx:
         integrity: sha256-bc706721c660564b6ffcbcac71b40f894e470770cf9ce7b207bd7432f1fe731a
       source:
         file: src/cite/core/classify.ts
-        lines: 283-291
+        lines: 290-298
         integrity: sha256-188c8876310f19cadfed669d3008192154797bccbfb7b7fecab93a08054b2b80
-        commit-sha: b9712a2920c49c2b7e247108d80b629a4dc6ef9b
+        commit-sha: 96a9b90fac43c135bd4bf196bdb851aa481df9b6
     - id: checks-claim-moved
       claim:
         lines: 150-151
@@ -167,9 +167,9 @@ docs/src/content/docs/cite/index.mdx:
         integrity: sha256-6813b89c5fd3ee6ad0d182422ac80d4d12d082cadf3a13fe534983323c896ba5
       source:
         file: src/cite/core/classify.ts
-        lines: 303-310
+        lines: 310-317
         integrity: sha256-584e6a4a7e6dfec5d9a1c350480448cd50de744a5155ac8c39fddc1adfbbf5a4
-        commit-sha: b9712a2920c49c2b7e247108d80b629a4dc6ef9b
+        commit-sha: 96a9b90fac43c135bd4bf196bdb851aa481df9b6
     - id: marker-names-real-entry
       claim:
         lines: 152

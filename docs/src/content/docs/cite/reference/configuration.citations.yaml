@@ -181,18 +181,18 @@ docs/src/content/docs/cite/reference/configuration.mdx:
         integrity: sha256-a751c5fb51a46476d37c9d0f2d554edcb3dc7f7f0a0bbd7720baa5f311630447
       source:
         file: src/cite/core/classify.ts
-        lines: 98-101
-        integrity: sha256-42bad49f4e35b2a9138ba28fbffb1fd0c7bedbd92d06f1679fad95af5cd732ac
-        commit-sha: b9712a2920c49c2b7e247108d80b629a4dc6ef9b
+        lines: 100-104
+        integrity: sha256-3973b746c812c05a82874d5f2de85deee28622d32ad7953a246681c85611fbd7
+        commit-sha: 96a9b90fac43c135bd4bf196bdb851aa481df9b6
     - id: git-unavailable-messages
       claim:
         lines: 174-175
         integrity: sha256-91ffc2448b18cf336da9132d52f1e3e7c2423b434e59a2d6d877e0612b56bdb9
       source:
         file: src/cite/core/git.ts
-        lines: 194-198
+        lines: 196-200
         integrity: sha256-36690ab158695464ff4735e9498d5418bf4a940fae8e91fd69449c430c7830a7
-        commit-sha: 3735df74674b6a8935d9bd1d445b93f8102a82f8
+        commit-sha: 96a9b90fac43c135bd4bf196bdb851aa481df9b6
     - id: history-notice-when-commit
       claim:
         integrity: sha256-32e04d8b6c6640a44eca79f44945bfed9c60f4e4e25705ee6d4fb419f238661a
@@ -678,6 +678,6 @@ docs/src/content/docs/cite/reference/configuration.mdx:
         integrity: sha256-32e04d8b6c6640a44eca79f44945bfed9c60f4e4e25705ee6d4fb419f238661a
       source:
         file: src/cite/commands/update.ts
-        lines: 1702-1704
+        lines: 1705-1707
         integrity: sha256-a72f6e4dccba8aa92f8c7f17eeed54649d4e1142dce160698b1a13abbface56a
-        commit-sha: 6c17c033eb8b602cd1fd0776cad46004ff82b304
+        commit-sha: 96a9b90fac43c135bd4bf196bdb851aa481df9b6
