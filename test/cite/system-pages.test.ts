@@ -402,10 +402,12 @@ describe("the other tools", () => {
 
   it("manni check and manni status find cite not set up while no page is cited", async () => {
     config("", "");
-    for (const scope of [{ kind: "all" }, { kind: "changed", ref: "HEAD" }] as const) {
-      // No domain is set up here, which is what it says, rather than that cite could not run.
-      expect(await refusal(runFamilyCheck({ cwd: dir, scope }))).toContain("Nothing is set up to check in manni.config.yaml.");
-    }
+    // What the agent hooks run: cite is skipped, not in error.
+    const changed = await runFamilyCheck({ cwd: dir, scope: { kind: "changed" } });
+    expect(changed.checks.find((c) => c.command === "cite check")).toMatchObject({ status: "skipped", message: "no page carries citations" });
+    expect(changed.status).toBe("pass");
+    // A bare run says that nothing is set up, rather than that cite could not run.
+    expect(await refusal(runFamilyCheck({ cwd: dir, scope: { kind: "all" } }))).toContain("Nothing is set up to check in manni.config.yaml.");
     expect((await runStatus({ cwd: dir })).domains.find((d) => d.name === "cite")?.status).toBe("not-set-up");
     expect(site.requests).toEqual([]);
   });
