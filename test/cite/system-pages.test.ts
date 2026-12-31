@@ -412,6 +412,17 @@ describe("the other tools", () => {
     expect(site.requests).toEqual([]);
   });
 
+  it.each([
+    ["is refused", "", { status: "error" }, "unknown"],
+    ["is allowed where cite.allowEmpty says so", "cite:\n  allowEmpty: true\n", { status: "skipped", message: "no page carries citations" }, "not-set-up"],
+  ])("a file glob that matches nothing %s, in manni check and manni status", async (_, cite, outcome, status) => {
+    config("", undefined);
+    write("manni.config.yaml", `${cite}${read("manni.config.yaml").replace("docs/**/*.md", "nowhere/**/*.md")}`);
+    const run = await runFamilyCheck({ cwd: dir, scope: { kind: "changed" } });
+    expect(run.checks.find((c) => c.command === "cite check")).toMatchObject(outcome);
+    expect((await runStatus({ cwd: dir })).domains.find((d) => d.name === "cite")?.status).toBe(status);
+  });
+
   it("manni check reads it offline, beside files or alone", async () => {
     await add();
     commit("pin");
