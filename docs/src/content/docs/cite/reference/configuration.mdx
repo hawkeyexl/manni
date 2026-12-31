@@ -152,6 +152,10 @@ collections:
 | `tools.confluence.url` | `string` | yes | none | The Confluence Cloud site's base URL, `https` only. |
 | `tools.confluence.tokenEnv` | `string` | no | none | The environment variable that holds the token. `email:token` is sent as Basic auth, and anything else as a bearer token. Absent, requests are anonymous. |
 
+The site serves both ends. A page on it can hold a claim, or be
+[a source](/manni/cite/reference/citations/#a-source-in-another-system). Only a
+claim needs the collection.
+
 `confluence:**` is every Confluence page the manifest cites, and
 `confluence:12345` is one page. `exclude` takes both. A run whose only inputs are
 system pages, none of them cited, stops as an empty glob does (exit 2), unless

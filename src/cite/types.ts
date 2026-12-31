@@ -146,7 +146,7 @@ export interface MarkerEnd {
  * the key there is, a tracked file that could not be read, or a `source.repo`
  * no `cite.repos` or `--repo` declares.
  */
-export type MissingReason = "untracked" | "no-key" | "undecryptable" | "unreadable" | "unknown-repo";
+export type MissingReason = "untracked" | "no-key" | "undecryptable" | "unreadable" | "unknown-repo" | "not-found";
 
 /**
  * Every rule a finding can carry, stated once. The union and the default
@@ -269,6 +269,14 @@ export interface SourceEnd {
    * source's history that does. Derived, never stored (0097).
    */
   baselineSha?: string;
+  /** In place of `baselineSha` for a page another system holds: the version that last held the pin (0138). */
+  baselineVersion?: string;
+  /** How many versions were read when none held the pin and older ones remain. Pretty-only. */
+  versionsRead?: number;
+  /** For a page its system does not have: the sentence that says so. Pretty-only. */
+  notThere?: string;
+  /** For a `never-true` pin on a page another system holds: its name. Pretty-only. */
+  page?: string;
   /** For `changed`: `false` when the walk hit a shallow boundary or its cap. */
   historyAvailable?: boolean;
   /** Subjects of commits touching the path since the baseline. Pretty-only. */
@@ -449,7 +457,13 @@ export type SourceCache = Map<string, Promise<{ text: string; lines: readonly st
  * git, the triple `classifyCitation` takes. `repo` is its `cite.repos` name,
  * absent for the root (proposal 0100).
  */
-export type Checkout = Pick<ClassifyOptions, "root" | "index" | "git"> & { repo?: string };
+export type Checkout = Pick<ClassifyOptions, "root" | "index" | "git"> & {
+  repo?: string;
+  /** Present for a system that stands in for a checkout (0138): whether it is asked, and its token's variable. */
+  system?: { offline: boolean; tokenEnv?: string };
+  /** The reader whose command reads this source, which has no earlier versions to give. */
+  reader?: (path: string) => string | undefined;
+};
 
 /**
  * The checkout an entry's `source.repo` names: the root for none, `undefined`

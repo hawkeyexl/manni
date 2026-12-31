@@ -39,7 +39,7 @@ import { hashLines, isKeyedPin, sliceLines, splitLines } from "./hash.js";
 import { claimHistory, heldClaim } from "./history.js";
 import { readPage } from "./page.js";
 import { formatSrc, sourceRange, spellSource } from "./range.js";
-import { buildSourceIndex, decryptSourcePath, encryptSourcePath, readSource } from "./sources.js";
+import { buildSourceIndex, decryptSourcePath, encryptSourcePath, hidingSource, readSource } from "./sources.js";
 import { spliceEntryField } from "./write.js";
 
 const UNDECRYPTABLE = "does not decrypt under the current key";
@@ -172,12 +172,12 @@ async function verdictFor(
   // Done only when both halves are under the new key; a file that is and a
   // pin that is not is the half rotation this finishes.
   if (underNew !== undefined) {
-    const held = await pinnedLines(ctx, citation, range, underNew, opts.toKey);
+    const held = await hidingSource(range, () => pinnedLines(ctx, citation, range, underNew, opts.toKey));
     if ("joined" in held) return { kind: "done" };
   }
   const path = underNew ?? decryptSourcePath(range.path, opts.fromKey);
   if (path === undefined) return { kind: "skip", message: UNDECRYPTABLE };
-  const lines = await pinnedLines(ctx, citation, range, path, opts.fromKey);
+  const lines = await hidingSource(range, () => pinnedLines(ctx, citation, range, path, opts.fromKey));
   if ("skip" in lines) return { kind: "skip", message: lines.skip };
   const file = underNew === undefined ? encryptSourcePath(path, opts.toKey) : range.path;
   return {

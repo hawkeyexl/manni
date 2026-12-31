@@ -22,3 +22,9 @@ export function asCiteError<T>(call: () => T): T {
     throw error;
   }
 }
+
+/**
+ * A page or file a reader could not read, whose message names it. A caller
+ * reading an encrypted source says less (`hidingSource`).
+ */
+export class PageReadError extends CiteError {}

@@ -41,6 +41,8 @@ import {
   type CitationSidecars,
   type PageSidecar,
 } from "../core/sidecar.js";
+import { systemCheckout, withReaders } from "../core/system-sources.js";
+import type { Systems } from "../core/systems.js";
 import { createSourceCache, repoIndexFor, sourceIndexFor } from "../core/sources.js";
 import { warn } from "../../shared/warn.js";
 import { ToolError } from "../../shared/errors.js";
@@ -261,7 +263,7 @@ export async function prepareRun(
   if (checkSources) {
     const index = await sourceIndexFor(run.root, git);
     pageOptions.sourceIndex = index;
-    pageOptions.checkouts = checkoutResolver({ root: run.root, index, git }, run.repos);
+    pageOptions.checkouts = checkoutResolver({ root: run.root, index, git }, run.repos, run.systems);
   }
 
   // The sidecar manifests, read once per run. Membership is every declared
@@ -345,16 +347,24 @@ export async function prepareRun(
  * entry names is never opened, so a job need check out only what its pages
  * cite (proposal 0100).
  */
-export function checkoutResolver(root: Checkout, repos: Readonly<Record<string, string>>): CheckoutResolver {
+export function checkoutResolver(
+  root: Checkout,
+  repos: Readonly<Record<string, string>>,
+  /** The systems an entry's `source.repo` may name in place of a checkout, and the readers (0138). */
+  systems?: Systems,
+): CheckoutResolver {
+  const read = (checkout: Checkout): Checkout => (systems === undefined ? checkout : withReaders(checkout, systems));
+  const top = read(root);
   const opened = new Map<string, Promise<Checkout>>();
   return (repo) => {
-    if (repo === undefined) return Promise.resolve(root);
+    if (repo === undefined) return Promise.resolve(top);
+    if (systems?.has(repo) === true) return Promise.resolve(systemCheckout(systems, repo));
     const dir = Object.hasOwn(repos, repo) ? repos[repo] : undefined;
     if (dir === undefined) return Promise.resolve(undefined);
     let held = opened.get(repo);
     if (held === undefined) {
       const git = gitClient(dir);
-      held = repoIndexFor(repo, dir, git).then((index) => ({ root: dir, index, git, repo }));
+      held = repoIndexFor(repo, dir, git).then((index) => read({ root: dir, index, git, repo }));
       opened.set(repo, held);
     }
     return held;
@@ -431,7 +441,7 @@ export async function runCheck(opts: CheckOptions): Promise<CheckRun> {
     const named = pages.flatMap((page) => page.citations.map((c) => c.source.repo));
     for (const repo of new Set([undefined, ...named])) {
       const checkout = await checkouts(repo);
-      if (checkout !== undefined && !(await checkout.git.available())) {
+      if (checkout !== undefined && checkout.system === undefined && !(await checkout.git.available())) {
         also.push(checkoutNotice(repo, GIT_UNAVAILABLE_HISTORY));
       }
     }

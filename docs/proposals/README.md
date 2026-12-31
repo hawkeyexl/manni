@@ -153,7 +153,7 @@ These came out of a review of the shipped product against the intent recorded in
 | [0135](0135-measure-the-reviewer.md) | A weekly report on review rounds, reverts and finding outcomes, and an eval that runs the reviewer on past pull requests that shipped a bug | Contributors; no CUJ | Implemented (#320); superseded in part by [0137](0137-one-model-for-every-review.md) |
 | [0136](0136-count-the-reviewers-subagents.md) | A review that launched too few subagents fails and loses its approval. The next review starts from the last commit whose review passed. The eval does not score such a run | Contributors; no CUJ | Implemented (#321) |
 | [0137](0137-one-model-for-every-review.md) | Every Claude review uses Opus 5.5, whatever paths the pull request touches. The sensitive paths still set the effort | Contributors; no CUJ | Implemented (#321) |
-| [0138](0138-citations-for-pages-outside-git.md) | `manni cite` pins claims in Word files, Confluence pages and anything a command can print. manni reads those pages and never writes them. `cite show` prints the line numbers, and `--offline` checks every source without a token | Maya · M5 / Devin · D5 | Accepted |
+| [0138](0138-citations-for-pages-outside-git.md) | `manni cite` pins claims in Word files, Confluence pages and anything a command can print. manni reads those pages and never writes them. `cite show` prints the line numbers, and `--offline` checks every source without a token | Maya · M5 / Devin · D5 | Implemented (#334, #339, #340, #341) |
 
 0014 was not in the original review. It surfaced while stress-testing 0004, and is the most severe item in the set. **docmeta currently exits `0` when it validates nothing at all**, including when an explicitly named file does not exist.
 

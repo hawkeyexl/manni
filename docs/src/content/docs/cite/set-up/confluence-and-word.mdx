@@ -222,6 +222,18 @@ Install the converter in every job that checks these files. A wiki manni doesn't
 know works the same way, through
 [a script that prints one page](/manni/cite/reference/configuration/#a-reader-of-your-own).
 
+## Cite a page as the source
+
+It works the other way round as well. When your docs repeat a decision recorded
+in Confluence, name that page as the source:
+
+```sh
+manni cite add docs/limits.md:9 confluence:12345:2 --id free-plan
+```
+
+An edit to the page then fails the job that holds the token. The `--offline` job
+skips that source.
+
 <CardGrid>
   <LinkCard
     title="How a page is read"

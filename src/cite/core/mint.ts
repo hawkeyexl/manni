@@ -104,6 +104,7 @@ function refusalFor(range: SourceRange, reason: MissingReason): CiteError {
     case "undecryptable":
       return new CiteError(`${path} does not decrypt under the current key.`);
     case "unreadable":
+    case "not-found":
     // A checkout is resolved before a mint, so a mint never meets this one.
     case "unknown-repo":
       return new CiteError(`Source not readable: ${path} could not be read.`);

@@ -14,7 +14,7 @@
  */
 import { exited, outputTail, realExec } from "../../shared/exec.js";
 import { READER_INPUT } from "../../shared/tools.js";
-import { CiteError } from "../errors.js";
+import { PageReadError } from "../errors.js";
 
 /** How long a command may take. A document converter's first start is slow. */
 const TIMEOUT_MS = 60_000;
@@ -29,17 +29,17 @@ export async function commandText(
   /** The command as its author would name it: what it runs, without the page. */
   const named = command.filter((part) => part !== READER_INPUT).join(" ");
   const result = await realExec(argv, { cwd, timeoutMs: TIMEOUT_MS });
-  if (result.spawnError !== undefined) throw new CiteError(`${label}: ${named} could not start: ${result.spawnError}`);
-  if (result.timedOut) throw new CiteError(`${label}: ${named} timed out after ${String(TIMEOUT_MS)}ms.`);
+  if (result.spawnError !== undefined) throw new PageReadError(`${label}: ${named} could not start: ${result.spawnError}`);
+  if (result.timedOut) throw new PageReadError(`${label}: ${named} timed out after ${String(TIMEOUT_MS)}ms.`);
   if (result.code !== 0) {
     const said = outputTail(result);
-    throw new CiteError(`${label}: ${named} ${exited(result.code)}${said === "" ? "." : `: ${said}`}`);
+    throw new PageReadError(`${label}: ${named} ${exited(result.code)}${said === "" ? "." : `: ${said}`}`);
   }
   const lines = result.stdout
     .replace(/^\uFEFF/, "")
     .split(/\r?\n/)
     .map((line) => line.trimEnd())
     .filter((line) => line !== "");
-  if (lines.length === 0) throw new CiteError(`${label}: ${named} printed no text.`);
+  if (lines.length === 0) throw new PageReadError(`${label}: ${named} printed no text.`);
   return lines.join("\n");
 }

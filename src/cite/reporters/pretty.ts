@@ -229,7 +229,9 @@ function sourceColumn(
 /** The subjects and diff under a changed source, dim, the diff capped. */
 function diffLines(result: CitationResult, dim: (s: string) => string): string[] {
   const out: string[] = [];
-  for (const subject of result.source.commitsSince ?? []) out.push(dim(`        ${subject}`));
+  // A commit's subject may name the file, and an encrypted source is never named.
+  const subjects = citesEncrypted(result.source.src) ? [] : (result.source.commitsSince ?? []);
+  for (const subject of subjects) out.push(dim(`        ${subject}`));
   const diff = result.source.diff;
   if (diff === undefined || diff === "") return out;
   const lines = diff.split(/\r?\n/);

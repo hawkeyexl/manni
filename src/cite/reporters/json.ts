@@ -42,7 +42,7 @@ export interface PublicClaimEnd {
 
 export interface PublicSourceEnd {
   src: string;
-  /** The checkout the source is in, by its `cite.repos` name; present only for a repo entry. */
+  /** The checkout the source is in, by its `cite.repos` name, or the system whose page it is (0138). */
   repo?: string;
   status: string;
   newLines?: string;
@@ -52,6 +52,8 @@ export interface PublicSourceEnd {
   commitSha?: string;
   /** The full hash the verdict was read against, when history found one (0097). */
   baselineSha?: string;
+  /** The same for a page another system holds, whose history is numbered (0138). */
+  baselineVersion?: string;
   historyAvailable?: boolean;
   truncatedSearch?: boolean;
 }
@@ -85,6 +87,7 @@ export function publicCitation(result: CitationResult): PublicCitationResult {
   if (result.source.candidates !== undefined) source.candidates = result.source.candidates;
   if (result.source.commitSha !== undefined) source.commitSha = result.source.commitSha;
   if (result.source.baselineSha !== undefined) source.baselineSha = result.source.baselineSha;
+  if (result.source.baselineVersion !== undefined) source.baselineVersion = result.source.baselineVersion;
   if (result.source.historyAvailable !== undefined) {
     source.historyAvailable = result.source.historyAvailable;
   }

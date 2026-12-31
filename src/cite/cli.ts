@@ -441,7 +441,7 @@ export function buildProgram(): Command {
     )
     .argument(
       "<src>",
-      "path, path:L or path:L1-L2 relative to --root, or repo:path with the same line forms for a checkout in cite.repos, or an encrypted ~source",
+      "path, path:L or path:L1-L2 relative to --root, or repo:path with the same line forms for a checkout in cite.repos, or an encrypted ~source; a page in another system is confluence:<id> or its address, with the same line forms",
     )
     .option("--id <id>", "kebab-case id, unique on the page; required with --marker")
     .option("--marker", "write a cite <id> marker above the paragraph holding the page lines and pin the text it anchors; a marker already naming the id is adopted without this flag")

@@ -524,6 +524,44 @@ reads the page. Its entries live in a
 [citations manifest](/manni/cite/reference/configuration/#the-citations-manifest),
 and it takes no markers.
 
+### A source in another system
+
+A sentence can rest on a page in one of these systems too, such as a decision
+recorded in Confluence. Name the page and its lines where a file would go:
+
+```sh
+manni cite add docs/limits.md:9 confluence:12345:2 --id free-plan
+```
+
+The system's name goes in `repo`, and the page's id in `file`:
+
+```yaml
+source:
+  repo: confluence
+  file: "12345"
+  lines: 2
+  integrity: sha256-4ac84a776c59d3ab146a91c567ff5bcbee1eca668dc85a96cd81f991ff51d26d
+```
+
+There is no `commit-sha`, because the page is in no repository. Everything else
+works as it does for a file, with these differences:
+
+- **A change names a version.** A Confluence source reads
+  `changed since version 14, 2 versions`. The `json` report carries it as
+  `source.baselineVersion`. Past the 25 versions manni reads, it reads
+  `changed, more than 25 versions ago`. A pin no version ever held reads
+  `never true: the pin held at no version of confluence:12345`. A system read by a command has no versions, so its
+  source reads `changed`.
+- **A page that is not there** is `source-missing`, and the message names the token
+  as the other explanation. A refused token or an outage stops the run (exit 2).
+- **`--offline` skips it.** The claim is still checked.
+- **A key encrypts the id**, as it does a path. No message then names the page. A
+  failed read leaves out the reader's message, which would.
+
+A file with a [reader of your own](/manni/cite/reference/configuration/#a-reader-of-your-own)
+is a source like any other. manni pins the text its command prints, and has no
+older copy to compare it with. `cite history` leaves both kinds out and says so.
+
 ## Markers
 
 A marker is one comment in the body, naming one or more entries by id, written

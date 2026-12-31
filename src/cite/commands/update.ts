@@ -1709,7 +1709,9 @@ export async function runUpdate(opts: UpdateOptions): Promise<UpdateRun> {
       .map((r) => reports[i]?.citations.find((c) => c.origin.index === r.index)?.citation.source.repo),
   );
   for (const checkout of await checkouts(reminted)) {
-    if (!(await checkout.git.available())) also.add(checkoutNotice(checkout.repo, GIT_UNAVAILABLE_COMMIT));
+    if (checkout.system === undefined && !(await checkout.git.available())) {
+      also.add(checkoutNotice(checkout.repo, GIT_UNAVAILABLE_COMMIT));
+    }
   }
   // A shallow clone ran only the containment test, and says so whatever it
   // found, because what it could not check is the point. The guard is the

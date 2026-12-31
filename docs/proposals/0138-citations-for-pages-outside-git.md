@@ -1,6 +1,6 @@
 # 0138: Citations for pages outside git
 
-- **Status:** Accepted
+- **Status:** Implemented
 - **Serves:** Maya · M5, for a claim on a page outside the repository. Also
   Devin · D5, whose pull request job is where the warning belongs.
 - **Depends on:** Three earlier proposals.

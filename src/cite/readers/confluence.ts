@@ -18,7 +18,7 @@
 import { DOMParser } from "@xmldom/xmldom";
 import { HTTP_MAX_BYTES, get, isHeaderValue, readCapped } from "../../shared/http.js";
 import type { ConfluenceToolConfig } from "../../shared/tools.js";
-import { CiteError } from "../errors.js";
+import { CiteError, PageReadError } from "../errors.js";
 import type { GitClient, PageCommit } from "../types.js";
 
 /** How many versions one walk reads before it says the history ended. */
@@ -222,14 +222,14 @@ export function confluenceReader(
         retryLimited: true,
         ...(auth === undefined ? {} : { authorization: auth }),
       });
-      if (res instanceof Error) throw new CiteError(`${label} could not be read: ${res.message}.`);
+      if (res instanceof Error) throw new PageReadError(`${label} could not be read: ${res.message}.`);
       const read = await readCapped(res);
       if (read === undefined) {
-        throw new CiteError(`${label} is too large: the response exceeds the ${String(HTTP_MAX_BYTES)}-byte limit.`);
+        throw new PageReadError(`${label} is too large: the response exceeds the ${String(HTTP_MAX_BYTES)}-byte limit.`);
       }
       if (res.status === 401 || res.status === 403) return { refused: res.status };
       if (res.status === 404) return auth !== undefined && declined(parse(read)) ? { refused: 404 } : { missing: true };
-      if (!res.ok) throw new CiteError(`${label} could not be read: HTTP ${String(res.status)}.`);
+      if (!res.ok) throw new PageReadError(`${label} could not be read: HTTP ${String(res.status)}.`);
       return { body: parse(read) };
     };
     let answer = await request(api);
@@ -255,7 +255,7 @@ export function confluenceReader(
 
   const bodyText = (label: string, storage: unknown): string => {
     const read = typeof storage === "string" ? storageText(storage) : undefined;
-    if (read === undefined) throw new CiteError(`${label} could not be read: its body is not in a format manni can read.`);
+    if (read === undefined) throw new PageReadError(`${label} could not be read: its body is not in a format manni can read.`);
     return read;
   };
 
@@ -311,6 +311,8 @@ export function confluenceReader(
       head: () => Promise.resolve(null),
       lsFiles: () => Promise.resolve([]),
       showFile: async (version) => {
+        // An entry may carry a commit by hand, which is no version.
+        if (!/^\d+$/.test(version)) return { missing: "commit" };
         // A version nobody can read, or one since deleted, says nothing about a pin.
         if (!bodies.has(version)) {
           const answer = await ask(`confluence:${id}`, `/pages/${id}?body-format=storage&version=${version}`);

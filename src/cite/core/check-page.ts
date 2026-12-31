@@ -53,7 +53,8 @@ import { noVersionsNotice, notThere } from "./systems.js";
 import { systemPage } from "../../shared/systems.js";
 import { STDIN_LABEL } from "../../meta/internal.js";
 import { parseSrc, sourceRange, spellSource } from "./range.js";
-import { buildSourceIndex, readSource } from "./sources.js";
+import { buildSourceIndex, hidingSource, readSource } from "./sources.js";
+import { asSystemEnd } from "./system-sources.js";
 import { guidanceFor, resolveSeverity, ruleId } from "./severity.js";
 import { anchoredLines, fenceSpanAt } from "./statements.js";
 
@@ -166,7 +167,7 @@ async function quoteFindings(
     block = span;
   }
 
-  if (!input.checkSources || result.source.status === "missing") return [];
+  if (!input.checkSources || result.source.status === "missing" || result.source.status === "skipped") return [];
   const key = sourceRange(citation.source).encrypted ? input.key : undefined;
   const now = await citedNow(input, result.source, entry);
   const inside = insideOf(input.lines, block, page.format);
@@ -263,7 +264,7 @@ export async function checkCitations(
   // The root is the checkout an entry with no `source.repo` resolves in; a
   // repo entry resolves in the one its name opens, and nowhere else (0100).
   const rootCheckout: Checkout | undefined =
-    index === undefined ? undefined : { root: opts.root, index, git: client };
+    index === undefined ? undefined : ((await opts.checkouts?.(undefined)) ?? { root: opts.root, index, git: client });
   const checkoutOf = async (repo: string | undefined): Promise<Checkout | undefined> =>
     repo === undefined ? rootCheckout : opts.checkouts?.(repo);
   const classifyOpts =
@@ -275,6 +276,8 @@ export async function checkCitations(
         } satisfies Omit<Parameters<typeof classifyCitation>[1], keyof Checkout>);
   /** The checkout each entry resolved in, by repo, for the notices below. */
   const used = new Map<string | undefined, Checkout>();
+  /** The readers whose sources changed, which have no earlier version to compare. */
+  const readers = new Set<string>();
 
   // A quote is judged page-side even with the sources off, so this stands
   // whether or not there is an index; `quoteFindings` reads a source only
@@ -316,13 +319,20 @@ export async function checkCitations(
     let source: SourceEnd;
     if (classifyOpts === undefined) source = skippedSource(entry);
     else if (checkout === undefined) source = unknownRepo(entry);
+    else if (checkout.system?.offline === true) source = skippedSource(entry);
     else {
-      source = await classifyCitation(entry, {
-        ...classifyOpts,
-        root: checkout.root,
-        index: checkout.index,
-        git: checkout.git,
-      });
+      const { root, index: files, git } = checkout;
+      const range = sourceRange(entry.citation.source);
+      const end = await hidingSource(range, () => classifyCitation(entry, { ...classifyOpts, root, index: files, git }));
+      source = asSystemEnd(end, checkout, range.encrypted);
+      // A diff's header names the file, and an encrypted source is never named.
+      // One with no hunk, as git gives a binary file, is nothing but that header.
+      if (range.encrypted && source.diff !== undefined) {
+        const hunk = source.diff.search(/^@@ /m);
+        source.diff = hunk < 0 ? "" : source.diff.slice(hunk);
+      }
+      const reader = end.status === "changed" ? checkout.reader?.(end.resolvedPath ?? "") : undefined;
+      if (reader !== undefined) readers.add(reader);
     }
     if (repo !== undefined) source.repo = repo;
     const result: CitationResult = {
@@ -413,16 +423,17 @@ export async function checkCitations(
   let rootSaid = false;
   for (const repo of wantsSourceHistory) {
     const checkout = used.get(repo);
-    if (checkout === undefined || (await checkout.git.available())) continue;
+    if (checkout === undefined || checkout.system !== undefined || (await checkout.git.available())) continue;
     notices.push(checkoutNotice(repo, GIT_UNAVAILABLE_HISTORY));
     if (repo === undefined) rootSaid = true;
   }
   const wantsClaimHistory = results.some((r) => r.claim?.status === "changed");
   if (system?.reader !== undefined) {
-    if (wantsClaimHistory) notices.push(noVersionsNotice(system.reader));
+    if (wantsClaimHistory) readers.add(system.reader);
   } else if (!rootSaid && wantsClaimHistory && !(await pageGit.available())) {
     notices.push(GIT_UNAVAILABLE_HISTORY);
   }
+  for (const reader of readers) notices.push(noVersionsNotice(reader));
   // A claim whose walk ran out of commits: the rest of the history would have
   // told a layout change from an edit.
   if (system === undefined && results.some((r) => r.claim?.historyAvailable === false)) {
@@ -432,7 +443,7 @@ export async function checkCitations(
   // A source whose walk ran out of commits: the rest of the history would
   // have told a pin that never held from one that changed (0097).
   const cutShort = new Set(
-    results.filter((r) => r.source.historyAvailable === false).map((r) => r.citation.source.repo),
+    results.filter((r) => r.source.historyAvailable === false && r.source.versionsRead === undefined).map((r) => r.citation.source.repo),
   );
   for (const repo of cutShort) notices.push(checkoutNotice(repo, SOURCE_HISTORY_UNAVAILABLE));
   // Two forms, because "the file" is the wrong noun for a scan across the
