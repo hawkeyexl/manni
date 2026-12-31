@@ -759,9 +759,9 @@ docs/src/content/docs/meta/reference/configuration.mdx:
         integrity: sha256-d6eb4ec6fa6e674cbae1442e36dee11815344f22ffa4051e1797625cc30dd1ab
       source:
         file: src/meta/core/external-metadata-fetch.ts
-        lines: 80-84
-        integrity: sha256-e125034842ecd4284854154c5ba155f2ed7a7489aef6b31ed94f18b20d330f52
-        commit-sha: 75de4fa053ab0245d4ca8f900ef1a15d130a65d4
+        lines: 80-87
+        integrity: sha256-539fd57ecfd9606cee3d54c578a7a2a943dc8182773053658d082d9d4e5bc2d4
+        commit-sha: 29a00529e4d079df5192eab7ec44958dd5f45d4a
     - id: offline-manifest-message
       claim:
         lines: 821
