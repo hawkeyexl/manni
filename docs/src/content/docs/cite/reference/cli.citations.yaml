@@ -313,8 +313,8 @@ docs/src/content/docs/cite/reference/cli.mdx:
         commit-sha: f56bf8179b825dbd6648e367e00232eb38b5aa60
     - id: add-page-arg-trailing-lines
       claim:
-        lines: 606
-        integrity: sha256-371f59cb5172199bf8ed37152f6f89e76a0bc96c53dd785de3205cd74636a22c
+        lines: 607
+        integrity: sha256-3db7704bd3d9beeeddd5041c9f2cfa0a80590b677e907bff5bdf74ccf2a2299d
       source:
         file: src/shared/pin.ts
         lines: 288-302
@@ -617,8 +617,8 @@ docs/src/content/docs/cite/reference/cli.mdx:
         commit-sha: e9388316c721185044c2c16f35a31b957c3e1d41
     - id: add-src-reversed-range
       claim:
-        lines: 607
-        integrity: sha256-3db7704bd3d9beeeddd5041c9f2cfa0a80590b677e907bff5bdf74ccf2a2299d
+        lines: 608
+        integrity: sha256-e505b441fdeffb4dcccb05661ea4e6199c62214906ab19fec0298ff654e715ed
       source:
         file: src/cite/core/range.ts
         lines: 71-73
@@ -626,8 +626,8 @@ docs/src/content/docs/cite/reference/cli.mdx:
         commit-sha: ddba7252337859626421b6060ae8952f93f61653
     - id: add-src-untracked
       claim:
-        lines: 607
-        integrity: sha256-3db7704bd3d9beeeddd5041c9f2cfa0a80590b677e907bff5bdf74ccf2a2299d
+        lines: 608
+        integrity: sha256-e505b441fdeffb4dcccb05661ea4e6199c62214906ab19fec0298ff654e715ed
       source:
         file: src/cite/core/mint.ts
         lines: 86-101
@@ -635,8 +635,8 @@ docs/src/content/docs/cite/reference/cli.mdx:
         commit-sha: ddba7252337859626421b6060ae8952f93f61653
     - id: add-src-too-wide
       claim:
-        lines: 607
-        integrity: sha256-3db7704bd3d9beeeddd5041c9f2cfa0a80590b677e907bff5bdf74ccf2a2299d
+        lines: 608
+        integrity: sha256-e505b441fdeffb4dcccb05661ea4e6199c62214906ab19fec0298ff654e715ed
       source:
         file: src/cite/core/mint.ts
         lines: 131-136
