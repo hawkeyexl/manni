@@ -55,8 +55,8 @@ docs/src/content/docs/cite/index.mdx:
       lines: 38-40
       integrity: sha256-b14c925d4b685806683e892e2b25a271cea8a1c935339379ed7383c91ab47668
     - generated-by: Claude Opus 5.5
-      lines: 41-46
-      integrity: sha256-eec20ac9aa2657ad568cb6ba4587a239eea0467dfd7f359b5ad438dfaf95b802
+      lines: 42-46
+      integrity: sha256-8c4b3127d0a25520a15dd903d4920d8c340e3b4782535fd991dd1e03d0ae4240
     - generated-by: Claude Fable 5.1
       lines: 56-60
       integrity: sha256-9b8f70cc6e16569cc600e3d77d56f061d3528690728372dc01f9445b44edacc0
