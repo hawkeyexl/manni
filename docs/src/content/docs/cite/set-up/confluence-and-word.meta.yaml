@@ -23,8 +23,8 @@ docs/src/content/docs/cite/set-up/confluence-and-word.mdx:
       grader: ai
   provenance:
     - generated-by: Claude Opus 5.6
-      lines: 2-164
-      integrity: sha256-61b18e862a6b3bd338db96ea926f713d9616bd56b09792eab911ccd0b40e2a12
+      lines: 2-196
+      integrity: sha256-b76b46db641d21abb2324fb459efca0fad1bd18cd4236e011a464b0c5d241bd3
   owner:
     - "@hawkeyexl"
   created: 2026-12-31
