@@ -214,9 +214,9 @@ docs/src/content/docs/cite/reference/configuration.mdx:
         integrity: sha256-32e04d8b6c6640a44eca79f44945bfed9c60f4e4e25705ee6d4fb419f238661a
       source:
         file: src/key/commands/rotate.ts
-        lines: 697
+        lines: 698
         integrity: sha256-3b30a733a0353dc8e6e61975ff787ea3204ab57d2b8331fb96c59dbf932e4119
-        commit-sha: 39820eb8fb6c870700be8734e2d36a0196aa3772
+        commit-sha: 00561f7312abd7b8a751583b3e802fd587ba576d
     - id: commit-notice-add
       claim:
         integrity: sha256-32e04d8b6c6640a44eca79f44945bfed9c60f4e4e25705ee6d4fb419f238661a
@@ -423,9 +423,9 @@ docs/src/content/docs/cite/reference/configuration.mdx:
         integrity: sha256-843a46e6a090b80709a152e44d1a5a17fb0f1b45c38112e7e9195045700a0a57
       source:
         file: src/key/commands/rotate.ts
-        lines: 659-675
+        lines: 660-676
         integrity: sha256-7a1d51bcca5f3982c7eed73b1eb29641be43359241cd23a3cf7cd4f4cc39e1f8
-        commit-sha: 39820eb8fb6c870700be8734e2d36a0196aa3772
+        commit-sha: 00561f7312abd7b8a751583b3e802fd587ba576d
     - id: rotate-manifest
       claim:
         integrity: sha256-843a46e6a090b80709a152e44d1a5a17fb0f1b45c38112e7e9195045700a0a57

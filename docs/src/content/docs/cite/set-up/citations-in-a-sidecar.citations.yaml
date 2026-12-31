@@ -107,9 +107,9 @@ docs/src/content/docs/cite/set-up/citations-in-a-sidecar.mdx:
         integrity: sha256-8762e8641470d3e0d63a81ee1850e31d1569acad2e1b2f01a0193f9b79cdf0c0
       source:
         file: src/key/commands/rotate.ts
-        lines: 742-750
+        lines: 743-751
         integrity: sha256-fe2227915efe3c7c919dc89e93892674f7e50a3bde71341db677b811b6861f44
-        commit-sha: 39820eb8fb6c870700be8734e2d36a0196aa3772
+        commit-sha: 00561f7312abd7b8a751583b3e802fd587ba576d
     - id: add-placement-follows-config
       claim:
         integrity: sha256-2d63a4da3009bf1f5e17b9a23d05e2b37eb277f97f10a1b67586bf22f8a72185
