@@ -16,7 +16,7 @@
  * against the config file's directory, the way `collections:` keeps its globs;
  * whether the file exists is a question for the run that needs it.
  */
-import { isAbsolute, resolve } from "node:path";
+import { extname, isAbsolute, resolve } from "node:path";
 import { externalMetadataUrlProblem } from "./collections.js";
 
 /** Vale's settings under `tools.vale`. */
@@ -90,17 +90,49 @@ export interface ToolsConfig {
   "claude-cli"?: ClaudeCliToolConfig;
   flare?: FlareToolConfig;
   confluence?: ConfluenceToolConfig;
+  /**
+   * The readers of the operator's own, by the system or extension each one
+   * reads: any other key of `tools:`, with a `command` (proposal 0138).
+   */
+  readers?: Readonly<Record<string, readonly string[]>>;
+}
+
+/** What a reader's command holds once, in place of the page's id or path. */
+export const READER_INPUT = "{input}";
+
+/** The reader configured for `path`'s extension, by its key. Extensions match in any case. */
+export function readerOf(tools: ToolsConfig, path: string): string | undefined {
+  const extension = extname(path).slice(1).toLowerCase();
+  return extension !== "" && Object.hasOwn(tools.readers ?? {}, extension) ? extension : undefined;
+}
+
+/** Every extension a configured reader takes, with its dot. */
+export function readerExtensions(tools: ToolsConfig): string[] {
+  return Object.keys(tools.readers ?? {}).map((name) => `.${name}`);
 }
 
 /** The systems `tools:` configures, whose pages are named `<system>:<id>`. */
 export function configuredSystems(tools: ToolsConfig): string[] {
-  return tools.confluence === undefined ? [] : ["confluence"];
+  return [...(tools.confluence === undefined ? [] : ["confluence"]), ...Object.keys(tools.readers ?? {})];
 }
 
 const TOOL_KEYS = ["vale", "dita-ot", "doc-detective", "claude-cli", "flare", "confluence"] as const;
 const CLAUDE_CODE_KEYS = ["model", "maxTurns", "mcpConfig"] as const;
 const FLARE_KEYS = ["target", "home"] as const;
 const CONFLUENCE_KEYS = ["url", "tokenEnv"] as const;
+
+/** A reader's key: a system's name, or an extension without its dot. */
+const READER_KEY = /^[a-z0-9][a-z0-9-]*$/;
+
+/**
+ * The extensions the metadata tool reads as pages, without their dots. A
+ * reader cannot take one over, because those pages hold entries of their own.
+ * The literals are repeated so the shared layer does not import a tool's
+ * module; `test/shared/tools.test.ts` keeps them in step.
+ */
+export const PAGE_EXTENSIONS: readonly string[] = [
+  "md", "markdown", "mdx", "html", "htm", "flsnp", "adoc", "asciidoc", "rst", "xml", "dita", "ditamap",
+];
 
 function isMapping(value: unknown): value is Record<string, unknown> {
   return typeof value === "object" && value !== null && !Array.isArray(value);
@@ -136,9 +168,13 @@ export function parseTools(
   if (!isMapping(raw)) {
     throw toError(`${source}: "tools" must be a mapping.`);
   }
-  rejectUnknownKeys(raw, TOOL_KEYS, "tools", source, toError);
-
   const tools: ToolsConfig = {};
+  const readers = Object.entries(raw).filter(([key]) => !(TOOL_KEYS as readonly string[]).includes(key));
+  if (readers.length > 0) {
+    tools.readers = Object.fromEntries(
+      readers.map(([key, value]) => [key, parseReader(key, value, source, toError)]),
+    );
+  }
   if (Object.hasOwn(raw, "vale")) {
     tools.vale = parseStringKey(raw["vale"], "vale", "config", source, toError);
   }
@@ -164,6 +200,38 @@ export function parseTools(
     tools.confluence = parseConfluence(raw["confluence"], source, toError);
   }
   return tools;
+}
+
+/** Any key that is no tool manni knows: a reader's, when it has a `command`. */
+function parseReader(
+  key: string,
+  raw: unknown,
+  source: string,
+  toError: (message: string) => Error,
+): string[] {
+  const unknown = `${source}: tools has unknown key "${key}".`;
+  if (key.startsWith(".")) throw toError(`${unknown} Write the extension without its dot: ${key.slice(1)}.`);
+  if (PAGE_EXTENSIONS.includes(key.toLowerCase())) {
+    throw toError(`${source}: tools.${key} cannot be set. manni reads ${key} pages itself.`);
+  }
+  if (!isMapping(raw) || !Object.hasOwn(raw, "command")) {
+    throw toError(`${unknown} Supported keys: ${TOOL_KEYS.join(", ")}. A reader of your own needs a command.`);
+  }
+  if (!READER_KEY.test(key)) {
+    throw toError(
+      `${source}: tools.${key} cannot name a reader. Use lowercase letters, digits and dashes, starting with a letter or digit.`,
+    );
+  }
+  rejectUnknownKeys(raw, ["command"], `tools.${key}`, source, toError);
+  const { command } = raw;
+  if (!Array.isArray(command) || command.length === 0 || command.some((part) => typeof part !== "string" || part === "")) {
+    throw toError(`${source}: tools.${key}.command must be a list of strings: the program, then its arguments.`);
+  }
+  const parts = command as string[];
+  if (parts.join("\0").split(READER_INPUT).length !== 2) {
+    throw toError(`${source}: tools.${key}.command must hold ${READER_INPUT} exactly once.`);
+  }
+  return parts;
 }
 
 /** `tools.confluence`: the site, and where its token is. */

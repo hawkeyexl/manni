@@ -54,13 +54,12 @@ export async function runShow(opts: ShowOptions): Promise<ShowResult> {
   } else {
     const arg = run.systems.argument(opts.page, opts.lines, cwd);
     range = arg.lines;
-    if (systemPage(arg.page) === undefined) {
-      const path = resolve(cwd, arg.page);
-      page = relative(cwd, path).replace(/\\/g, "/");
+    const path = systemPage(arg.page) === undefined ? resolve(cwd, arg.page) : undefined;
+    page = path === undefined ? arg.page : relative(cwd, path).replace(/\\/g, "/");
+    if (path !== undefined && (format !== undefined || run.systems.readerOf(page) === undefined)) {
       text = await readShown(path, page, format);
     } else {
-      page = arg.page;
-      const state = await requireSystemPage(run.systems, page);
+      const state = await requireSystemPage(run.systems, page, path);
       text = state.content;
       if (state.title !== undefined) about.title = state.title;
       if (state.url !== undefined) about.url = state.url;

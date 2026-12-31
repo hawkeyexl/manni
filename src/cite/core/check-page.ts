@@ -42,13 +42,15 @@ import {
   SOURCE_HISTORY_UNAVAILABLE,
   checkoutNotice,
   gitClient,
+  noGit,
 } from "./git.js";
 import { claimHistory, refineClaim } from "./history.js";
 import { hashLines, sliceLines, splitLines } from "./hash.js";
 import { readPage } from "./page.js";
 import { isLinePerBlock } from "../readers/index.js";
 import { MAX_PAGE_VERSIONS } from "../readers/confluence.js";
-import { notThere } from "./systems.js";
+import { noVersionsNotice, notThere } from "./systems.js";
+import { systemPage } from "../../shared/systems.js";
 import { STDIN_LABEL } from "../../meta/internal.js";
 import { parseSrc, sourceRange, spellSource } from "./range.js";
 import { buildSourceIndex, readSource } from "./sources.js";
@@ -237,12 +239,14 @@ export async function checkCitations(
   // sources' when `--root` sent those to another checkout.
   const { system } = opts;
   const pageGit =
-    system?.history ??
+    (system === undefined ? undefined : (system.history ?? noGit())) ??
     opts.pageGitClient ??
     (opts.pageRoot === undefined || opts.pageRoot === opts.root
       ? client
       : gitClient(opts.pageRoot));
   const checkSources = opts.checkSources !== false;
+  /** No annotation can land on such a page, so its findings sit on what they are about. */
+  const elsewhere = systemPage(read.file) !== undefined;
   const lines = splitLines(read.content);
 
   const results: CitationResult[] = [];
@@ -345,7 +349,7 @@ export async function checkCitations(
         src: source.src,
         index: entry.origin.index,
       };
-      if (system !== undefined) Object.assign(finding, entrySite(result));
+      if (elsewhere) Object.assign(finding, entrySite(result));
       else if (found.line !== undefined) finding.line = found.line;
       if (entry.citation.id !== undefined) finding.id = entry.citation.id;
       findings.push(finding);
@@ -385,7 +389,7 @@ export async function checkCitations(
 
   const siteOf = (result: CitationResult): Pick<CitationFinding, "line" | "file"> | undefined =>
     sourceSiteOf(result, opts.root, opts.pageRoot ?? opts.root);
-  findings.push(...findingsFor(results, severity, system === undefined ? undefined : siteOf));
+  findings.push(...findingsFor(results, severity, elsewhere ? siteOf : undefined));
   // Every finding names its rule, what it means and its section of the fix page.
   // A pointer claim's finding says what its rule means for a metadata value.
   for (const finding of findings) finding.guidance ??= guidanceFor(finding.rule);
@@ -414,7 +418,9 @@ export async function checkCitations(
     if (repo === undefined) rootSaid = true;
   }
   const wantsClaimHistory = results.some((r) => r.claim?.status === "changed");
-  if (!rootSaid && wantsClaimHistory && !(await pageGit.available())) {
+  if (system?.reader !== undefined) {
+    if (wantsClaimHistory) notices.push(noVersionsNotice(system.reader));
+  } else if (!rootSaid && wantsClaimHistory && !(await pageGit.available())) {
     notices.push(GIT_UNAVAILABLE_HISTORY);
   }
   // A claim whose walk ran out of commits: the rest of the history would have

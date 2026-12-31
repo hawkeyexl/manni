@@ -8,6 +8,7 @@
  */
 import { existsSync } from "node:fs";
 import { extname } from "node:path";
+import { readerOf, type ToolsConfig } from "./tools.js";
 
 /** Lowercase, with the dot. */
 export const CITE_ONLY_EXTENSIONS: readonly string[] = [".docx"];
@@ -17,7 +18,7 @@ export function isCiteOnly(path: string): boolean {
   return CITE_ONLY_EXTENSIONS.includes(extname(path).toLowerCase());
 }
 
-/** Whether `path` is a file that is there and only `cite` reads. */
-export function isCiteOnlyFile(path: string): boolean {
-  return isCiteOnly(path) && existsSync(path);
+/** Whether `path` is a file that is there and only `cite` reads, itself or through a reader in `tools`. */
+export function isCiteOnlyFile(path: string, tools: ToolsConfig): boolean {
+  return (isCiteOnly(path) || readerOf(tools, path) !== undefined) && existsSync(path);
 }

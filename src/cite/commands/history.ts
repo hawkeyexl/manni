@@ -20,7 +20,6 @@ import { commitGraph, tagCommits, topLevel } from "../core/git.js";
 import { resolveSeverity } from "../core/severity.js";
 import { shortCommit } from "../core/spell.js";
 import { buildTimeline, repoPath, type TimelinePage, type TimelineWindow } from "../core/timeline.js";
-import { systemPage } from "../../shared/systems.js";
 import { CiteError } from "../errors.js";
 import type { HistoryOptions, HistoryPage, HistoryRun, StaleWindow, WindowCommit } from "../types.js";
 import { prepareRun } from "./check.js";
@@ -62,7 +61,7 @@ export function repoNotice(labels: readonly string[]): string {
   return `cite history walks one repository, so ${what} left out: ${labels.join(", ")}.`;
 }
 
-/** Said once when pages another system holds were left out (proposal 0138). */
+/** Said once when pages another system holds, or a reader's command reads, were left out (proposal 0138). */
 export function systemNotice(pages: readonly string[]): string {
   const what = pages.length === 1 ? "1 page is" : `${String(pages.length)} pages are`;
   return `cite history walks git, so ${what} left out: ${pages.join(", ")}.`;
@@ -86,8 +85,8 @@ export async function runHistory(opts: HistoryOptions): Promise<HistoryRun> {
   // the refusal below says better.
   const prepared = await prepareRun({ ...opts, checkSources: true }, "read", "read", { resolve: false });
   const { run } = prepared;
-  const files = prepared.files.filter((file) => systemPage(file) === undefined);
-  const elsewhere = prepared.files.filter((file) => systemPage(file) !== undefined);
+  const files = prepared.files.filter((file) => !run.systems.reads(file));
+  const elsewhere = prepared.files.filter((file) => run.systems.reads(file));
   if (elsewhere.length > 0) opts.onNotice?.(systemNotice(elsewhere));
   const top = await topLevel(run.root);
   if (top === null) throw new CiteError(notInGitRefusal(run.root));

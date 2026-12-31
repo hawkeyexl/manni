@@ -502,6 +502,28 @@ page. An encrypted source is never named, so its finding sits on the entry too.
 [`cite history`](/manni/cite/reference/cli/#cite-history) walks git, so it
 leaves these pages out and says so.
 
+### Any other format or system
+
+A [reader of your own](/manni/cite/reference/configuration/#a-reader-of-your-own)
+takes every file with its extension, in any case, or every `<system>:<id>`. manni
+pins the lines its command prints. Blank lines and trailing spaces are dropped,
+and everything else is kept, so what a line is stays the command's choice.
+
+Such a page works in every `cite` command that takes a page, with three
+differences:
+
+- **It has no history.** A changed claim reads `changed`, with no baseline and no
+  diff. The run says so once on stderr, and `cite history` leaves the page out.
+- **A failing command stops the run** (exit 2). manni can't tell a page that is
+  gone from a command that broke, so it reports neither as a finding.
+- **`--offline` skips a system's pages** and still reads files, which are in the
+  checkout.
+
+A page that nothing cites is never read, so its command never runs. manni only
+reads the page. Its entries live in a
+[citations manifest](/manni/cite/reference/configuration/#the-citations-manifest),
+and it takes no markers.
+
 ## Markers
 
 A marker is one comment in the body, naming one or more entries by id, written

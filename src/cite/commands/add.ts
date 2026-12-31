@@ -313,14 +313,17 @@ export async function runAdd(opts: AddOptions): Promise<AddResult> {
   // `-` names no file: nothing to resolve, and nothing to write back to.
   const path = usingStdin || system ? undefined : resolve(cwd, pagePath);
   const label = path !== undefined ? toPosix(relative(cwd, path)) : system ? pagePath : STDIN_LABEL;
-  const content = system
-    ? (await requireSystemPage(run.systems, label)).content
+  // A reader's command takes its extension's files, unless `--as` says otherwise.
+  const reader = usingStdin || opts.as !== undefined ? undefined : run.systems.readerOf(label);
+  const as = opts.as ?? reader;
+  const content = system || reader !== undefined
+    ? (await requireSystemPage(run.systems, label, path)).content
     : path === undefined
       ? (opts.stdinContent ?? "")
-      : await readPageFile(path, label, opts.as);
+      : await readPageFile(path, label, as);
   // A pointer on a page that is not a record reads as today: the whole
   // argument is a path, and no file has that name.
-  if (pointer !== undefined && !recordContent(label, content, opts.as)) {
+  if (pointer !== undefined && !recordContent(label, content, as)) {
     throw new CiteError(`File not found: "${label}#${pointer}". Check the path. Named paths resolve from the working directory.`);
   }
 
@@ -341,11 +344,11 @@ export async function runAdd(opts: AddOptions): Promise<AddResult> {
   }
   const sidecar: PageSidecar | undefined = usingStdin
     ? undefined
-    : await sidecars?.forPage(label, content, opts.as);
+    : await sidecars?.forPage(label, content, as);
   const owner = sidecar?.owner;
 
   const page = readPage(label, content, {
-    ...(opts.as === undefined ? {} : { format: opts.as }),
+    ...(as === undefined ? {} : { format: as }),
     // The entries already there are the manifest's, so `--id` uniqueness and
     // the marker checks are measured against them and not against a page
     // that carries none.
@@ -360,7 +363,7 @@ export async function runAdd(opts: AddOptions): Promise<AddResult> {
   const at = pageLines === undefined ? "" : `${label}:${spellLines(pageLines)}`;
 
   // A page manni only reads has nowhere of its own to keep an entry or a marker.
-  if (!usingStdin && isReadOnly(label, opts.as)) {
+  if (!usingStdin && isReadOnly(label, as)) {
     if (marker) {
       throw new CiteError(`--marker writes into the page, and manni only reads ${label}. Drop --marker.`);
     }

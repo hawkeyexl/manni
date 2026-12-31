@@ -157,15 +157,17 @@ async function citedPages(cwd: string, family: Family): Promise<number> {
   const { prepareRun } = await import("../../cite/commands/check.js");
   const { readPage } = await import("../../cite/core/page.js");
   const prepared = await prepareRun(
-    { inputs: [], configPath: family.configPath, cwd, checkSources: false, offline: true, allowEmpty: citeAllowEmpty(family) },
+    { inputs: [], configPath: family.configPath, cwd, checkSources: false, allowEmpty: citeAllowEmpty(family) },
     "checked",
     "check",
+    { pages: false },
   );
   let n = 0;
   for (const file of prepared.files) {
     const content = await prepared.readTarget(file);
     const { citations } = (await prepared.setupFor(file, content)).options;
-    const read = readPage(file, content, { markers: false, ...(citations === undefined ? {} : { citations }) });
+    const format = prepared.formatOf(file);
+    const read = readPage(file, content, { markers: false, ...(format === undefined ? {} : { format }), ...(citations === undefined ? {} : { citations }) });
     if (read.citations.length > 0) n++;
   }
   return n;

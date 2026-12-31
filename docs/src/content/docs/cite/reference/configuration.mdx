@@ -198,6 +198,54 @@ manni.config.yaml: "paths" is no longer a cite key. Document sets are declared o
 manni.config.yaml: "exclude" is no longer a cite key. Document sets are declared once for every tool, under a top-level collections: list. See https://hawkeyexl.github.io/manni/meta/reference/configuration/#collections
 ```
 
+### A reader of your own
+
+`cite` reads any other format or system through a command you give it. The key
+under `tools:` is the file extension without its dot, or the system's name. It is
+lowercase, and it matches an extension in any case. A system's name starts with a
+letter and has at least two characters:
+
+```yaml title="manni.config.yaml"
+tools:
+  odt:
+    command: [pandoc, --to, plain, --wrap=none, "{input}"]
+  notion:
+    command: [node, scripts/notion.mjs, "{input}"]
+collections:
+  - name: handbook
+    paths: ["handbook/**/*.odt"]
+    externalMetadata:
+      - file: "{page}.citations.yaml"
+        keys: [citations]
+  - name: wiki
+    paths: ["notion:**"]
+    externalMetadata:
+      - file: wiki.citations.yaml
+        keys: [citations]
+```
+
+| Key | Type | Required | Default | Description |
+|---|---|---|---|---|
+| `tools.<name>.command` | `string[]` | yes | none | The program, then its arguments. `{input}` appears once, and stands for the file's full path or the page's id. |
+
+The command runs from the config file's directory, without a shell. It prints
+the page's text and exits `0`, within 60 seconds.
+[Any other format or system](/manni/cite/reference/citations/#any-other-format-or-system)
+says how its output is read.
+
+`tools.docx.command` replaces the built-in Word reader. A format manni reads as
+a page, such as `md`, can't be replaced. These stop a run (exit 2):
+
+```
+manni: manni.config.yaml: tools has unknown key "confluense". Supported keys: vale, dita-ot, doc-detective, claude-cli, flare, confluence. A reader of your own needs a command.
+manni: manni.config.yaml: tools has unknown key ".odt". Write the extension without its dot: odt.
+manni: manni.config.yaml: tools.md cannot be set. manni reads md pages itself.
+manni: manni.config.yaml: tools.ODT cannot name a reader. Use lowercase letters, digits and dashes, starting with a letter or digit.
+manni: manni.config.yaml: tools.odt.command must hold {input} exactly once.
+manni: handbook/spec.odt: pandoc --to plain --wrap=none exited 1: pandoc: spec.odt: couldn't unpack
+manni: notion:1f0c9d2e: node scripts/notion.mjs printed no text.
+```
+
 ## Keys
 
 | Key | Type | Default | Mirrors | Description |

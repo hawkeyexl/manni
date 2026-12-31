@@ -46,6 +46,7 @@ import {
   checkoutResolver,
   gitClient,
   loadCitationSidecars,
+  noGit,
   parseCiteConfig,
   readPage,
   reencryptCitationEntries,
@@ -85,7 +86,7 @@ import {
 import { isKeyedPin } from "../../shared/pin.js";
 import { isMember, selectCollections, type CollectionConfig } from "../../shared/collections.js";
 import { CITE_ONLY_EXTENSIONS, isCiteOnly } from "../../shared/cite-only.js";
-import { selectSystemPages } from "../../shared/systems.js";
+import { selectSystemPages, systemPage } from "../../shared/systems.js";
 import type { ConfigFile } from "../../shared/config-file.js";
 import { resolveEncryptionKey, writeEncryptionKey } from "../../shared/encryption-key.js";
 import { generateEncryptionKey, isValidEncryptionKey } from "../../shared/encryption.js";
@@ -518,6 +519,7 @@ export async function runKeyRotate(opts: KeyRotateOptions): Promise<KeyRotateRes
   const systems = new Systems(file?.tools ?? {}, {
     env,
     offline: false,
+    cwd: file?.dir ?? cwd,
     unset: "Rotation reads every page with an encrypted claim. Nothing was written.",
   });
   const typed = opts.inputs.map((input) => systems.named(input));
@@ -548,7 +550,7 @@ export async function runKeyRotate(opts: KeyRotateOptions): Promise<KeyRotateRes
   const { files, gitignoreSkipped } = await resolveTargetSet({
     inputs,
     // A Word file's encrypted sources live in its manifest, and rotate with it.
-    exts: exts ?? [...supportedExtensions(), ...CITE_ONLY_EXTENSIONS],
+    exts: exts ?? [...supportedExtensions(), ...CITE_ONLY_EXTENSIONS, ...systems.extensions()],
     exclude,
     cwd: base,
     allowEmpty: opts.allowEmpty,
@@ -622,23 +624,24 @@ export async function runKeyRotate(opts: KeyRotateOptions): Promise<KeyRotateRes
     // A Word file or a page in another system holds no ciphertext itself. It is
     // read only for a claim whose hash is encrypted, since hashing it again
     // needs its text.
-    const elsewhere = systems.history(rel);
+    const reader = format === undefined ? systems.readerOf(rel) : undefined;
+    const elsewhere = systemPage(rel) !== undefined || reader !== undefined;
     const wordFile = isCiteOnly(rel);
-    const before = wordFile || elsewhere !== undefined ? "" : await readFile(path, "utf8");
-    const page = { file: rel, content: before, ...(format === undefined || elsewhere !== undefined ? {} : { format }) };
+    const before = wordFile || elsewhere ? "" : await readFile(path, "utf8");
+    const page = { file: rel, content: before, ...(reader !== undefined ? { format: reader } : format === undefined || elsewhere ? {} : { format }) };
     // A page's own values first, then the entries its manifest holds.
     const sidecarWork = await rotateManifestCitations(sidecars, manifests, page, {
       root,
       fromKey,
       toKey,
       gitClient: client,
-      pageGitClient: elsewhere ?? pageClient,
-      ...(elsewhere === undefined ? {} : { readText: async () => (await requireSystemPage(systems, rel)).content }),
-      ...(wordFile ? { readText: async () => requireText(rel, await readFile(path)) } : {}),
+      pageGitClient: elsewhere ? (systems.history(rel) ?? noGit()) : pageClient,
+      ...(elsewhere ? { readText: async () => (await requireSystemPage(systems, rel, path)).content } : {}),
+      ...(wordFile && !elsewhere ? { readText: async () => requireText(rel, await readFile(path)) } : {}),
       sourceIndex,
       checkouts,
     });
-    if (sidecarWork.wantsHistory && elsewhere === undefined) wantsHistory = true;
+    if (sidecarWork.wantsHistory && !elsewhere) wantsHistory = true;
     if (!ANY_CIPHERTEXT.test(before)) {
       if (sidecarWork.rewritten.length === 0 && sidecarWork.skipped.length === 0) continue;
       planned.push({

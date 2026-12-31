@@ -393,6 +393,7 @@ export async function resolveCiteRun(opts: CiteRunOptions): Promise<CiteRun> {
   const systems = new Systems(file?.tools ?? {}, {
     env,
     offline: opts.offline === true,
+    cwd: loaded?.dir ?? cwd,
     ...(opts.offline === undefined ? {} : { unset: "Set it, or pass --offline to skip what needs it." }),
   });
   const collectionSystems = fromCollections ? collections.flatMap((c) => c.remote?.paths ?? []) : [];

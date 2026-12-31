@@ -63,7 +63,8 @@ Key layers:
   - `src/cite/readers/`: how a file's bytes become the text a pin covers. A Word
     document is read as one line per block (proposal 0138). The formats only
     `cite` reads are listed in `src/shared/cite-only.ts`, so the other tools
-    leave them alone.
+    leave them alone. A Confluence page, and any format or system with a
+    `tools.<name>.command`, is read through `src/cite/core/systems.ts`.
   - `src/cite/commands/`: the command cores, free of CLI/IO plumbing.
   - `src/cite/reporters/`: output formatting (pretty / json / github).
   - `src/cite/cli.ts`: thin commander wrapper exported as `buildProgram()` and

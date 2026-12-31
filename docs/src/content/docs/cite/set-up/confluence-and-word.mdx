@@ -190,6 +190,38 @@ manni cite add handbook/spec.docx:7 lib/limits.ts:2 --id limit
 The pull request job reads the file from the checkout, so `--offline` checks
 both ends of its citations.
 
+## Cite from any other format
+
+manni reads any format you have a converter for. Name the extension under
+`tools:`, with the command that prints a file as text. Pandoc reads an
+OpenDocument file:
+
+```yaml title="manni.config.yaml"
+tools:
+  odt:
+    command: [pandoc, --to, plain, --wrap=none, "{input}"]
+collections:
+  - name: handbook
+    paths: ["handbook/**/*.odt"]
+    externalMetadata:
+      - file: "{page}.citations.yaml"
+        keys: [citations]
+```
+
+The commands are the ones you know:
+
+```
+$ manni cite show handbook/spec.odt
+handbook/spec.odt
+     1  Service limits
+     2  Requests time out after 30 seconds.
+     3  - A failed request is retried.
+```
+
+Install the converter in every job that checks these files. A wiki manni doesn't
+know works the same way, through
+[a script that prints one page](/manni/cite/reference/configuration/#a-reader-of-your-own).
+
 <CardGrid>
   <LinkCard
     title="How a page is read"

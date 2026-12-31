@@ -26,7 +26,7 @@ sample-questions:
 graph:
   label: TypeScript API reference
   type: reference
-last-updated: 2026-11-11
+last-updated: 2026-12-31
 tags:
   - api
   - typescript
@@ -391,11 +391,11 @@ its exports are under [Collections](#collections).
 |---|---|
 | `loadConfig` | Discover (or take an explicit path to) a config file and parse it. Resolves to `null` when discovery finds none. |
 | `parseConfig` | Parse config text that you already have, with a source label for error messages. |
-| `LoadedConfig` (type) | A parsed config plus where it came from. It carries the file's `path`, its `dir`, and the `source` label every config message spells it as. It also carries the family-file `section` it was read from under, and every `collections` the family file declares. `encryptionKey` is the file's top-level key when it has one, and `configFile` is the file as family discovery found it. |
+| `LoadedConfig` (type) | A parsed config plus where it came from. It carries the file's `path`, its `dir`, and the `source` label every config message spells it as. It also carries the family-file `section` it was read from under, and every `collections` and the `tools` the family file declares. `encryptionKey` is the file's top-level key when it has one, and `configFile` is the file as family discovery found it. |
 | `DocmetaConfig` (type) | The `meta:` section itself: `schemas`, `defaults`, `strict`, `register`, `overrides`, `checks`, `elements`, `derive`, `fill`, `baseline`, `schemaTrust`, `schemaCache`, and the rest. Each `overrides` entry carries its own optional `defaults` and `strict`. It no longer carries `paths`, `exclude` or `sidecars`; the document set and its external metadata are [collections](#collections), which every tool reads. |
 | `resolveRunConfig` | Merge config with the run's inputs and flags into the settings a core actually uses. This is the precedence chain, in one place. |
 | `RunConfigOptions` (type) | Input to `resolveRunConfig`: cwd, `configPath`, `noConfig`, the positional `inputs`, the `collections` names `--collection` gave (empty or absent means every declared one), and a load callback. |
-| `RunConfig` (type) | The merged result. It carries the rebased config, the effective `inputs`, and the `base` those are relative to. The inputs are the positional ones, or the selected collections' `paths` concatenated in declaration order. It names the `configDir`/`configPath`/`configSection` that governed the run and the `collections` the run covers. It lists every `declaredCollections` the config declares, each of which is a SQL view whether the run selected it or not. And it carries `fromCollections`, the corpus invariant every scoped check reads. `configFile` is the governing file, which the run's encryption key resolves from. |
+| `RunConfig` (type) | The merged result. It carries the rebased config, the effective `inputs`, and the `base` those are relative to. The inputs are the positional ones, or the selected collections' `paths` concatenated in declaration order. It names the `configDir`/`configPath`/`configSection` that governed the run and the `collections` the run covers. It lists every `declaredCollections` the config declares, each of which is a SQL view whether the run selected it or not. `tools` is the file's top-level `tools:`. And it carries `fromCollections`, the corpus invariant every scoped check reads. `configFile` is the governing file, which the run's encryption key resolves from. |
 | `ConfigNotice` (type) | Told to the caller once when a run turns out to be governed by a config: its path and directory. |
 | `SchemaEntry` (type) | A `schemas:` entry, either a bare reference string or a `SchemaRefEntry`. |
 | `SchemaRefEntry` (type) | The object form. A reference plus its integrity pin. |
