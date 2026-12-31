@@ -81,9 +81,9 @@ docs/src/content/docs/key/index.mdx:
         integrity: sha256-04c43c6fe4c5fbd1b200f529d459f3598eeaa813331db6b3ee081039283ae8f2
       source:
         file: src/key/commands/rotate.ts
-        lines: 729-733
+        lines: 724-728
         integrity: sha256-31ec4c098ad2f4947315ebf3909d0a2b3b28edaebcf334b0a63495569ee1d7c7
-        commit-sha: 00561f7312abd7b8a751583b3e802fd587ba576d
+        commit-sha: fb2b5ad907335da2504cbc9b871fed682caac2ca
     - id: rotate-row-rerun-finishes
       claim:
         lines: 65
@@ -107,9 +107,9 @@ docs/src/content/docs/key/index.mdx:
         integrity: sha256-04c43c6fe4c5fbd1b200f529d459f3598eeaa813331db6b3ee081039283ae8f2
       source:
         file: src/key/commands/rotate.ts
-        lines: 637-648
+        lines: 632-643
         integrity: sha256-c14bd45c17f8f902f64ea5f037fa00bdc9ac49faf0cdf22ba62679c8cfc3633b
-        commit-sha: 00561f7312abd7b8a751583b3e802fd587ba576d
+        commit-sha: fb2b5ad907335da2504cbc9b871fed682caac2ca
     - id: proof-set-message
       claim:
         lines: 78
@@ -151,17 +151,17 @@ docs/src/content/docs/key/index.mdx:
         integrity: sha256-edee819facc090b259aff68c49ffc9cde876a19b6e63d2d2f7501c7cf909f81f
       source:
         file: src/key/commands/rotate.ts
-        lines: 737-742
+        lines: 732-737
         integrity: sha256-5e9d429885c50bf125fcb5ec3ed862f7337ace9eeaef13d5642ad77027a9488f
-        commit-sha: 00561f7312abd7b8a751583b3e802fd587ba576d
+        commit-sha: fb2b5ad907335da2504cbc9b871fed682caac2ca
     - id: write-order-old-key-last
       claim:
         integrity: sha256-edee819facc090b259aff68c49ffc9cde876a19b6e63d2d2f7501c7cf909f81f
       source:
         file: src/key/commands/rotate.ts
-        lines: 757-760
+        lines: 752-755
         integrity: sha256-455c5aff5cd9c663beaf84c64579238a170b8adf6381637591e9ed9b4a41c0ad
-        commit-sha: 00561f7312abd7b8a751583b3e802fd587ba576d
+        commit-sha: fb2b5ad907335da2504cbc9b871fed682caac2ca
     - id: rerun-finishes-rotation
       claim:
         integrity: sha256-edee819facc090b259aff68c49ffc9cde876a19b6e63d2d2f7501c7cf909f81f

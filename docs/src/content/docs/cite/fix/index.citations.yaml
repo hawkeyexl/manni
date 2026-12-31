@@ -674,9 +674,9 @@ docs/src/content/docs/cite/fix/index.mdx:
         integrity: sha256-045efe64a562de93f7bf62d08ababbce49159b7992227362e697e0941bed547f
       source:
         file: src/cite/commands/check.ts
-        lines: 469-471
+        lines: 465-467
         integrity: sha256-d51b978f9fa088753d24578d22c1dbbd55f75f157ec76b756d82b78ad164740e
-        commit-sha: 6362979cb131a5474a589852162b9bee5ede2c6c
+        commit-sha: e4a98e0b77b36b2b70d9666720bf8359727a9c28
     - id: exit-table-one-update
       claim:
         lines: 764

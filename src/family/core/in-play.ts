@@ -108,8 +108,18 @@ export const NO_FILES = "no collection holds pages it reads";
 export const NO_FILES_NEXT = "Add a collection of pages such as Markdown or HTML.";
 
 /** Whether each collection names only pages in another system. */
-export function namesNoFiles(family: Family): boolean {
+function namesNoFiles(family: Family): boolean {
   return family.collections.length > 0 && family.collections.every((c) => c.paths.length === 0);
+}
+
+/**
+ * How `cite` is asked to take an empty run, by every family command. Where no
+ * file is named, a manifest that cites no page yet is cite not set up. Anywhere
+ * else it is undefined, so `cite.allowEmpty` decides, as it does for
+ * `manni cite check`, and a glob that matches nothing is refused by default.
+ */
+export function citeAllowEmpty(family: Family): true | undefined {
+  return namesNoFiles(family) ? true : undefined;
 }
 
 /**
