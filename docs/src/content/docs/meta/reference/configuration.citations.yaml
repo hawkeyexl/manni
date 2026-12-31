@@ -878,7 +878,7 @@ docs/src/content/docs/meta/reference/configuration.mdx:
         file: src/meta/commands/derive.ts
         lines: 755-759
         integrity: sha256-004224898f6808c8518a4796f9627337ffddd3f81548b2a89818842bef561ff9
-        commit-sha: 0e473f100baea05421763b5027e9f055411e1028
+        commit-sha: d126ab2bf22c14950545fc9a8cbf1ec7687b0890
     - id: relocate-moves-values-between-page-and-manifest
       claim:
         lines: 896
@@ -1902,7 +1902,7 @@ docs/src/content/docs/meta/reference/configuration.mdx:
         file: src/meta/commands/derive.ts
         lines: 755-759
         integrity: sha256-004224898f6808c8518a4796f9627337ffddd3f81548b2a89818842bef561ff9
-        commit-sha: 0e473f100baea05421763b5027e9f055411e1028
+        commit-sha: d126ab2bf22c14950545fc9a8cbf1ec7687b0890
     - id: url-manifest-owned-derive-field-refused
       claim:
         integrity: sha256-a9ecfcd364407463a9f25649da67103bf224f3d1053781cd5ebfc60c345c9bac
@@ -2277,7 +2277,7 @@ docs/src/content/docs/meta/reference/configuration.mdx:
         file: src/meta/commands/derive.ts
         lines: 1010-1019
         integrity: sha256-07a16813526c9d286becabb3f272fdf73e31898bc3fa298b930ff84a72405c85
-        commit-sha: 0e473f100baea05421763b5027e9f055411e1028
+        commit-sha: d126ab2bf22c14950545fc9a8cbf1ec7687b0890
     - id: emptied-provenance-record-is-removed
       claim:
         lines: 2600-2603
@@ -2286,7 +2286,7 @@ docs/src/content/docs/meta/reference/configuration.mdx:
         file: src/meta/commands/derive.ts
         lines: 1113-1117
         integrity: sha256-0fbf7ca7ad3f34fe22c23e64a2ec1cb97b8029cf3440c113849d51fb67e44db7
-        commit-sha: 0e473f100baea05421763b5027e9f055411e1028
+        commit-sha: d126ab2bf22c14950545fc9a8cbf1ec7687b0890
     - id: validate-compares-managed-fields
       claim:
         lines: 2609
@@ -2304,7 +2304,7 @@ docs/src/content/docs/meta/reference/configuration.mdx:
         file: src/meta/commands/derive.ts
         lines: 962-968
         integrity: sha256-0d70085e6621acd0e9a89003da4fe63f59b70717fddc3eed16789d80cce5ca7c
-        commit-sha: 0e473f100baea05421763b5027e9f055411e1028
+        commit-sha: d126ab2bf22c14950545fc9a8cbf1ec7687b0890
     - id: get-shows-origin-on-the-same-line
       claim:
         lines: 2611
