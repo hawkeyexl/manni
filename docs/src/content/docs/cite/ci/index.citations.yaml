@@ -126,9 +126,9 @@ docs/src/content/docs/cite/ci/index.mdx:
         integrity: sha256-b05dc0cd181e80c9b00eb446c4e5ef4b49905ba8b4913cc1151af479a841d266
       source:
         file: src/cite/reporters/json.ts
-        lines: 59-129
-        integrity: sha256-9d82f4f0a21b0a932738ad1e6cf594832d8b50b397cbe1be03cd70d37561a7da
-        commit-sha: 75de4fa053ab0245d4ca8f900ef1a15d130a65d4
+        lines: 61-132
+        integrity: sha256-c7751f316d76c1c764f85c85e5be354ca0d9c17ca9150bb553867cdd45baab07
+        commit-sha: 3ddd140da0ec2eeb79c5750493e88d05a9ea2fee
     - id: format-json-skipped-sources
       claim:
         lines: 80-84
@@ -279,9 +279,9 @@ docs/src/content/docs/cite/ci/index.mdx:
         integrity: sha256-e7f75be1b468608ba1a1d97a7ea95bd072477955014eeb02fdfe728538066a58
       source:
         file: src/cite/core/check-page.ts
-        lines: 434-437
-        integrity: sha256-d526f4d0c5a969861107d924770a7a7309089e307e4468ee6bb622de22801c8c
-        commit-sha: 6c2320c9c64c8e91593ffafb502b9b720a7c525a
+        lines: 439-442
+        integrity: sha256-47edf4c2543daf3b0c9ed5fa7b0efb31810bd4cbea86eb6c6aa05cafa43accbf
+        commit-sha: 3ddd140da0ec2eeb79c5750493e88d05a9ea2fee
     - id: shallow-clone-status
       claim:
         lines: 168
@@ -345,17 +345,17 @@ docs/src/content/docs/cite/ci/index.mdx:
         integrity: sha256-ad433870cd2d53e38a99331b652fe6f31d807ef80072915b52abaf50f68a89b4
       source:
         file: src/cite/core/check-page.ts
-        lines: 406-418
-        integrity: sha256-aaa0ecb62e0a93776b4311534b0bf7a67d3b4693be07967685a3a2a5497cd8db
-        commit-sha: 6c2320c9c64c8e91593ffafb502b9b720a7c525a
+        lines: 410-422
+        integrity: sha256-5f26a47eb18f934fa8b05bfe34124cec3a04e4f7c80d741934171468fb71188e
+        commit-sha: 3ddd140da0ec2eeb79c5750493e88d05a9ea2fee
     - id: no-git-notice-show-diff
       claim:
         integrity: sha256-ad433870cd2d53e38a99331b652fe6f31d807ef80072915b52abaf50f68a89b4
       source:
         file: src/cite/commands/check.ts
         lines: 431-441
-        integrity: sha256-4d589793e1c4a7e40e0f361cc623748d0d1fced1b38afb75c895a83968581abe
-        commit-sha: f56bf8179b825dbd6648e367e00232eb38b5aa60
+        integrity: sha256-e79d3b2571410e49b53e530e13b534b1561c839783889543fbdbaccad4f7d849
+        commit-sha: 3ddd140da0ec2eeb79c5750493e88d05a9ea2fee
     - id: collections-fallback-no-args
       claim:
         lines: 240-241

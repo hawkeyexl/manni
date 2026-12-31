@@ -173,26 +173,26 @@ docs/src/content/docs/cite/fix/index.mdx:
         integrity: sha256-b6e7ff4dba00dba01188f6ce08f99375dab728afb5bab6278c86d7bd8cb482ff
       source:
         file: src/cite/core/adapt.ts
-        lines: 108-112
-        integrity: sha256-8cbffac6bb131ad23781346f712fe29005290e70853591ae48c3d947c8f2f2e9
-        commit-sha: 56a11419bf71450868df00180ed25fc556aa214d
+        lines: 111-115
+        integrity: sha256-37e6c6acb5083b35fa2e702f080a47a20d15bf25d19c095a3f3235a94452d3be
+        commit-sha: 3ddd140da0ec2eeb79c5750493e88d05a9ea2fee
     - id: no-git-warns-once
       claim:
         integrity: sha256-b6e7ff4dba00dba01188f6ce08f99375dab728afb5bab6278c86d7bd8cb482ff
       source:
         file: src/cite/core/check-page.ts
-        lines: 406-425
-        integrity: sha256-608c229830f88d5aaeb4bb1e3d970071b0ba3a0947fa46556c7678142e6c7449
-        commit-sha: 6c2320c9c64c8e91593ffafb502b9b720a7c525a
+        lines: 410-429
+        integrity: sha256-16b7ba413b99ca191c31ab8a4079aa60032e3565216bcfdf89bfc560561ecee1
+        commit-sha: 3ddd140da0ec2eeb79c5750493e88d05a9ea2fee
     - id: decode-sample-changed
       claim:
         lines: 23
         integrity: sha256-0a34843d1239789e0def403b21bc390b4f7ad2d6f86736ad77025803ea9cbb97
       source:
         file: src/cite/core/adapt.ts
-        lines: 104-115
-        integrity: sha256-d8b49109c8ecb2631d7e30fb9f167eb6729b85831149bd62a38f8dd61e4e81f8
-        commit-sha: 56a11419bf71450868df00180ed25fc556aa214d
+        lines: 106-118
+        integrity: sha256-c3bc43d96f2d69bdf6748476809b215715ef6fb79646db8c055d328470d8ba91
+        commit-sha: 3ddd140da0ec2eeb79c5750493e88d05a9ea2fee
     - id: no-git-message
       claim:
         lines: 176
@@ -234,9 +234,9 @@ docs/src/content/docs/cite/fix/index.mdx:
         integrity: sha256-651a4ea2b074fdb397b73ffc43c8ab914fb9862cee54661823ab6008e9f40e01
       source:
         file: src/cite/core/adapt.ts
-        lines: 117-118
-        integrity: sha256-47d0ec08b4405394f8a1bfc0005747a877d0224de6883b9c956438aeb5797475
-        commit-sha: 56a11419bf71450868df00180ed25fc556aa214d
+        lines: 120-122
+        integrity: sha256-43abd8c6b02b451b6f7d57f9bc9495aa8fc845cc480f916ade4a7a997a642b88
+        commit-sha: 3ddd140da0ec2eeb79c5750493e88d05a9ea2fee
     - id: never-true-searches-file
       claim:
         integrity: sha256-808cbc1e219a82e597880bacbf227a6af8d4006a6e96a71040f9ac08b62420e1
@@ -275,9 +275,9 @@ docs/src/content/docs/cite/fix/index.mdx:
         integrity: sha256-23b4deeae57f85b22a31972236949ce6556d65932c53dcb903475923fce6dc3f
       source:
         file: src/cite/core/adapt.ts
-        lines: 68-73
-        integrity: sha256-5a26a2d36c656cd6ee676e40ff7590ffb2f00b05068a44ec85cca8456fcb3c40
-        commit-sha: 56a11419bf71450868df00180ed25fc556aa214d
+        lines: 68-74
+        integrity: sha256-82fb7243568728a65b26facab48f2f39f347f9afa4702686e3bed76903b18d09
+        commit-sha: 3ddd140da0ec2eeb79c5750493e88d05a9ea2fee
     - id: source-missing-not-in-index
       claim:
         integrity: sha256-8e34f7fdae02a1c6a7df0719eca6dc56c2afaef6aa867529cd43bede5bec2cd5
@@ -308,9 +308,9 @@ docs/src/content/docs/cite/fix/index.mdx:
         integrity: sha256-84dfaba4b9cef943fdd13a3bfbc332c43e734c81fead3b0fbc14292a133f05cc
       source:
         file: src/cite/core/adapt.ts
-        lines: 63-87
-        integrity: sha256-e2fa155e2700bfb85a0f829f5495aa6c26e4046439c40c7719ef6d29d1ac5280
-        commit-sha: 56a11419bf71450868df00180ed25fc556aa214d
+        lines: 63-89
+        integrity: sha256-20792ebfdc583f19e33f3ef83d108e11ae83787090c7d04e6f671eaa38e0bdbd
+        commit-sha: 3ddd140da0ec2eeb79c5750493e88d05a9ea2fee
     - id: ciphertext-82-chars
       claim:
         integrity: sha256-c83e5960c9a920a3c6c6ffc2a5526d02a49587d8316d64bdba68244f1d3a9fe8
@@ -789,9 +789,9 @@ docs/src/content/docs/cite/fix/index.mdx:
         integrity: sha256-6f4d268cc06165f8ad4d9145c53c4864443f9efc4677cd2287b96da83d17b29a
       source:
         file: src/cite/core/adapt.ts
-        lines: 104-115
-        integrity: sha256-d8b49109c8ecb2631d7e30fb9f167eb6729b85831149bd62a38f8dd61e4e81f8
-        commit-sha: 56a11419bf71450868df00180ed25fc556aa214d
+        lines: 106-118
+        integrity: sha256-c3bc43d96f2d69bdf6748476809b215715ef6fb79646db8c055d328470d8ba91
+        commit-sha: 3ddd140da0ec2eeb79c5750493e88d05a9ea2fee
     - id: orphan-fix-adopts
       claim:
         integrity: sha256-a587e01a0a75061c9cde76cf580bc74b90f3c51d78c628ceebac641e79040cbb

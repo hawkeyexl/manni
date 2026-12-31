@@ -42,9 +42,9 @@ docs/src/content/docs/cite/get-started/index.mdx:
         integrity: sha256-ebb876f939c27df3f6d82751d2fb89d27c065f610bee15f81baf79ce6d208694
       source:
         file: src/cite/core/check-page.ts
-        lines: 406-425
-        integrity: sha256-608c229830f88d5aaeb4bb1e3d970071b0ba3a0947fa46556c7678142e6c7449
-        commit-sha: 6c2320c9c64c8e91593ffafb502b9b720a7c525a
+        lines: 410-429
+        integrity: sha256-16b7ba413b99ca191c31ab8a4079aa60032e3565216bcfdf89bfc560561ecee1
+        commit-sha: 3ddd140da0ec2eeb79c5750493e88d05a9ea2fee
     - id: no-git-still-classifies
       claim:
         lines: 26-27
@@ -247,9 +247,9 @@ docs/src/content/docs/cite/get-started/index.mdx:
         integrity: sha256-59e565fed7099103acb9a72eed92448222f11030cb42abcfb946eed086fe556b
       source:
         file: src/cite/core/adapt.ts
-        lines: 104-115
-        integrity: sha256-d8b49109c8ecb2631d7e30fb9f167eb6729b85831149bd62a38f8dd61e4e81f8
-        commit-sha: 56a11419bf71450868df00180ed25fc556aa214d
+        lines: 106-118
+        integrity: sha256-c3bc43d96f2d69bdf6748476809b215715ef6fb79646db8c055d328470d8ba91
+        commit-sha: 3ddd140da0ec2eeb79c5750493e88d05a9ea2fee
     - id: summary-counts
       claim:
         integrity: sha256-f942e2881c8fda5b0037486aeb3d1e5e300fc723d778739fdf9561198a6d5b0b
@@ -295,9 +295,9 @@ docs/src/content/docs/cite/get-started/index.mdx:
         integrity: sha256-c21cd69006a6aa11dac4db174375aa1381e5b7323ee898fb336799a6e933d96f
       source:
         file: src/cite/core/adapt.ts
-        lines: 111-115
-        integrity: sha256-b2cdcfb1f5649d9d953eda2adf83bab45852fecb0b60b7b3c24522b63a5174d5
-        commit-sha: 56a11419bf71450868df00180ed25fc556aa214d
+        lines: 114-118
+        integrity: sha256-faed8680c6aa3720fe710cbe4f2f6471589017374e4757296b430e2113c40a8d
+        commit-sha: 3ddd140da0ec2eeb79c5750493e88d05a9ea2fee
     - id: changed-annotates-sentence
       claim:
         integrity: sha256-c21cd69006a6aa11dac4db174375aa1381e5b7323ee898fb336799a6e933d96f

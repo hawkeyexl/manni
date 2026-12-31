@@ -748,9 +748,9 @@ docs/src/content/docs/cite/reference/citations.mdx:
         integrity: sha256-bce5997f39bdab62ce4f1e51a25e1605ef89fc8b09319a1d21d66d399485689e
       source:
         file: src/cite/core/adapt.ts
-        lines: 117-118
-        integrity: sha256-47d0ec08b4405394f8a1bfc0005747a877d0224de6883b9c956438aeb5797475
-        commit-sha: 56a11419bf71450868df00180ed25fc556aa214d
+        lines: 120-122
+        integrity: sha256-43abd8c6b02b451b6f7d57f9bc9495aa8fc845cc480f916ade4a7a997a642b88
+        commit-sha: 3ddd140da0ec2eeb79c5750493e88d05a9ea2fee
     - id: source-never-true-default
       claim:
         lines: 832-833
@@ -766,9 +766,9 @@ docs/src/content/docs/cite/reference/citations.mdx:
         integrity: sha256-7468d4924c6b96b0711f99a0a2763da0079ad7cdc63805771f0b5f8688aa654c
       source:
         file: src/cite/core/adapt.ts
-        lines: 68-87
-        integrity: sha256-50ac8baad8141ddf0bc7d9e8ff327172c949e22255823061d23bf31e24fce4df
-        commit-sha: 56a11419bf71450868df00180ed25fc556aa214d
+        lines: 68-89
+        integrity: sha256-1f99065032716d6dd07ff711a440dce4b2eae1d6187169fef549c838709b0567
+        commit-sha: 3ddd140da0ec2eeb79c5750493e88d05a9ea2fee
     - id: source-missing-default
       claim:
         lines: 833
@@ -970,9 +970,9 @@ docs/src/content/docs/cite/reference/citations.mdx:
         integrity: sha256-e73c69c2500eb4a8f23e73fdcf8a1c0d1cd537a9befa1022479868e45a65efcd
       source:
         file: src/cite/reporters/json.ts
-        lines: 71-93
-        integrity: sha256-6ddc741f8f82b0dde22ddc7d1afa260cabc15fe325422a71c2b0bb1256fd0b30
-        commit-sha: 56a11419bf71450868df00180ed25fc556aa214d
+        lines: 73-96
+        integrity: sha256-c1678d33576398bceccb59440f6e885954bce67b6a9ca882f28ac9da46359abf
+        commit-sha: 3ddd140da0ec2eeb79c5750493e88d05a9ea2fee
     - id: output-rule-reveal
       claim:
         integrity: sha256-e73c69c2500eb4a8f23e73fdcf8a1c0d1cd537a9befa1022479868e45a65efcd
@@ -1039,18 +1039,18 @@ docs/src/content/docs/cite/reference/citations.mdx:
         integrity: sha256-bccc1f631ec6ec376431ab300610cf647e901042afebf4e8e4da19eaf8e91eae
       source:
         file: src/cite/core/adapt.ts
-        lines: 104-115
-        integrity: sha256-d8b49109c8ecb2631d7e30fb9f167eb6729b85831149bd62a38f8dd61e4e81f8
-        commit-sha: 56a11419bf71450868df00180ed25fc556aa214d
+        lines: 106-118
+        integrity: sha256-c3bc43d96f2d69bdf6748476809b215715ef6fb79646db8c055d328470d8ba91
+        commit-sha: 3ddd140da0ec2eeb79c5750493e88d05a9ea2fee
     - id: source-changed-run-notices
       claim:
         lines: 831-833
         integrity: sha256-bccc1f631ec6ec376431ab300610cf647e901042afebf4e8e4da19eaf8e91eae
       source:
         file: src/cite/core/check-page.ts
-        lines: 397-437
-        integrity: sha256-bda33fb642d568023d4951842ce75133bb06dcf7921f764e7522b0eb2833770b
-        commit-sha: 6c2320c9c64c8e91593ffafb502b9b720a7c525a
+        lines: 401-442
+        integrity: sha256-e291d578ecc576094c3137f6f989e9e430fa17b99ca5c4fc43ae2fece65e96ad
+        commit-sha: 3ddd140da0ec2eeb79c5750493e88d05a9ea2fee
     - id: source-changed-default
       claim:
         lines: 831-833

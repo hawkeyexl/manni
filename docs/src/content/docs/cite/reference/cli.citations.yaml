@@ -133,7 +133,7 @@ docs/src/content/docs/cite/reference/cli.mdx:
     - id: show-diff-pretty
       claim:
         lines: 115-125
-        integrity: sha256-56fbcf801a9b86bd0a456fe7bfe1d41869c75414994efc81ac34343ff938a90b
+        integrity: sha256-7f5e0b84aac233b171cca884d41fb9796488267240961c970b4ae448a1b3ddcf
       source:
         file: src/cite/reporters/pretty.ts
         lines: 367-370
@@ -142,7 +142,7 @@ docs/src/content/docs/cite/reference/cli.mdx:
     - id: show-diff-cap
       claim:
         lines: 115-125
-        integrity: sha256-56fbcf801a9b86bd0a456fe7bfe1d41869c75414994efc81ac34343ff938a90b
+        integrity: sha256-7f5e0b84aac233b171cca884d41fb9796488267240961c970b4ae448a1b3ddcf
       source:
         file: src/cite/reporters/pretty.ts
         lines: 218-232
@@ -203,9 +203,9 @@ docs/src/content/docs/cite/reference/cli.mdx:
         integrity: sha256-376cc42dfcec625acdb5e52184f564cd694b0d3a3b496cd65cdc54f300275c52
       source:
         file: src/cite/reporters/json.ts
-        lines: 78-93
-        integrity: sha256-7ae49ec5b2b8831bf67577f63c05a814a408850641fb66fb57d8dbd09ab8c535
-        commit-sha: 56a11419bf71450868df00180ed25fc556aa214d
+        lines: 80-96
+        integrity: sha256-e43ad268416ef79c14f8595c458a5b0b9a0ee4f30b2c24a1ed6a318243ab4466
+        commit-sha: 3ddd140da0ec2eeb79c5750493e88d05a9ea2fee
     - id: github-one-per-finding
       claim:
         integrity: sha256-6b8c1d8fc177569593d02c0cf9239f6061f0a473082af9bb72a34391a8269e6f
@@ -220,9 +220,9 @@ docs/src/content/docs/cite/reference/cli.mdx:
         integrity: sha256-32f67149bd7735f03d37e0d62dad52a35351256d5675d2fb3d9d04f0adc5204a
       source:
         file: src/cite/core/adapt.ts
-        lines: 104-115
-        integrity: sha256-d8b49109c8ecb2631d7e30fb9f167eb6729b85831149bd62a38f8dd61e4e81f8
-        commit-sha: 56a11419bf71450868df00180ed25fc556aa214d
+        lines: 106-118
+        integrity: sha256-c3bc43d96f2d69bdf6748476809b215715ef6fb79646db8c055d328470d8ba91
+        commit-sha: 3ddd140da0ec2eeb79c5750493e88d05a9ea2fee
     - id: sarif-note-level
       claim:
         integrity: sha256-aca1c8f6c6a30a7ae6ad5c6d5834ce5ad80313374501484d32c29a9e9b2b37b4
@@ -618,7 +618,7 @@ docs/src/content/docs/cite/reference/cli.mdx:
     - id: add-src-reversed-range
       claim:
         lines: 607
-        integrity: sha256-f69a9ee33a192f05fbc6f0e72e8e6f643179940b9664e7f093bcdf676d0bbd77
+        integrity: sha256-dda1fc773cb06bb66c229a69daa8be0e78ba3befb3601fd579e2ee2f28922dc9
       source:
         file: src/cite/core/range.ts
         lines: 71-73
@@ -627,7 +627,7 @@ docs/src/content/docs/cite/reference/cli.mdx:
     - id: add-src-untracked
       claim:
         lines: 607
-        integrity: sha256-f69a9ee33a192f05fbc6f0e72e8e6f643179940b9664e7f093bcdf676d0bbd77
+        integrity: sha256-dda1fc773cb06bb66c229a69daa8be0e78ba3befb3601fd579e2ee2f28922dc9
       source:
         file: src/cite/core/mint.ts
         lines: 86-101
@@ -636,7 +636,7 @@ docs/src/content/docs/cite/reference/cli.mdx:
     - id: add-src-too-wide
       claim:
         lines: 607
-        integrity: sha256-f69a9ee33a192f05fbc6f0e72e8e6f643179940b9664e7f093bcdf676d0bbd77
+        integrity: sha256-dda1fc773cb06bb66c229a69daa8be0e78ba3befb3601fd579e2ee2f28922dc9
       source:
         file: src/cite/core/mint.ts
         lines: 131-136

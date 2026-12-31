@@ -198,17 +198,17 @@ docs/src/content/docs/cite/reference/configuration.mdx:
         integrity: sha256-32e04d8b6c6640a44eca79f44945bfed9c60f4e4e25705ee6d4fb419f238661a
       source:
         file: src/cite/core/check-page.ts
-        lines: 406-425
-        integrity: sha256-608c229830f88d5aaeb4bb1e3d970071b0ba3a0947fa46556c7678142e6c7449
-        commit-sha: 6c2320c9c64c8e91593ffafb502b9b720a7c525a
+        lines: 410-429
+        integrity: sha256-16b7ba413b99ca191c31ab8a4079aa60032e3565216bcfdf89bfc560561ecee1
+        commit-sha: 3ddd140da0ec2eeb79c5750493e88d05a9ea2fee
     - id: history-notice-show-diff
       claim:
         integrity: sha256-32e04d8b6c6640a44eca79f44945bfed9c60f4e4e25705ee6d4fb419f238661a
       source:
         file: src/cite/commands/check.ts
         lines: 431-441
-        integrity: sha256-4d589793e1c4a7e40e0f361cc623748d0d1fced1b38afb75c895a83968581abe
-        commit-sha: f56bf8179b825dbd6648e367e00232eb38b5aa60
+        integrity: sha256-e79d3b2571410e49b53e530e13b534b1561c839783889543fbdbaccad4f7d849
+        commit-sha: 3ddd140da0ec2eeb79c5750493e88d05a9ea2fee
     - id: history-notice-key-rotate
       claim:
         integrity: sha256-32e04d8b6c6640a44eca79f44945bfed9c60f4e4e25705ee6d4fb419f238661a
@@ -222,9 +222,9 @@ docs/src/content/docs/cite/reference/configuration.mdx:
         integrity: sha256-32e04d8b6c6640a44eca79f44945bfed9c60f4e4e25705ee6d4fb419f238661a
       source:
         file: src/cite/commands/add.ts
-        lines: 803-807
-        integrity: sha256-2e9e155a78a4e1571809ecb97cd125a13925a661c01306bd947a9c93cb8d8c4f
-        commit-sha: 6c2320c9c64c8e91593ffafb502b9b720a7c525a
+        lines: 808-812
+        integrity: sha256-816f848c9b69329450f6e19dca3005d99f5f937b4a2aaa5a19833d46031be90e
+        commit-sha: 3ddd140da0ec2eeb79c5750493e88d05a9ea2fee
     - id: unknown-keys-error
       claim:
         integrity: sha256-37ca0fb41356b8c08b12aeb6216c5c73b58c1fd289843f4eb28a415aafbb0910
@@ -678,6 +678,6 @@ docs/src/content/docs/cite/reference/configuration.mdx:
         integrity: sha256-32e04d8b6c6640a44eca79f44945bfed9c60f4e4e25705ee6d4fb419f238661a
       source:
         file: src/cite/commands/update.ts
-        lines: 1711-1713
-        integrity: sha256-a72f6e4dccba8aa92f8c7f17eeed54649d4e1142dce160698b1a13abbface56a
-        commit-sha: 8be4fe843592c2edc7941a22fc231aec1029bd6d
+        lines: 1711-1715
+        integrity: sha256-99bf94abbde9253313cea1960ad7399c42d9dba0dbf6385b7b8e1152113cb9d4
+        commit-sha: 3ddd140da0ec2eeb79c5750493e88d05a9ea2fee

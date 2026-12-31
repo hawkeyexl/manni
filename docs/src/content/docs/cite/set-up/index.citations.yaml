@@ -169,8 +169,8 @@ docs/src/content/docs/cite/set-up/index.mdx:
       source:
         file: src/cite/cli.ts
         lines: 438-445
-        integrity: sha256-1a3469b1dbb2ed388904e0a5348cfdbd3cf35bbc8a83691a19ba19ca9a4619c5
-        commit-sha: 75de4fa053ab0245d4ca8f900ef1a15d130a65d4
+        integrity: sha256-9d35bdd40c616866ac3df0597a6660d3f771e964e3d7b485cf9f990d6801bcf4
+        commit-sha: 3ddd140da0ec2eeb79c5750493e88d05a9ea2fee
     - id: add-dry-run-prints-diff
       claim:
         lines: 83

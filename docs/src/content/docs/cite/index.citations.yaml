@@ -233,6 +233,6 @@ docs/src/content/docs/cite/index.mdx:
         integrity: sha256-278c17058b2b02e15d4b9bff95037661c331d2295f6816870d0b8ea94fbe986b
       source:
         file: src/cite/core/check-page.ts
-        lines: 299-326
-        integrity: sha256-cdb04e8b3fc3b00070249dbe86e2572771ac0c1538dc006c5541261d22e71550
-        commit-sha: 6c2320c9c64c8e91593ffafb502b9b720a7c525a
+        lines: 302-330
+        integrity: sha256-2b058de15042b54745d45ac57fb547956217630f5622602e3ef81ecec1ef0041
+        commit-sha: 3ddd140da0ec2eeb79c5750493e88d05a9ea2fee
