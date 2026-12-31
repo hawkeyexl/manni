@@ -197,7 +197,7 @@ describe("a page a command reads, as a source", () => {
     expect(entry().source).toEqual({ repo: "notion", file: "1f0c9d2e", lines: 2, integrity: hashLines(FACT) });
     put("pages/1f0c9d2e.txt", "Plans\nFree accounts get 90 requests a minute.\n");
     const notices: string[] = [];
-    const run = await check({ onNotice: (m) => notices.push(m) });
+    const run = await check({ showDiff: true, onNotice: (m) => notices.push(m) });
     expect(findings(run)[0]?.message).toMatch(/^changed\. /);
     expect(notices).toEqual([
       "notion keeps no earlier versions manni can read, so its pages are checked without history: no reanchored claims, no diffs.",

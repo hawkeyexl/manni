@@ -433,7 +433,7 @@ export async function runCheck(opts: CheckOptions): Promise<CheckRun> {
     const named = pages.flatMap((page) => page.citations.map((c) => c.source.repo));
     for (const repo of new Set([undefined, ...named])) {
       const checkout = await checkouts(repo);
-      if (checkout !== undefined && !(await checkout.git.available())) {
+      if (checkout !== undefined && checkout.system === undefined && !(await checkout.git.available())) {
         also.push(checkoutNotice(repo, GIT_UNAVAILABLE_HISTORY));
       }
     }

@@ -229,27 +229,27 @@ docs/src/content/docs/cite/set-up/require-citations.mdx:
         integrity: sha256-94a93b6f4a18b735eaff11605f427eeedb9de248d34b7ba5261cbc5c4d2ab6ee
       source:
         file: src/cite/core/adapt.ts
-        lines: 394
+        lines: 398
         integrity: sha256-56ad03779fb150193dca286c00722f162ece887a7ca9c16970b1e7fbdcc7e43e
-        commit-sha: 598d818a478f4f6b9e59a89f679a305afbb82781
+        commit-sha: f56bf8179b825dbd6648e367e00232eb38b5aa60
     - id: level-notice-passes
       claim:
         lines: 214
         integrity: sha256-36a40bc929282842c2ea93c24573695b786b0d5951f99a2c1d912690c6515fd8
       source:
         file: src/cite/core/adapt.ts
-        lines: 394
+        lines: 398
         integrity: sha256-56ad03779fb150193dca286c00722f162ece887a7ca9c16970b1e7fbdcc7e43e
-        commit-sha: 598d818a478f4f6b9e59a89f679a305afbb82781
+        commit-sha: f56bf8179b825dbd6648e367e00232eb38b5aa60
     - id: level-off-not-reported
       claim:
         lines: 215
         integrity: sha256-df7348151afcd4ec74db51c7101fe02fe246035a83ba115abff461cf175df02d
       source:
         file: src/cite/core/check-page.ts
-        lines: 64-72
+        lines: 65-73
         integrity: sha256-5f104c9c5eb3348472b8cebd1b7f4909e81ff4ecd2c8d1f491b72e2dfbd59df0
-        commit-sha: 6c2320c9c64c8e91593ffafb502b9b720a7c525a
+        commit-sha: f56bf8179b825dbd6648e367e00232eb38b5aa60
     - id: fourteen-rules
       claim:
         integrity: sha256-bde1ee3dd6d446af169d734e4e9e95152647cde232e24dba99f319c1c92493e4
