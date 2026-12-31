@@ -324,4 +324,18 @@ describe.skipIf(!gitAvailable())("a Word document at a commit", () => {
     expect(claim).toMatchObject({ status: "changed" });
     expect(claim.historyAvailable).toBeUndefined();
   });
+
+  it("that is not a readable document is walked past, to the commit that held the claim", async () => {
+    repo({ init: true });
+    // The baseline is the commit that last touched the page, not the entry.
+    const held = commitAll(dir ?? "", "first");
+    await add();
+    commitAll(dir ?? "", "cite it");
+    put(PAGE, "version https://git-lfs.github.com/spec/v1\nsize 1\n");
+    commitAll(dir ?? "", "move to LFS");
+    put(PAGE, docx(["Service limits", "Requests time out after 60 seconds."]));
+    const { claim } = ends(await check());
+    expect(claim).toMatchObject({ status: "changed", historyAvailable: true, commitsSince: ["move to LFS"] });
+    expect(held.startsWith(claim.commitSha ?? "none")).toBe(true);
+  });
 });

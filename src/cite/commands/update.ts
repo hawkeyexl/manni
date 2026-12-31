@@ -834,7 +834,10 @@ function unconfirmedWhy(id: string | undefined, claim: ClaimEnd): string {
     return `Not re-pinned: none of the page's last ${String(claim.versionsRead)} versions holds this encrypted hash, so nothing confirms it.${anyway}`;
   }
   if (claim.historyAvailable === false) {
-    return `Not re-pinned: the page's history is cut short, so nothing confirms this encrypted hash. Fetch it all with fetch-depth: 0.${anyway}`;
+    return `Not re-pinned: the page's history is cut short, so nothing confirms this encrypted hash. In a shallow clone, fetch it all with fetch-depth: 0.${anyway}`;
+  }
+  if (claim.unreadableHistory === true) {
+    return `Not re-pinned: a version of the page cannot be read, so nothing confirms this encrypted hash.${anyway}`;
   }
   return `Not re-pinned: no version of the page holds this encrypted hash, so the key may be the wrong one.${anyway}`;
 }

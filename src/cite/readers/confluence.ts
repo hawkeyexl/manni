@@ -277,8 +277,8 @@ export function confluenceReader(
 
   const history = (id: string): GitClient => {
     let listed: ReturnType<NonNullable<GitClient["pageCommits"]>> | undefined;
-    /** The bodies the list carried, by version. */
-    const bodies = new Map<string, string>();
+    /** The bodies the list carried, by version; undefined for one that does not parse. */
+    const bodies = new Map<string, string | undefined>();
     const list = async (cap: number): Promise<{ commits: PageCommit[]; shallow: boolean; truncated: boolean }> => {
       const limit = Math.min(cap, MAX_PAGE_VERSIONS);
       const answer = await ask(`confluence:${id}`, `/pages/${id}/versions?body-format=storage&limit=${String(limit)}`);
@@ -286,8 +286,7 @@ export function confluenceReader(
       const commits = (Array.isArray(results) ? (results as unknown[]) : []).slice(0, limit).map((item): PageCommit => {
         const sha = text(field(item, "number"));
         const storage = field(item, "page", "body", "storage", "value");
-        const read = typeof storage === "string" ? storageText(storage) : undefined;
-        if (read !== undefined) bodies.set(sha, read);
+        if (typeof storage === "string") bodies.set(sha, storageText(storage));
         return { sha, subject: text(field(item, "message")) };
       });
       const oldest = commits[commits.length - 1]?.sha;
@@ -298,8 +297,9 @@ export function confluenceReader(
       head: () => Promise.resolve(null),
       lsFiles: () => Promise.resolve([]),
       showFile: async (version) => {
-        const read = bodies.get(version) ?? (await load(id, version))?.text;
-        return read === undefined ? { missing: "path" } : { text: read };
+        // A version nobody can read, or one since deleted, says nothing about a pin.
+        const read = bodies.has(version) ? bodies.get(version) : (await load(id, version))?.text;
+        return read === undefined ? { missing: "unreadable" } : { text: read };
       },
       subjectsSince: () => Promise.resolve([]),
       diffSince: () => Promise.resolve(""),

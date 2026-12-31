@@ -142,6 +142,16 @@ describe("a page's history", () => {
     expect(site.requests).toHaveLength(1);
   });
 
+  it("says a version it cannot read, or that was deleted, is unreadable", async () => {
+    const { site, read } = await reader();
+    site.pages["12345"] = { title: "T", versions: ["<p>Ten.</p>", "<p>broken", "<p>Thirty.</p>"] };
+    const git = read.history("12345");
+    await git.pageCommits?.("", 256);
+    expect(await git.showFile("2", "")).toEqual({ missing: "unreadable" });
+    expect(await git.showFile("1", "")).toEqual({ text: "Ten." });
+    expect(await git.showFile("9", "")).toEqual({ missing: "unreadable" });
+  });
+
   it("reads at most 25 versions, and says the list was cut", async () => {
     const { site, read } = await reader();
     site.pages["12345"] = { title: "Long", versions: Array.from({ length: 30 }, (_, i) => `<p>${String(i + 1)}</p>`) };
