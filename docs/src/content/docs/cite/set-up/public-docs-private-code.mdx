@@ -30,7 +30,7 @@ sample-questions:
 graph:
   label: Public docs, private code
   type: task
-last-updated: 2026-11-29
+last-updated: 2026-12-31
 tags:
   - encryption
   - security
@@ -97,6 +97,11 @@ A reader who hashes a guess at the line by hand learns from the prefix why it
 does not match.
 [Encrypted sources](/manni/cite/reference/citations/#encrypted-sources)
 states the construction.
+
+The claim's hash stays plain, because the docs here are public. When the page
+is the private half, `cite add --encrypt-claim`
+[encrypts the claim's hash](/manni/cite/reference/citations/#encrypted-claim-hashes)
+as well.
 
 {/* cite key-env-wins */}
 The key belongs to the family, not to cite. It is a top-level `encryptionKey:`

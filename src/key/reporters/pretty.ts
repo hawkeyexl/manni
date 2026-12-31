@@ -4,6 +4,7 @@
  * after it: `~AQx7…`, `~AQm4…:2`. The full values are in `-f json`; the key
  * is in neither. Colour via `shouldColor`; never under `--no-color`/`NO_COLOR`.
  */
+import { shortPin } from "../../cite/index.js";
 import { palette } from "../../shared/color.js";
 import type { KeyRotateResult, KeySetResult, RotatedValue, SkippedValue } from "../types.js";
 
@@ -77,6 +78,10 @@ export function renderRotatePretty(result: KeyRotateResult, opts: PrettyOptions)
       // A metadata value has no line suffix; two spaces keep its arrow in the
       // column a `:L` suffix would take.
       const gap = row.kind === "metadata" ? "  " : " ";
+      if (row.kind === "citation" && row.end === "claim") {
+        lines.push(`${page.file}: ${nameOf(row)} claim  ${c.dim(shortPin(row.from))} -> ${shortPin(row.to)}`);
+        continue;
+      }
       lines.push(
         `${page.file}: ${nameOf(row)}  ${c.dim(shortCiphertext(row.from))}${gap}-> ${shortCiphertext(row.to)}`,
       );

@@ -44,7 +44,7 @@ import type {
   RemoveRun,
   TextEdit,
 } from "../types.js";
-import { assertNoOrphanJoins, assertNoOrphans, joinHits, prepareRun, readTarget } from "./check.js";
+import { assertNoOrphanJoins, assertNoOrphans, joinHits, prepareRun } from "./check.js";
 
 /** How an entry with no id is named: its place in the page's list. */
 const POINTER = /^\/citations\/(0|[1-9][0-9]*)$/;
@@ -302,7 +302,7 @@ export async function runRemove(opts: RemoveOptions): Promise<RemoveRun> {
 
   if (usingStdin) await removeOne(STDIN_LABEL, opts.stdinContent ?? "");
   for (const file of files) {
-    await removeOne(file, await readTarget(run, file), resolve(run.base, file));
+    await removeOne(file, await prepared.readTarget(file), resolve(run.base, file));
   }
   assertNoOrphanJoins(prepared, hits);
 

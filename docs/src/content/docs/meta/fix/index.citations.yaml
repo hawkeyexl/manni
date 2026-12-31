@@ -115,9 +115,9 @@ docs/src/content/docs/meta/fix/index.mdx:
         integrity: sha256-f192b317320b2529418915bf19d31db20775947c576c4aedd182153424cb13a1
       source:
         file: src/meta/core/schema-registry.ts
-        lines: 1343-1349
+        lines: 1354-1360
         integrity: sha256-32f532eec4d87ee764584428f50c80c02ce2af2b1bd3f803c01ccec9ae0daf6d
-        commit-sha: 69d5a1ba7fba21d27b2f67bfdf37dea650412e15
+        commit-sha: 6c17c033eb8b602cd1fd0776cad46004ff82b304
     - id: moved-text-is-never-a-finding
       claim:
         integrity: sha256-2a92270a056121c9517f9f40032ce7b62e09aacc74668d10a25ea220748cdc48
@@ -179,9 +179,9 @@ docs/src/content/docs/meta/fix/index.mdx:
         integrity: sha256-aaa718e4387400f40c085ef29f7d77eab6d31f497b2f9ab4fca7422a7393bed7
       source:
         file: src/meta/commands/validate.ts
-        lines: 246
+        lines: 247
         integrity: sha256-8f9a593b5a19e02ab19d9c188e11f60930c4d5f7d4e7a4dd35dc8d021de14d4d
-        commit-sha: cb74827009894c38f8646504ae9eb4a2745761a9
+        commit-sha: 3735df74674b6a8935d9bd1d445b93f8102a82f8
     - id: frontmatter-must-be-first
       claim:
         lines: 186-188

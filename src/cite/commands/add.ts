@@ -35,7 +35,9 @@ import { resolveCiteRun } from "../core/config.js";
 import { GIT_UNAVAILABLE_COMMIT, checkoutNotice, gitClient } from "../core/git.js";
 import { sliceLines, splitLines } from "../core/hash.js";
 import { mintSource } from "../core/mint.js";
+import { insideOf } from "../core/check-page.js";
 import { isStrategyRecord, pickExtractor, readPage } from "../core/page.js";
+import { isLinePerBlock, isReadOnly, refuseStdin, requireText } from "../readers/index.js";
 import { isPointer, pointerAtLine, underCitations, valueAt } from "../core/pointer.js";
 import { valuePin } from "../../shared/pin.js";
 import {
@@ -98,13 +100,15 @@ function isEnoent(error: unknown): boolean {
   return typeof error === "object" && error !== null && "code" in error && error.code === "ENOENT";
 }
 
-async function readPageFile(path: string, label: string): Promise<string> {
+async function readPageFile(path: string, label: string, as: string | undefined): Promise<string> {
+  let bytes: Buffer;
   try {
-    return await readFile(path, "utf8");
+    bytes = await readFile(path);
   } catch (error) {
     if (isEnoent(error)) throw new CiteError(`File not found: "${label}". Check the path. Named paths resolve from the working directory.`);
     throw error;
   }
+  return requireText(label, bytes, as);
 }
 
 /** Whether a page's own metadata makes it a strategy record. A page no extractor reads is not one. */
@@ -296,10 +300,11 @@ export async function runAdd(opts: AddOptions): Promise<AddResult> {
       pointer = opts.page.slice(cut + 1);
     }
   }
+  if (usingStdin) refuseStdin(opts.as);
   // `-` names no file: nothing to resolve, and nothing to write back to.
   const path = usingStdin ? undefined : resolve(cwd, pagePath);
   const label = path === undefined ? STDIN_LABEL : toPosix(relative(cwd, path));
-  const content = path === undefined ? (opts.stdinContent ?? "") : await readPageFile(path, label);
+  const content = path === undefined ? (opts.stdinContent ?? "") : await readPageFile(path, label, opts.as);
   // A pointer on a page that is not a record reads as today: the whole
   // argument is a path, and no file has that name.
   if (pointer !== undefined && !recordContent(label, content, opts.as)) {
@@ -341,6 +346,18 @@ export async function runAdd(opts: AddOptions): Promise<AddResult> {
   const quote = opts.quote === true;
   const at = pageLines === undefined ? "" : `${label}:${spellLines(pageLines)}`;
 
+  // A page manni only reads has nowhere of its own to keep an entry or a marker.
+  if (!usingStdin && isReadOnly(label, opts.as)) {
+    if (marker) {
+      throw new CiteError(`--marker writes into the page, and manni only reads ${label}. Drop --marker.`);
+    }
+    if (owner === undefined) {
+      throw new CiteError(
+        `${label} has nowhere to keep citations. Add a collection whose paths cover it and whose externalMetadata owns citations.`,
+      );
+    }
+  }
+
   // Composition first: these need no source and no search.
   if (marker && pointer !== undefined) {
     throw new CiteError("--marker anchors body text, so it takes page lines, not a pointer.");
@@ -353,6 +370,12 @@ export async function runAdd(opts: AddOptions): Promise<AddResult> {
   }
   if (marker && pageLines === undefined) {
     throw new CiteError(`--marker needs the page lines to anchor: ${label}:L.`);
+  }
+  if (opts.encryptClaim === true && pointer !== undefined) {
+    throw new CiteError("--encrypt-claim covers page lines, not a pointer. A record's values are read in the open.");
+  }
+  if (opts.encryptClaim === true && pageLines === undefined) {
+    throw new CiteError(`--encrypt-claim needs the claim's lines: ${label}:L.`);
   }
   if (marker && opts.id === undefined) {
     throw new CiteError("--marker needs --id: the marker names the entry.");
@@ -417,7 +440,7 @@ export async function runAdd(opts: AddOptions): Promise<AddResult> {
           : `${at} is in the frontmatter. Cite the value there as ${label}#${named}.`,
       );
     }
-    if (quote) {
+    if (quote && !isLinePerBlock(format)) {
       const span = fenceSpanAt(content, pageLines.start, format);
       if (span === undefined || span.end !== pageLines.end) {
         throw new CiteError(`${at} is not a fenced block, so it cannot be a quote.`);
@@ -618,26 +641,30 @@ export async function runAdd(opts: AddOptions): Promise<AddResult> {
       ...(key === undefined ? {} : { key }),
     });
 
-  // Encryption follows the key: an available one encrypts every add, with no
-  // flag to remember, and `--encrypt` asks for one when there is none. With a
-  // key in hand this mint is the citation written. Without one it is plain,
-  // and settles every refusal that needs no key before the question is put,
-  // so a refused add never leaves a key behind.
-  const needsKey = opts.encrypt === true && run.key === undefined;
-  let citation = await mint(run.key, run.key !== undefined);
+  // The source's encryption follows the key: an available one encrypts it,
+  // with no flag to remember. `--encrypt` asks for a key when there is none,
+  // and `--no-encrypt` leaves the source plain. A claim's hash is encrypted
+  // only on request, whatever key there is (proposal 0138). With a key in hand
+  // this mint is the citation written. Without one it is plain, and settles
+  // every refusal that needs no key before the question is put, so a refused
+  // add never leaves a key behind.
+  const encryptClaim = opts.encryptClaim === true;
+  const needsKey = (opts.encrypt === true || encryptClaim) && run.key === undefined;
+  let citation = await mint(run.key, run.key !== undefined && opts.encrypt !== false);
 
   if (quote && claimSpan !== undefined) {
     // The lines inside the fences are what the source has to match.
     const cited = await citedText(checkout, srcRange, run.key);
-    const inside = splitLines(body).slice(claimSpan.start, claimSpan.end - 1).join("\n");
+    const inside = insideOf(splitLines(body), claimSpan, format);
     if (!blockMatches(inside, cited)) {
       throw new CiteError(`The block at ${at} does not reproduce ${opts.src}.`);
     }
   }
 
+  let key = run.key;
   if (needsKey) {
-    const { key } = await ensureEncryptionKey({
-      subject: opts.src,
+    ({ key } = await ensureEncryptionKey({
+      subject: opts.encrypt === true ? opts.src : `The claim at ${at}`,
       cwd,
       file: run.configFile ?? null,
       env: opts.env,
@@ -646,8 +673,15 @@ export async function runAdd(opts: AddOptions): Promise<AddResult> {
         opts.onNotice?.(message);
       },
       toError: (message) => new CiteError(message),
-    });
-    citation = await mint(key, true);
+    }));
+    // A key made for the claim alone does not reach the source.
+    if (opts.encrypt === true) citation = await mint(key, true);
+  }
+  if (encryptClaim && claim !== undefined && claimSpan !== undefined) {
+    const keyed = pinOfLines(splitLines(body), claimSpan, key);
+    if (keyed === undefined) throw new CiteError(`${at} is past the end of the page (${String(lines.length)} lines).`);
+    claim = { ...claim, integrity: keyed };
+    citation = { ...citation, claim };
   }
 
   // The first pinned source line, so the report shows what the range caught

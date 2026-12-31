@@ -121,10 +121,13 @@ export function isKeyedPin(pin: string): boolean {
   return pin.startsWith(KEYED_PIN_PREFIX);
 }
 
-/** The plain pin of a range of lines; undefined when the range falls outside them or ends before it starts. */
-export function pinOfLines(lines: readonly string[], range: PageLines): string | undefined {
+/**
+ * The pin of a range of lines, keyed when `key` is given; undefined when the
+ * range falls outside them or ends before it starts.
+ */
+export function pinOfLines(lines: readonly string[], range: PageLines, key?: string): string | undefined {
   if (range.start < 1 || range.end > lines.length || range.end < range.start) return undefined;
-  return hashLines(lines.slice(range.start - 1, range.end).join("\n"));
+  return hashLines(lines.slice(range.start - 1, range.end).join("\n"), key);
 }
 
 /** Half-width of the band around the original position the blind move search tries first. */

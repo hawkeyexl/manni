@@ -27,7 +27,7 @@ sample-questions:
 graph:
   label: Configuration reference
   type: reference
-last-updated: 2026-11-11
+last-updated: 2026-12-30
 tags:
   - configuration
   - yaml
@@ -1133,6 +1133,10 @@ named collection is still accountable. `manni meta validate --collection
 pages` reports the orphan above. Entries belonging to collections the run did not
 name are skipped, since it never looked at their documents. A job narrowed to one
 collection therefore keeps the check it relies on.
+
+An entry for a `.docx` file that is there is no orphan.
+[`manni cite`](/manni/cite/reference/citations/#word-documents) reads that
+page, and `validate` does not.
 
 Unlike checks, the orphan check has no opt-out flag. A corpus run is the one
 place the whole manifest is accountable, and the fix is a one-line edit.

@@ -15,7 +15,7 @@ docs/src/content/docs/strategy/evidence.mdx:
         integrity: sha256-98bf182065146dfd41772b44f63000416fa1b47ec36c1f439ebaf74537fbabf1
       source:
         file: src/cite/core/page.ts
-        lines: 104-107
+        lines: 105-108
         integrity: sha256-ba2da3e0c793b05945f6395d5c2b8da7076508a5c7a0355d59de4319b8032d9a
     - id: claim-missing-warning
       claim:

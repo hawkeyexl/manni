@@ -27,7 +27,7 @@ sample-questions:
 graph:
   label: Configuration reference
   type: reference
-last-updated: 2026-11-06
+last-updated: 2026-12-31
 tags:
   - configuration
   - reference
@@ -112,6 +112,22 @@ extension. So `docs/limits.md` keeps its citations in
 because two branches that edit two pages then touch two files.
 [A manifest per page](/manni/meta/reference/configuration/#a-manifest-per-page)
 has the full rule and its refusals.
+
+A [Word document](/manni/cite/reference/citations/#word-documents) has no
+frontmatter, so its citations need a manifest. `add` refuses one that no
+collection covers. Give the documents a collection of their own:
+
+```yaml title="manni.config.yaml"
+collections:
+  - name: handbook
+    paths: ["handbook/**/*.docx"]
+    externalMetadata:
+      - file: "{page}.citations.yaml"
+        keys: [citations]
+```
+
+Only `cite` reads those pages. Every other command leaves them out, and
+`meta validate` accepts a manifest entry for one that is there.
 
 A `file` without `{page}`, such as `docs-citations.yaml`, keeps every page's
 entries in one manifest for the collection instead.
@@ -297,7 +313,8 @@ whichever directory the command ran from.
 Encrypted sources and their keyed pins use the family encryption key, which is
 not a `cite:` key. It is the top-level `encryptionKey:` of `manni.config.yaml`,
 or `MANNI_ENCRYPTION_KEY`, which wins over it. With a key available, `add`
-encrypts every source it writes, and `check` decrypts each one to check it.
+encrypts every source it writes, unless `--no-encrypt` is given, and `check`
+decrypts each one to check it.
 The [configuration reference](/manni/meta/reference/configuration/#encryption-key)
 has the key itself, and [`manni key`](/manni/key/) sets and rotates it.
 Rotation re-encrypts every `source.file` and re-keys its pin with it, in frontmatter and in a citations manifest alike.
@@ -388,7 +405,7 @@ statuses, per end, and neither is a rule, so neither can be named here.
 | `claim-moved-ambiguous` | `warning` | The pinned text sits in more than one place, and the tool will not guess. |
 | `claim-reanchored` | `notice` | The words the pin covered are unchanged since the claim's baseline, and only the layout moved. `update` re-pins it. |
 | `claim-changed` | `warning` | It fires on an edit to the words the pin covered, a typo fix included. Set it to `error` to have every such edit reviewed. |
-| `claim-missing` | `warning` | On a record, a pointer claim's value is gone, so the entry points at nothing. `remove` clears it. |
+| `claim-missing` | `warning` | A claim's hash is encrypted, and there is no key to check it. Or, on a record, a pointer claim's value is gone, so the entry points at nothing, and `remove` clears it. |
 | `marker-orphan` | `error` | A marker names an id no entry has. |
 | `marker-invalid` | `error` | A marker the tool cannot read, including one carrying JSON. |
 | `marker-repeated` | `warning` | Two markers name one id; the first anchors it. |

@@ -28,6 +28,7 @@ import type {
   SourceStatus,
 } from "../types.js";
 import { claimLine, claimLineNow } from "./claims.js";
+import { isKeyedPin } from "./hash.js";
 import { spellPointer } from "./pointer.js";
 import { parseSrc } from "./range.js";
 import { RULE_ID_PREFIX, guidanceFor, ruleId } from "./severity.js";
@@ -195,10 +196,12 @@ export function claimMessageFor(result: CitationResult): string {
         );
       }
       return named(id, `the claim at ${at(where)} has ${claimChange(claim)}`);
+    // A pointer claim's `missing` is composed above, so this is a claim whose
+    // hash is encrypted.
+    case "missing":
+      return named(id, "no encryption key is available to check this claim.");
     case "current":
     case "skipped":
-    // Only a pointer claim reads `missing`, and it is composed above.
-    case "missing":
       return "";
   }
 }
@@ -398,6 +401,23 @@ export function withRemedy(message: string, remedy: string | undefined): string 
   return `${message}${/[.?!]$/.test(message) ? "" : "."} ${remedy}`;
 }
 
+/** What a run with no key is told, at either end. */
+const NO_KEY_REMEDY = "Set MANNI_ENCRYPTION_KEY, or encryptionKey: at the top of manni.config.yaml.";
+
+/**
+ * An encrypted hash read under the wrong key looks like an edited page. Where
+ * no version of the page ever held it, the key is the other explanation.
+ */
+function wrongKeyHint(result: CitationResult): string {
+  const keyed = isKeyedPin(result.citation.claim?.integrity ?? "");
+  // A history cut short, or one that cannot all be read, may hold the version
+  // that would confirm the key.
+  const { commitSha, historyAvailable, unreadableHistory } = result.claim ?? {};
+  return keyed && commitSha === undefined && historyAvailable !== false && unreadableHistory !== true
+    ? " If the key was rotated, update MANNI_ENCRYPTION_KEY."
+    : "";
+}
+
 /** What to do about a missing source: the cause in its message decides. */
 function missingRemedy(result: CitationResult): string {
   const { repo } = result.source;
@@ -408,7 +428,7 @@ function missingRemedy(result: CitationResult): string {
   if (citesEncrypted(result.source.src)) {
     switch (result.source.missingReason) {
       case "no-key":
-        return "Set MANNI_ENCRYPTION_KEY, or encryptionKey: at the top of manni.config.yaml.";
+        return NO_KEY_REMEDY;
       case "undecryptable":
         return "Use the key the source was encrypted with. After a key rotation, update the secret too.";
       case "untracked":
@@ -468,7 +488,9 @@ export function remedyFor(rule: CiteRule, result: CitationResult | undefined): s
       if (result.claim?.fileLines === undefined && result.markerLine === undefined) {
         return id === undefined ? "Add claim.lines." : `Add claim.lines, or a marker that names ${id}.`;
       }
-      return `Check it still matches the source, then run ${accept}.`;
+      return `Check it still matches the source, then run ${accept}.${wrongKeyHint(result)}`;
+    case "claim-missing":
+      return NO_KEY_REMEDY;
     default:
       return undefined;
   }

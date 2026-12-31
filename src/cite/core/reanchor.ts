@@ -20,7 +20,7 @@
 import type { ClaimEnd, PageCitation, PageCitations, PageLines } from "../types.js";
 import { hashLines } from "./hash.js";
 import { MAX_MARKERS_PER_PAGE } from "./page.js";
-import { spellLines } from "../../shared/pin.js";
+import { pinOfLines, spellLines } from "../../shared/pin.js";
 import { ANY_FENCE, anchoredLines, isMarkerLine, markerRunAt, splitUnit } from "./statements.js";
 
 // The run and unit helpers live in the shared scanner (proposal 0099), where
@@ -225,27 +225,24 @@ export function applyMarkerMoves(
   return { content: out, line: (old) => at.get(old) ?? old };
 }
 
-/** The plain pin of a span of lines, or of an explicit list of them. */
-function pinOf(lines: readonly string[], span: PageLines): string | undefined {
-  if (span.start < 1 || span.end > lines.length || span.end < span.start) return undefined;
-  return hashLines(lines.slice(span.start - 1, span.end).join("\n"));
-}
-
 /**
  * The claim end of a marker-anchored entry, read against proposal 0054's
  * three spans. `misplaced` is the marker's misplacement, when it has one.
  *
  * For a misplaced marker at `moved`, `fileLines` is the span that held and
  * `newLines` the span the pin will cover once the marker moves. Both are file
- * lines: a marker-anchored claim has no body lines of its own.
+ * lines: a marker-anchored claim has no body lines of its own. `key` is the
+ * encryption key, for a keyed pin alone.
  */
 export function markerClaimEnd(
   page: PageCitations,
   entry: PageCitation,
   lines: readonly string[],
   misplaced: MisplacedMarker | undefined,
+  key?: string,
 ): ClaimEnd {
   const { citation, marker } = entry;
+  const pinOf = (of: readonly string[], span: PageLines): string | undefined => pinOfLines(of, span, key);
   const pin = citation.claim?.integrity;
   const quote = citation.quote === true;
   if (marker === undefined || pin === undefined) return { status: "changed" };
@@ -271,7 +268,7 @@ export function markerClaimEnd(
 
   if (misplaced !== undefined) {
     const to = movedUnit(misplaced);
-    if (hashLines(unitText(lines, misplaced).join("\n")) === pin) return claimAt(to, "current");
+    if (hashLines(unitText(lines, misplaced).join("\n"), key) === pin) return claimAt(to, "current");
     if (pinOf(lines, current) === pin) return claimAt(current, "moved", to);
     const pre43 = pre43Span(lines, marker.line);
     if (pre43 !== undefined && pinOf(lines, pre43) === pin) return claimAt(pre43, "moved", to);

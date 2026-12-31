@@ -12,7 +12,7 @@ applies-to: ["domain:key"]
 risks: ["destructive", "irreversible"]
 sample-questions: ["What flags do manni key set and manni key rotate accept?", "How does rotation find encrypted values?", "Why did manni key rotate refuse to start?"]
 graph: { label: "CLI reference", type: reference }
-last-updated: 2026-11-06
+last-updated: 2026-12-31
 tags:
   - cli
   - encryption
@@ -274,7 +274,10 @@ Two things are left alone.
   Rotation reaches no network. Rotate the file at its source, then update the
   key.
 - The `citations` key belongs to `manni cite`, which re-keys a citation's
-  source together with its pin. Re-encrypting the source on its own would
+  source together with its pin, and a claim's
+  [encrypted hash](/manni/cite/reference/citations/#encrypted-claim-hashes).
+  A claim is hashed again from the page's text, so a Word file is read too.
+  Re-encrypting the source on its own would
   break the pin, so rotation does not touch that key in a manifest or on a
   page.
 
@@ -603,7 +606,8 @@ and keeps its `source.lines` after the ciphertext. A citation with no id is
 named by where it sits, `/citations/0`, and by the manifest when one owns it.
 In JSON a citation row carries `kind: "citation"`, its `index`, its `id` when
 it has one, the `line` the entry sits on when known, and `from` and `to`. A
-skipped row carries `kind` and `message` in place of `from` and `to`.
+claim's encrypted hash is a row of its own, with `end: "claim"` and the two
+hashes. A skipped row carries `kind` and `message` in place of `from` and `to`.
 
 {/* cite manifest-entry-pointer-name */}
 {/* cite manifest-entry-pointer-fields */}

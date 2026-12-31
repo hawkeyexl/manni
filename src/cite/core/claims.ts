@@ -19,6 +19,7 @@ import type {
 } from "../types.js";
 import {
   findWindows,
+  isKeyedPin,
   parseLines,
   pinOfLines,
   spellLines,
@@ -31,6 +32,7 @@ import {
   type MisplacedMarker,
 } from "./reanchor.js";
 import { pointerClaimEnd } from "./pointer.js";
+import { isLinePerBlock } from "../readers/index.js";
 import {
   anchoredLines,
   fenceAround,
@@ -91,6 +93,11 @@ export function claimLinesNow(claim: ClaimEnd): PageLines | undefined {
   return spec === undefined ? undefined : parseLines(spec);
 }
 
+/** The key a claim's pin was taken under: the run's for a keyed pin, none for a plain one. */
+export function claimKey(pin: string, runKey: string | undefined): string | undefined {
+  return isKeyedPin(pin) ? runKey : undefined;
+}
+
 /**
  * Classify one entry's claim end against the page. `lines` is the page under
  * the hashing rule (`splitLines`). `null` for an entry with no `claim`: a
@@ -101,17 +108,32 @@ export function claimEnd(
   entry: PageCitation,
   lines: readonly string[],
   misplaced?: MisplacedMarker,
+  runKey?: string,
 ): ClaimEnd | null {
   const { citation, marker } = entry;
   const claim = citation.claim;
   if (claim === undefined) return null;
   const body = page.bodyLine;
+  const key = claimKey(claim.integrity, runKey);
   // A metadata value (proposal 0108). With a marker beside it the entry is
   // `anchor-invalid`, and neither anchor is judged.
   if (claim.pointer !== undefined) {
     return marker === undefined
       ? pointerClaimEnd(page, entry, claim.pointer)
       : { pointer: claim.pointer, status: "skipped" };
+  }
+
+  // A keyed pin says nothing without its key, so the claim is not judged. It
+  // is reported, because an unchecked claim must not read as a held one.
+  if (key === undefined && isKeyedPin(claim.integrity)) {
+    const recorded = claim.lines === undefined ? undefined : parseLines(claim.lines);
+    return {
+      ...(recorded === undefined
+        ? {}
+        : { lines: spellLines(recorded), fileLines: spellLines(toFileLines(recorded, body)) }),
+      status: "missing",
+      missingReason: "no-key",
+    };
   }
 
   if (claim.lines !== undefined) {
@@ -126,10 +148,10 @@ export function claimEnd(
     };
     // Lines and a marker both: `anchor-invalid`, and neither anchor is judged.
     if (marker !== undefined) return { ...end, status: "skipped" };
-    if (pinOfLines(lines, file) === claim.integrity) return { ...end, status: "current" };
+    if (pinOfLines(lines, file, key) === claim.integrity) return { ...end, status: "current" };
 
     const width = recorded.end - recorded.start + 1;
-    const found = findWindows(lines.slice(body - 1), width, claim.integrity, undefined, {
+    const found = findWindows(lines.slice(body - 1), width, claim.integrity, key, {
       around: recorded.start,
     });
     const spans = found.starts.map((start) => ({ start, end: start + width - 1 }));
@@ -161,6 +183,7 @@ export function claimEnd(
       entry,
       lines,
       misplaced ?? misplacedMarkerAt(page, lines, marker.line, entry),
+      key,
     );
   }
 
@@ -180,9 +203,10 @@ export function otherClaimSpans(
   pageLines: PageLines,
   pin: string,
   bodyLine: number,
+  key?: string,
 ): PageLines[] {
   const width = pageLines.end - pageLines.start + 1;
-  const found = findWindows(lines.slice(bodyLine - 1), width, pin, undefined, {
+  const found = findWindows(lines.slice(bodyLine - 1), width, pin, key, {
     around: toBodyLines(pageLines, bodyLine).start,
   });
   return found.starts
@@ -298,6 +322,13 @@ function unitOrWhy(
   if (line < page.bodyLine || line > lines.length) return "outside";
   const own = lines[line - 1] ?? "";
   if (own.trim() === "") return "blank";
+  // Every line is a block, and no blank line ends a paragraph, so the walk
+  // below would run to the end of the document. The claim keeps its lines.
+  if (isLinePerBlock(page.format)) {
+    const span = spanOf(line, recorded);
+    if (span.end > lines.length) return "outside";
+    return { lines: span, kind: "paragraph", text: lines.slice(span.start - 1, span.end) };
+  }
   // A line that is one marker and nothing else is another entry's anchor, not
   // claim text. Reading it as text is how a shifted claim gets a confident pin
   // over a comment.

@@ -34,18 +34,20 @@ import { runAdd } from "./commands/add.js";
 import { runCheck } from "./commands/check.js";
 import { runHistory } from "./commands/history.js";
 import { runRemove } from "./commands/remove.js";
+import { runShow } from "./commands/show.js";
 import { runUpdate } from "./commands/update.js";
 import { parseRepoFlags } from "./core/config.js";
 import { CiteError, asCiteError } from "./errors.js";
 import { spellSource } from "./core/range.js";
 import { shortCommit, shortLine, shortPin, shortSrc } from "./core/spell.js";
 import { renderCheckGithub } from "./reporters/github.js";
-import { renderCheckJson, renderHistoryJson, renderRemoveJson, renderUpdateJson } from "./reporters/json.js";
+import { renderCheckJson, renderHistoryJson, renderRemoveJson, renderShowJson, renderUpdateJson } from "./reporters/json.js";
 import { renderCheckJunit } from "./reporters/junit.js";
 import {
   renderCheckPretty,
   renderHistoryPretty,
   renderRemovePretty,
+  renderShowPretty,
   renderUpdatePretty,
 } from "./reporters/pretty.js";
 import { renderCheckSarif } from "./reporters/sarif.js";
@@ -56,6 +58,8 @@ type UpdateFormat = (typeof UPDATE_FORMATS)[number];
 /** The same two `update` has: a removal is a write, and writes report alike. */
 const REMOVE_FORMATS = UPDATE_FORMATS;
 type RemoveFormat = UpdateFormat;
+/** The same two for a file's lines. */
+const SHOW_FORMATS = UPDATE_FORMATS;
 /** The same two again: a window is not a finding, so the finding sinks are left out. */
 const HISTORY_FORMATS = UPDATE_FORMATS;
 
@@ -154,8 +158,10 @@ interface AddCliOptions {
   id?: string;
   marker?: boolean;
   quote?: boolean;
-  /** `--encrypt`. */
+  /** `--encrypt`, or `false` for `--no-encrypt`. */
   encrypt?: boolean;
+  /** `--encrypt-claim`. */
+  encryptClaim?: boolean;
   /** `--no-commit-sha`. */
   commitSha: boolean;
   dryRun?: boolean;
@@ -170,6 +176,11 @@ interface RemoveCliOptions extends Omit<InputCliOptions, "root"> {
   /** `--only <id>`, repeatable; commander's default value is `[]`. */
   only: string[];
   dryRun?: boolean;
+  format: string;
+}
+
+interface ShowCliOptions {
+  as?: string;
   format: string;
 }
 
@@ -433,6 +444,11 @@ export function buildProgram(): Command {
       "--encrypt",
       "write source.file encrypted, with an hmac-sha256- pin; with no key, offer to create one (an available key encrypts without the flag)",
     )
+    .option("--no-encrypt", "write source.file plain, even when an encryption key is available")
+    .option(
+      "--encrypt-claim",
+      "write the claim's hash encrypted, as an hmac-sha256- pin; with no key, offer to create one",
+    )
     .option("--no-commit-sha", "do not record HEAD")
     .option("--dry-run", "print the diff; write nothing")
     .option("--as <format>", "force the page format")
@@ -454,6 +470,7 @@ export function buildProgram(): Command {
         "  manni cite add docs/limits.md:30 lib/limits.ts:8-12 --id timeouts --marker",
         "  manni cite add docs/limits.md:14-18 lib/limits.ts:1-3 --quote",
         "  manni cite add docs/personas/theo.md#/pains/0 notes/2026-09-12.md:3-4 --id terse-messages",
+        "  manni cite add handbook/spec.docx:7 lib/limits.ts:2 --id limit --encrypt-claim --no-encrypt",
         "  manni cite add docs/limits.md lib/limits.ts --dry-run",
         "  cat page.md | manni cite add -:9 lib/limits.ts:2 --as markdown > out.md",
       ].join("\n"),
@@ -473,9 +490,10 @@ export function buildProgram(): Command {
           id: options.id,
           marker: options.marker ? true : undefined,
           quote: options.quote ? true : undefined,
-          // `undefined` when absent, so the key decides: an available one
-          // encrypts without the flag.
-          encrypt: options.encrypt ? true : undefined,
+          // `undefined` when neither flag is given, so the key decides: an
+          // available one encrypts without the flag.
+          encrypt: options.encrypt,
+          encryptClaim: options.encryptClaim ? true : undefined,
           commitSha: explicitFalse(options.commitSha),
           dryRun,
           as: options.as,
@@ -795,6 +813,49 @@ export function buildProgram(): Command {
             : renderHistoryPretty(run, { color: colorFor(command, process.stdout.isTTY) });
         process.stdout.write(`${text}\n`);
         // A report, not a gate: whatever the walk found, it exits 0.
+        process.exitCode = 0;
+      } catch (err) {
+        fail(err);
+      }
+    });
+
+  program
+    .command("show")
+    .description("Print a file as cite reads it, with the line numbers add takes")
+    .argument(
+      "<page>",
+      "the file to print, with the lines to print: page:L or page:L1-L2; a source works too (use - for stdin, with --as)",
+    )
+    .option("--as <format>", "force the format")
+    .option(
+      "-f, --format <format>",
+      `output: ${SHOW_FORMATS.join(" | ")}`,
+      "pretty",
+    )
+    .addHelpText(
+      "after",
+      [
+        "",
+        "Examples:",
+        "  manni cite show handbook/spec.docx                # every line, numbered",
+        "  manni cite show handbook/spec.docx:7-9            # three of them",
+        "  manni cite show handbook/spec.docx -f json | jq -r '.lines[]'",
+      ].join("\n"),
+    )
+    .action(async (argument: string, options: ShowCliOptions) => {
+      try {
+        const { format } = options;
+        if (format !== "pretty" && format !== "json") {
+          throw new CiteError(`Unknown --format "${format}". Use ${COMMON_FORMAT_LIST}.`);
+        }
+        const { page, lines } = splitPageArgument(argument);
+        const result = await runShow({
+          page,
+          lines,
+          as: options.as,
+          stdinContent: page === STDIN_TOKEN ? await readStdin() : undefined,
+        });
+        process.stdout.write(`${format === "json" ? renderShowJson(result) : renderShowPretty(result)}\n`);
         process.exitCode = 0;
       } catch (err) {
         fail(err);

@@ -102,6 +102,8 @@ export interface RotatedCitation {
   /** Index in `citations` for a frontmatter entry. */
   index?: number;
   line?: number;
+  /** `claim` when what was re-keyed is the claim's hash. Absent for a source. */
+  end?: "claim";
   from: string;
   to: string;
 }

@@ -53,13 +53,22 @@ docs/src/content/docs/meta/reference/schemas/manni-citations.mdx:
       lines: 340
       integrity: sha256-0611e239ff7234d3920912370207ae38af1c6061818a2ba5c9d277f16f460cad
     - generated-by: Claude Opus 5.5
-      lines: 343-421
-      integrity: sha256-7a90fc9de3065d024fa374f79b2e1dbdb5e08d3e6fd3ff0b766667f5c97b747a
+      lines: 343-347
+      integrity: sha256-e82367c2ae7eed60bef7bf0a0eb2860d64a6e6e2d1a75ae617ef049e170c6bae
     - generated-by: Claude Opus 5.5
-      lines: 431-432
+      lines: 376-383
+      integrity: sha256-75534840200279db1fa11782865f36939b1dfb55100e086c50921be6f19216f7
+    - generated-by: Claude Opus 5.5
+      lines: 385-412
+      integrity: sha256-7d8f1dcf40d1b9c5f66f408ac29a9f9d95135bec370de12a9e1a73b40cc8859b
+    - generated-by: Claude Opus 5.5
+      lines: 416-448
+      integrity: sha256-aa5e1ef7e0f1bf8326abaea4632e7c51ec59dfc651b55b96b88698a5631e7bf1
+    - generated-by: Claude Opus 5.5
+      lines: 458-459
       integrity: sha256-3845d238891e4028bb4b4c908b968bb82c473052c364ac9ee94f28fd2b6fccf7
     - generated-by: Claude Opus 5.5
-      lines: 435-437
+      lines: 462-464
       integrity: sha256-a521e513efbdd485f65953fb13523734d98447694defd26da8afbed7cde633eb
   owner:
     - "@hawkeyexl"

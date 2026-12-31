@@ -48,7 +48,6 @@ import {
   loadCitationSidecars,
   parseCiteConfig,
   readPage,
-  sourceRange,
   reencryptCitationEntries,
   reencryptCitations,
   type CiteConfig,
@@ -58,6 +57,8 @@ import {
   type ReencryptCitationsResult,
   type SourceIndex,
 } from "../../cite/index.js";
+import { holdsEncrypted } from "../../cite/core/reencrypt.js";
+import { requireText } from "../../cite/readers/index.js";
 import {
   PATH_JOIN,
   classifyRef,
@@ -80,7 +81,9 @@ import {
   resolveTargetSet,
   spliceManifestValue,
 } from "../../meta/internal.js";
+import { isKeyedPin } from "../../shared/pin.js";
 import { isMember, selectCollections, type CollectionConfig } from "../../shared/collections.js";
+import { CITE_ONLY_EXTENSIONS, isCiteOnly } from "../../shared/cite-only.js";
 import type { ConfigFile } from "../../shared/config-file.js";
 import { resolveEncryptionKey, writeEncryptionKey } from "../../shared/encryption-key.js";
 import { generateEncryptionKey, isValidEncryptionKey } from "../../shared/encryption.js";
@@ -120,7 +123,7 @@ const NO_FILES =
  * Any ciphertext at all. A page without one has nothing to rotate, so it costs
  * no parse; with one, the page is parsed and the tag decides.
  */
-const ANY_CIPHERTEXT = /~[A-Za-z0-9_-]{82,}/;
+const ANY_CIPHERTEXT = /~[A-Za-z0-9_-]{82,}|hmac-sha256-[0-9a-f]{64}/;
 
 /** The `cite:` section of the file, for `root:`, `repos:` and `baseline:`; `{}` without one. */
 function citeSection(file: ConfigFile | null): CiteConfig {
@@ -190,10 +193,13 @@ function encryptedCitations(
   format: string | undefined,
 ): { any: boolean; withCommit: boolean } {
   const read = readPage(file, content, format === undefined ? undefined : { format });
-  const encrypted = read.citations.filter(({ citation }) => sourceRange(citation.source).encrypted);
+  const encrypted = read.citations.filter(({ citation }) => holdsEncrypted(citation));
   return {
     any: encrypted.length > 0,
-    withCommit: encrypted.some(({ citation }) => citation.source["commit-sha"] !== undefined),
+    withCommit: encrypted.some(
+      ({ citation }) =>
+        citation.source["commit-sha"] !== undefined || isKeyedPin(citation.claim?.integrity ?? ""),
+    ),
   };
 }
 
@@ -222,6 +228,9 @@ async function rotateManifestCitations(
     fromKey: string;
     toKey: string;
     gitClient: GitClient;
+    pageGitClient: GitClient;
+    /** The text of a page that was not opened yet: a Word file, whose claims alone need it. */
+    readText?: () => Promise<string>;
     sourceIndex: () => Promise<SourceIndex>;
     checkouts: () => Promise<CheckoutResolver>;
   },
@@ -235,13 +244,16 @@ async function rotateManifestCitations(
   if (!sidecar.citations.some((input) => ANY_CIPHERTEXT.test(JSON.stringify(input.entry)))) {
     return none;
   }
+  const claims = sidecar.citations.some((input) => holdsKeyedClaim(input.entry));
+  const content = claims && opts.readText !== undefined ? await opts.readText() : page.content;
   const result = await reencryptCitationEntries(
-    { ...page, citations: sidecar.citations },
+    { ...page, content, citations: sidecar.citations },
     {
       root: opts.root,
       fromKey: opts.fromKey,
       toKey: opts.toKey,
       gitClient: opts.gitClient,
+      pageGitClient: opts.pageGitClient,
       sourceIndex: await opts.sourceIndex(),
       checkouts: await opts.checkouts(),
     },
@@ -253,10 +265,22 @@ async function rotateManifestCitations(
     rewritten: result.rewritten.map((r) => ({ kind: "citation" as const, ...r })),
     skipped: result.skipped.map((s) => ({ kind: "citation" as const, ...s })),
     // A pin that no longer holds is re-keyed from the lines at its commit.
-    wantsHistory: sidecar.citations.some((input) =>
-      /"commit-sha"\s*:/.test(JSON.stringify(input.entry)),
-    ),
+    wantsHistory:
+      claims || sidecar.citations.some((input) => /"commit-sha"\s*:/.test(JSON.stringify(input.entry))),
   };
+}
+
+/** Whether a manifest entry's claim has an encrypted hash, read before the entry is validated. */
+function holdsKeyedClaim(entry: unknown): boolean {
+  if (typeof entry !== "object" || entry === null || !("claim" in entry)) return false;
+  const { claim } = entry;
+  return (
+    typeof claim === "object" &&
+    claim !== null &&
+    "integrity" in claim &&
+    typeof claim.integrity === "string" &&
+    isKeyedPin(claim.integrity)
+  );
 }
 
 interface PlannedManifest {
@@ -511,7 +535,8 @@ export async function runKeyRotate(opts: KeyRotateOptions): Promise<KeyRotateRes
   ];
   const { files, gitignoreSkipped } = await resolveTargetSet({
     inputs,
-    exts,
+    // A Word file's encrypted sources live in its manifest, and rotate with it.
+    exts: exts ?? [...supportedExtensions(), ...CITE_ONLY_EXTENSIONS],
     exclude,
     cwd: base,
     allowEmpty: opts.allowEmpty,
@@ -531,6 +556,8 @@ export async function runKeyRotate(opts: KeyRotateOptions): Promise<KeyRotateRes
   const cite = citeSection(file);
   const { root, fellBack } = rootFor(opts.root, cite, file, cwd);
   const client = opts.gitClient ?? gitClient(root);
+  // A claim's history is its page's, which may not be the sources' repository.
+  const pageClient = base === root ? client : (opts.gitClient ?? gitClient(base));
   // Built once, and only when a page cites an encrypted source.
   let index: Promise<SourceIndex> | undefined;
   const sourceIndex = (): Promise<SourceIndex> => {
@@ -572,7 +599,10 @@ export async function runKeyRotate(opts: KeyRotateOptions): Promise<KeyRotateRes
   let wantsHistory = false;
   for (const rel of files) {
     const path = resolve(base, rel);
-    const before = await readFile(path, "utf8");
+    // A Word file holds no ciphertext itself. It is opened only for a claim
+    // whose hash is encrypted, since hashing it again needs its text.
+    const wordFile = isCiteOnly(rel);
+    const before = wordFile ? "" : await readFile(path, "utf8");
     const page = { file: rel, content: before, ...(format === undefined ? {} : { format }) };
     // A page's own values first, then the entries its manifest holds.
     const sidecarWork = await rotateManifestCitations(sidecars, manifests, page, {
@@ -580,6 +610,8 @@ export async function runKeyRotate(opts: KeyRotateOptions): Promise<KeyRotateRes
       fromKey,
       toKey,
       gitClient: client,
+      pageGitClient: pageClient,
+      ...(wordFile ? { readText: async () => requireText(rel, await readFile(path)) } : {}),
       sourceIndex,
       checkouts,
     });
@@ -605,6 +637,7 @@ export async function runKeyRotate(opts: KeyRotateOptions): Promise<KeyRotateRes
             fromKey,
             toKey,
             gitClient: client,
+            pageGitClient: pageClient,
             sourceIndex: await sourceIndex(),
             checkouts: await checkouts(),
           },

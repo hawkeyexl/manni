@@ -24,8 +24,8 @@ import type {
   PageCitations,
   PageLines,
 } from "../types.js";
-import { spellLines, toBodyLines } from "../../shared/pin.js";
-import { claimEnd } from "./claims.js";
+import { pinOfLines, spellLines, toBodyLines } from "../../shared/pin.js";
+import { claimEnd, claimKey } from "./claims.js";
 import { hashLines, splitLines } from "./hash.js";
 import { readPage } from "./page.js";
 import { spellPointer, valueAt, valueText } from "./pointer.js";
@@ -180,6 +180,24 @@ export interface ClaimHistoryInput {
   manifest?: string;
   /** Commits to read. Defaults to `MAX_PAGE_COMMITS`. */
   cap?: number;
+  /** The encryption key, for a keyed claim pin. */
+  key?: string;
+}
+
+/**
+ * The lines a claim's pin covers on the page as it is, or undefined when the
+ * pin holds nowhere there. The classifier decides, as it does for a check.
+ */
+export function heldClaim(
+  page: PageCitations,
+  entry: PageCitation,
+  key: string | undefined,
+): readonly string[] | undefined {
+  const found = anchorHeldAt(
+    { entry, ...(key === undefined ? {} : { key }) },
+    { page, lines: splitLines(page.content), ...(entry.marker === undefined ? {} : { marker: entry.marker }) },
+  );
+  return found.kind === "found" ? found.lines : undefined;
 }
 
 /**
@@ -191,6 +209,8 @@ export interface ClaimHistoryInput {
 export type ClaimHistory =
   | { kind: "unavailable" }
   | { kind: "none" }
+  /** No version read held the pin, and one that could not be read may have. */
+  | { kind: "unreadable" }
   | {
       kind: "baseline";
       /** The newest commit whose page held the pin, as the full hash. */
@@ -210,12 +230,6 @@ export type ClaimHistory =
 /** Whether a line closes the window a marker's anchor may reach. */
 function bounds(line: string | undefined): boolean {
   return line === undefined || line.trim() === "" || ANY_FENCE.test(line);
-}
-
-/** The plain pin over a span of lines, or undefined when the span is not there. */
-function pinOf(lines: readonly string[], span: PageLines): string | undefined {
-  if (span.start < 1 || span.end > lines.length || span.end < span.start) return undefined;
-  return hashLines(lines.slice(span.start - 1, span.end).join("\n"));
 }
 
 /** Where the pin sat in one older page, or why the walk should stop. */
@@ -263,7 +277,7 @@ function readThen(input: ClaimHistoryInput, text: string): ThenPage | undefined 
  * `claimEnd` already knows today's anchor rule, the rule PR #43 replaced, and
  * 0054's joined unit, so all three read here.
  */
-function anchorHeldAt(input: ClaimHistoryInput, then: ThenPage): FoundAt {
+function anchorHeldAt(input: Pick<ClaimHistoryInput, "entry" | "key">, then: ThenPage): FoundAt {
   const pin = input.entry.citation.claim?.integrity;
   if (pin === undefined) return { kind: "absent" };
   const was: PageCitation = {
@@ -275,7 +289,8 @@ function anchorHeldAt(input: ClaimHistoryInput, then: ThenPage): FoundAt {
     then.marker === undefined
       ? undefined
       : misplacedMarkerAt(then.page, then.lines, then.marker.line, was);
-  const end = claimEnd(then.page, was, then.lines, split);
+  const end = claimEnd(then.page, was, then.lines, split, input.key);
+  const key = claimKey(pin, input.key);
   if (end === null || (end.status !== "current" && end.status !== "moved")) {
     return { kind: "absent" };
   }
@@ -290,7 +305,7 @@ function anchorHeldAt(input: ClaimHistoryInput, then: ThenPage): FoundAt {
   // pin says: it is the one it matches.
   for (const spec of [end.fileLines, end.newFileLines]) {
     const span = spec === undefined ? undefined : parseLines(spec);
-    if (span !== undefined && pinOf(then.lines, span) === pin) {
+    if (span !== undefined && pinOfLines(then.lines, span, key) === pin) {
       return { kind: "found", span, lines: then.lines.slice(span.start - 1, span.end) };
     }
   }
@@ -298,7 +313,7 @@ function anchorHeldAt(input: ClaimHistoryInput, then: ThenPage): FoundAt {
   // whose lines are not one span.
   if (split !== undefined) {
     const text = unitText(then.lines, split);
-    if (hashLines(text.join("\n")) === pin) {
+    if (hashLines(text.join("\n"), key) === pin) {
       return { kind: "found", span: movedUnit(split), lines: text };
     }
   }
@@ -332,7 +347,7 @@ function windowHeldAt(input: ClaimHistoryInput, then: ThenPage): FoundAt {
   }
   for (const start of starts) {
     for (let end = start; end <= stop; end++) {
-      if (pinOf(lines, { start, end }) === pin) {
+      if (pinOfLines(lines, { start, end }, claimKey(pin, input.key)) === pin) {
         return { kind: "found", span: { start, end }, lines: lines.slice(start - 1, end) };
       }
     }
@@ -404,11 +419,22 @@ export async function claimHistory(input: ClaimHistoryInput): Promise<ClaimHisto
   let ended: "birth" | "unavailable" | "cap" = "cap";
   /** Whether any commit the walk read was older than the entry. */
   let born = false;
+  let unreadable = false;
   for (let i = 0; i < commits.length; i++) {
     const commit = commits[i];
     if (commit === undefined) continue;
     const shown = await git.showFile(commit.sha, path);
     if (!("text" in shown)) {
+      // It is no sign of the page's birth either, so the walk goes past it.
+      if (shown.missing === "unreadable") {
+        // One from before the entry was written cannot have held its pin.
+        if (input.manifest !== undefined && (await stillWritten(input, commit.sha, "")).stop) {
+          ended = "birth";
+          break;
+        }
+        unreadable = true;
+        continue;
+      }
       // A commit git cannot show is a shallow boundary; a path absent there
       // is the page's own birth.
       ended = shown.missing === "commit" ? "unavailable" : "birth";
@@ -442,9 +468,11 @@ export async function claimHistory(input: ClaimHistoryInput): Promise<ClaimHisto
   // cut-short one says the history is not all there. A walk that read a page
   // the entry was not on yet has reached that birth, wherever in the list it
   // sat, which is what `born` records.
-  if (ended === "birth" || born) return { kind: "none" };
-  if (ended === "unavailable") return { kind: "unavailable" };
-  return history.truncated || history.shallow ? { kind: "unavailable" } : { kind: "none" };
+  const complete = ended === "birth" || born;
+  if (!complete && (ended === "unavailable" || history.truncated || history.shallow)) {
+    return { kind: "unavailable" };
+  }
+  return { kind: unreadable ? "unreadable" : "none" };
 }
 
 /** A unified diff of the claim's lines, from the baseline to now, with file-line labels. */
@@ -478,7 +506,7 @@ export function claimDiff(input: {
 }
 
 /** What `refineClaim` needs beyond the history it was given. */
-export interface RefineClaimInput extends Omit<ClaimHistoryInput, "git" | "cap"> {
+export interface RefineClaimInput extends Omit<ClaimHistoryInput, "git" | "cap" | "key"> {
   /** The page now, under the hashing rule. */
   lines: readonly string[];
   history: ClaimHistory;
@@ -492,6 +520,7 @@ export interface RefineClaimInput extends Omit<ClaimHistoryInput, "git" | "cap">
 export function refineClaim(input: RefineClaimInput): ClaimEnd {
   const { claim, history, entry, page, lines } = input;
   if (history.kind === "unavailable") return { ...claim, historyAvailable: false };
+  if (history.kind === "unreadable") return { ...claim, unreadableHistory: true };
   if (history.kind === "none") return claim;
   const format = page.format;
   const base: ClaimEnd = {

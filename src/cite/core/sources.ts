@@ -18,6 +18,7 @@ import { join, sep } from "node:path";
 import { decryptValue, encryptValue } from "../../shared/encryption.js";
 import { CiteError } from "../errors.js";
 import type { GitClient, MissingReason, SourceCache, SourceIndex, SourceRange } from "../types.js";
+import { decodeText } from "../readers/index.js";
 import { splitLines } from "./hash.js";
 import { SRC_PATTERN } from "./range.js";
 
@@ -200,13 +201,13 @@ export function readIndexed(root: string, index: SourceIndex, path: string): Pro
 }
 
 /**
- * One tracked file's bytes, or undefined when it cannot be read: a permission
+ * One tracked file's text, or undefined when it cannot be read: a permission
  * error, or a path the diff named that is no longer on disk. A move search
  * skips such a candidate rather than failing the run over it.
  */
 export async function readTracked(root: string, path: string): Promise<string | undefined> {
   try {
-    return await readFile(join(root, path), "utf8");
+    return decodeText(path, await readFile(join(root, path)));
   } catch {
     return undefined;
   }

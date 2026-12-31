@@ -3,7 +3,7 @@
  *
  * Entries come from the frontmatter (via meta's extractor for the format), or
  * from `CheckPageOptions.citations` when a manifest owns them; either way each
- * one is validated against the registered `manni:citations:1.2.0` schema and
+ * one is validated against the registered `manni:citations:1.4.0` schema and
  * carries where it sits.
  * Markers are `cite <id> [<id>…]` comments in the body, resolved to the
  * entries they name, so each citation knows what anchors it. Every id one
@@ -17,16 +17,15 @@ import { extname } from "node:path";
 import * as Ajv2020Ns from "ajv/dist/2020.js";
 import type { ValidateFunction } from "ajv/dist/2020.js";
 import citationsSchema from "../../meta/schemas/citations/1.2.0.json" with { type: "json" };
-import recordCitationsSchema from "../../meta/schemas/citations/1.3.0.json" with { type: "json" };
+import currentCitationsSchema from "../../meta/schemas/citations/1.4.0.json" with { type: "json" };
 import { RECORD_TYPES } from "../../strategy/types.js";
 import {
   extractorForExtension,
   locateFrontmatter,
-  supportedExtensions,
   type ExtractedMetadata,
   type MetadataExtractor,
 } from "../../meta/index.js";
-import { extractorByName, hasFrontmatterFence } from "../../meta/internal.js";
+import { hasFrontmatterFence } from "../../meta/internal.js";
 import { isEncryptedValue } from "../../shared/encryption.js";
 import { CiteError } from "../errors.js";
 import type {
@@ -43,14 +42,16 @@ import { parseLines, spellSource, tooWide } from "./range.js";
 import { DEFAULT_SEVERITY, ruleId } from "./severity.js";
 import { bodyLineOf } from "../../shared/pin.js";
 import { parseStatements } from "./statements.js";
+import { isCiteOnly } from "../../shared/cite-only.js";
+import { DOCX, pageExtensions, pageFormat } from "../readers/index.js";
 
 export { MAX_IDS_PER_MARKER } from "./statements.js";
 export { bodyLineOf };
 
 export const MAX_MARKERS_PER_PAGE = 500;
 
-/** Formats whose leading fenced block is frontmatter meta would read. */
-const ELEMENT_BACKED = new Set(["html", "xml"]);
+/** Formats whose leading fenced block, if any, is not frontmatter. */
+const ELEMENT_BACKED = new Set(["html", "xml", DOCX.name]);
 /** Formats whose only metadata channel is a fenced block. */
 const FENCE_ONLY = new Set(["markdown", "mdx"]);
 
@@ -108,12 +109,13 @@ export function isStrategyRecord(data: Record<string, unknown>): boolean {
 
 /**
  * Ajv validation of one entry object against `$defs.citationEntry`; the first
- * error text, or undefined. A strategy record's entries are read under
- * `manni:citations:1.3.0`, which adds `claim.pointer` (proposal 0108). Every
- * other page's are read under 1.2.0, as before.
+ * error text, or undefined. Entries are read under `manni:citations:1.4.0`.
+ * A pointer claim belongs on a strategy record (proposal 0108), so on any
+ * other page an entry with one is read under 1.2.0, which has no such key.
  */
 export function validateEntry(entry: unknown, record = false): string | undefined {
-  const validate = compileEntryValidator(record ? recordCitationsSchema : citationsSchema);
+  const pointed = isRecord(entry) && isRecord(entry.claim) && entry.claim.pointer !== undefined;
+  const validate = compileEntryValidator(pointed && !record ? citationsSchema : currentCitationsSchema);
   if (validate(entry)) return undefined;
   const first = validate.errors?.[0];
   if (!first) return "invalid entry";
@@ -189,19 +191,19 @@ function subjectOf(entry: unknown): Pick<FindingExtra, "id" | "src"> {
 
 export function pickExtractor(file: string, format: string | undefined): MetadataExtractor {
   if (format !== undefined) {
-    const forced = extractorByName(format);
+    const forced = pageFormat(format);
     if (forced === undefined) {
       throw new CiteError(
-        `Unknown format "${format}". Supported extensions: ${supportedExtensions().join(", ")}.`,
+        `Unknown format "${format}". Supported extensions: ${pageExtensions().join(", ")}.`,
       );
     }
     return forced;
   }
   const extension = extname(file);
-  const byExt = extractorForExtension(extension);
+  const byExt = isCiteOnly(file) ? DOCX : extractorForExtension(extension);
   if (!byExt) {
     throw new CiteError(
-      `Unsupported file type "${extension}" for "${file}". Supported: ${supportedExtensions().join(", ")}. Use --as to override.`,
+      `Unsupported file type "${extension}" for "${file}". Supported: ${pageExtensions().join(", ")}. Use --as to override.`,
     );
   }
   return byExt;

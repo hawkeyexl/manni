@@ -25,6 +25,8 @@ import type {
   CitationInput,
   CitationOrigin,
   GitClient,
+  PageCitation,
+  PageCitations,
   ReencryptCitationsResult,
   ReencryptedCitation,
   SourceIndex,
@@ -32,7 +34,9 @@ import type {
 } from "../types.js";
 import { sourceBaseline } from "./classify.js";
 import { gitClient } from "./git.js";
-import { hashLines, sliceLines, splitLines } from "./hash.js";
+import { claimEnd } from "./claims.js";
+import { hashLines, isKeyedPin, sliceLines, splitLines } from "./hash.js";
+import { claimHistory, heldClaim } from "./history.js";
 import { readPage } from "./page.js";
 import { formatSrc, sourceRange, spellSource } from "./range.js";
 import { buildSourceIndex, decryptSourcePath, encryptSourcePath, readSource } from "./sources.js";
@@ -113,6 +117,43 @@ export interface ReencryptOptions {
    * `root` and every repo is undeclared.
    */
   checkouts?: CheckoutResolver;
+  /**
+   * The page's own repository, where a claim that no longer holds is looked
+   * for in history. Absent, only the page as it is now is read.
+   */
+  pageGitClient?: GitClient;
+}
+
+/** Whether a citation has anything under the key: its source, or its claim's hash. */
+export function holdsEncrypted(citation: Citation): boolean {
+  return sourceRange(citation.source).encrypted || isKeyedPin(citation.claim?.integrity ?? "");
+}
+
+/**
+ * The claim's half (proposal 0138). Its text is read from the page, or from
+ * the version that last held the hash, and hashed again under the new key, so
+ * a claim that was changed stays exactly as changed. A hash that holds nowhere
+ * under the current key is skipped, as a source's is.
+ */
+async function claimVerdict(
+  page: PageCitations,
+  entry: PageCitation,
+  opts: Pick<ReencryptOptions, "fromKey" | "toKey" | "pageGitClient">,
+): Promise<{ kind: "done" } | { kind: "skip"; message: string } | { kind: "write"; integrity: string }> {
+  const pin = entry.citation.claim?.integrity;
+  if (pin === undefined || !isKeyedPin(pin)) return { kind: "done" };
+  if (heldClaim(page, entry, opts.toKey) !== undefined) return { kind: "done" };
+  let text = heldClaim(page, entry, opts.fromKey);
+  const git = opts.pageGitClient;
+  if (text === undefined && git !== undefined) {
+    const claim = claimEnd(page, entry, splitLines(page.content), undefined, opts.fromKey);
+    if (claim !== null) {
+      const history = await claimHistory({ page, entry, claim, path: page.file, git, key: opts.fromKey });
+      if (history.kind === "baseline") text = history.lines;
+    }
+  }
+  if (text === undefined) return { kind: "skip", message: CHANGED };
+  return { kind: "write", integrity: hashLines(text.join("\n"), opts.toKey) };
 }
 
 /**
@@ -179,15 +220,23 @@ export async function reencryptCitations(
 ): Promise<ReencryptCitationsResult> {
   const read = readPage(page.file, page.content, page.format === undefined ? undefined : { format: page.format });
   const result: ReencryptCitationsResult = { content: page.content, rewritten: [], skipped: [] };
-  const encrypted = read.citations.filter(({ citation }) => sourceRange(citation.source).encrypted);
+  const encrypted = read.citations.filter(({ citation }) => holdsEncrypted(citation));
   // A page with nothing encrypted costs no index and no git.
   if (encrypted.length === 0) return result;
 
   const contexts = contextsFor(opts);
   let after = page.content;
-  for (const { citation, origin } of encrypted) {
+  for (const entry of encrypted) {
+    const { citation, origin } = entry;
     const range = sourceRange(citation.source);
     const where = whereOf(citation, origin);
+    const claim = await claimVerdict(read, entry, opts);
+    if (claim.kind === "skip") result.skipped.push({ ...where, message: claim.message });
+    if (claim.kind === "write") {
+      after = spliceEntryField(after, read.format, origin.index, ["claim", "integrity"], claim.integrity);
+      result.rewritten.push({ ...where, end: "claim", from: citation.claim?.integrity ?? "", to: claim.integrity });
+    }
+    if (!range.encrypted) continue;
     const verdict = await verdictIn(contexts, citation, opts);
     if (verdict.kind === "done") continue;
     if (verdict.kind === "skip") {
@@ -242,28 +291,40 @@ export async function reencryptCitationEntries(
     ...(page.format === undefined ? {} : { format: page.format }),
     citations: page.citations,
   });
-  const encrypted = read.citations.filter(({ citation }) => sourceRange(citation.source).encrypted);
+  const encrypted = read.citations.filter(({ citation }) => holdsEncrypted(citation));
   if (encrypted.length === 0) return out;
 
   const contexts = contextsFor(opts);
-  for (const { citation, origin } of encrypted) {
+  /** One end of the entry as it will be written, or undefined when it is no mapping. */
+  const endOf = (index: number, name: "claim" | "source"): Record<string, unknown> | undefined => {
+    const entry: unknown = entries[index];
+    if (typeof entry !== "object" || entry === null || Array.isArray(entry)) return undefined;
+    const end = (entry as Record<string, unknown>)[name];
+    return typeof end === "object" && end !== null && !Array.isArray(end) ? (end as Record<string, unknown>) : undefined;
+  };
+  for (const held of encrypted) {
+    const { citation, origin } = held;
     const where = whereOf(citation, origin);
+    const claim = await claimVerdict(read, held, opts);
+    if (claim.kind === "skip") out.skipped.push({ ...where, message: claim.message });
+    const claimFields = claim.kind === "write" ? endOf(origin.index, "claim") : undefined;
+    if (claim.kind === "write" && claimFields !== undefined) {
+      claimFields.integrity = claim.integrity;
+      out.changed = true;
+      out.rewritten.push({ ...where, end: "claim", from: citation.claim?.integrity ?? "", to: claim.integrity });
+    }
+    if (!sourceRange(citation.source).encrypted) continue;
     const verdict = await verdictIn(contexts, citation, opts);
     if (verdict.kind === "done") continue;
     if (verdict.kind === "skip") {
       out.skipped.push({ ...where, message: verdict.message });
       continue;
     }
-    const entry: unknown = entries[origin.index];
-    const source =
-      typeof entry === "object" && entry !== null && !Array.isArray(entry)
-        ? (entry as Record<string, unknown>).source
-        : undefined;
-    if (typeof source !== "object" || source === null || Array.isArray(source)) {
+    const fields = endOf(origin.index, "source");
+    if (fields === undefined) {
       out.skipped.push({ ...where, message: UNDECRYPTABLE });
       continue;
     }
-    const fields = source as Record<string, unknown>;
     fields.file = verdict.file;
     fields.integrity = verdict.integrity;
     out.changed = true;

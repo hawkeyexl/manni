@@ -13,6 +13,7 @@ import type {
   CitationAnchor,
   CitationResult,
   HistoryRun,
+  ShowResult,
   MarkerEnd,
   OriginKind,
   PageCitationReport,
@@ -33,6 +34,8 @@ export interface PublicClaimEnd {
   /** The baseline the claim was read against: the page's own history says it. */
   commitSha?: string;
   historyAvailable?: boolean;
+  /** `no-key` for an encrypted hash with no key to check it (0138). */
+  missingReason?: string;
 }
 
 export interface PublicSourceEnd {
@@ -106,6 +109,7 @@ export function publicCitation(result: CitationResult): PublicCitationResult {
     if (result.claim.historyAvailable !== undefined) {
       claim.historyAvailable = result.claim.historyAvailable;
     }
+    if (result.claim.missingReason !== undefined) claim.missingReason = result.claim.missingReason;
   }
 
   // Key order is the order the plan spells a citation in: what it is called,
@@ -145,6 +149,11 @@ export function renderRemoveJson(run: RemoveRun): string {
 /** `{ summary, pages }` for `history`: the run itself, which carries nothing pretty-only. */
 export function renderHistoryJson(run: HistoryRun): string {
   return JSON.stringify(run, null, 2);
+}
+
+/** The result of `show`, as it is. */
+export function renderShowJson(result: ShowResult): string {
+  return JSON.stringify(result, null, 2);
 }
 
 export function renderUpdateJson(run: UpdateRun): string {

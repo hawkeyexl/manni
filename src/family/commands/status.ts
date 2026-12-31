@@ -150,12 +150,12 @@ function ownSchemaCount(cwd: string, members: readonly string[]): number {
  */
 async function citedPages(cwd: string, configPath: string): Promise<number> {
   // Imported where they run, so `manni check` never loads them.
-  const { prepareRun, readTarget } = await import("../../cite/commands/check.js");
+  const { prepareRun } = await import("../../cite/commands/check.js");
   const { readPage } = await import("../../cite/core/page.js");
   const prepared = await prepareRun({ inputs: [], configPath, cwd, checkSources: false }, "checked", "check");
   let n = 0;
   for (const file of prepared.files) {
-    const content = await readTarget(prepared.run, file);
+    const content = await prepared.readTarget(file);
     const { citations } = (await prepared.setupFor(file, content)).options;
     const read = readPage(file, content, { markers: false, ...(citations === undefined ? {} : { citations }) });
     if (read.citations.length > 0) n++;

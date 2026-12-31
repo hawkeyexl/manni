@@ -83,6 +83,8 @@ export type History =
   | { kind: "unavailable" }
   | { kind: "never-true" }
   | { kind: "unknown" }
+  /** The file is there at the commit, and cannot be read. */
+  | { kind: "unreadable" }
   | { kind: "original"; lines: string[] };
 
 export async function historyOf(
@@ -97,6 +99,7 @@ export async function historyOf(
 ): Promise<History> {
   const shown = await git.showFile(commit, path);
   if ("missing" in shown) {
+    if (shown.missing === "unreadable") return { kind: "unreadable" };
     return shown.missing === "commit" ? { kind: "unavailable" } : { kind: "never-true" };
   }
   const then = splitLines(shown.text);
@@ -181,6 +184,7 @@ export async function sourceBaseline(
   }
   const { commits, shallow, truncated } = await git.pageCommits(path, MAX_PAGE_COMMITS);
   let unknown = false;
+  let unreadable = false;
   for (const [i, commit] of commits.entries()) {
     const history = await at(commit.sha);
     if (history.kind === "original") {
@@ -193,11 +197,14 @@ export async function sourceBaseline(
     // A listed commit git cannot show is a shallow boundary.
     if (history.kind === "unavailable") return { history };
     if (history.kind === "unknown") unknown = true;
+    if (history.kind === "unreadable") unreadable = true;
     // `never-true` here is one commit's answer, or the path absent there:
     // an older commit may still hold the pin.
   }
   if (shallow || truncated) return { history: { kind: "unavailable" } };
-  return { history: unknown ? { kind: "unknown" } : { kind: "never-true" } };
+  if (unknown) return { history: { kind: "unknown" } };
+  // A commit nobody could read may have held the pin, so "never" is unproven.
+  return { history: { kind: unreadable ? "unreadable" : "never-true" } };
 }
 
 /**

@@ -1,0 +1,8 @@
+Service limits
+Requests time out after 30 seconds.
+Retry three times.
+Limit | Value
+Timeout | 30 seconds
+if (slow) {
+  stop(30);
+}

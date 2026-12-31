@@ -1,0 +1,4 @@
+Timeouts
+Requests time out after 30 seconds.
+Retry three times.
+Inside a content control.

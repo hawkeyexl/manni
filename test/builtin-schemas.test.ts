@@ -620,4 +620,22 @@ describe("manni:citations:1.3.0", () => {
     expect(DEFAULT_SCHEMAS).not.toContain(V130);
     expect(DEFAULT_SCHEMAS).toContain(V120);
   });
+
+  describe("and 1.4.0, which adds the encrypted claim hash (0138)", () => {
+    const V140 = "manni:citations:1.4.0";
+    const KEYED = `hmac-${HASH}`;
+    it("accepts one beside lines, which 1.3.0 refuses", async () => {
+      const page = pageWith(`      lines: 1\n      integrity: ${KEYED}\n`);
+      expect(await errorsUnder(page, V140)).toEqual([]);
+      expect((await errorsUnder(page, V130)).map((e) => e.instancePath)).toEqual(["/citations/0/claim/integrity"]);
+    });
+    it("refuses one beside a pointer, and still takes a plain one there", async () => {
+      const keyed = await errorsUnder(pageWith(`      pointer: /pains/0\n      integrity: ${KEYED}\n`), V140);
+      expect(keyed.map((e) => e.instancePath)).toContain("/citations/0/claim/integrity");
+      expect(await errorsUnder(pageWith(`      pointer: /pains/0\n      integrity: ${HASH}\n`), V140)).toEqual([]);
+    });
+    it("stays out of the default set", () => {
+      expect(DEFAULT_SCHEMAS).not.toContain(V140);
+    });
+  });
 });
