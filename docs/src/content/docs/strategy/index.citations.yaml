@@ -35,7 +35,7 @@ docs/src/content/docs/strategy/index.mdx:
         integrity: sha256-620dc944212cb73948ae38bdb22011f52f352712e136b12a00e62d875c493dea
       source:
         file: src/cite/commands/check.ts
-        lines: 490-496
+        lines: 502-508
         integrity: sha256-aa886938c13f06f3d6a513065fedf18ca9c86c1577b09d7270f25f82593f5ec3
     - id: family-check-rolls-up
       claim:

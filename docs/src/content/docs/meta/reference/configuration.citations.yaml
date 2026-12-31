@@ -1172,9 +1172,9 @@ docs/src/content/docs/meta/reference/configuration.mdx:
         integrity: sha256-37884aceebadf79a78d801577742cd7f54ce5064943a7ebbd08ae3a192df6e20
       source:
         file: src/shared/tools.ts
-        lines: 343-347
+        lines: 348-352
         integrity: sha256-b248aaca8b99cb46607d73bde9edc4de970ee17c88ab0cb232ad5ed6992116ed
-        commit-sha: 6c2320c9c64c8e91593ffafb502b9b720a7c525a
+        commit-sha: 39820eb8fb6c870700be8734e2d36a0196aa3772
     - id: term-starts-vale-with-the-configured-file
       claim:
         lines: 1438-1455
@@ -2496,9 +2496,9 @@ docs/src/content/docs/meta/reference/configuration.mdx:
         integrity: sha256-ddbe3e4b13538d4722912c9fc9c8aab7c81099106ce48bcf7b93b06c9f03df54
       source:
         file: src/shared/tools.ts
-        lines: 343-347
+        lines: 348-352
         integrity: sha256-b248aaca8b99cb46607d73bde9edc4de970ee17c88ab0cb232ad5ed6992116ed
-        commit-sha: 6c2320c9c64c8e91593ffafb502b9b720a7c525a
+        commit-sha: 39820eb8fb6c870700be8734e2d36a0196aa3772
     - id: override-globs-match-the-config-relative-path
       claim:
         lines: 2857
@@ -2620,9 +2620,9 @@ docs/src/content/docs/meta/reference/configuration.mdx:
         integrity: sha256-ad1c128084b2d0f18b8e003dc5ae3ed76d559d1d21e8310d7c466dad1ef847b6
       source:
         file: src/shared/tools.ts
-        lines: 205-219
-        integrity: sha256-3aa2a301e6f5ce4cb06d4ffa4e5ba75e6fbb88858452816e1fb44a12103aa324
-        commit-sha: 6c2320c9c64c8e91593ffafb502b9b720a7c525a
+        lines: 205-225
+        integrity: sha256-6fb3304d30302a7313bde27243f1de712c68631222181bcf720d1e72261f768f
+        commit-sha: 39820eb8fb6c870700be8734e2d36a0196aa3772
     - id: missing-vale-config-refused-when-vale-runs
       claim:
         lines: 1452-1455

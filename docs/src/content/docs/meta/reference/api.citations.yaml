@@ -89,7 +89,7 @@ docs/src/content/docs/meta/reference/api.mdx:
     - id: api-config-exports
       claim:
         lines: 340-356
-        integrity: sha256-fbd8017fa6680e8a5ce1fa01e0226390adbbb0928fc6a78b16ce694032218c5b
+        integrity: sha256-7ff4c91bc5de834f60b9f5d6f6d7014a1a49e161b63439ff5513440ec9397b8f
       source:
         file: src/meta/index.ts
         lines: 76-91
