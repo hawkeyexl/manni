@@ -54,7 +54,7 @@ import {
   loadFamily,
   nothingSetUpError,
   plural,
-  namesNoFiles,
+  citeAllowEmpty,
   readsNothing,
   tracevalsHooks,
   type Domain,
@@ -188,8 +188,7 @@ async function runDomain(domain: Domain, ctx: Context): Promise<Outcome> {
         import("../../cite/reporters/sarif.js"),
       ]);
       // This runs inside agent hooks, so it never asks another system for a page.
-      // With no files named, a manifest that cites no page yet is cite not set up.
-      const allowEmpty = namesNoFiles(ctx.family);
+      const allowEmpty = citeAllowEmpty(ctx.family);
       const run = await runCite({ inputs, configPath, cwd, onNotice, offline: true, allowEmpty });
       if (!run.pages.some((p) => p.citations.length > 0 || p.findings.length > 0)) {
         return { skipped: NOT_SET_UP.cite };

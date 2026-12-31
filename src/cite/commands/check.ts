@@ -31,7 +31,7 @@ import { toValidationResult } from "../core/adapt.js";
 import { checkCitations } from "../core/check-page.js";
 import { DEFAULT_CITE_BASELINE_PATH, resolveCiteRun } from "../core/config.js";
 import { isReadOnly, pageExtensions, pageFormat, refuseStdin, requireText } from "../readers/index.js";
-import { isWholeSystem, systemPage, systemPatternCovers } from "../../shared/systems.js";
+import { selectSystemPages, systemPage } from "../../shared/systems.js";
 import { GIT_UNAVAILABLE_HISTORY, checkoutNotice, gitClient } from "../core/git.js";
 import {
   duplicateJoinRefusal,
@@ -269,11 +269,7 @@ export async function prepareRun(
   const sidecars = await sidecarsFor(run, { pages: files.map((file) => resolve(base, file)) });
   const covered = (opts.collection?.length ?? 0) > 0 ? run.collections.map((c) => c.name) : undefined;
   const cited = sidecars?.systemPages(covered) ?? [];
-  const systemFiles = new Set(
-    run.systemInputs
-      .flatMap((input) => (isWholeSystem(input) ? cited.filter((label) => systemPatternCovers(input, label)) : [input]))
-      .filter((label) => !(opts.exclude ?? []).some((pattern) => systemPatternCovers(pattern, label))),
-  );
+  const systemFiles = new Set(selectSystemPages(run.systemInputs, cited, opts.exclude));
   if (run.systemInputs.length > 0) refuseEmpty([...files, ...systemFiles]);
   /** Each page another system holds, once this run has read it. */
   const states = new Map<string, SystemPageState>();
