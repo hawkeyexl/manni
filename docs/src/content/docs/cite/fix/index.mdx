@@ -302,6 +302,14 @@ manni cite remove docs/limits.md --only fetch-timeout
 manni cite add docs/limits.md:11 lib/config/limits.ts:2 --id fetch-timeout
 ```
 
+[A source in another system](/manni/cite/reference/citations/#a-source-in-another-system)
+may be there and hidden from the token:
+
+```
+    ✗ free-plan   :9 current   confluence:12345:2 missing (confluence:12345 is not there, or CONFLUENCE_TOKEN cannot see it)
+      Check the page and the token before removing the entry.
+```
+
 {/* cite encrypted-missing-never-names-path */}
 An encrypted source says why it is missing, and never names the path:
 

@@ -66,6 +66,7 @@ function sourceFile(src: string): string {
  * the repo it names is one nothing declares.
  */
 function missingMessage(source: SourceEnd): string {
+  if (source.notThere !== undefined) return `missing (${source.notThere})`;
   const { repo } = source;
   if (source.missingReason === "unknown-repo") {
     return `missing (no repo named ${repo ?? "?"} is declared)`;
@@ -81,6 +82,7 @@ function missingMessage(source: SourceEnd): string {
         ? "missing (no tracked file matches; wrong --root?)"
         : `missing (no tracked file matches in ${repo}; wrong cite.repos.${repo}?)`;
     case "unreadable":
+    case "not-found":
     case undefined:
       return "missing";
   }
@@ -105,16 +107,18 @@ export function messageFor(source: SourceEnd): string {
       // Where the old first and last line sit now, when the in-range search
       // found each exactly once: the span `update --accept` re-mints at.
       const span = source.newLines === undefined ? "" : `; now at lines ${source.newLines}`;
+      if (source.versionsRead !== undefined) return `changed, more than ${String(source.versionsRead)} versions ago`;
       if (source.historyAvailable === false) return "changed (history unavailable; fetch-depth: 0)";
       // The derived baseline when history found one (0097). Without git
       // there is none, and the recorded commit is all the entry says.
-      const since = source.baselineSha ?? source.commitSha;
+      const since = source.baselineSha ?? source.baselineVersion ?? source.commitSha;
       if (since === undefined) return `changed${span}`;
       const at = short(since);
       if (source.commitsSince === undefined) return `changed since ${at}${span}`;
-      return `changed since ${at}, ${plural(source.commitsSince.length, "commit")}${span}`;
+      return `changed since ${at}, ${plural(source.commitsSince.length, source.baselineVersion === undefined ? "commit" : "version")}${span}`;
     }
     case "never-true":
+      if (source.page !== undefined) return `never true: the pin held at no version of ${source.page}`;
       return `never true: the pin held at no commit in the history of ${sourceFile(source.src)}`;
     case "missing":
       return missingMessage(source);
@@ -426,6 +430,7 @@ function wrongKeyHint(result: CitationResult): string {
 
 /** What to do about a missing source: the cause in its message decides. */
 function missingRemedy(result: CitationResult): string {
+  if (result.source.missingReason === "not-found") return "Check the page and the token before removing the entry.";
   const { repo } = result.source;
   if (result.source.missingReason === "unknown-repo") {
     const name = repo ?? "<name>";

@@ -43,6 +43,21 @@ export class Systems {
     return systemPage(path) === undefined ? readerOf(this.tools, path) : undefined;
   }
 
+  /** Whether no system is asked for a page. */
+  get offline(): boolean {
+    return this.opts.offline;
+  }
+
+  /** Whether a system is read by a command, so its pages have no versions. */
+  runsCommand(name: string): boolean {
+    return Object.hasOwn(this.tools.readers ?? {}, name);
+  }
+
+  /** The variable a system's token comes from. */
+  tokenEnv(name: string): string | undefined {
+    return name === "confluence" ? this.tools.confluence?.tokenEnv : undefined;
+  }
+
   /** Every extension a reader takes, with its dot. */
   extensions(): string[] {
     return readerExtensions(this.tools);
@@ -91,8 +106,9 @@ export class Systems {
 
   /** The page as `cite` reads it, asked for once a run. `path` is where a file is. */
   read(label: string, path?: string): Promise<SystemPageState> {
-    const held = this.held.get(label) ?? this.load(label, path);
-    this.held.set(label, held);
+    // A file is held by where it is: a page and a source may spell it differently.
+    const held = this.held.get(path ?? label) ?? this.load(label, path);
+    this.held.set(path ?? label, held);
     return held;
   }
 

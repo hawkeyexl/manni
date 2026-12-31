@@ -586,7 +586,7 @@ export async function runKeyRotate(opts: KeyRotateOptions): Promise<KeyRotateRes
   let resolver: Promise<CheckoutResolver> | undefined;
   const checkouts = (): Promise<CheckoutResolver> =>
     (resolver ??= sourceIndex().then((rootIndex) =>
-      checkoutResolver({ root, index: rootIndex, git: client }, repos),
+      checkoutResolver({ root, index: rootIndex, git: client }, repos, systems),
     ));
 
   // The manifests that own `citations` (proposal 0044): a page whose entries

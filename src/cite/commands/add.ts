@@ -35,6 +35,7 @@ import { resolveCiteRun } from "../core/config.js";
 import { GIT_UNAVAILABLE_COMMIT, checkoutNotice, gitClient } from "../core/git.js";
 import { sliceLines, splitLines } from "../core/hash.js";
 import { mintSource } from "../core/mint.js";
+import { systemSource } from "../core/system-sources.js";
 import { insideOf } from "../core/check-page.js";
 import { bodyLineOf, isStrategyRecord, pickExtractor, readPage } from "../core/page.js";
 import { isLinePerBlock, isReadOnly, refuseStdin, requireText } from "../readers/index.js";
@@ -498,10 +499,14 @@ export async function runAdd(opts: AddOptions): Promise<AddResult> {
   const sourceIndex = await sourceIndexFor(root, client);
   // Parsed once, here: the mint reads this range and never a printed one. It
   // gains a repo when one declared checkout, and not the root, tracks it.
+  const systemPageSource = systemSource(run.systems, opts.src);
+  if (systemPageSource?.repo !== undefined) await requireSystemPage(run.systems, `${systemPageSource.repo}:${systemPageSource.path}`);
+  const checkouts = checkoutResolver({ root, index: sourceIndex, git: client }, run.repos, run.systems);
+  const top = (await checkouts(undefined)) ?? { root, index: sourceIndex, git: client };
   const { range: srcRange, checkout } = await chooseCheckout(
-    parseSrc(opts.src),
-    { root, index: sourceIndex, git: client },
-    checkoutResolver({ root, index: sourceIndex, git: client }, run.repos),
+    systemPageSource ?? parseSrc(opts.src),
+    top,
+    checkouts,
     Object.keys(run.repos),
     run.key,
   );
@@ -802,7 +807,7 @@ export async function runAdd(opts: AddOptions): Promise<AddResult> {
   }
   // A commit was wanted (no --no-commit-sha) and git had none to give. Said
   // once the add has succeeded, so a refused add says nothing about git.
-  if (opts.commitSha !== false && !(await checkout.git.available())) {
+  if (opts.commitSha !== false && checkout.system === undefined && !(await checkout.git.available())) {
     opts.onNotice?.(checkoutNotice(checkout.repo, GIT_UNAVAILABLE_COMMIT));
   }
   return result;

@@ -16,11 +16,12 @@ import fg from "fast-glob";
 import { lstat, readFile, realpath } from "node:fs/promises";
 import { join, sep } from "node:path";
 import { decryptValue, encryptValue } from "../../shared/encryption.js";
-import { CiteError } from "../errors.js";
+import { CiteError, PageReadError } from "../errors.js";
 import type { GitClient, MissingReason, SourceCache, SourceIndex, SourceRange } from "../types.js";
 import { decodeText } from "../readers/index.js";
 import { splitLines } from "./hash.js";
-import { SRC_PATTERN } from "./range.js";
+import { SRC_PATTERN, formatSrc } from "./range.js";
+import { shortSrc } from "./spell.js";
 
 /** The one context cite encrypts in, bound as associated data. */
 const CONTEXT = "cite-src";
@@ -154,6 +155,20 @@ export function resolveSourcePath(
   return path === undefined ? { reason: "undecryptable" } : { path };
 }
 
+/**
+ * Read an encrypted source without its reader's message, which would name what
+ * the entry encrypts. Every other error says nothing the entry does not.
+ */
+export async function hidingSource<T>(range: SourceRange, read: () => Promise<T>): Promise<T> {
+  if (!range.encrypted) return read();
+  try {
+    return await read();
+  } catch (error) {
+    if (!(error instanceof PageReadError)) throw error;
+    throw new CiteError(`${shortSrc(formatSrc(range))} could not be read. The reader's message is left out, because it names the source.`);
+  }
+}
+
 /** An empty cache for one run's `readSource` calls. */
 export function createSourceCache(): SourceCache {
   return new Map();
@@ -176,7 +191,7 @@ export async function readSource(
   const resolvedPath = resolved.path;
   if (!index.has(resolvedPath)) return { kind: "missing", reason: "untracked" };
   if (cache === undefined) {
-    const text = await readIndexed(root, index, resolvedPath);
+    const text = await hidingSource(range, () => readIndexed(root, index, resolvedPath));
     return text === undefined
       ? { kind: "missing", reason: "unreadable" }
       : { kind: "ok", resolvedPath, text };
@@ -189,7 +204,8 @@ export async function readSource(
     );
     cache.set(slot, read);
   }
-  const file = await read;
+  const pending = read;
+  const file = await hidingSource(range, () => pending);
   return file === undefined
     ? { kind: "missing", reason: "unreadable" }
     : { kind: "ok", resolvedPath, text: file.text, lines: file.lines };

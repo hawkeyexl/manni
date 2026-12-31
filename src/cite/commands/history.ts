@@ -61,6 +61,15 @@ export function repoNotice(labels: readonly string[]): string {
   return `cite history walks one repository, so ${what} left out: ${labels.join(", ")}.`;
 }
 
+/** Said once when citations of files a reader's command takes were left out (proposal 0138). */
+export function readerNotice(labels: readonly string[]): string {
+  const what =
+    labels.length === 1
+      ? "1 citation of a file a reader takes is"
+      : `${String(labels.length)} citations of files a reader takes are`;
+  return `cite history cannot read a reader's files at older commits, so ${what} left out: ${labels.join(", ")}.`;
+}
+
 /** Said once when pages another system holds, or a reader's command reads, were left out (proposal 0138). */
 export function systemNotice(pages: readonly string[]): string {
   const what = pages.length === 1 ? "1 page is" : `${String(pages.length)} pages are`;
@@ -107,6 +116,7 @@ export async function runHistory(opts: HistoryOptions): Promise<HistoryRun> {
     ...(run.key === undefined ? {} : { key: run.key }),
     ...(prepared.forced === undefined ? {} : { format: prepared.forced.name }),
     ...(within === undefined ? {} : { within }),
+    reads: (path) => run.systems.readerOf(path) !== undefined,
   });
   const { commits, start } = timeline;
   const head = commits[commits.length - 1];
@@ -116,6 +126,7 @@ export async function runHistory(opts: HistoryOptions): Promise<HistoryRun> {
   if (timeline.unread) opts.onNotice?.(unreadNotice((commits[start] ?? head).sha));
   if (timeline.encrypted > 0) opts.onNotice?.(encryptedNotice(timeline.encrypted));
   if (timeline.repos.length > 0) opts.onNotice?.(repoNotice(timeline.repos));
+  if (timeline.readers.length > 0) opts.onNotice?.(readerNotice(timeline.readers));
 
   const releasesOf = await releaseFinder(realTop);
   const severity = resolveSeverity(run.config?.severity);
