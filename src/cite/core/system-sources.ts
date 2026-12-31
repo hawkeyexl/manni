@@ -9,6 +9,7 @@
 import { join } from "node:path";
 import { splitPageArgument } from "../../shared/pin.js";
 import { systemPage } from "../../shared/systems.js";
+import { asCiteError } from "../errors.js";
 import type { Checkout, GitClient, SourceEnd, SourceRange } from "../types.js";
 import { MAX_PAGE_VERSIONS } from "../readers/confluence.js";
 import { noGit } from "./git.js";
@@ -55,7 +56,6 @@ export function systemCheckout(systems: Systems, name: string): Checkout {
 export function withReaders(checkout: Checkout, systems: Systems): Checkout {
   if (systems.extensions().length === 0) return checkout;
   const { root, index, git } = checkout;
-  const { changedSince } = git;
   return {
     ...checkout,
     index: {
@@ -74,9 +74,12 @@ export function withReaders(checkout: Checkout, systems: Systems): Checkout {
         systems.readerOf(path) === undefined ? git.diffSince(commit, path) : Promise.resolve(""),
       // A search for where text went does not start a converter on every file
       // a commit touched.
-      ...(changedSince === undefined
+      ...(git.changedSince === undefined
         ? {}
-        : { changedSince: async (commit) => (await changedSince(commit)).filter((path) => systems.readerOf(path) === undefined) }),
+        : {
+            changedSince: async (commit) =>
+              ((await git.changedSince?.(commit)) ?? []).filter((path) => systems.readerOf(path) === undefined),
+          }),
     },
     reader: (path) => systems.readerOf(path),
   };
@@ -88,7 +91,7 @@ export function withReaders(checkout: Checkout, systems: Systems): Checkout {
  * `file:12345` is a line, so the configured name decides.
  */
 export function systemSource(systems: Systems, src: string): SourceRange | undefined {
-  const { page, lines } = splitPageArgument(src);
+  const { page, lines } = asCiteError(() => splitPageArgument(src));
   const whole = lines !== undefined && lines.start === lines.end ? `${page}:${String(lines.start)}` : undefined;
   const isPage = whole !== undefined && systems.has(page) && systemPage(whole) !== undefined;
   const found = systemPage(isPage ? whole : systems.named(page));
