@@ -50,7 +50,8 @@ import {
   type ExtractedMetadata,
 } from "../../meta/index.js";
 import { hasPagePlaceholder, pageManifestPath } from "../../shared/page-manifest.js";
-import { ownsKey } from "../../shared/collections.js";
+import { coversSystemPage, ownsKey } from "../../shared/collections.js";
+import { systemPage } from "../../shared/systems.js";
 import { CiteError } from "../errors.js";
 import type { CitationInput, CiteRun } from "../types.js";
 import { pickExtractor } from "./page.js";
@@ -119,6 +120,11 @@ export interface CitationSidecars {
   /** Directory the run's file labels are relative to. */
   base: string;
   forPage(label: string, content: string, format?: string): Promise<PageSidecar>;
+  /**
+   * The pages other systems hold that a manifest has an entry for, of the
+   * collections `covered` names, or of every one (proposal 0138).
+   */
+  systemPages(covered?: readonly string[]): string[];
   /**
    * Manifest entries naming a page this run did not load, under meta's own
    * corpus invariant. `covered` names the collections a `--collection` run
@@ -332,7 +338,7 @@ function sidecars(
 
     const out: PageSidecar = { owner, joins: merged.joins };
     if (owner.join === PATH_JOIN) {
-      out.entry = toPosix(relative(configDir, resolve(base, label)));
+      out.entry = systemPage(label) === undefined ? toPosix(relative(configDir, resolve(base, label))) : label;
     } else {
       const value = merged.joins.find((j) => j.field === owner.join)?.value;
       // No match: the page's own value of the join field still keys it, so a
@@ -385,6 +391,13 @@ function sidecars(
     configDir,
     base,
     forPage,
+    systemPages: (covered) => [
+      ...new Set(
+        (index.systemEntries ?? [])
+          .filter((e) => opts.collections.some((c) => (covered?.includes(c.name) ?? true) && coversSystemPage(c, e.spelled)))
+          .map((e) => e.spelled),
+      ),
+    ],
     orphans: (loaded, covered) => orphanEntries(index, loaded, base, covered),
     orphanJoins: (matched, covered) => orphanJoins(index, matched, covered),
     ignoredManifests,

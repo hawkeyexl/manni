@@ -12,6 +12,7 @@ import type { ExtractedMetadata, ValidationResult } from "../meta/index.js";
 import type { ClassifyOptions } from "./core/classify.js";
 import type { CollectionConfig } from "../shared/collections.js";
 import type { ConfigFile } from "../shared/config-file.js";
+import type { Systems } from "./core/systems.js";
 import type { KeySource } from "../shared/encryption-key.js";
 import type { LineSpec, PageLines } from "../shared/pin.js";
 import type { Guidance } from "../shared/guidance.js";
@@ -192,7 +193,9 @@ export interface ClaimEnd {
   fileLines?: string;
   status: ClaimStatus;
   /** Why a body claim is `missing`: its hash is encrypted, and there is no key. */
-  missingReason?: "no-key";
+  missingReason?: "no-key" | "not-found";
+  /** For a page its system does not have: the sentence that says so. Pretty-only. */
+  notThere?: string;
   /** For `moved`: the new body lines. */
   newLines?: string;
   /** For `moved-ambiguous`: every candidate, in body lines, or as pointers for a pointer claim. */
@@ -208,6 +211,10 @@ export interface ClaimEnd {
    * page held the pin. Derived from the page's history, never stored (0053).
    */
   commitSha?: string;
+  /** In place of `commitSha` for a page another system holds: the version that last held the pin (0138). */
+  baselineVersion?: string;
+  /** How many versions were read when none held the pin and older ones remain. Pretty-only. */
+  versionsRead?: number;
   /** For `changed`: `false` when the walk hit a shallow boundary or its cap. */
   historyAvailable?: boolean;
   /** Subjects of the commits that touched the page since the baseline. Pretty-only. */
@@ -318,8 +325,27 @@ export interface CitationFinding {
   guidance?: Guidance | null;
 }
 
+/** A page another system holds, as a run read it (proposal 0138). */
+export interface SystemPageState {
+  /** Its text, one line per block. Empty when it was not read. */
+  content: string;
+  title?: string;
+  url?: string;
+  version?: string;
+  /** Why there is no text: the run is offline, or the system has no such page. */
+  unread?: "offline" | "not-found";
+  /** The environment variable the token came from, for the message. */
+  tokenEnv?: string;
+  /** Its earlier versions, in the shape the history walk reads commits in. */
+  history?: GitClient;
+}
+
 export interface PageCitationReport {
   file: string;
+  /** A page another system holds: its title, address and version there (0138). */
+  title?: string;
+  url?: string;
+  version?: string;
   format: string;
   citations: CitationResult[];
   findings: CitationFinding[];
@@ -477,6 +503,8 @@ export interface CheckPageOptions {
    * words.
    */
   owned?: { file: string; collection: string };
+  /** The page as another system holds it, for a page that is no file (0138). */
+  system?: SystemPageState;
 }
 
 export interface MintOptions {
@@ -576,6 +604,8 @@ export interface CheckOptions {
   pageGitClient?: GitClient;
   /** Defaults to `process.env`; read for `MANNI_ENCRYPTION_KEY`. A test hands in its own. */
   env?: NodeJS.ProcessEnv;
+  /** `--offline`: read nothing over the network. An end that needs it is `skipped` (0138). */
+  offline?: boolean;
 }
 
 export interface CheckRun {
@@ -600,20 +630,29 @@ export interface CheckImpact {
 
 /** `manni cite show` (proposal 0138): one file, and the lines of it to print. */
 export interface ShowOptions {
-  /** A path, resolved from `cwd`, or `-`. */
+  /** A path, resolved from `cwd`, a page in another system, or `-`. */
   page: string;
   /** File lines. Absent shows every line. */
   lines?: PageLines;
   /** Force the format. Required with `-`. */
   as?: string;
+  configPath?: string;
+  noConfig?: boolean;
+  onConfigLoaded?: (info: { path: string; dir: string }) => void;
   cwd?: string;
   stdinContent?: string;
+  /** Defaults to `process.env`; read for a system's token. */
+  env?: NodeJS.ProcessEnv;
 }
 
 /** A file as `cite` reads it. */
 export interface ShowResult {
-  /** The file, posix, relative to the working directory. */
+  /** The file, posix, relative to the working directory, or `<system>:<id>`. */
   page: string;
+  /** A page another system holds: its title, address and version there (0138). */
+  title?: string;
+  url?: string;
+  version?: string;
   /** The line number of `lines[0]`. */
   firstLine: number;
   lines: string[];
@@ -1035,6 +1074,10 @@ export interface CiteRun {
    * name by `--repo` against cwd. `{}` when none is declared.
    */
   repos: Record<string, string>;
+  /** The systems `tools:` configures, and the pages read from them (0138). */
+  systems: Systems;
+  /** The run's inputs that name pages in a system, apart from `inputs`. */
+  systemInputs: string[];
   /**
    * The family encryption key (proposal 0045): `MANNI_ENCRYPTION_KEY`, else
    * the config's top-level `encryptionKey:`. Absent when neither is set.

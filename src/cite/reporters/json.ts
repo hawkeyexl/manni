@@ -33,8 +33,10 @@ export interface PublicClaimEnd {
   candidates?: string[];
   /** The baseline the claim was read against: the page's own history says it. */
   commitSha?: string;
+  /** The same for a page another system holds, whose history is numbered (0138). */
+  baselineVersion?: string;
   historyAvailable?: boolean;
-  /** `no-key` for an encrypted hash with no key to check it (0138). */
+  /** `not-found` for a page its system does not have, or `no-key` for an encrypted hash with no key to check it (0138). */
   missingReason?: string;
 }
 
@@ -106,6 +108,7 @@ export function publicCitation(result: CitationResult): PublicCitationResult {
     if (result.claim.newLines !== undefined) claim.newLines = result.claim.newLines;
     if (result.claim.candidates !== undefined) claim.candidates = result.claim.candidates;
     if (result.claim.commitSha !== undefined) claim.commitSha = result.claim.commitSha;
+    if (result.claim.baselineVersion !== undefined) claim.baselineVersion = result.claim.baselineVersion;
     if (result.claim.historyAvailable !== undefined) {
       claim.historyAvailable = result.claim.historyAvailable;
     }

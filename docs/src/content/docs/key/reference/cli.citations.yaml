@@ -103,17 +103,17 @@ docs/src/content/docs/key/reference/cli.mdx:
         integrity: sha256-64ebb74586a9695c158d23ef9278ade1f974273227fb3dd11df1319e5394237c
       source:
         file: src/shared/config-file.ts
-        lines: 470-474
+        lines: 472-476
         integrity: sha256-0f2e28b79a9e9b3c6b153a8ab5b9ba34994edd7353a331c7513c736fa89d5355
-        commit-sha: f669b5ccf1a8740d9a11baf709e1d7c6c127e166
+        commit-sha: 56a11419bf71450868df00180ed25fc556aa214d
     - id: set-c-family-file
       claim:
         integrity: sha256-64ebb74586a9695c158d23ef9278ade1f974273227fb3dd11df1319e5394237c
       source:
         file: src/shared/config-file.ts
-        lines: 475-478
+        lines: 477-480
         integrity: sha256-d7808b733998d46e82322ddda5702ea084d0f837a02c08cac4c5a81f4f450d07
-        commit-sha: f669b5ccf1a8740d9a11baf709e1d7c6c127e166
+        commit-sha: 56a11419bf71450868df00180ed25fc556aa214d
     - id: set-c-single-tool-refused
       claim:
         integrity: sha256-64ebb74586a9695c158d23ef9278ade1f974273227fb3dd11df1319e5394237c
@@ -219,109 +219,109 @@ docs/src/content/docs/key/reference/cli.mdx:
         integrity: sha256-98ed81bcf95153b8cf0fe66d98a210953e78858b8afd406faabca420ee06c1ac
       source:
         file: src/key/commands/rotate.ts
-        lines: 261-263
+        lines: 263-265
         integrity: sha256-c452e4f98ee4bc92df13ab339e2c26d837f88cef5f00644b050f7cb0805b5081
-        commit-sha: 6c17c033eb8b602cd1fd0776cad46004ff82b304
+        commit-sha: 56a11419bf71450868df00180ed25fc556aa214d
     - id: rotate-external-manifests
       claim:
         integrity: sha256-98ed81bcf95153b8cf0fe66d98a210953e78858b8afd406faabca420ee06c1ac
       source:
         file: src/key/commands/rotate.ts
-        lines: 667-681
+        lines: 690-704
         integrity: sha256-923c152460b644b06e5f7f88037ac2cac784ddfa2072a49c9e23153fdacdac4b
-        commit-sha: 6c17c033eb8b602cd1fd0776cad46004ff82b304
+        commit-sha: 8014e59e935cfcdf1c597a873fd392e1d80c9e1d
     - id: rotate-all-or-nothing
       claim:
         integrity: sha256-98ed81bcf95153b8cf0fe66d98a210953e78858b8afd406faabca420ee06c1ac
       source:
         file: src/key/commands/rotate.ts
-        lines: 698-702
+        lines: 721-725
         integrity: sha256-31ec4c098ad2f4947315ebf3909d0a2b3b28edaebcf334b0a63495569ee1d7c7
-        commit-sha: 6c17c033eb8b602cd1fd0776cad46004ff82b304
+        commit-sha: 8014e59e935cfcdf1c597a873fd392e1d80c9e1d
     - id: rotate-key-before-pages
       claim:
         integrity: sha256-add8ab906996d2a608231d8c5407329d4014343d9fbc2675723097ce07686852
       source:
         file: src/key/commands/rotate.ts
-        lines: 706-711
+        lines: 729-734
         integrity: sha256-5e9d429885c50bf125fcb5ec3ed862f7337ace9eeaef13d5642ad77027a9488f
-        commit-sha: 6c17c033eb8b602cd1fd0776cad46004ff82b304
+        commit-sha: 8014e59e935cfcdf1c597a873fd392e1d80c9e1d
     - id: rotate-old-key-removed-last
       claim:
         integrity: sha256-add8ab906996d2a608231d8c5407329d4014343d9fbc2675723097ce07686852
       source:
         file: src/key/commands/rotate.ts
-        lines: 726-729
+        lines: 749-752
         integrity: sha256-455c5aff5cd9c663beaf84c64579238a170b8adf6381637591e9ed9b4a41c0ad
-        commit-sha: 6c17c033eb8b602cd1fd0776cad46004ff82b304
+        commit-sha: 8014e59e935cfcdf1c597a873fd392e1d80c9e1d
     - id: rotate-rerun-finishes
       claim:
         integrity: sha256-add8ab906996d2a608231d8c5407329d4014343d9fbc2675723097ce07686852
       source:
         file: src/key/commands/rotate.ts
-        lines: 508-511
+        lines: 510-513
         integrity: sha256-accf02ad8c23c08934cae27790209f275f5f91a35f9f07806d4eb28c00dc50e7
-        commit-sha: 6c17c033eb8b602cd1fd0776cad46004ff82b304
+        commit-sha: 56a11419bf71450868df00180ed25fc556aa214d
     - id: narrowed-is-paths-or-collection
       claim:
         integrity: sha256-6e188c65549a2a8bbca655314a18fe6ecb19a76a9293726c7122a11701e30741
       source:
         file: src/key/commands/rotate.ts
-        lines: 493
+        lines: 495
         integrity: sha256-203fa1545b15b5fcb9a7fe7950caf90c7e9452755b8a36ab63a15312bfc03c21
-        commit-sha: 6c17c033eb8b602cd1fd0776cad46004ff82b304
+        commit-sha: 56a11419bf71450868df00180ed25fc556aa214d
     - id: narrowed-requires-to
       claim:
         integrity: sha256-6e188c65549a2a8bbca655314a18fe6ecb19a76a9293726c7122a11701e30741
       source:
         file: src/key/commands/rotate.ts
-        lines: 506
+        lines: 508
         integrity: sha256-caf59d284448935f34a87e294a9112d57c6a3007913ceb78802b56bb5598334e
-        commit-sha: 6c17c033eb8b602cd1fd0776cad46004ff82b304
+        commit-sha: 56a11419bf71450868df00180ed25fc556aa214d
     - id: narrowed-never-writes-key
       claim:
         integrity: sha256-6e188c65549a2a8bbca655314a18fe6ecb19a76a9293726c7122a11701e30741
       source:
         file: src/key/commands/rotate.ts
-        lines: 706
+        lines: 729
         integrity: sha256-8eb964e678ff9bd5a342290f58155c6c9554de139e12eb7d519bc1b3a111090f
-        commit-sha: 6c17c033eb8b602cd1fd0776cad46004ff82b304
+        commit-sha: 8014e59e935cfcdf1c597a873fd392e1d80c9e1d
     - id: aside-reads-cited-lines
       claim:
         lines: 157
         integrity: sha256-9285563acf43f4d3d5fbe94ebf3cb52fe4ba85a6e1af87611cc86073dc3124d7
       source:
         file: src/key/commands/rotate.ts
-        lines: 630-644
+        lines: 653-667
         integrity: sha256-3bb4c37be285c46e473015c45e6b3036a9c6caf5679ff1c795146680849c942b
-        commit-sha: 6c17c033eb8b602cd1fd0776cad46004ff82b304
+        commit-sha: 8014e59e935cfcdf1c597a873fd392e1d80c9e1d
     - id: rotate-paths-arg
       claim:
         lines: 165
         integrity: sha256-dbeec715c19a55558ac7180d3efbf03255637e6a06f6a1faee07a32f56f6bd49
       source:
         file: src/key/commands/rotate.ts
-        lines: 513-516
-        integrity: sha256-9a062ba869e1a142e950a7e0d117f14ab89fca10449d8a8f00d941195b35c8ec
-        commit-sha: 6c17c033eb8b602cd1fd0776cad46004ff82b304
+        lines: 515-529
+        integrity: sha256-f7d3b7b0606f9a096413f7ce3db8123ba55f75c7eb31a3eabbd921ecd342be00
+        commit-sha: 75de4fa053ab0245d4ca8f900ef1a15d130a65d4
     - id: rotate-to-shape
       claim:
         lines: 171
         integrity: sha256-9627b7b57ceca52594d74652b8bbf54deef21bd2eed49e289fbdf904d1bb0619
       source:
         file: src/key/commands/rotate.ts
-        lines: 480
+        lines: 482
         integrity: sha256-53c45a0a5da56328ec9c0a12423ab03e6f858d1ba58cb5e73146568723fcb74f
-        commit-sha: 6c17c033eb8b602cd1fd0776cad46004ff82b304
+        commit-sha: 56a11419bf71450868df00180ed25fc556aa214d
     - id: rotate-to-required-and-default
       claim:
         lines: 171
         integrity: sha256-9627b7b57ceca52594d74652b8bbf54deef21bd2eed49e289fbdf904d1bb0619
       source:
         file: src/key/commands/rotate.ts
-        lines: 498-511
+        lines: 500-513
         integrity: sha256-90f3b2571bc19ed575d069465acfba5c5eb181859ea099db42ae09b3a47ade57
-        commit-sha: 6c17c033eb8b602cd1fd0776cad46004ff82b304
+        commit-sha: 56a11419bf71450868df00180ed25fc556aa214d
     - id: rotate-collection-option
       claim:
         lines: 172
@@ -337,9 +337,9 @@ docs/src/content/docs/key/reference/cli.mdx:
         integrity: sha256-35d3bdd274c6afcf33c6fc685ba62de066116cc6460bb772ee4d3d160ed05e79
       source:
         file: src/key/commands/rotate.ts
-        lines: 493
+        lines: 495
         integrity: sha256-203fa1545b15b5fcb9a7fe7950caf90c7e9452755b8a36ab63a15312bfc03c21
-        commit-sha: 6c17c033eb8b602cd1fd0776cad46004ff82b304
+        commit-sha: 56a11419bf71450868df00180ed25fc556aa214d
     - id: rotate-ext-comma-list
       claim:
         lines: 173
@@ -364,9 +364,9 @@ docs/src/content/docs/key/reference/cli.mdx:
         integrity: sha256-33625eab483ab27410880006e3bf029b713b670b718800a22a265979bcd81692
       source:
         file: src/key/commands/rotate.ts
-        lines: 522-528
+        lines: 534-540
         integrity: sha256-5a1478b4c431981ca0607ab370f0cc4e16ee3c9c5496120b218cf29c7b647df7
-        commit-sha: 6c17c033eb8b602cd1fd0776cad46004ff82b304
+        commit-sha: 56a11419bf71450868df00180ed25fc556aa214d
     - id: rotate-config-read
       claim:
         lines: 176
@@ -382,18 +382,18 @@ docs/src/content/docs/key/reference/cli.mdx:
         integrity: sha256-a25fef6ff3d62302a840f61c6ae09c7e3a2de923432d3e2a72d91f8e28e89d60
       source:
         file: src/key/commands/rotate.ts
-        lines: 706-711
+        lines: 729-734
         integrity: sha256-5e9d429885c50bf125fcb5ec3ed862f7337ace9eeaef13d5642ad77027a9488f
-        commit-sha: 6c17c033eb8b602cd1fd0776cad46004ff82b304
+        commit-sha: 8014e59e935cfcdf1c597a873fd392e1d80c9e1d
     - id: rotate-allow-empty
       claim:
         lines: 177
         integrity: sha256-e82c30506d4ae344145024fce284919d93fa959f5d5f9bfa65f56040b9306456
       source:
         file: src/key/commands/rotate.ts
-        lines: 545-554
-        integrity: sha256-f66db911f9243497741bbd385cd1ebb7257382af4238d2dffbc61b711fd822b9
-        commit-sha: 6c17c033eb8b602cd1fd0776cad46004ff82b304
+        lines: 557-569
+        integrity: sha256-ba29cce1bcfe78bb37e03e567037c7b87ccd4f84c002bb798729adbea92ee200
+        commit-sha: e9dcd6a20596d87d59c17c35120f00549e274a6d
     - id: rotate-no-gitignore
       claim:
         lines: 178
@@ -409,18 +409,18 @@ docs/src/content/docs/key/reference/cli.mdx:
         integrity: sha256-ff628bc5aba7c561021f12fa57bbe89860532540fb1768b8851fa420e9d63cc3
       source:
         file: src/key/commands/rotate.ts
-        lines: 136-152
+        lines: 138-154
         integrity: sha256-96ae637d6e920d7849e199a08f061c8264c0d62df0e89de5223571be14be2b1e
-        commit-sha: 6c17c033eb8b602cd1fd0776cad46004ff82b304
+        commit-sha: 56a11419bf71450868df00180ed25fc556aa214d
     - id: rotate-dry-run-option
       claim:
         lines: 181
         integrity: sha256-756cb1bcce72eef7eca63b8ac65eb384b82649b3943ec857131a6e27da3c122a
       source:
         file: src/key/commands/rotate.ts
-        lines: 703-704
+        lines: 726-727
         integrity: sha256-bcde61a1bf001a470f7569e44ea19e1ff28b44bec54041432d77e0b1775fd8d3
-        commit-sha: 6c17c033eb8b602cd1fd0776cad46004ff82b304
+        commit-sha: 8014e59e935cfcdf1c597a873fd392e1d80c9e1d
     - id: rotate-format-option
       claim:
         lines: 182
@@ -443,9 +443,9 @@ docs/src/content/docs/key/reference/cli.mdx:
         integrity: sha256-01d43386f3ed70cdb7f289f1df026fcd3db2620bffeec784f1eb905c574e9d20
       source:
         file: src/key/commands/rotate.ts
-        lines: 481
+        lines: 483
         integrity: sha256-dd24e2d8cb0fc8f33dae1e687203c631d82ad9f46c08f4d412f2ccf2205a37ef
-        commit-sha: 6c17c033eb8b602cd1fd0776cad46004ff82b304
+        commit-sha: 56a11419bf71450868df00180ed25fc556aa214d
     - id: exit-0-set
       claim:
         lines: 194
@@ -461,27 +461,27 @@ docs/src/content/docs/key/reference/cli.mdx:
         integrity: sha256-bc605ebeb42f4f26f06c1ef1ba39b2d5e5626606a97eae7ae09b77a46cd0912c
       source:
         file: src/key/commands/rotate.ts
-        lines: 750
+        lines: 773
         integrity: sha256-c2a15612a4779c17c232a85a2711e6fe5cc3727a1f3af5d5f0471f4212b3ccbe
-        commit-sha: 6c17c033eb8b602cd1fd0776cad46004ff82b304
+        commit-sha: 8014e59e935cfcdf1c597a873fd392e1d80c9e1d
     - id: exit-1-nothing-written
       claim:
         lines: 195
         integrity: sha256-48e1609272afb99f504e3ce4cee9652ea5e92d3e7b997195b875ad342f7c746a
       source:
         file: src/key/commands/rotate.ts
-        lines: 698-702
+        lines: 721-725
         integrity: sha256-31ec4c098ad2f4947315ebf3909d0a2b3b28edaebcf334b0a63495569ee1d7c7
-        commit-sha: 6c17c033eb8b602cd1fd0776cad46004ff82b304
+        commit-sha: 8014e59e935cfcdf1c597a873fd392e1d80c9e1d
     - id: exit-1-rotate
       claim:
         lines: 195
         integrity: sha256-48e1609272afb99f504e3ce4cee9652ea5e92d3e7b997195b875ad342f7c746a
       source:
         file: src/key/commands/rotate.ts
-        lines: 750
+        lines: 773
         integrity: sha256-c2a15612a4779c17c232a85a2711e6fe5cc3727a1f3af5d5f0471f4212b3ccbe
-        commit-sha: 6c17c033eb8b602cd1fd0776cad46004ff82b304
+        commit-sha: 8014e59e935cfcdf1c597a873fd392e1d80c9e1d
     - id: exit-2-fail
       claim:
         lines: 196
@@ -528,9 +528,9 @@ docs/src/content/docs/key/reference/cli.mdx:
         integrity: sha256-507cfc1348d7316adcf513efd54a058e6881c77d9872175dc2d09fb196a8f9c5
       source:
         file: src/key/commands/rotate.ts
-        lines: 578-595
+        lines: 593-610
         integrity: sha256-f89ad22b5f4cb8af48cd7e5f0982bb80171d71403e4fb7c1c599900b263ca76e
-        commit-sha: 6c17c033eb8b602cd1fd0776cad46004ff82b304
+        commit-sha: e9dcd6a20596d87d59c17c35120f00549e274a6d
     - id: auth-tag-decides
       claim:
         integrity: sha256-69126110e5c77b49cdd7452e95938d6e348af8cd169d3bbf076c126c8b4e4de5
@@ -552,17 +552,17 @@ docs/src/content/docs/key/reference/cli.mdx:
         integrity: sha256-f123f0e44a6aeb1f11a09d5792b81bc6d741988ff0d5539a618cfd184aebdb04
       source:
         file: src/key/commands/rotate.ts
-        lines: 667-681
+        lines: 690-704
         integrity: sha256-923c152460b644b06e5f7f88037ac2cac784ddfa2072a49c9e23153fdacdac4b
-        commit-sha: 6c17c033eb8b602cd1fd0776cad46004ff82b304
+        commit-sha: 8014e59e935cfcdf1c597a873fd392e1d80c9e1d
     - id: manifest-same-rule
       claim:
         integrity: sha256-7b037270e9a1c894be0dbf7a564dfe689bb7c8aa0a47b5febb9355ff8b286b7e
       source:
         file: src/key/commands/rotate.ts
-        lines: 447-453
+        lines: 449-455
         integrity: sha256-65993e822cd77e929e202757cf4d92116d0fef473aaff2394fe47a61ac7bb3df
-        commit-sha: 6c17c033eb8b602cd1fd0776cad46004ff82b304
+        commit-sha: 56a11419bf71450868df00180ed25fc556aa214d
     - id: manifest-any-depth
       claim:
         integrity: sha256-7b037270e9a1c894be0dbf7a564dfe689bb7c8aa0a47b5febb9355ff8b286b7e
@@ -576,22 +576,22 @@ docs/src/content/docs/key/reference/cli.mdx:
         integrity: sha256-7b037270e9a1c894be0dbf7a564dfe689bb7c8aa0a47b5febb9355ff8b286b7e
       source:
         file: src/key/commands/rotate.ts
-        lines: 460-468
+        lines: 462-470
         integrity: sha256-fea887d01f4b84c037ebd90d4e2418b2cd6eac86f5d41f5c138fada6cb57be3b
-        commit-sha: 6c17c033eb8b602cd1fd0776cad46004ff82b304
+        commit-sha: 56a11419bf71450868df00180ed25fc556aa214d
     - id: url-manifest-never-loaded
       claim:
-        lines: 240-241
-        integrity: sha256-d70bd22fdf8d10a3d0e8e407646348d8bb97f22a8a3dee2c75fc764fc9a77e0c
+        lines: 240-251
+        integrity: sha256-061dd5c9af8198c8059514362734a1b9edfc0ce80d2a9f10acaf31fd6c8d86c8
       source:
         file: src/key/commands/rotate.ts
-        lines: 367-374
+        lines: 369-376
         integrity: sha256-5fe22f76f34b238749e96a2cae87de863af92ca814f2419f7957501e6e1ca903
-        commit-sha: 6c17c033eb8b602cd1fd0776cad46004ff82b304
+        commit-sha: 56a11419bf71450868df00180ed25fc556aa214d
     - id: citations-key-left-alone
       claim:
-        lines: 243-249
-        integrity: sha256-0f3a8f6365a15d5099197b3b02383e56031e837c5f2dd08f07014d97cdcc65a2
+        lines: 243-251
+        integrity: sha256-58f513001d67a5a77a777103cfea961dd9a51a7ec862dd1d79f38e5b91d90fad
       source:
         file: src/meta/core/reencrypt.ts
         lines: 111-113
@@ -602,9 +602,9 @@ docs/src/content/docs/key/reference/cli.mdx:
         integrity: sha256-14716106ee7f786d558349c09c0a25085144173359c9063ead0781244e3db3f0
       source:
         file: src/key/commands/rotate.ts
-        lines: 306-320
+        lines: 308-322
         integrity: sha256-47ced07ceb9855c083ba7931f5b0c378eeac22bcd1660ccf08f5b5e8f6419a46
-        commit-sha: 6c17c033eb8b602cd1fd0776cad46004ff82b304
+        commit-sha: 56a11419bf71450868df00180ed25fc556aa214d
     - id: skip-under-neither-key
       claim:
         integrity: sha256-6fb096e6c5f3cbe7945b929c46f375dc46dbc852b31f6a05c5d69959e1c8bc04
@@ -618,55 +618,55 @@ docs/src/content/docs/key/reference/cli.mdx:
         integrity: sha256-6fb096e6c5f3cbe7945b929c46f375dc46dbc852b31f6a05c5d69959e1c8bc04
       source:
         file: src/key/commands/rotate.ts
-        lines: 698-702
+        lines: 721-725
         integrity: sha256-31ec4c098ad2f4947315ebf3909d0a2b3b28edaebcf334b0a63495569ee1d7c7
-        commit-sha: 6c17c033eb8b602cd1fd0776cad46004ff82b304
+        commit-sha: 8014e59e935cfcdf1c597a873fd392e1d80c9e1d
     - id: single-skip-exit-1
       claim:
         integrity: sha256-6fb096e6c5f3cbe7945b929c46f375dc46dbc852b31f6a05c5d69959e1c8bc04
       source:
         file: src/key/commands/rotate.ts
-        lines: 750
+        lines: 773
         integrity: sha256-c2a15612a4779c17c232a85a2711e6fe5cc3727a1f3af5d5f0471f4212b3ccbe
-        commit-sha: 6c17c033eb8b602cd1fd0776cad46004ff82b304
+        commit-sha: 8014e59e935cfcdf1c597a873fd392e1d80c9e1d
     - id: order-whole-config-run
       claim:
         integrity: sha256-17feae84d23d08157eaea2ba067869eff65b7b07fddad0dfa7118aa58273e9f2
       source:
         file: src/key/commands/rotate.ts
-        lines: 706
+        lines: 729
         integrity: sha256-8eb964e678ff9bd5a342290f58155c6c9554de139e12eb7d519bc1b3a111090f
-        commit-sha: 6c17c033eb8b602cd1fd0776cad46004ff82b304
+        commit-sha: 8014e59e935cfcdf1c597a873fd392e1d80c9e1d
     - id: order-step-1
       claim:
-        lines: 273-274
+        lines: 275-276
         integrity: sha256-a85448aea34400c2365d2730e8470c541600684d84651b42cea390aeaa338b2e
       source:
         file: src/key/commands/rotate.ts
-        lines: 707-711
+        lines: 730-734
         integrity: sha256-08f04024f85d468c7d2ba56c5add067869de4fcbe5fb5b827e07faa00da7c404
-        commit-sha: 6c17c033eb8b602cd1fd0776cad46004ff82b304
+        commit-sha: 8014e59e935cfcdf1c597a873fd392e1d80c9e1d
     - id: order-step-2
       claim:
-        lines: 275
+        lines: 277
         integrity: sha256-f2270ef24afa148cff7ca740005961a42fdd908f3df33a86c95f8d8ddf590356
       source:
         file: src/key/commands/rotate.ts
-        lines: 712-725
+        lines: 735-748
         integrity: sha256-164ed6a3061b0eadee95679f54b5b874f47de026f25093a36129ca17aed4637d
-        commit-sha: 6c17c033eb8b602cd1fd0776cad46004ff82b304
+        commit-sha: 8014e59e935cfcdf1c597a873fd392e1d80c9e1d
     - id: order-step-3
       claim:
-        lines: 276
+        lines: 278
         integrity: sha256-7c328357621445ec6ad4b6ff7f321a4f80a2dff37b1759cccb72f3d805070a9d
       source:
         file: src/key/commands/rotate.ts
-        lines: 726-729
+        lines: 749-752
         integrity: sha256-455c5aff5cd9c663beaf84c64579238a170b8adf6381637591e9ed9b4a41c0ad
-        commit-sha: 6c17c033eb8b602cd1fd0776cad46004ff82b304
+        commit-sha: 8014e59e935cfcdf1c597a873fd392e1d80c9e1d
     - id: order-step-1-one-write
       claim:
-        lines: 273-274
+        lines: 275-276
         integrity: sha256-a85448aea34400c2365d2730e8470c541600684d84651b42cea390aeaa338b2e
       source:
         file: src/shared/encryption-key.ts
@@ -678,17 +678,17 @@ docs/src/content/docs/key/reference/cli.mdx:
         integrity: sha256-222fa31928b4ec6d2d393db08d5caddb9b1996d5e83d83966f018ad506614ef7
       source:
         file: src/key/commands/rotate.ts
-        lines: 709-711
+        lines: 732-734
         integrity: sha256-be482a7a958674ecddddb371b734e76212366da5c09406a1281f73488751c643
-        commit-sha: 6c17c033eb8b602cd1fd0776cad46004ff82b304
+        commit-sha: 8014e59e935cfcdf1c597a873fd392e1d80c9e1d
     - id: interrupted-finish-direction
       claim:
         integrity: sha256-f06df890b9f57fd8def04761cc02a3f9a30682b6f8b64b336c272e161b185c26
       source:
         file: src/key/commands/rotate.ts
-        lines: 508-511
+        lines: 510-513
         integrity: sha256-accf02ad8c23c08934cae27790209f275f5f91a35f9f07806d4eb28c00dc50e7
-        commit-sha: 6c17c033eb8b602cd1fd0776cad46004ff82b304
+        commit-sha: 56a11419bf71450868df00180ed25fc556aa214d
     - id: interrupted-done-values
       claim:
         integrity: sha256-f06df890b9f57fd8def04761cc02a3f9a30682b6f8b64b336c272e161b185c26
@@ -702,9 +702,9 @@ docs/src/content/docs/key/reference/cli.mdx:
         integrity: sha256-f06df890b9f57fd8def04761cc02a3f9a30682b6f8b64b336c272e161b185c26
       source:
         file: src/key/commands/rotate.ts
-        lines: 726-729
+        lines: 749-752
         integrity: sha256-455c5aff5cd9c663beaf84c64579238a170b8adf6381637591e9ed9b4a41c0ad
-        commit-sha: 6c17c033eb8b602cd1fd0776cad46004ff82b304
+        commit-sha: 8014e59e935cfcdf1c597a873fd392e1d80c9e1d
     - id: interrupted-report-before-counts
       claim:
         integrity: sha256-f06df890b9f57fd8def04761cc02a3f9a30682b6f8b64b336c272e161b185c26
@@ -715,7 +715,7 @@ docs/src/content/docs/key/reference/cli.mdx:
         commit-sha: 6c17c033eb8b602cd1fd0776cad46004ff82b304
     - id: interrupted-finished-line
       claim:
-        lines: 310
+        lines: 312
         integrity: sha256-38a2864901788dac87705ffa2a1648b1bee2a9a2983269d2a398e3a72dae281e
       source:
         file: src/key/reporters/pretty.ts
@@ -735,9 +735,9 @@ docs/src/content/docs/key/reference/cli.mdx:
         integrity: sha256-68e7683e7344e6f161ee9e41407fa7090e5998eb77427bea48956db41bb6f248
       source:
         file: src/key/commands/rotate.ts
-        lines: 498-504
+        lines: 500-506
         integrity: sha256-8f410756a35366454d0bcc711c152053666f3c9a9a33ea5a2cc639bdfd0ef233
-        commit-sha: 6c17c033eb8b602cd1fd0776cad46004ff82b304
+        commit-sha: 56a11419bf71450868df00180ed25fc556aa214d
     - id: unfinished-refuses-set
       claim:
         integrity: sha256-68e7683e7344e6f161ee9e41407fa7090e5998eb77427bea48956db41bb6f248
@@ -767,17 +767,17 @@ docs/src/content/docs/key/reference/cli.mdx:
         integrity: sha256-e51470294b174ff2d96c948568b8d73629fd1f8a12d3a3568414c1de5b1a5f2f
       source:
         file: src/key/commands/rotate.ts
-        lines: 506
+        lines: 508
         integrity: sha256-caf59d284448935f34a87e294a9112d57c6a3007913ceb78802b56bb5598334e
-        commit-sha: 6c17c033eb8b602cd1fd0776cad46004ff82b304
+        commit-sha: 56a11419bf71450868df00180ed25fc556aa214d
     - id: narrowed-section-no-key
       claim:
         integrity: sha256-e51470294b174ff2d96c948568b8d73629fd1f8a12d3a3568414c1de5b1a5f2f
       source:
         file: src/key/commands/rotate.ts
-        lines: 706
+        lines: 729
         integrity: sha256-8eb964e678ff9bd5a342290f58155c6c9554de139e12eb7d519bc1b3a111090f
-        commit-sha: 6c17c033eb8b602cd1fd0776cad46004ff82b304
+        commit-sha: 8014e59e935cfcdf1c597a873fd392e1d80c9e1d
     - id: area-runs-compose
       claim:
         integrity: sha256-23d8cebeab9c5483bf0cc044ad94db45a1e9067dd94a90961e32006dc183e494
@@ -791,17 +791,17 @@ docs/src/content/docs/key/reference/cli.mdx:
         integrity: sha256-9230b62a28384a757deade2ece448ce29a577e8ec5950d61522ba1fde8983a6a
       source:
         file: src/key/commands/rotate.ts
-        lines: 505
+        lines: 507
         integrity: sha256-d5e1fc9f01fa9e06e6b5e3685957b987ba7770881d8333f822983a13cccd6dd5
-        commit-sha: 6c17c033eb8b602cd1fd0776cad46004ff82b304
+        commit-sha: 56a11419bf71450868df00180ed25fc556aa214d
     - id: env-config-untouched
       claim:
         integrity: sha256-9230b62a28384a757deade2ece448ce29a577e8ec5950d61522ba1fde8983a6a
       source:
         file: src/key/commands/rotate.ts
-        lines: 706-711
+        lines: 729-734
         integrity: sha256-5e9d429885c50bf125fcb5ec3ed862f7337ace9eeaef13d5642ad77027a9488f
-        commit-sha: 6c17c033eb8b602cd1fd0776cad46004ff82b304
+        commit-sha: 8014e59e935cfcdf1c597a873fd392e1d80c9e1d
     - id: env-last-line
       claim:
         integrity: sha256-9230b62a28384a757deade2ece448ce29a577e8ec5950d61522ba1fde8983a6a
@@ -823,9 +823,9 @@ docs/src/content/docs/key/reference/cli.mdx:
         integrity: sha256-29f818a42f13472efd6e7b65d94dde6e5894c79fda4da630bdc70676d3d30adb
       source:
         file: src/key/commands/rotate.ts
-        lines: 703-704
+        lines: 726-727
         integrity: sha256-bcde61a1bf001a470f7569e44ea19e1ff28b44bec54041432d77e0b1775fd8d3
-        commit-sha: 6c17c033eb8b602cd1fd0776cad46004ff82b304
+        commit-sha: 8014e59e935cfcdf1c597a873fd392e1d80c9e1d
     - id: dry-run-section-last-line
       claim:
         integrity: sha256-29f818a42f13472efd6e7b65d94dde6e5894c79fda4da630bdc70676d3d30adb
@@ -839,33 +839,33 @@ docs/src/content/docs/key/reference/cli.mdx:
         integrity: sha256-29f818a42f13472efd6e7b65d94dde6e5894c79fda4da630bdc70676d3d30adb
       source:
         file: src/key/commands/rotate.ts
-        lines: 699-704
+        lines: 722-727
         integrity: sha256-9e929cf1542b44b0a60e4a3fbb1339922b18995574c45244130d807ea3e95d34
-        commit-sha: 6c17c033eb8b602cd1fd0776cad46004ff82b304
+        commit-sha: 8014e59e935cfcdf1c597a873fd392e1d80c9e1d
     - id: baseline-notice-when-wrote
       claim:
         integrity: sha256-27d517867540ccad0b8b3aca390cd08046f254fafc72a0aafe8d387ab520e25e
       source:
         file: src/key/commands/rotate.ts
-        lines: 735-739
+        lines: 758-762
         integrity: sha256-97b7fc7a6c20d7e375906506ecde8b5587f6577f9f35297c5314711f6f686052
-        commit-sha: 6c17c033eb8b602cd1fd0776cad46004ff82b304
+        commit-sha: 8014e59e935cfcdf1c597a873fd392e1d80c9e1d
     - id: baseline-notice-exists
       claim:
         integrity: sha256-27d517867540ccad0b8b3aca390cd08046f254fafc72a0aafe8d387ab520e25e
       source:
         file: src/key/commands/rotate.ts
-        lines: 749
+        lines: 772
         integrity: sha256-5c4c3623839fc4c29f900862e0aeebd5026e1caaf63be7b384c3a880d262670e
-        commit-sha: 6c17c033eb8b602cd1fd0776cad46004ff82b304
+        commit-sha: 8014e59e935cfcdf1c597a873fd392e1d80c9e1d
     - id: baseline-file-default
       claim:
         integrity: sha256-34dea1ae0ed01dcc39526d476848094036695d64236b08d97f363f913dec938c
       source:
         file: src/key/commands/rotate.ts
-        lines: 736-739
+        lines: 759-762
         integrity: sha256-dfffe82ac861fbb16230eabe8615ffe6df1e43e08d86a6168a945c8613792760
-        commit-sha: 6c17c033eb8b602cd1fd0776cad46004ff82b304
+        commit-sha: 8014e59e935cfcdf1c597a873fd392e1d80c9e1d
     - id: baseline-json-stderr
       claim:
         integrity: sha256-34dea1ae0ed01dcc39526d476848094036695d64236b08d97f363f913dec938c
@@ -887,12 +887,12 @@ docs/src/content/docs/key/reference/cli.mdx:
         integrity: sha256-de5237a9c2679dd7b0337e2ecf9d47882e96fe95a3d3bcb3030d98e5b81e8b09
       source:
         file: src/key/commands/rotate.ts
-        lines: 750
+        lines: 773
         integrity: sha256-c2a15612a4779c17c232a85a2711e6fe5cc3727a1f3af5d5f0471f4212b3ccbe
-        commit-sha: 6c17c033eb8b602cd1fd0776cad46004ff82b304
+        commit-sha: 8014e59e935cfcdf1c597a873fd392e1d80c9e1d
     - id: baseline-notice-text
       claim:
-        lines: 393
+        lines: 395
         integrity: sha256-87a06376084f72c9c2009fb906b209a2033ac44a93c1154fc8be9e1c40e727ef
       source:
         file: src/key/reporters/pretty.ts
@@ -901,7 +901,7 @@ docs/src/content/docs/key/reference/cli.mdx:
         commit-sha: 6c17c033eb8b602cd1fd0776cad46004ff82b304
     - id: refusal-bare-key
       claim:
-        lines: 411
+        lines: 413
         integrity: sha256-92fa01a18037f2f3343eab7372e82e31ada38222d7c246b1d26699d798d21cf4
       source:
         file: src/shared/run.ts
@@ -910,7 +910,7 @@ docs/src/content/docs/key/reference/cli.mdx:
         commit-sha: e104d8893a42fb936959cae6314e775b8f5a88d7
     - id: refusal-already-configured
       claim:
-        lines: 415
+        lines: 417
         integrity: sha256-11d719fd2a45b9e088fb865506f9db7560965c51ed800071b5267ca89287ae74
       source:
         file: src/key/commands/set.ts
@@ -919,7 +919,7 @@ docs/src/content/docs/key/reference/cli.mdx:
         commit-sha: e104d8893a42fb936959cae6314e775b8f5a88d7
     - id: refusal-bad-value
       claim:
-        lines: 419
+        lines: 421
         integrity: sha256-fb978f28cf3833ee7db0b4ff4e0602e0e86a5b21b076a4ae6e6fdf45ca1a2013
       source:
         file: src/key/commands/set.ts
@@ -928,7 +928,7 @@ docs/src/content/docs/key/reference/cli.mdx:
         commit-sha: e104d8893a42fb936959cae6314e775b8f5a88d7
     - id: refusal-env-set
       claim:
-        lines: 423
+        lines: 425
         integrity: sha256-e957c420ab88e09656d8b994237fd764077cd475db2e831274e511d860064fbc
       source:
         file: src/key/commands/set.ts
@@ -937,7 +937,7 @@ docs/src/content/docs/key/reference/cli.mdx:
         commit-sha: e104d8893a42fb936959cae6314e775b8f5a88d7
     - id: refusal-beside-legacy
       claim:
-        lines: 427
+        lines: 429
         integrity: sha256-41109914c5bfda6383275ade54fafd0dd0d62f774b1d785cc20ef6e4d8fc9a32
       source:
         file: src/key/commands/set.ts
@@ -946,52 +946,52 @@ docs/src/content/docs/key/reference/cli.mdx:
         commit-sha: e104d8893a42fb936959cae6314e775b8f5a88d7
     - id: refusal-no-key
       claim:
-        lines: 435
+        lines: 437
         integrity: sha256-b41cae906f2d4cbc5f1263c44b95f6479d4b1130c6186a6a3c363608770150e9
       source:
         file: src/key/commands/rotate.ts
-        lines: 114-115
+        lines: 116-117
         integrity: sha256-599a401053717f92c7ca599bf6ba334a10a730cab799c6cd6876b5fa91bd3a9c
-        commit-sha: 6c17c033eb8b602cd1fd0776cad46004ff82b304
+        commit-sha: 56a11419bf71450868df00180ed25fc556aa214d
     - id: refusal-env-needs-to
       claim:
-        lines: 439
+        lines: 441
         integrity: sha256-bbb98586a76efe2cc8bd461760f7c54ff985635bc5bea5d866b6457aabb134ee
       source:
         file: src/key/commands/rotate.ts
-        lines: 116-117
+        lines: 118-119
         integrity: sha256-d3474ac7fb33080c0f6b00365cb6b5d15cbd2b9ac14ecc79c5855392f444a953
-        commit-sha: 6c17c033eb8b602cd1fd0776cad46004ff82b304
+        commit-sha: 56a11419bf71450868df00180ed25fc556aa214d
     - id: refusal-narrowed-needs-to
       claim:
-        lines: 443
+        lines: 445
         integrity: sha256-3792bd34823dd782dcbb559500027a2a7aad9f03c36867ff945304e7cc625173
       source:
         file: src/key/commands/rotate.ts
-        lines: 118
+        lines: 120
         integrity: sha256-e17668fb97a510aa4eda78cbd1152a0e908490367706d3535ef8e6638abfa39d
-        commit-sha: 6c17c033eb8b602cd1fd0776cad46004ff82b304
+        commit-sha: 56a11419bf71450868df00180ed25fc556aa214d
     - id: refusal-bad-to
       claim:
-        lines: 451
+        lines: 453
         integrity: sha256-7c5578c8031c486900f565f0d295019561535945695f046dc43699daaf5c0245
       source:
         file: src/key/commands/rotate.ts
-        lines: 108
+        lines: 110
         integrity: sha256-c106f2124ed56ecd7984dda4f229eba3c6a97439e36cfa4d325ae81eb406fefd
-        commit-sha: 6c17c033eb8b602cd1fd0776cad46004ff82b304
+        commit-sha: 56a11419bf71450868df00180ed25fc556aa214d
     - id: refusal-no-stdin
       claim:
-        lines: 455
+        lines: 457
         integrity: sha256-204617a120402342196095daa897aab48ebbc5002f44337f87890cd52ddb43fb
       source:
         file: src/key/commands/rotate.ts
-        lines: 109-110
+        lines: 111-112
         integrity: sha256-9141d693e71a9088cb45e09b0f3e1ba2eb68ed110d8b7c372e7566a54e87ce4b
-        commit-sha: 6c17c033eb8b602cd1fd0776cad46004ff82b304
+        commit-sha: 56a11419bf71450868df00180ed25fc556aa214d
     - id: refusal-skipped-row
       claim:
-        lines: 459
+        lines: 461
         integrity: sha256-db86bbb3e1ba0f88ce602e9f2d52c96bf7255503fb5e3a968114b40e14adb6ed
       source:
         file: src/key/reporters/pretty.ts
@@ -1000,7 +1000,7 @@ docs/src/content/docs/key/reference/cli.mdx:
         commit-sha: 6c17c033eb8b602cd1fd0776cad46004ff82b304
     - id: refusal-skipped-message
       claim:
-        lines: 459
+        lines: 461
         integrity: sha256-db86bbb3e1ba0f88ce602e9f2d52c96bf7255503fb5e3a968114b40e14adb6ed
       source:
         file: src/meta/core/reencrypt.ts
@@ -1009,7 +1009,7 @@ docs/src/content/docs/key/reference/cli.mdx:
         commit-sha: e104d8893a42fb936959cae6314e775b8f5a88d7
     - id: refusal-skipped-counts
       claim:
-        lines: 460
+        lines: 462
         integrity: sha256-1ed0665b55c9e2e14946f489b1649922970e6ceaa0aee5eaf7334fbbfbfdaee7
       source:
         file: src/key/reporters/pretty.ts
@@ -1018,7 +1018,7 @@ docs/src/content/docs/key/reference/cli.mdx:
         commit-sha: 6c17c033eb8b602cd1fd0776cad46004ff82b304
     - id: refusal-skipped-closing
       claim:
-        lines: 461
+        lines: 463
         integrity: sha256-4963dc48866beb21acdd4a4429d2ac62b6c3840a1035c675bc58353b6da946a9
       source:
         file: src/key/reporters/pretty.ts
@@ -1027,7 +1027,7 @@ docs/src/content/docs/key/reference/cli.mdx:
         commit-sha: 6c17c033eb8b602cd1fd0776cad46004ff82b304
     - id: refusal-bad-format
       claim:
-        lines: 465
+        lines: 467
         integrity: sha256-1f2f0c8af645e43c8560956dab666ff564ce940ae0e356f1f5ab8ba48fa53b00
       source:
         file: src/key/cli.ts
@@ -1044,25 +1044,25 @@ docs/src/content/docs/key/reference/cli.mdx:
         commit-sha: e104d8893a42fb936959cae6314e775b8f5a88d7
     - id: bad-config-key-message
       claim:
-        lines: 480
+        lines: 482
         integrity: sha256-99a0bde0ba8989863d020d0555f4b9620fcb6ebd107d556978150f48ce71f823
       source:
         file: src/shared/config-file.ts
-        lines: 263-266
+        lines: 265-268
         integrity: sha256-4c64498f39288a7c9fb6e2e525da2101ac16dff316efd4c56ffbb2a0ecd99306
-        commit-sha: f669b5ccf1a8740d9a11baf709e1d7c6c127e166
+        commit-sha: 56a11419bf71450868df00180ed25fc556aa214d
     - id: bad-previous-key-message
       claim:
-        lines: 481
+        lines: 483
         integrity: sha256-6788298a5ab2f8444041b8d1e94bf6990200ed220e4055a7d90fff59926743ef
       source:
         file: src/shared/config-file.ts
-        lines: 275-278
+        lines: 277-280
         integrity: sha256-ef09dc35609b94448828b6cd41634aad3d4c98192e8ec072a4f3acfeaf682629
-        commit-sha: f669b5ccf1a8740d9a11baf709e1d7c6c127e166
+        commit-sha: 56a11419bf71450868df00180ed25fc556aa214d
     - id: bad-env-key-message
       claim:
-        lines: 482
+        lines: 484
         integrity: sha256-f5ac741636ba458ef25a8cbc36a8ca05293675ffb85546cc88ba7151bbceaf6b
       source:
         file: src/shared/encryption-key.ts
@@ -1071,7 +1071,7 @@ docs/src/content/docs/key/reference/cli.mdx:
         commit-sha: a589e08250dee7efaee7ed0f58df01986fad8d1d
     - id: example-git-warning
       claim:
-        lines: 500
+        lines: 502
         integrity: sha256-8c8038aa429d5112a9b6f233cc191399155e015d0b9e1b0727590d020dad9f1c
       source:
         file: src/shared/encryption-key.ts
@@ -1080,7 +1080,7 @@ docs/src/content/docs/key/reference/cli.mdx:
         commit-sha: a589e08250dee7efaee7ed0f58df01986fad8d1d
     - id: example-set-written
       claim:
-        lines: 501
+        lines: 503
         integrity: sha256-1e651af2805c31c731b529412948f9e716218fc8329ce0a4af423f1678b7507a
       source:
         file: src/key/reporters/pretty.ts
@@ -1089,7 +1089,7 @@ docs/src/content/docs/key/reference/cli.mdx:
         commit-sha: 6c17c033eb8b602cd1fd0776cad46004ff82b304
     - id: example-manifest-row
       claim:
-        lines: 507
+        lines: 509
         integrity: sha256-cede1467fed21886ced2c3d9d5a58805442d354401681a6e9ee8093258bdbc45
       source:
         file: src/key/reporters/pretty.ts
@@ -1098,7 +1098,7 @@ docs/src/content/docs/key/reference/cli.mdx:
         commit-sha: 6c17c033eb8b602cd1fd0776cad46004ff82b304
     - id: example-counts-files
       claim:
-        lines: 508
+        lines: 510
         integrity: sha256-172a437ce423ccfe1c585450f0faa095137fac20116020989581744c22b00277
       source:
         file: src/key/reporters/pretty.ts
@@ -1107,7 +1107,7 @@ docs/src/content/docs/key/reference/cli.mdx:
         commit-sha: 6c17c033eb8b602cd1fd0776cad46004ff82b304
     - id: example-json-shape
       claim:
-        lines: 559
+        lines: 561
         integrity: sha256-3d1c16646136d2a5d3e34b4fd02942c7cc05dd97085a5dec480f1e21a9a5825d
       source:
         file: src/key/reporters/json.ts
@@ -1116,13 +1116,13 @@ docs/src/content/docs/key/reference/cli.mdx:
         commit-sha: e104d8893a42fb936959cae6314e775b8f5a88d7
     - id: example-json-keywritten
       claim:
-        lines: 559
+        lines: 561
         integrity: sha256-3d1c16646136d2a5d3e34b4fd02942c7cc05dd97085a5dec480f1e21a9a5825d
       source:
         file: src/key/commands/rotate.ts
-        lines: 746
+        lines: 769
         integrity: sha256-2511501e1442448b8aa51c84e052e4ca2be7b5e0da9e6a4c3f8bb9a650369409
-        commit-sha: 6c17c033eb8b602cd1fd0776cad46004ff82b304
+        commit-sha: 8014e59e935cfcdf1c597a873fd392e1d80c9e1d
     - id: pretty-short-ciphertext
       claim:
         integrity: sha256-8b1fa6eb62dbe6453aff849f29ce8e301e59be11bd7ec0f390b098f3564b02ba
@@ -1176,12 +1176,12 @@ docs/src/content/docs/key/reference/cli.mdx:
         integrity: sha256-7205d2a8aa4242ee78a4b7348f494ca73502cfa420bccaee4ba868e9e60caa06
       source:
         file: src/key/commands/rotate.ts
-        lines: 367-374
+        lines: 369-376
         integrity: sha256-5fe22f76f34b238749e96a2cae87de863af92ca814f2419f7957501e6e1ca903
-        commit-sha: 6c17c033eb8b602cd1fd0776cad46004ff82b304
+        commit-sha: 56a11419bf71450868df00180ed25fc556aa214d
     - id: unfinished-message
       claim:
-        lines: 324-326
+        lines: 326-328
         integrity: sha256-ee244c1446c3589578943d09ffbf34374d0d272b7b5f25527fefe71ab9aecc8b
       source:
         file: src/key/core/config.ts
@@ -1190,7 +1190,7 @@ docs/src/content/docs/key/reference/cli.mdx:
         commit-sha: e104d8893a42fb936959cae6314e775b8f5a88d7
     - id: narrowed-closing-line
       claim:
-        lines: 345-347
+        lines: 347-349
         integrity: sha256-d870a7fa7076a5eaff39ebeb20e20cce5fc7747088df8d5a81e7ce447a4334b0
       source:
         file: src/key/reporters/pretty.ts
@@ -1199,7 +1199,7 @@ docs/src/content/docs/key/reference/cli.mdx:
         commit-sha: 6c17c033eb8b602cd1fd0776cad46004ff82b304
     - id: refusal-unfinished-set
       claim:
-        lines: 430-431
+        lines: 432-433
         integrity: sha256-06d1e6c6ca6eff0b0967b4ee2a4eab94d9df8c213ad8939fa9f5ef6f9fcd3468
       source:
         file: src/key/core/config.ts
@@ -1208,7 +1208,7 @@ docs/src/content/docs/key/reference/cli.mdx:
         commit-sha: e104d8893a42fb936959cae6314e775b8f5a88d7
     - id: refusal-unfinished-rotate
       claim:
-        lines: 446-447
+        lines: 448-449
         integrity: sha256-a5d41235044912263d94a15151b74bbaf36a549bec952cde093a1a0e98e99e4d
       source:
         file: src/key/core/config.ts
@@ -1220,9 +1220,9 @@ docs/src/content/docs/key/reference/cli.mdx:
         integrity: sha256-71e163a029b0981f387d1e1f1f204856831ff86663cff6e1192623b21579dc7d
       source:
         file: src/shared/config-file.ts
-        lines: 311-325
+        lines: 313-327
         integrity: sha256-2c6970bb7b86e4eef02c6c906bdafdcfe1aff8931d4f0d78760320620c622f50
-        commit-sha: f669b5ccf1a8740d9a11baf709e1d7c6c127e166
+        commit-sha: 56a11419bf71450868df00180ed25fc556aa214d
     - id: set-refuses-env-key
       claim:
         integrity: sha256-71e163a029b0981f387d1e1f1f204856831ff86663cff6e1192623b21579dc7d
@@ -1244,20 +1244,20 @@ docs/src/content/docs/key/reference/cli.mdx:
         integrity: sha256-7205d2a8aa4242ee78a4b7348f494ca73502cfa420bccaee4ba868e9e60caa06
       source:
         file: src/key/commands/rotate.ts
-        lines: 472-474
+        lines: 474-476
         integrity: sha256-3710ca9471bd39f058920f99b37044908a50cd678c454af0694544de260f9827
-        commit-sha: 6c17c033eb8b602cd1fd0776cad46004ff82b304
+        commit-sha: 56a11419bf71450868df00180ed25fc556aa214d
     - id: order-generated-key-first
       claim:
         integrity: sha256-dd7a4f702d3ee735b503169f7bfa68489afec4725b9f39a4fb89fb6ab66722a7
       source:
         file: src/key/commands/rotate.ts
-        lines: 706-724
+        lines: 729-747
         integrity: sha256-3689f114bb539cfde969f9d07501bdea5734923cfffed461deabbbdacf96dfce
-        commit-sha: 6c17c033eb8b602cd1fd0776cad46004ff82b304
+        commit-sha: 8014e59e935cfcdf1c597a873fd392e1d80c9e1d
     - id: previous-set-refuses-valid
       claim:
-        lines: 296
+        lines: 298
         integrity: sha256-73cd3198a1c8b4533955e0b7a260af5c4b2ea4694c0e2f5cf4648170db6f9a06
       source:
         file: src/key/commands/set.ts
@@ -1266,19 +1266,19 @@ docs/src/content/docs/key/reference/cli.mdx:
         commit-sha: e104d8893a42fb936959cae6314e775b8f5a88d7
     - id: previous-set-ignores-malformed
       claim:
-        lines: 296
+        lines: 298
         integrity: sha256-73cd3198a1c8b4533955e0b7a260af5c4b2ea4694c0e2f5cf4648170db6f9a06
       source:
         file: src/shared/config-file.ts
-        lines: 311-325
+        lines: 313-327
         integrity: sha256-2c6970bb7b86e4eef02c6c906bdafdcfe1aff8931d4f0d78760320620c622f50
-        commit-sha: f669b5ccf1a8740d9a11baf709e1d7c6c127e166
+        commit-sha: 56a11419bf71450868df00180ed25fc556aa214d
     - id: previous-loader-refuses-malformed
       claim:
-        lines: 296
+        lines: 298
         integrity: sha256-73cd3198a1c8b4533955e0b7a260af5c4b2ea4694c0e2f5cf4648170db6f9a06
       source:
         file: src/shared/config-file.ts
-        lines: 270-281
+        lines: 272-283
         integrity: sha256-36914dff735de36acd458b8690b7fe4b6bbfbe2bb86eae8d35ba8340a65d85b7
-        commit-sha: f669b5ccf1a8740d9a11baf709e1d7c6c127e166
+        commit-sha: 56a11419bf71450868df00180ed25fc556aa214d

@@ -27,7 +27,7 @@ sample-questions:
 graph:
   label: Configuration reference
   type: reference
-last-updated: 2026-12-30
+last-updated: 2026-12-31
 tags:
   - configuration
   - yaml
@@ -166,7 +166,7 @@ collections:
 | Key | Type | Required | Default | Description |
 |---|---|---|---|---|
 | `name` | `string` | yes | none | What [`--collection`](#selecting-collections-on-the-command-line), [`overrides[].collection`](#overrides) and `FROM <name>` in SQL refer to. Non-blank, unique case-insensitively, never `docs`, `derived`, `_derived_rows` or `resolved` in any case, and never starting `sqlite_`. |
-| `paths` | `string[]` | yes | none | Files, directories, or globs, relative to the config file's directory. A non-empty list of non-empty strings. |
+| `paths` | `string[]` | yes | none | Files, directories, or globs, relative to the config file's directory. A non-empty list of non-empty strings. `confluence:**` or `confluence:<id>` names pages of the site under [`tools.confluence`](#tools), which only [`manni cite`](/manni/cite/reference/citations/#confluence-pages) reads. |
 | `exclude` | `string[]` | no | `[]` | Globs that remove a file from the collection, same base. Membership only. See [Membership](#membership). An explicit `[]` is accepted. |
 | `url` | `string` | no | none | One `http:` or `https:` root, where the collection is published. [`manni a11y check`](/manni/a11y/reference/cli/) seeds from it. See [Where a collection is published](#where-a-collection-is-published). |
 | `externalMetadata` | `ExternalMetadata[]` | no | `[]` | Manifests joined to this collection's members. See [External metadata](#external-metadata). An explicit `[]` is accepted. |
@@ -1469,6 +1469,9 @@ tools:
   flare:
     target: HTML5
     home: "C:/Program Files/MadCap Software/MadCap Flare 21/Flare.app"
+  confluence:
+    url: https://acme.atlassian.net/wiki
+    tokenEnv: CONFLUENCE_TOKEN
 ```
 
 | Key | Type | Required | Default | Description |
@@ -1481,6 +1484,8 @@ tools:
 | `tools.claude-cli.mcpConfig` | `string` | no | none | An MCP config file, relative to `manni.config.yaml`, or absolute. Passed as `--mcp-config`, and its servers are the only ones the synthetic user gets. A Playwright MCP server here gives it a browser. Absent, it gets no MCP servers. |
 | `tools.flare.target` | `string` | no | the project's only target, else none | The Flare target whose conditions and variable overrides apply to every Flare topic a domain reads. With no target, every condition is included and every variable takes its default. |
 | `tools.flare.home` | `string` | no | none | The folder holding MadCap Flare's `madbuild.exe`, relative to `manni.config.yaml`, or absolute. |
+| `tools.confluence.url` | `string` | yes | none | The Confluence Cloud site's base URL, `https` only. |
+| `tools.confluence.tokenEnv` | `string` | no | none | The environment variable that holds the token. Absent, requests are anonymous. |
 
 - **Who reads it.** [`manni term lint`](/manni/term/reference/cli/#term-lint)
   and [`manni term write -f vale`](/manni/term/set-up/) start Vale with
@@ -1490,8 +1495,10 @@ tools:
   `tools.doc-detective.config`. [`manni test tasks`](/manni/test/reference/cli/#test-tasks)
   starts Claude Code with `tools.claude-cli`. `manni lint` and `manni graph`
   read a MadCap Flare topic as `tools.flare.target` builds it. The
-  [Flare guide](/manni/family/flare/#pick-the-target) shows how. `manni meta`
-  starts no outside tool, and never uses a value.
+  [Flare guide](/manni/family/flare/#pick-the-target) shows how.
+  [`manni cite`](/manni/cite/reference/configuration/#confluence) reads pages from
+  `tools.confluence`. `manni meta` starts no outside tool, and never uses a
+  value.
 - **The key counts for discovery.** A `manni.config.yaml` carrying `tools:` and
   no `meta:` section is still this tool's config, and stops the
   [search](#discovery).
@@ -1500,13 +1507,14 @@ tools:
   nothing:
 
 ```
-manni: manni.config.yaml: tools has unknown key "prettier". Supported keys: vale, dita-ot, doc-detective, claude-cli, flare.
+manni: manni.config.yaml: tools has unknown key "prettier". Supported keys: vale, dita-ot, doc-detective, claude-cli, flare, confluence.
 manni: manni.config.yaml: tools.vale has unknown key "ini". Supported keys: config.
 manni: manni.config.yaml: tools.vale.config must be a non-empty string.
 manni: manni.config.yaml: tools.claude-cli has unknown key "turns". Supported keys: model, maxTurns, mcpConfig.
 manni: manni.config.yaml: tools.claude-cli.maxTurns must be a positive integer.
 manni: manni.config.yaml: tools.flare has unknown key "targets". Supported keys: target, home.
 manni: manni.config.yaml: tools.flare.target must be a non-empty string.
+manni: manni.config.yaml: tools.confluence.url is required.
 ```
 
 - **A config file must exist when its tool runs.** A path to a missing file is

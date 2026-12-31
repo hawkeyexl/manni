@@ -271,12 +271,14 @@ comments, the key order, the quoting and the line endings all survive.
 Two things are left alone.
 
 - A manifest whose `file` is a URL is read-only, so it is never loaded.
-  Rotation reaches no network. Rotate the file at its source, then update the
+  Rotate the file at its source, then update the
   key.
 - The `citations` key belongs to `manni cite`, which re-keys a citation's
   source together with its pin, and a claim's
   [encrypted hash](/manni/cite/reference/citations/#encrypted-claim-hashes).
-  A claim is hashed again from the page's text, so a Word file is read too.
+  A claim is hashed again from the page's text, so a Word file is read too. So
+  is a [Confluence page](/manni/cite/reference/citations/#confluence-pages),
+  which needs its token. Without one, nothing is written.
   Re-encrypting the source on its own would
   break the pin, so rotation does not touch that key in a manifest or on a
   page.

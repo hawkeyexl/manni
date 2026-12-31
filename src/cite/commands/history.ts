@@ -20,6 +20,7 @@ import { commitGraph, tagCommits, topLevel } from "../core/git.js";
 import { resolveSeverity } from "../core/severity.js";
 import { shortCommit } from "../core/spell.js";
 import { buildTimeline, repoPath, type TimelinePage, type TimelineWindow } from "../core/timeline.js";
+import { systemPage } from "../../shared/systems.js";
 import { CiteError } from "../errors.js";
 import type { HistoryOptions, HistoryPage, HistoryRun, StaleWindow, WindowCommit } from "../types.js";
 import { prepareRun } from "./check.js";
@@ -61,6 +62,12 @@ export function repoNotice(labels: readonly string[]): string {
   return `cite history walks one repository, so ${what} left out: ${labels.join(", ")}.`;
 }
 
+/** Said once when pages another system holds were left out (proposal 0138). */
+export function systemNotice(pages: readonly string[]): string {
+  const what = pages.length === 1 ? "1 page is" : `${String(pages.length)} pages are`;
+  return `cite history walks git, so ${what} left out: ${pages.join(", ")}.`;
+}
+
 /** Epoch seconds as ISO 8601 in UTC, to the second. */
 function isoOf(seconds: number): string {
   return new Date(seconds * 1000).toISOString().replace(/\.\d{3}Z$/, "Z");
@@ -78,7 +85,10 @@ export async function runHistory(opts: HistoryOptions): Promise<HistoryRun> {
   // `resolve: false` only quiets the notice about a missing git root, which
   // the refusal below says better.
   const prepared = await prepareRun({ ...opts, checkSources: true }, "read", "read", { resolve: false });
-  const { run, files } = prepared;
+  const { run } = prepared;
+  const files = prepared.files.filter((file) => systemPage(file) === undefined);
+  const elsewhere = prepared.files.filter((file) => systemPage(file) !== undefined);
+  if (elsewhere.length > 0) opts.onNotice?.(systemNotice(elsewhere));
   const top = await topLevel(run.root);
   if (top === null) throw new CiteError(notInGitRefusal(run.root));
   if ((await prepared.git.head()) === null) throw new CiteError(noCommitsRefusal(run.root));

@@ -165,7 +165,8 @@ function claimColumn(result: CitationResult): string {
       break;
     }
     case "reanchored": {
-      const since = claim.commitSha === undefined ? "" : ` since ${shortCommit(claim.commitSha)}`;
+      const from = claim.commitSha ?? claim.baselineVersion;
+      const since = from === undefined ? "" : ` since ${shortCommit(from)}`;
       const to = claim.newFileLines === undefined ? "" : ` -> :${claim.newFileLines}`;
       status = `reanchored${since}${to}`;
       break;
@@ -196,11 +197,13 @@ function pointerColumn(claim: NonNullable<CitationResult["claim"]> & { pointer: 
 
 /** How a changed claim's column says since when, as the source column does. */
 function changedText(claim: NonNullable<CitationResult["claim"]>): string {
+  if (claim.versionsRead !== undefined) return `changed, more than ${String(claim.versionsRead)} versions ago`;
   if (claim.historyAvailable === false) return "changed (history unavailable; fetch-depth: 0)";
-  if (claim.commitSha === undefined) return "changed";
+  const from = claim.commitSha ?? claim.baselineVersion;
+  if (from === undefined) return "changed";
   const since = claim.commitsSince ?? [];
-  const count = since.length === 0 ? "uncommitted" : plural(since.length, "commit");
-  return `changed since ${shortCommit(claim.commitSha)}, ${count}`;
+  const count = since.length === 0 ? "uncommitted" : plural(since.length, claim.commitSha === undefined ? "version" : "commit");
+  return `changed since ${shortCommit(from)}, ${count}`;
 }
 
 /**
@@ -347,7 +350,8 @@ export function renderCheckPretty(run: CheckRun, opts: PrettyOptions): string {
     // Every row names one manifest: a page's own under `{page}` (proposal
     // 0058), or a shared one. Said once on the page's line, not on each row.
     const manifest = oneManifest(page.citations);
-    const heading = manifest === undefined ? page.file : `${page.file}   ${c.dim(manifest)}`;
+    const named = page.title === undefined ? page.file : `${page.file}  ${page.title}`;
+    const heading = manifest === undefined ? named : `${named}   ${c.dim(manifest)}`;
 
     if (reported.length === 0) {
       if (quiet) return;
@@ -452,6 +456,8 @@ export function renderCheckPretty(run: CheckRun, opts: PrettyOptions): string {
       lines.push(`    ${severityMark(finding.severity, c)} ${label}   ${finding.message}${location(finding)}`);
       lines.push(...guidance(finding, 6));
     }
+    // Where to edit a page that is no file in this tree.
+    if (page.url !== undefined && reported.length > 0) lines.push(`      ${c.dim(page.url)}`);
   });
 
   // Whom the pages with findings serve (proposal 0105): uncoloured, and under -q too.
@@ -805,7 +811,9 @@ export function renderHistoryPretty(run: HistoryRun, opts: Pick<PrettyOptions, "
 export function renderShowPretty(result: ShowResult): string {
   const width = Math.max(6, String(result.firstLine + result.lines.length).length + 2);
   return [
-    result.page,
+    [result.page, result.title, result.version === undefined ? undefined : `version ${result.version}`]
+      .filter((part) => part !== undefined)
+      .join("  "),
     ...result.lines.map((line, i) => `${String(result.firstLine + i).padStart(width)}  ${line}`.trimEnd()),
   ].join("\n");
 }

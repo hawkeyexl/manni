@@ -22,10 +22,14 @@ import {
   NOT_SET_UP,
   NO_COLLECTIONS,
   NO_COLLECTIONS_NEXT,
+  NO_FILES,
+  NO_FILES_NEXT,
   collectionsOf,
   listMembers,
   loadFamily,
   plural,
+  citeAllowEmpty,
+  readsNothing,
   tracevalsHooks,
   type Domain,
   type Family,
@@ -148,11 +152,15 @@ function ownSchemaCount(cwd: string, members: readonly string[]): number {
  * targets, its manifests, its entry rules. Nothing is classified, so no claim
  * or source is looked at and no git history is read.
  */
-async function citedPages(cwd: string, configPath: string): Promise<number> {
+async function citedPages(cwd: string, family: Family): Promise<number> {
   // Imported where they run, so `manni check` never loads them.
   const { prepareRun } = await import("../../cite/commands/check.js");
   const { readPage } = await import("../../cite/core/page.js");
-  const prepared = await prepareRun({ inputs: [], configPath, cwd, checkSources: false }, "checked", "check");
+  const prepared = await prepareRun(
+    { inputs: [], configPath: family.configPath, cwd, checkSources: false, offline: true, allowEmpty: citeAllowEmpty(family) },
+    "checked",
+    "check",
+  );
   let n = 0;
   for (const file of prepared.files) {
     const content = await prepared.readTarget(file);
@@ -175,7 +183,7 @@ async function row(domain: Domain, family: Family, cwd: string, members: readonl
       return n > 0 ? inPlay(pages(n, "names its own $schema", "name their own $schema")) : notSetUp;
     }
     case "cite": {
-      const n = await citedPages(cwd, configPath);
+      const n = await citedPages(cwd, family);
       return n > 0 ? inPlay(pages(n, "carries citations", "carry citations")) : notSetUp;
     }
     case "docevals": {
@@ -229,6 +237,10 @@ async function statusUnshared(opts: StatusOptions): Promise<StatusReport> {
     // domain has nothing to check, whatever sections the config carries.
     if (family.collections.length === 0) {
       domains.push({ name: domain, status: "not-set-up", reason: NO_COLLECTIONS, next: NO_COLLECTIONS_NEXT });
+      continue;
+    }
+    if (readsNothing(family, domain)) {
+      domains.push({ name: domain, status: "not-set-up", reason: NO_FILES, next: NO_FILES_NEXT });
       continue;
     }
     try {

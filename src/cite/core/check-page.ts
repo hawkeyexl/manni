@@ -12,6 +12,7 @@
  * lines as pinned (which survives a move and a missing source) or as they are
  * now (a block someone refreshed ahead of a re-mint). Neither: `quote-drift`.
  */
+import { isAbsolute, relative, resolve } from "node:path";
 import type {
   CheckPageOptions,
   Checkout,
@@ -28,8 +29,9 @@ import type {
   SourceCache,
   SourceEnd,
   SourceIndex,
+  SystemPageState,
 } from "../types.js";
-import { findingsFor, misplacedMessageFor, remedyFor, withRemedy } from "./adapt.js";
+import { entrySite, findingsFor, misplacedMessageFor, remedyFor, withRemedy } from "./adapt.js";
 import { misplacedMarkers, type MisplacedMarker } from "./reanchor.js";
 import { spellLines } from "../../shared/pin.js";
 import { classifyCitation, MOVE_BUDGET_BYTES } from "./classify.js";
@@ -45,6 +47,8 @@ import { claimHistory, refineClaim } from "./history.js";
 import { hashLines, sliceLines, splitLines } from "./hash.js";
 import { readPage } from "./page.js";
 import { isLinePerBlock } from "../readers/index.js";
+import { MAX_PAGE_VERSIONS } from "../readers/confluence.js";
+import { notThere } from "./systems.js";
 import { STDIN_LABEL } from "../../meta/internal.js";
 import { parseSrc, sourceRange, spellSource } from "./range.js";
 import { buildSourceIndex, readSource } from "./sources.js";
@@ -231,7 +235,9 @@ export async function checkCitations(
   const client = opts.gitClient ?? gitClient(opts.root);
   // The page's history lives in the page's own repository, which is not the
   // sources' when `--root` sent those to another checkout.
+  const { system } = opts;
   const pageGit =
+    system?.history ??
     opts.pageGitClient ??
     (opts.pageRoot === undefined || opts.pageRoot === opts.root
       ? client
@@ -286,10 +292,20 @@ export async function checkCitations(
 
   for (const entry of read.citations) {
     const split = entry.marker === undefined ? undefined : misplacedAt.get(entry.marker.line);
-    const claim = await withClaimHistory(
-      { page: read, entry, claim: claimEnd(read, entry, lines, split, opts.key), lines },
-      { path: read.file, git: pageGit, ...(opts.pageCommitCap === undefined ? {} : { cap: opts.pageCommitCap }), ...(opts.owned === undefined ? {} : { manifest: opts.owned.file }), ...(opts.key === undefined ? {} : { key: opts.key }) },
-    );
+    const now = { page: read, entry, claim: claimEnd(read, entry, lines, split, opts.key), lines };
+    const key = opts.key === undefined ? {} : { key: opts.key };
+    const claim =
+      system === undefined
+        ? await withClaimHistory(now, {
+            path: read.file,
+            git: pageGit,
+            ...(opts.pageCommitCap === undefined ? {} : { cap: opts.pageCommitCap }),
+            ...(opts.owned === undefined ? {} : { manifest: opts.owned.file }),
+            ...key,
+          })
+        : system.unread !== undefined
+          ? unreadClaim(entry, read.file, system)
+          : versioned(await withClaimHistory(now, { path: read.file, git: pageGit, cap: MAX_PAGE_VERSIONS, versions: true, ...key }));
     const repo = entry.citation.source.repo;
     const checkout = classifyOpts === undefined ? undefined : await checkoutOf(repo);
     if (checkout !== undefined) used.set(repo, checkout);
@@ -317,7 +333,8 @@ export async function checkCitations(
 
     const quoteFrom =
       checkout === undefined ? quoteInput : { ...quoteInput, root: checkout.root, index: checkout.index };
-    for (const found of await quoteFindings(quoteFrom, entry, result)) {
+    const quoted = system?.unread === undefined ? await quoteFindings(quoteFrom, entry, result) : [];
+    for (const found of quoted) {
       const level = severity[found.rule];
       if (level === "off") continue;
       const finding: CitationFinding = {
@@ -328,7 +345,8 @@ export async function checkCitations(
         src: source.src,
         index: entry.origin.index,
       };
-      if (found.line !== undefined) finding.line = found.line;
+      if (system !== undefined) Object.assign(finding, entrySite(result));
+      else if (found.line !== undefined) finding.line = found.line;
       if (entry.citation.id !== undefined) finding.id = entry.citation.id;
       findings.push(finding);
     }
@@ -365,7 +383,9 @@ export async function checkCitations(
     }
   }
 
-  findings.push(...findingsFor(results, severity));
+  const siteOf = (result: CitationResult): Pick<CitationFinding, "line" | "file"> | undefined =>
+    sourceSiteOf(result, opts.root, opts.pageRoot ?? opts.root);
+  findings.push(...findingsFor(results, severity, system === undefined ? undefined : siteOf));
   // Every finding names its rule, what it means and its section of the fix page.
   // A pointer claim's finding says what its rule means for a metadata value.
   for (const finding of findings) finding.guidance ??= guidanceFor(finding.rule);
@@ -399,7 +419,7 @@ export async function checkCitations(
   }
   // A claim whose walk ran out of commits: the rest of the history would have
   // told a layout change from an edit.
-  if (results.some((r) => r.claim?.historyAvailable === false)) {
+  if (system === undefined && results.some((r) => r.claim?.historyAvailable === false)) {
     notices.push(PAGE_HISTORY_UNAVAILABLE);
   }
 
@@ -427,6 +447,9 @@ export async function checkCitations(
   return {
     file: read.file,
     format: read.format,
+    ...(system?.title === undefined ? {} : { title: system.title }),
+    ...(system?.url === undefined ? {} : { url: system.url }),
+    ...(system?.version === undefined ? {} : { version: system.version }),
     citations: results,
     findings: findings.sort(byLine),
     notices,
@@ -445,7 +468,7 @@ async function withClaimHistory(
     claim: ClaimEnd | null;
     lines: readonly string[];
   },
-  read: { path: string; git: GitClient; cap?: number; manifest?: string; key?: string },
+  read: { path: string; git: GitClient; cap?: number; manifest?: string; key?: string; versions?: boolean },
 ): Promise<ClaimEnd | null> {
   const { claim } = now;
   if (claim === null || claim.status !== "changed") return claim;
@@ -454,6 +477,46 @@ async function withClaimHistory(
   const input = { page: now.page, entry: now.entry, claim, ...read };
   const history = await claimHistory(input);
   return refineClaim({ ...input, lines: now.lines, history });
+}
+
+/** The claim end of a page that was not read: `skipped` offline, `missing` when its system has no such page. */
+function unreadClaim(entry: PageCitation, label: string, system: SystemPageState): ClaimEnd | null {
+  const { claim } = entry.citation;
+  if (claim === undefined) return null;
+  const lines = claim.lines === undefined ? undefined : String(claim.lines);
+  return {
+    ...(lines === undefined ? {} : { lines, fileLines: lines }),
+    ...(system.unread === "offline"
+      ? { status: "skipped" as const }
+      : { status: "missing" as const, missingReason: "not-found" as const, notThere: notThere(label, system.tokenEnv) }),
+  };
+}
+
+/** A claim end whose baseline is a version of the page rather than a commit. */
+function versioned(claim: ClaimEnd | null): ClaimEnd | null {
+  if (claim?.historyAvailable === false) return { ...claim, versionsRead: MAX_PAGE_VERSIONS };
+  if (claim?.commitSha === undefined) return claim;
+  const { commitSha, ...rest } = claim;
+  return { ...rest, baselineVersion: commitSha };
+}
+
+/**
+ * The cited line itself, when a reporter can annotate it: a plain source that
+ * is there, inside the tree the labels are relative to. An encrypted source is
+ * never named, so it has none.
+ */
+function sourceSiteOf(
+  result: CitationResult,
+  root: string,
+  base: string,
+): Pick<CitationFinding, "line" | "file"> | undefined {
+  const { source } = result;
+  if (source.status === "missing" || source.repo !== undefined) return undefined;
+  const range = parseSrc(source.newSrc ?? source.src);
+  if (range.encrypted) return undefined;
+  const file = relative(base, resolve(root, range.path)).replace(/\\/g, "/");
+  if (file.startsWith("../") || isAbsolute(file)) return undefined;
+  return { file, line: range.start ?? 1 };
 }
 
 /** An entry whose `source.repo` nothing declares: `missing`, and never read (0100). */

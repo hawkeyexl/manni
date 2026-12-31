@@ -181,17 +181,17 @@ docs/src/content/docs/meta/reference/cli.mdx:
         integrity: sha256-4982d9daa0a5286e793ec39c76f9b579c6515984bb6bfc2408e5d66682e778c8
       source:
         file: src/meta/core/collections.ts
-        lines: 55-57
+        lines: 58-60
         integrity: sha256-7d6435a9b5f49d89fc4b91299d0c1461627818e0e46e093ab32ec0215a2eba67
-        commit-sha: e104d8893a42fb936959cae6314e775b8f5a88d7
+        commit-sha: 56a11419bf71450868df00180ed25fc556aa214d
     - id: member-of-none-gets-no-manifests
       claim:
         integrity: sha256-4982d9daa0a5286e793ec39c76f9b579c6515984bb6bfc2408e5d66682e778c8
       source:
         file: src/meta/core/collections.ts
-        lines: 63
+        lines: 66
         integrity: sha256-f3a34caec41afd8636ee81507287481852e63f8926717183a928f99f0f08f391
-        commit-sha: e104d8893a42fb936959cae6314e775b8f5a88d7
+        commit-sha: 56a11419bf71450868df00180ed25fc556aa214d
     - id: membership-ignores-where-the-file-came-from
       claim:
         integrity: sha256-4982d9daa0a5286e793ec39c76f9b579c6515984bb6bfc2408e5d66682e778c8
@@ -205,9 +205,9 @@ docs/src/content/docs/meta/reference/cli.mdx:
         integrity: sha256-4982d9daa0a5286e793ec39c76f9b579c6515984bb6bfc2408e5d66682e778c8
       source:
         file: src/shared/collections.ts
-        lines: 581-582
+        lines: 639-640
         integrity: sha256-711628090fb9df150479c72a86e9d44160af04dc39d7026491bcb4ebfc4b4822
-        commit-sha: bf72da9029a7ad0f3800a37939ab3c91afa944c1
+        commit-sha: 56a11419bf71450868df00180ed25fc556aa214d
     - id: no-inputs-and-no-collections-is-operational
       claim:
         integrity: sha256-c6634ed66c30ebc8e5d10d56ef0241b71d3a7e4284ae2289d74b7fca9db9f2d2
@@ -237,17 +237,17 @@ docs/src/content/docs/meta/reference/cli.mdx:
         integrity: sha256-a4ed9aea7057903c626d31502834a3481d7650f6281b1a5cb362006e20b71e4d
       source:
         file: src/shared/collections.ts
-        lines: 545
+        lines: 603
         integrity: sha256-025d136175db47f9cf100b3481dfc29ddb5644f0aef1f8fffa3b8457d7d2fc83
-        commit-sha: bf72da9029a7ad0f3800a37939ab3c91afa944c1
+        commit-sha: 56a11419bf71450868df00180ed25fc556aa214d
     - id: undeclared-collection-is-an-error
       claim:
         integrity: sha256-a4ed9aea7057903c626d31502834a3481d7650f6281b1a5cb362006e20b71e4d
       source:
         file: src/shared/collections.ts
-        lines: 547-548
+        lines: 605-606
         integrity: sha256-ebc236f3c22d357994b34a96996cbc8f2ab275cc4aa0f651c0e8b77a241c29c2
-        commit-sha: bf72da9029a7ad0f3800a37939ab3c91afa944c1
+        commit-sha: 56a11419bf71450868df00180ed25fc556aa214d
     - id: collection-never-splits-on-commas
       claim:
         integrity: sha256-3eb90e8b5de18423c8dbd09edefd5f343b9b484fb344794dade59099bb32b30b
@@ -269,9 +269,9 @@ docs/src/content/docs/meta/reference/cli.mdx:
         integrity: sha256-053f52d72ffb232ac069a13ae9bc3416847c71e36d25eedc09354feb61782c65
       source:
         file: src/shared/collections.ts
-        lines: 568
+        lines: 626
         integrity: sha256-84ff935c5a5f70ea0feb9816b3d2ce2f5e0aa48128e595fd5ae923f5f6e4f19f
-        commit-sha: bf72da9029a7ad0f3800a37939ab3c91afa944c1
+        commit-sha: 56a11419bf71450868df00180ed25fc556aa214d
     - id: as-forces-one-extractor-for-every-input
       claim:
         lines: 1870-1871
@@ -427,9 +427,9 @@ docs/src/content/docs/meta/reference/cli.mdx:
         integrity: sha256-4982d9daa0a5286e793ec39c76f9b579c6515984bb6bfc2408e5d66682e778c8
       source:
         file: src/shared/collections.ts
-        lines: 597-605
+        lines: 655-663
         integrity: sha256-e2dc0f2dd13f109506ccfc8b1a061fb9bed44ce0c059addffc166818a94490ea
-        commit-sha: bf72da9029a7ad0f3800a37939ab3c91afa944c1
+        commit-sha: 56a11419bf71450868df00180ed25fc556aa214d
     - id: scoped-run-skips-checks-with-a-notice
       claim:
         integrity: sha256-94bc10f0cc98ff302677c52a21ebdf0a0f0fdaca35fd782c82fbb228e9890a4e
@@ -675,18 +675,18 @@ docs/src/content/docs/meta/reference/cli.mdx:
         integrity: sha256-31aa35ed530cc15629cb6e02cdd397dd7b500e6a7a9080df212a166e3bfa3afc
       source:
         file: src/meta/core/relocation.ts
-        lines: 1086-1093
+        lines: 1087-1094
         integrity: sha256-c9a75661210c1694fbba7ee1c8cc47d199ff5b5026c29963162d43a5d1659acf
-        commit-sha: bf72da9029a7ad0f3800a37939ab3c91afa944c1
+        commit-sha: 56a11419bf71450868df00180ed25fc556aa214d
     - id: relocate-unknown-collection-message
       claim:
         lines: 1519
         integrity: sha256-e584ce80bd02a62884bafee3f591c9e69d0e64b72e718b22894a216ec40a2719
       source:
         file: src/shared/collections.ts
-        lines: 563-565
+        lines: 621-623
         integrity: sha256-6c9f2bca6c24f9c6f796a5797d96a96d40baee8c002d3bdabd1ac568867f3d63
-        commit-sha: bf72da9029a7ad0f3800a37939ab3c91afa944c1
+        commit-sha: 56a11419bf71450868df00180ed25fc556aa214d
     - id: relocate-collection-with-paths-message
       claim:
         lines: 1520
@@ -711,9 +711,9 @@ docs/src/content/docs/meta/reference/cli.mdx:
         integrity: sha256-592f35f4ee87c1809ad3f9f76dab73aafcca20741c5a65a8bb197d17381a6750
       source:
         file: src/meta/core/relocation.ts
-        lines: 490-493
+        lines: 491-494
         integrity: sha256-5a6791820f69397f105f1df2f8ed7f602d7cae5e820727f5d245c38ae9390a24
-        commit-sha: bf72da9029a7ad0f3800a37939ab3c91afa944c1
+        commit-sha: 56a11419bf71450868df00180ed25fc556aa214d
     - id: relocate-no-paths-no-collections
       claim:
         lines: 1523
@@ -729,27 +729,27 @@ docs/src/content/docs/meta/reference/cli.mdx:
         integrity: sha256-abe8dd1bd2286c5707d779d9c96870720d1aee6639285620850d867a1dffd965
       source:
         file: src/meta/core/relocation.ts
-        lines: 1779-1783
+        lines: 1786-1790
         integrity: sha256-38be29b43855b7914dfdefbaa0493a4777ab494432e70892b5c0761b2b5f81ee
-        commit-sha: bf72da9029a7ad0f3800a37939ab3c91afa944c1
+        commit-sha: 56a11419bf71450868df00180ed25fc556aa214d
     - id: relocate-write-failure-restores
       claim:
         lines: 1525
         integrity: sha256-501ddd4e2152651592de9aa6feb856c66f8b04b03ff8cbfe205a67eb064e88fc
       source:
         file: src/meta/core/relocation.ts
-        lines: 1798-1801
+        lines: 1805-1808
         integrity: sha256-6e63aa5c67a0831a3cb445422ff7899e20059cacd182610f15e2d91163d95ef3
-        commit-sha: bf72da9029a7ad0f3800a37939ab3c91afa944c1
+        commit-sha: 56a11419bf71450868df00180ed25fc556aa214d
     - id: relocate-rollback-failure-names-the-file
       claim:
         lines: 1526
         integrity: sha256-24c12472e4c1fe81d554b91a6883f88a9859c827abb7ca8e65ca9bf607228147
       source:
         file: src/meta/core/relocation.ts
-        lines: 1803-1806
+        lines: 1810-1813
         integrity: sha256-deedf55697346cfdd6fc9f93a525fb723d993b8679448d7fcf32ff8d287f39a8
-        commit-sha: bf72da9029a7ad0f3800a37939ab3c91afa944c1
+        commit-sha: 56a11419bf71450868df00180ed25fc556aa214d
     - id: relocate-exit-0-and-1
       claim:
         integrity: sha256-0a6bba8789427623b26dc7dd6ca5c56490bb746f5fd2fa41feaab11e21ea2858
@@ -763,9 +763,9 @@ docs/src/content/docs/meta/reference/cli.mdx:
         integrity: sha256-0a6bba8789427623b26dc7dd6ca5c56490bb746f5fd2fa41feaab11e21ea2858
       source:
         file: src/meta/core/relocation.ts
-        lines: 169-171
+        lines: 170-172
         integrity: sha256-7a696206a70ac73d552cbdd045807425eb62dce4386440c38ece54ccbc8549ef
-        commit-sha: bf72da9029a7ad0f3800a37939ab3c91afa944c1
+        commit-sha: 56a11419bf71450868df00180ed25fc556aa214d
     - id: relocate-exit-2-settled-in-run
       claim:
         integrity: sha256-0a6bba8789427623b26dc7dd6ca5c56490bb746f5fd2fa41feaab11e21ea2858
@@ -779,34 +779,34 @@ docs/src/content/docs/meta/reference/cli.mdx:
         integrity: sha256-b9dcedf9a8fd112aa217d8e85e30fe9fa9908dcb511434685bb19613f51e827b
       source:
         file: src/meta/core/relocation.ts
-        lines: 891-895
+        lines: 892-896
         integrity: sha256-871a360650cb06f578884229d3b82fbc6e6305423d79ef852b6a07fe0a920241
-        commit-sha: bf72da9029a7ad0f3800a37939ab3c91afa944c1
+        commit-sha: 56a11419bf71450868df00180ed25fc556aa214d
     - id: named-unparseable-page-stops-the-run
       claim:
         integrity: sha256-b9dcedf9a8fd112aa217d8e85e30fe9fa9908dcb511434685bb19613f51e827b
       source:
         file: src/meta/core/relocation.ts
-        lines: 898-902
+        lines: 899-903
         integrity: sha256-2b91880bf8d20e702c34436e0e737607dcc30b8451c7bdc6c6546aee82c80839
-        commit-sha: bf72da9029a7ad0f3800a37939ab3c91afa944c1
+        commit-sha: 56a11419bf71450868df00180ed25fc556aa214d
     - id: unreadable-page-blocks-a-key-removal
       claim:
         integrity: sha256-b9dcedf9a8fd112aa217d8e85e30fe9fa9908dcb511434685bb19613f51e827b
       source:
         file: src/meta/core/relocation.ts
-        lines: 1158-1164
+        lines: 1159-1165
         integrity: sha256-5ec4a2838096d7c39b409b0775dea85084480af4a502ff927db41779c1519204
-        commit-sha: bf72da9029a7ad0f3800a37939ab3c91afa944c1
+        commit-sha: 56a11419bf71450868df00180ed25fc556aa214d
     - id: relocate-stay-reasons
       claim:
         lines: 1482-1487
         integrity: sha256-c90503c9a0db5cdda4824c5d738c613f89cf907449415c512ba08c882c5179af
       source:
         file: src/meta/core/relocation.ts
-        lines: 89-95
+        lines: 90-96
         integrity: sha256-d42a11a066a3a4d30a6d3c6e84e7910c97abc58316bf68789706d5a8d59ea5aa
-        commit-sha: bf72da9029a7ad0f3800a37939ab3c91afa944c1
+        commit-sha: 56a11419bf71450868df00180ed25fc556aa214d
     - id: relocate-empty-keys-undeclared
       claim:
         lines: 1476
@@ -838,18 +838,18 @@ docs/src/content/docs/meta/reference/cli.mdx:
         integrity: sha256-a6602d556e178336521ee87fee1899a1e25cd2080d9f837ce217d4a0a16aa5e4
       source:
         file: src/meta/core/relocation.ts
-        lines: 1086-1093
+        lines: 1087-1094
         integrity: sha256-c9a75661210c1694fbba7ee1c8cc47d199ff5b5026c29963162d43a5d1659acf
-        commit-sha: bf72da9029a7ad0f3800a37939ab3c91afa944c1
+        commit-sha: 56a11419bf71450868df00180ed25fc556aa214d
     - id: relocate-as-applies-to-named-paths-only
       claim:
         lines: 1435
         integrity: sha256-416f70e3f594798f0cafb4fc518e546bc391ae42d07f1ad62f03eb1ee7d71327
       source:
         file: src/meta/core/relocation.ts
-        lines: 877
+        lines: 878
         integrity: sha256-f31e522cc0662f7ac4045d726b8bec7961556384c79890be6a13fec38d86ee1f
-        commit-sha: bf72da9029a7ad0f3800a37939ab3c91afa944c1
+        commit-sha: 56a11419bf71450868df00180ed25fc556aa214d
     - id: relocate-no-config-option-refused
       claim:
         lines: 1437
@@ -873,9 +873,9 @@ docs/src/content/docs/meta/reference/cli.mdx:
         integrity: sha256-eabf75fe175181dbce33b6e36c298daff60056f8d03ce035e7cf86b557460a13
       source:
         file: src/meta/core/relocation.ts
-        lines: 1119-1121
+        lines: 1120-1122
         integrity: sha256-22793ed2a5e99412e9496bb6cfaaa8d66a74c8298c9ee00fc7ce0af000a9f45b
-        commit-sha: bf72da9029a7ad0f3800a37939ab3c91afa944c1
+        commit-sha: 56a11419bf71450868df00180ed25fc556aa214d
     - id: keys-change-count-is-reported
       claim:
         integrity: sha256-eabf75fe175181dbce33b6e36c298daff60056f8d03ce035e7cf86b557460a13
@@ -889,81 +889,81 @@ docs/src/content/docs/meta/reference/cli.mdx:
         integrity: sha256-eabf75fe175181dbce33b6e36c298daff60056f8d03ce035e7cf86b557460a13
       source:
         file: src/meta/core/relocation.ts
-        lines: 1146-1151
+        lines: 1147-1152
         integrity: sha256-73cb57c34eb2580c821de5bc51fef542b58d33bf412d0f35fc6d3fd27401e385
-        commit-sha: bf72da9029a7ad0f3800a37939ab3c91afa944c1
+        commit-sha: 56a11419bf71450868df00180ed25fc556aa214d
     - id: a-join-field-never-moves
       claim:
         integrity: sha256-eabf75fe175181dbce33b6e36c298daff60056f8d03ce035e7cf86b557460a13
       source:
         file: src/meta/core/relocation.ts
-        lines: 1038-1039
+        lines: 1039-1040
         integrity: sha256-112b081e83c93cd24992c3e64cce4574e865af464229618918765a74aca0cd14
-        commit-sha: bf72da9029a7ad0f3800a37939ab3c91afa944c1
+        commit-sha: 56a11419bf71450868df00180ed25fc556aa214d
     - id: relocate-rolls-back-a-failed-write
       claim:
         integrity: sha256-eabf75fe175181dbce33b6e36c298daff60056f8d03ce035e7cf86b557460a13
       source:
         file: src/meta/core/relocation.ts
-        lines: 1810-1816
+        lines: 1817-1823
         integrity: sha256-aed9b89936bc4e053381e49932adc4cf7b4b00fc867f41a48493882e72f65447
-        commit-sha: bf72da9029a7ad0f3800a37939ab3c91afa944c1
+        commit-sha: 56a11419bf71450868df00180ed25fc556aa214d
     - id: manifest-is-the-first-collection-the-page-is-in
       claim:
         integrity: sha256-575ce258234f675b0922fe327b3b7e54fae3cd72fa223add6954afd7969f5e3a
       source:
         file: src/meta/core/relocation.ts
-        lines: 417-420
+        lines: 418-421
         integrity: sha256-31d52e6405b87d59760e29ac1f1c326490fbf78511d161070b92a1f399ad8825
-        commit-sha: bf72da9029a7ad0f3800a37939ab3c91afa944c1
+        commit-sha: 56a11419bf71450868df00180ed25fc556aa214d
     - id: no-collections-creates-collection-default
       claim:
         integrity: sha256-575ce258234f675b0922fe327b3b7e54fae3cd72fa223add6954afd7969f5e3a
       source:
         file: src/meta/core/relocation.ts
-        lines: 448-452
+        lines: 449-453
         integrity: sha256-c488f60ed89338eb93b6d7a3ab6cad9ff43f4a9a30cf4a1d7293487b72ddc936
-        commit-sha: bf72da9029a7ad0f3800a37939ab3c91afa944c1
+        commit-sha: 56a11419bf71450868df00180ed25fc556aa214d
     - id: one-collection-gets-the-target-appended
       claim:
         integrity: sha256-575ce258234f675b0922fe327b3b7e54fae3cd72fa223add6954afd7969f5e3a
       source:
         file: src/meta/core/relocation.ts
-        lines: 463-466
+        lines: 464-467
         integrity: sha256-25d92a09ccbd7bb4fb394761280d1a3e966ded944a695a57da5c0f9a0c5410eb
-        commit-sha: bf72da9029a7ad0f3800a37939ab3c91afa944c1
+        commit-sha: 56a11419bf71450868df00180ed25fc556aa214d
     - id: several-collections-and-no-membership-the-value-stays
       claim:
         integrity: sha256-575ce258234f675b0922fe327b3b7e54fae3cd72fa223add6954afd7969f5e3a
       source:
         file: src/meta/core/relocation.ts
-        lines: 469
+        lines: 470
         integrity: sha256-e9a9ae18b546f603d30e99b5339c8753494274beea2105d1c75fc364474bcd25
-        commit-sha: bf72da9029a7ad0f3800a37939ab3c91afa944c1
+        commit-sha: 56a11419bf71450868df00180ed25fc556aa214d
     - id: manifest-is-the-first-local-file-entry
       claim:
         integrity: sha256-575ce258234f675b0922fe327b3b7e54fae3cd72fa223add6954afd7969f5e3a
       source:
         file: src/meta/core/relocation.ts
-        lines: 475
+        lines: 476
         integrity: sha256-2083a2c13e0a9792802b8d5c032bc53304ee4c5b3936cf1878050b24812f0252
-        commit-sha: bf72da9029a7ad0f3800a37939ab3c91afa944c1
+        commit-sha: 56a11419bf71450868df00180ed25fc556aa214d
     - id: config-created-at-the-git-root
       claim:
         integrity: sha256-575ce258234f675b0922fe327b3b7e54fae3cd72fa223add6954afd7969f5e3a
       source:
         file: src/meta/core/relocation.ts
-        lines: 610
+        lines: 611
         integrity: sha256-35e3c0cb18dabb1b9094f8a758c155868efb6c74e5e25c676d1266a06707fcc1
-        commit-sha: bf72da9029a7ad0f3800a37939ab3c91afa944c1
+        commit-sha: 56a11419bf71450868df00180ed25fc556aa214d
     - id: config-edits-keep-comments-and-order
       claim:
         integrity: sha256-575ce258234f675b0922fe327b3b7e54fae3cd72fa223add6954afd7969f5e3a
       source:
         file: src/meta/core/relocation.ts
-        lines: 1529-1530
+        lines: 1530-1531
         integrity: sha256-e8176752502730749f3043fc8637570f0b5a6ea2bed93a5b0fc472ba9179112e
-        commit-sha: bf72da9029a7ad0f3800a37939ab3c91afa944c1
+        commit-sha: 56a11419bf71450868df00180ed25fc556aa214d
     - id: relocate-writes-by-default
       claim:
         lines: 1384-1385
@@ -2435,9 +2435,9 @@ docs/src/content/docs/meta/reference/cli.mdx:
         integrity: sha256-09dfa9041423771459fc0ff5b62e539eae4277f561202b508a8b5a01e93b1f27
       source:
         file: src/shared/config-file.ts
-        lines: 400-402
+        lines: 402-404
         integrity: sha256-93f531b04c37b874a3558be21947d9f2f221e59c8e412fe7206542e70c4c46d8
-        commit-sha: f669b5ccf1a8740d9a11baf709e1d7c6c127e166
+        commit-sha: 56a11419bf71450868df00180ed25fc556aa214d
     - id: validate-config-and-no-config-share-an-option
       claim:
         lines: 83-85
@@ -2453,9 +2453,9 @@ docs/src/content/docs/meta/reference/cli.mdx:
         integrity: sha256-49a55aedad88dcb92daf0f6f5f676e891f32de176fb45fae69a4d82d83fc5e7d
       source:
         file: src/shared/collections.ts
-        lines: 547-548
+        lines: 605-606
         integrity: sha256-ebc236f3c22d357994b34a96996cbc8f2ab275cc4aa0f651c0e8b77a241c29c2
-        commit-sha: bf72da9029a7ad0f3800a37939ab3c91afa944c1
+        commit-sha: 56a11419bf71450868df00180ed25fc556aa214d
     - id: validate-allow-empty
       claim:
         lines: 87-88
@@ -2599,34 +2599,34 @@ docs/src/content/docs/meta/reference/cli.mdx:
         integrity: sha256-cd7824ba26efe486a7e9a18ac1202f5106e6c2493200d5615f1ff03f157a7714
       source:
         file: src/meta/core/relocation.ts
-        lines: 1680
+        lines: 1687
         integrity: sha256-5dc3cf189a71e3c632046f0b17587ed14bf254fedecd12abb33aa148cf54ee30
-        commit-sha: bf72da9029a7ad0f3800a37939ab3c91afa944c1
+        commit-sha: 56a11419bf71450868df00180ed25fc556aa214d
     - id: relocate-undeclared-manifest-left-on-disk
       claim:
         lines: 1476
         integrity: sha256-96228bed578cee376e88fad577ae0f7d7086be88346e264d5074d3c607c2eb2c
       source:
         file: src/meta/core/relocation.ts
-        lines: 1263
+        lines: 1264
         integrity: sha256-0bc12c7f396a0c800786dffd08513d95a4b52542aff024d413dacedeee82b808
-        commit-sha: bf72da9029a7ad0f3800a37939ab3c91afa944c1
+        commit-sha: 56a11419bf71450868df00180ed25fc556aa214d
     - id: a-key-leaving-keys-stays-on-the-page
       claim:
         integrity: sha256-eabf75fe175181dbce33b6e36c298daff60056f8d03ce035e7cf86b557460a13
       source:
         file: src/meta/core/relocation.ts
-        lines: 977-983
+        lines: 978-984
         integrity: sha256-b1b564ef9bcfb3d9077db0e7b1a26235fda21d8494517445db51f2ed8e7061c4
-        commit-sha: bf72da9029a7ad0f3800a37939ab3c91afa944c1
+        commit-sha: 56a11419bf71450868df00180ed25fc556aa214d
     - id: the-agreeing-copy-is-dropped
       claim:
         integrity: sha256-eabf75fe175181dbce33b6e36c298daff60056f8d03ce035e7cf86b557460a13
       source:
         file: src/meta/core/relocation.ts
-        lines: 961-966
+        lines: 962-967
         integrity: sha256-1f28aeacb06cb5299363b608adfa7289a404bd1fb2740ff06e722cccd91a5286
-        commit-sha: bf72da9029a7ad0f3800a37939ab3c91afa944c1
+        commit-sha: 56a11419bf71450868df00180ed25fc556aa214d
     - id: fill-gate-only-asked-properties
       claim:
         lines: 1015-1017

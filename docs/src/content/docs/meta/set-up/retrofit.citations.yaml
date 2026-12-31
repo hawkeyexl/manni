@@ -195,9 +195,9 @@ docs/src/content/docs/meta/set-up/retrofit.mdx:
         integrity: sha256-34d06175df2d3c4a067c289ab6895666a8773e56f1bd646e1bf68cad76beed95
       source:
         file: src/shared/collections.ts
-        lines: 603-605
+        lines: 661-663
         integrity: sha256-7e8f57d13d402129e6de2c07218481070458e0f773c01308bf1cecc60fe98256
-        commit-sha: bf72da9029a7ad0f3800a37939ab3c91afa944c1
+        commit-sha: 56a11419bf71450868df00180ed25fc556aa214d
     - id: builtin-ignores-node-modules-and-git
       claim:
         lines: 138

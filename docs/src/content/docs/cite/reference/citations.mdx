@@ -392,7 +392,8 @@ remove the entry and add it again.
 - **On a page `meta validate` reads**, list
   [`manni:citations:1.4.0`](/manni/meta/reference/schemas/manni-citations/#version-140)
   under `meta.schemas`. The default version accepts a plain claim hash only. A
-  Word document needs nothing, because `meta validate` does not read it.
+  Word document or a Confluence page needs nothing, because `meta validate`
+  reads neither.
 
 The page's name, the line number and the entry's id stay readable. A plain hash
 that was already committed stays in the repository's history.
@@ -464,6 +465,42 @@ manni: handbook/spec.docx is not a Word document manni can read.
 
 A password-protected document is not readable. An older `.doc` file is not a
 Word document in this sense either.
+
+### Confluence pages
+
+A page on the site that
+[`tools.confluence`](/manni/cite/reference/configuration/#confluence) names is
+`confluence:<id>`. The id is the number in the page's address, and it stays the
+same when the page is renamed or moved. A command takes the address too.
+
+manni reads the page as lines of text and pins those:
+
+| On the page | Read as |
+|---|---|
+| A heading, a paragraph, a list item or a task | One line |
+| A table row | One line, with its cells joined by ` \| ` |
+| A code block | Its own lines, with every space kept |
+| A panel or an expand | Its contents, in order |
+| A status, a date, or a link that shows a page's title | Its text, in the line it sits in |
+| Bold, links, colors, bullets and heading levels | Dropped, so restyling a sentence changes no pin |
+| A run of spaces, or a line break inside a paragraph | One space |
+| An empty block | Skipped |
+| A comment, an image, a mention, or a macro that generates its content | Dropped |
+
+manni only reads the page. Its entries live in a
+[citations manifest](/manni/cite/reference/configuration/#the-citations-manifest),
+and it takes no markers. Only a page the manifest cites is asked for.
+
+A changed claim names the version of the page that last held it, looking back 25
+versions. The `json` report carries it as `claim.baselineVersion`, beside the
+page's `title`, `url` and `version`.
+
+A finding about the claim sits on its manifest entry, since no annotation can
+land on the page. One about the source sits on the cited line and names the
+page. An encrypted source is never named, so its finding sits on the entry too.
+
+[`cite history`](/manni/cite/reference/cli/#cite-history) walks git, so it
+leaves these pages out and says so.
 
 ## Markers
 

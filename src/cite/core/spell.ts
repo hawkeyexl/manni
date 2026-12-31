@@ -14,9 +14,12 @@ export function shortPin(integrity: string): string {
   return `${prefix}${digits}…`;
 }
 
-/** The seven characters a person reads a commit by. */
+/**
+ * The seven characters a person reads a commit by, or `version 14` for a page
+ * another system holds, whose history is numbered (proposal 0138).
+ */
 export function shortCommit(commit: string): string {
-  return commit.slice(0, 7);
+  return /^\d{1,6}$/.test(commit) ? `version ${commit}` : commit.slice(0, 7);
 }
 
 /**

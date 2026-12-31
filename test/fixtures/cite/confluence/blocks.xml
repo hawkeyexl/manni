@@ -1,0 +1,20 @@
+<h1>Service limits</h1><p>Requests time out after <strong>30&nbsp;seconds</strong>,   not &ldquo;soon&rdquo;.</p>
+<p>A <ac:inline-comment-marker ac:ref="1f2e">commented sentence</ac:inline-comment-marker> reads whole.</p>
+<ul><li>First item</li><li><p>Second item</p><ul><li>Nested item</li></ul></li></ul>
+<ol><li>See <a href="https://example.com">the limits page</a>.</li></ol>
+<ac:task-list><ac:task><ac:task-id>1</ac:task-id><ac:task-status>incomplete</ac:task-status><ac:task-body>Raise the limit</ac:task-body></ac:task></ac:task-list>
+<table><colgroup><col /></colgroup><tbody><tr><th>Plan</th><th>Requests</th></tr><tr><td>Free</td><td><p>60</p><p>per minute</p></td></tr><tr><td></td><td></td></tr></tbody></table>
+<ac:structured-macro ac:name="code"><ac:parameter ac:name="language">ts</ac:parameter><ac:plain-text-body><![CDATA[const a = 1 < 2;
+
+  return a;
+]]></ac:plain-text-body></ac:structured-macro>
+<pre>one
+  two</pre>
+<ac:structured-macro ac:name="info"><ac:rich-text-body><p>In a panel.</p></ac:rich-text-body></ac:structured-macro>
+<ac:structured-macro ac:name="expand"><ac:parameter ac:name="title">More</ac:parameter><ac:rich-text-body><p>In an expand.</p></ac:rich-text-body></ac:structured-macro>
+<ac:adf-extension><ac:adf-node type="panel"><ac:adf-attribute key="panel-type">note</ac:adf-attribute><ac:adf-content><p>In a new panel.</p></ac:adf-content></ac:adf-node><ac:adf-fallback><div><p>In a new panel.</p></div></ac:adf-fallback></ac:adf-extension>
+<ac:structured-macro ac:name="toc" /><ac:image><ri:attachment ri:filename="a.png" /></ac:image><hr /><p /><p><br /></p>
+<p>Status is <ac:structured-macro ac:name="status"><ac:parameter ac:name="colour">Red</ac:parameter><ac:parameter ac:name="title">Deprecated</ac:parameter></ac:structured-macro> since <time datetime="2026-12-01" />.</p>
+<p>Read <ac:link><ri:page ri:content-title="Retry policy" /></ac:link> or <ac:link><ri:page ri:content-title="Other" /><ac:link-body>this one</ac:link-body></ac:link>.</p>
+<ac:layout><ac:layout-section ac:type="two_equal"><ac:layout-cell><p>Left</p></ac:layout-cell><ac:layout-cell><p>Right</p></ac:layout-cell></ac:layout-section></ac:layout>
+<p>Line one.<br />Line two.</p>

@@ -31,7 +31,6 @@ import { readPage } from "./page.js";
 import { spellPointer, valueAt, valueText } from "./pointer.js";
 import { parseLines } from "./range.js";
 import { misplacedMarkerAt, movedUnit, unitText } from "./reanchor.js";
-import { shortCommit } from "./spell.js";
 import { ANY_FENCE, isMarkerLine } from "./statements.js";
 
 /**
@@ -178,6 +177,11 @@ export interface ClaimHistoryInput {
   git: GitClient;
   /** The manifest that owns the entry, at the path the config declares now. */
   manifest?: string;
+  /**
+   * The history is a page's numbered versions in another system (0138). Its
+   * entry was never on the page, so no version can show the entry's birth.
+   */
+  versions?: boolean;
   /** Commits to read. Defaults to `MAX_PAGE_COMMITS`. */
   cap?: number;
   /** The encryption key, for a keyed claim pin. */
@@ -448,6 +452,7 @@ export async function claimHistory(input: ClaimHistoryInput): Promise<ClaimHisto
     examined.push(then);
     const found = anchorHeldAt(input, then);
     if (found.kind === "found") return baselineAt(i, then, found);
+    if (input.versions === true) continue;
     const written = await stillWritten(input, commit.sha, shown.text);
     if (written.born) born = true;
     if (written.stop) {
@@ -495,7 +500,7 @@ export function claimDiff(input: {
     tail++;
   }
   const out = [
-    `--- ${input.file}@${shortCommit(input.commit)}:${input.was.at}`,
+    `--- ${input.file}@${input.commit.slice(0, 7)}:${input.was.at}`,
     `+++ ${input.file}:${input.now.at}`,
   ];
   for (const line of a.slice(0, head)) out.push(` ${line}`);

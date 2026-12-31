@@ -28,7 +28,7 @@ sample-questions:
 graph:
   label: Set up citations in one repository
   type: task
-last-updated: 2026-11-06
+last-updated: 2026-12-31
 tags:
   - setup
   - configuration
@@ -40,6 +40,7 @@ next-steps:
   - /manni/cite/set-up/citations-in-a-sidecar/
   - /manni/cite/set-up/require-citations/
   - /manni/cite/set-up/public-docs-private-code/
+  - /manni/cite/set-up/confluence-and-word/
   - /manni/cite/ci/
 related-pages:
   - /manni/cite/fix/
@@ -252,7 +253,8 @@ rule.
 
 {/* cite default-entry-in-frontmatter */}
 By default an entry goes into the page's own frontmatter, and nothing in the
-body repeats it. Two things change that, and each has a page of its own.
+body repeats it. A sidecar changes that. So does a page manni only reads, in
+Confluence or Word.
 
 <CardGrid>
   <LinkCard
@@ -269,6 +271,11 @@ body repeats it. Two things change that, and each has a page of its own.
     title="Public docs, private code"
     href="/manni/cite/set-up/public-docs-private-code/"
     description="Encrypt a private repository's source paths, so a public docs site can cite it without publishing them."
+  />
+  <LinkCard
+    title="Cite from Confluence and Word"
+    href="/manni/cite/set-up/confluence-and-word/"
+    description="Pin a runbook's sentences to code, and fail the pull request that makes the runbook wrong."
   />
   <LinkCard
     title="Run it in CI"

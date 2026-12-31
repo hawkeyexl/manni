@@ -34,6 +34,7 @@ import {
 } from "../types.js";
 import { REPO_PATTERN } from "./range.js";
 import { isCiteRule } from "./severity.js";
+import { Systems } from "./systems.js";
 
 export const CITE_SECTION = "cite";
 
@@ -329,6 +330,10 @@ export interface CiteRunOptions {
   resolvesSources?: boolean;
   /** Defaults to `process.env`; a test hands in its own. */
   env?: NodeJS.ProcessEnv;
+  /** `false` for a run that decrypts nothing: no key is asked for, so a malformed one is no matter. */
+  readsKey?: boolean;
+  /** `--offline`: no system is asked for a page. Absent on a command with no such flag. */
+  offline?: boolean;
 }
 
 /** The stdin token, repeated so this module does not depend on the file loader above it. */
@@ -385,11 +390,20 @@ export async function resolveCiteRun(opts: CiteRunOptions): Promise<CiteRun> {
   // as before: a piped page is a run of its own.
   const fromCollections = wanted.length > 0 || opts.inputs.length === 0;
   const collectionPaths = fromCollections ? collections.flatMap((c) => c.paths) : [];
+  const systems = new Systems(file?.tools ?? {}, {
+    env,
+    offline: opts.offline === true,
+    ...(opts.offline === undefined ? {} : { unset: "Set it, or pass --offline to skip what needs it." }),
+  });
+  const collectionSystems = fromCollections ? collections.flatMap((c) => c.remote?.paths ?? []) : [];
+  const typed = opts.inputs.map((input) => systems.named(input));
+  const typedSystems = typed.filter((input) => systems.covers(input, cwd));
+  const typedFiles = typed.filter((input) => !typedSystems.includes(input));
   // Stdin keeps its typed position; the globs follow it in declaration order.
-  const inputs = fromCollections ? [...opts.inputs, ...collectionPaths] : opts.inputs;
+  const inputs = [...typedFiles, ...collectionPaths];
   // Only a path needs a base, so it follows the globs when they contributed
   // and stays at the working directory otherwise — stdin included.
-  const base = collectionPaths.length > 0 && loaded ? loaded.dir : cwd;
+  const base = collectionPaths.length + collectionSystems.length > 0 && loaded ? loaded.dir : cwd;
 
   let root: string;
   if (opts.root !== undefined) {
@@ -414,17 +428,24 @@ export async function resolveCiteRun(opts: CiteRunOptions): Promise<CiteRun> {
   // names it.
   const repos: Record<string, string> = {};
   if (loaded && config?.repos !== undefined) {
-    for (const [name, dir] of Object.entries(config.repos)) repos[name] = resolve(loaded.dir, dir);
+    for (const [name, dir] of Object.entries(config.repos)) {
+      if (systems.has(name)) {
+        throw new CiteError(`${loaded.source}: cite.repos.${name} is also a system under tools. Rename the repo.`);
+      }
+      repos[name] = resolve(loaded.dir, dir);
+    }
   }
-  for (const [name, dir] of Object.entries(opts.repos ?? {})) repos[name] = resolve(cwd, dir);
+  for (const [name, dir] of Object.entries(opts.repos ?? {})) {
+    if (systems.has(name)) throw new CiteError(`--repo ${name} is also a system under tools. Rename the repo.`);
+    repos[name] = resolve(cwd, dir);
+  }
 
   // The family key, from the environment or the file's top level. A
   // malformed one is refused here, before any page is read.
-  const { key, source: keySource } = resolveEncryptionKey({
-    env,
-    file,
-    toError: (message) => new CiteError(message),
-  });
+  const { key, source: keySource } =
+    opts.readsKey === false
+      ? { key: undefined, source: "none" as const }
+      : resolveEncryptionKey({ env, file, toError: (message) => new CiteError(message) });
 
   return {
     config,
@@ -435,6 +456,8 @@ export async function resolveCiteRun(opts: CiteRunOptions): Promise<CiteRun> {
     ...(loaded ? { configDir: loaded.dir, configPath: loaded.path, configSource: loaded.source } : {}),
     root,
     repos,
+    systems,
+    systemInputs: [...typedSystems, ...collectionSystems],
     key,
     keySource,
     ...(file === null ? {} : { configFile: file }),
