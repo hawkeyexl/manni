@@ -183,6 +183,17 @@ describe("applyGraphFields", () => {
       expect(result.content).not.toContain("graph:");
     });
 
+    // Line pins count from the first line after the block, and some of them live
+    // in a manifest this writer never sees. So the text must not move.
+    it.each(["# Title\n\nBody.\n", "\n# Title\n", "# Title\r\n\r\nBody.\r\n"])(
+      "puts a new block straight above the text: %j",
+      (content) => {
+        const eol = content.includes("\r\n") ? "\r\n" : "\n";
+        const result = applyGraphFields(content, "a.md", { label: "X" });
+        expect(result.content).toBe(["---", "graph:", "  label: X", "---", content].join(eol));
+      },
+    );
+
     it("creates a block carrying both keys when the file has no frontmatter", () => {
       const result = applyGraphFields(
         "# Title\n\nBody.\n",

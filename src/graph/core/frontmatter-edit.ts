@@ -167,7 +167,7 @@ export function applyGraphFields(
     let block = doc.toString({ lineWidth: 0 });
     if (eol === "\r\n") block = block.replace(/(?<!\r)\n/g, "\r\n");
     return {
-      content: `---${eol}${block}---${eol}${eol}${content}`,
+      content: `---${eol}${block}---${eol}${content}`,
       applied: entries.map(([k]) => k),
       skipped: [],
     };
