@@ -79,6 +79,7 @@ export async function answerTo(
   const res = await get(url, { accept: "application/json", retryLimited: true, ...opts });
   if (res instanceof Error) throw new PageReadError(`${label} could not be read: ${res.message}.`);
   const read = await readCapped(res);
+  if (read instanceof Error) throw new PageReadError(`${label} could not be read: ${read.message}.`);
   if (read === undefined) {
     throw new PageReadError(`${label} is too large: the response exceeds the ${String(HTTP_MAX_BYTES)}-byte limit.`);
   }

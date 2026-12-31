@@ -168,7 +168,8 @@ export function confluenceReader(
     if (opts.gateway === undefined && !hostname.endsWith(".atlassian.net")) return undefined;
     const res = await get(`${origin}/_edge/tenant_info`, { accept: "application/json" });
     if (res instanceof Error || !res.ok) return undefined;
-    const cloudId = text(field(parse(await readCapped(res)), "cloudId"));
+    const body = await readCapped(res);
+    const cloudId = body instanceof Error ? "" : text(field(parse(body), "cloudId"));
     return /^[\w-]+$/.test(cloudId) ? `${opts.gateway ?? GATEWAY}/${cloudId}/wiki/api/v2` : undefined;
   };
 

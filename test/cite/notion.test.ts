@@ -104,6 +104,19 @@ describe("a page's text", () => {
     }
   });
 
+  it("names the page when an answer stops halfway", async () => {
+    const real = globalThis.fetch;
+    const body = new ReadableStream({
+      pull: (c) => { c.error(new DOMException("The operation was aborted due to timeout", "TimeoutError")); },
+    });
+    globalThis.fetch = () => Promise.resolve(new Response(body, { status: 200 }));
+    try {
+      expect(await refusal(reader().page(ID))).toBe(`${PAGE} could not be read: timed out before the whole answer arrived.`);
+    } finally {
+      globalThis.fetch = real;
+    }
+  });
+
   it("never repeats a token, whatever is wrong with it", async () => {
     expect(await refusal(reader("").page(ID))).toBe('notion: the environment variable NOTION_TOKEN named by "tokenEnv" is not set. Set it.');
     expect(await refusal(reader("ntn_\nsecret").page(ID))).toBe("notion: NOTION_TOKEN holds a character a token cannot, such as a line break. Set it again.");
@@ -123,6 +136,7 @@ describe("a page's text", () => {
     [`https://www.notion.so/acme/Service-limits-${ID}?pvs=4`, ID],
     [`https://www.notion.so/${ID}#${"a".repeat(32)}`, ID],
     [`https://acme.notion.site/Service-limits-${ID}`, ID],
+    [`https://www.notion.so/acme/Service-limits-${ID}/`, ID],
     // A row opened over its database: the page is in the query.
     [`https://www.notion.so/acme/${"b".repeat(32)}?v=${"c".repeat(32)}&p=${ID}&pm=s`, ID],
     [`notion:${DASHED.toUpperCase()}`, ID],

@@ -517,12 +517,12 @@ manni reads the page as lines of text and pins those:
 | A table row | One line, with its cells joined by ` \| ` |
 | A code block | Its own lines, with every space kept |
 | A toggle, a column, a tab or a synced block | Its contents, in order, after its own text |
-| A mention, a date, or a link to a page | Its text, in the line it sits in |
+| A mention of a page or a person, a date, or a link in the text | Its text, in the line it sits in |
 | Bold, links, colors, bullets, heading levels, icons and whether a to-do is done | Dropped, so restyling a sentence changes no pin |
 | A run of spaces, or a line break inside a paragraph | One space |
 | An empty block or a divider | Skipped |
 | An image, a file, an embed or a bookmark, with its caption | Dropped |
-| A page or a database inside the page, or AI meeting notes | Dropped. Cite an inner page by its own id |
+| A page or a database inside the page, a "Link to page" block, or AI meeting notes | Dropped. Cite an inner page by its own id |
 
 manni only reads the page. Its entries live in a
 [citations manifest](/manni/cite/reference/configuration/#the-citations-manifest),

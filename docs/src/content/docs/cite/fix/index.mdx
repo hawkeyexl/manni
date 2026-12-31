@@ -585,6 +585,16 @@ timeout: confluence:12345 is not there, or CONFLUENCE_TOKEN cannot see it. Check
 **Fix.** Open the page as the token's owner. If it is there, give the token
 access. If it is gone, `manni cite remove --only timeout` drops the entry.
 
+A [Notion page](/manni/cite/reference/citations/#notion-pages) reads the same way
+whether it is gone, in the trash, or not shared:
+
+```
+timeout: notion:4472dc6740bc8159a139d142577ef202 is not there, or is not shared with the connection NOTION_TOKEN belongs to. Check the page and the token before removing the entry.
+```
+
+**Fix.** Open the page in Notion. If it is there, share it with the connection
+from the page's **•••** menu.
+
 ## Anchor and entry rules
 
 ### marker-orphan

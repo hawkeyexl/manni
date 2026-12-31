@@ -103,8 +103,11 @@ export function isHeaderValue(value: string): boolean {
   return /^[\t\x20-\x7e\x80-\xff]*$/.test(value);
 }
 
-/** A body as text, or undefined once it exceeds `maxBytes`; content-length is advisory. */
-export async function readCapped(res: Response, maxBytes: number = HTTP_MAX_BYTES): Promise<string | undefined> {
+/**
+ * A body as text, undefined once it exceeds `maxBytes`, or the `Error` that cut
+ * it short: the request's timeout covers the body too. Content-length is advisory.
+ */
+export async function readCapped(res: Response, maxBytes: number = HTTP_MAX_BYTES): Promise<string | undefined | Error> {
   const body = res.body;
   if (!body) return "";
   // `Response.body` is typed `ReadableStream<any>`; name the chunk type once
@@ -113,16 +116,21 @@ export async function readCapped(res: Response, maxBytes: number = HTTP_MAX_BYTE
   const reader = body.getReader() as ReadableStreamDefaultReader<Uint8Array>;
   const chunks: Uint8Array[] = [];
   let total = 0;
-  for (;;) {
-    const { done, value }: { done: boolean; value?: Uint8Array } =
-      await reader.read();
-    if (done || value === undefined) break;
-    total += value.byteLength;
-    if (total > maxBytes) {
-      await reader.cancel();
-      return undefined;
+  try {
+    for (;;) {
+      const { done, value }: { done: boolean; value?: Uint8Array } =
+        await reader.read();
+      if (done || value === undefined) break;
+      total += value.byteLength;
+      if (total > maxBytes) {
+        await reader.cancel();
+        return undefined;
+      }
+      chunks.push(value);
     }
-    chunks.push(value);
+  } catch (err) {
+    if (err instanceof Error && err.name === "TimeoutError") return new Error("timed out before the whole answer arrived");
+    return new Error(err instanceof Error ? err.message : String(err));
   }
   return Buffer.concat(chunks).toString("utf8");
 }

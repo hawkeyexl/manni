@@ -505,6 +505,13 @@
     }
   },
   {
+    "type": "link_to_page",
+    "link_to_page": {
+      "type": "page_id",
+      "page_id": "x"
+    }
+  },
+  {
     "type": "child_page",
     "child_page": {
       "title": "A page of its own"

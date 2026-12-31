@@ -126,7 +126,7 @@ export function notionReader(
       const { hostname, pathname, searchParams } = new URL(input);
       if (!SITE.test(hostname)) return undefined;
       // A row opened over its database is named in the query.
-      return trailingId(searchParams.get("p") ?? "") ?? trailingId(pathname.split("/").pop() ?? "") ?? null;
+      return trailingId(searchParams.get("p") ?? "") ?? trailingId(pathname.replace(/\/$/, "").split("/").pop() ?? "") ?? null;
     },
   };
 }

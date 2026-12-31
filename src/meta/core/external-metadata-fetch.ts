@@ -78,6 +78,9 @@ export async function fetchExternalMetadata(
     );
   }
   const text = await readCapped(res, maxBytes);
+  if (text instanceof Error) {
+    throw new DocmetaError(`Manifest ${url} could not be fetched: ${text.message}`);
+  }
   if (text === undefined) {
     throw new DocmetaError(
       `Manifest ${url} is too large: the response exceeds the ${maxBytes}-byte limit.`,
