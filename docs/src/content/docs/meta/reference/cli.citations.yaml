@@ -341,9 +341,9 @@ docs/src/content/docs/meta/reference/cli.mdx:
         integrity: sha256-bdfb2b6b20d43390b109a9120dcdc9c57b1303c245bc97faaebfa421b202afad
       source:
         file: src/meta/commands/derive.ts
-        lines: 322-324
+        lines: 320-322
         integrity: sha256-d2e378c81b14f794980ae7cb50fd8841cca6e892b2cd5a487acb328a2c250115
-        commit-sha: cb74827009894c38f8646504ae9eb4a2745761a9
+        commit-sha: 0e473f100baea05421763b5027e9f055411e1028
     - id: stdin-is-read-beside-named-paths
       claim:
         lines: 1846-1851
@@ -978,9 +978,9 @@ docs/src/content/docs/meta/reference/cli.mdx:
         integrity: sha256-134dbc0a611f11e8ab66a603874641071e75418d3e5607a22115cb0d3817c725
       source:
         file: src/meta/commands/derive.ts
-        lines: 1252-1254
+        lines: 1240-1242
         integrity: sha256-94d4c7dac32e082f38ba9922c980d8a14818d2b1746b071a5e8768ca9625aa97
-        commit-sha: cb74827009894c38f8646504ae9eb4a2745761a9
+        commit-sha: 0e473f100baea05421763b5027e9f055411e1028
     - id: derive-exit-1-unreadable-or-unwritable
       claim:
         integrity: sha256-134dbc0a611f11e8ab66a603874641071e75418d3e5607a22115cb0d3817c725
@@ -1026,17 +1026,17 @@ docs/src/content/docs/meta/reference/cli.mdx:
         integrity: sha256-7e87bbc3d6650b0aa21256f435767ea8de4ae227867c718c674deedfdba67462
       source:
         file: src/meta/commands/derive.ts
-        lines: 1236
+        lines: 1224
         integrity: sha256-4b5cee2b6ceaff0d81251bbe5a37cdb04ac862c85ff84787c7384306b1e77520
-        commit-sha: cb74827009894c38f8646504ae9eb4a2745761a9
+        commit-sha: 0e473f100baea05421763b5027e9f055411e1028
     - id: derive-json-run-shape
       claim:
         integrity: sha256-3a72b7552e4c7dbbf05753a19228a3341cd8b30a56fe468dd43f73aeb1c6d856
       source:
         file: src/meta/commands/derive.ts
-        lines: 1234-1240
+        lines: 1222-1228
         integrity: sha256-9ec1286e59841da5df7ce4e085fa5d43e2d1d5f9cc88447f0f52f6dc103ccb99
-        commit-sha: cb74827009894c38f8646504ae9eb4a2745761a9
+        commit-sha: 0e473f100baea05421763b5027e9f055411e1028
     - id: derive-check-renders-a-stale-finding
       claim:
         integrity: sha256-3a72b7552e4c7dbbf05753a19228a3341cd8b30a56fe468dd43f73aeb1c6d856
@@ -1128,9 +1128,9 @@ docs/src/content/docs/meta/reference/cli.mdx:
         integrity: sha256-483eaf04d4dd779a79ee563f6a5152b636f5208c3600a792479777e30002f1c8
       source:
         file: src/meta/commands/derive.ts
-        lines: 1012-1017
+        lines: 1010-1015
         integrity: sha256-ca4ca66e3ab5e241ea09b115ada52a65e7920329c3c7112d1deeb783791f25bc
-        commit-sha: cb74827009894c38f8646504ae9eb4a2745761a9
+        commit-sha: 0e473f100baea05421763b5027e9f055411e1028
     - id: provenance-judged-range-by-range
       claim:
         integrity: sha256-483eaf04d4dd779a79ee563f6a5152b636f5208c3600a792479777e30002f1c8
@@ -1144,9 +1144,9 @@ docs/src/content/docs/meta/reference/cli.mdx:
         integrity: sha256-c7380e6ed1c09acaa9f23460aff9428fcb46ba4a3bd2b2af4ec2a691182fd9d3
       source:
         file: src/meta/commands/derive.ts
-        lines: 846
+        lines: 844
         integrity: sha256-94da4c91d3be48e2de8b1abc3a6efa13deb85901f723411b6585c0a6898f1824
-        commit-sha: cb74827009894c38f8646504ae9eb4a2745761a9
+        commit-sha: 0e473f100baea05421763b5027e9f055411e1028
     - id: lists-compare-as-sets
       claim:
         integrity: sha256-c7380e6ed1c09acaa9f23460aff9428fcb46ba4a3bd2b2af4ec2a691182fd9d3
@@ -1205,9 +1205,9 @@ docs/src/content/docs/meta/reference/cli.mdx:
         integrity: sha256-b8fc1f95a86e27962d2280bfa36efc3ac0479fe4d8b332aa5438003315848170
       source:
         file: src/meta/commands/derive.ts
-        lines: 371
+        lines: 369
         integrity: sha256-ee3d3b31989fc86a888fcb047f65400c19e4f8c7816bdc134cde8bf34609d00d
-        commit-sha: cb74827009894c38f8646504ae9eb4a2745761a9
+        commit-sha: 0e473f100baea05421763b5027e9f055411e1028
     - id: derive-moved-range-is-not-a-finding
       claim:
         lines: 1191
@@ -1223,45 +1223,45 @@ docs/src/content/docs/meta/reference/cli.mdx:
         integrity: sha256-c87a11562d3c631d5ca60fffba48d8400bd745cb12f19e117cabcf12b5f592c7
       source:
         file: src/meta/commands/derive.ts
-        lines: 301-303
+        lines: 299-301
         integrity: sha256-a705dba19660af30fabadbea5f51af206adbbb5cc3bf29da5839ed3df3971aab
-        commit-sha: cb74827009894c38f8646504ae9eb4a2745761a9
+        commit-sha: 0e473f100baea05421763b5027e9f055411e1028
     - id: generated-by-values-are-trimmed
       claim:
         lines: 1189
         integrity: sha256-c87a11562d3c631d5ca60fffba48d8400bd745cb12f19e117cabcf12b5f592c7
       source:
         file: src/meta/commands/derive.ts
-        lines: 1258-1260
+        lines: 1246-1248
         integrity: sha256-caa5cbf9d4ba4dce20373ed6a79f0f2bdbe082e46a9d099f2c1ccd45c07eed51
-        commit-sha: cb74827009894c38f8646504ae9eb4a2745761a9
+        commit-sha: 0e473f100baea05421763b5027e9f055411e1028
     - id: generated-by-without-provenance-is-exit-2
       claim:
         lines: 1189
         integrity: sha256-c87a11562d3c631d5ca60fffba48d8400bd745cb12f19e117cabcf12b5f592c7
       source:
         file: src/meta/commands/derive.ts
-        lines: 350-354
+        lines: 348-352
         integrity: sha256-5aae878a30f3902992c15934bfe026c8f6bba3ec0369d9bcf88d5b038895262c
-        commit-sha: cb74827009894c38f8646504ae9eb4a2745761a9
+        commit-sha: 0e473f100baea05421763b5027e9f055411e1028
     - id: generated-by-no-uncommitted-lines-is-a-notice
       claim:
         lines: 1189
         integrity: sha256-c87a11562d3c631d5ca60fffba48d8400bd745cb12f19e117cabcf12b5f592c7
       source:
         file: src/meta/commands/derive.ts
-        lines: 969-978
+        lines: 967-976
         integrity: sha256-f385dec7a920c80ae27655b179efefcc0e3167c615bdd8364e5086c585171d09
-        commit-sha: cb74827009894c38f8646504ae9eb4a2745761a9
+        commit-sha: 0e473f100baea05421763b5027e9f055411e1028
     - id: derive-sources-default-is-all-five
       claim:
         lines: 1188
         integrity: sha256-9b349d3d92b9ee408282c58537bcf40d8601c4c19e716b0db51dbd25d981c1fc
       source:
         file: src/meta/commands/derive.ts
-        lines: 1299
+        lines: 1287
         integrity: sha256-be7c215fc3e8e28a0ceb4568904045b0646ef280211512cf967bb91cc7b77723
-        commit-sha: cb74827009894c38f8646504ae9eb4a2745761a9
+        commit-sha: 0e473f100baea05421763b5027e9f055411e1028
     - id: derive-only-the-matching-platform-consulted
       claim:
         lines: 1188
@@ -1286,27 +1286,27 @@ docs/src/content/docs/meta/reference/cli.mdx:
         integrity: sha256-6cb348ba5c4bc940657dadfa19ce5a7377da187a269a7b1de0f172fa19318523
       source:
         file: src/meta/commands/derive.ts
-        lines: 322-324
+        lines: 320-322
         integrity: sha256-d2e378c81b14f794980ae7cb50fd8841cca6e892b2cd5a487acb328a2c250115
-        commit-sha: cb74827009894c38f8646504ae9eb4a2745761a9
+        commit-sha: 0e473f100baea05421763b5027e9f055411e1028
     - id: derive-range-only-beside-generated-by
       claim:
         lines: 1181
         integrity: sha256-6cb348ba5c4bc940657dadfa19ce5a7377da187a269a7b1de0f172fa19318523
       source:
         file: src/meta/commands/derive.ts
-        lines: 343-347
+        lines: 341-345
         integrity: sha256-cbe2807a3f1f5fcf14afc15068b97bd08f863fb01f014402600a6c64e73010a5
-        commit-sha: cb74827009894c38f8646504ae9eb4a2745761a9
+        commit-sha: 0e473f100baea05421763b5027e9f055411e1028
     - id: derive-range-on-a-directory-refused
       claim:
         lines: 1181
         integrity: sha256-6cb348ba5c4bc940657dadfa19ce5a7377da187a269a7b1de0f172fa19318523
       source:
         file: src/meta/commands/derive.ts
-        lines: 463-469
+        lines: 461-467
         integrity: sha256-6ad96e3f20f2028bb216141bf421d7f546adde53742d52b48882e3a3995f33b8
-        commit-sha: cb74827009894c38f8646504ae9eb4a2745761a9
+        commit-sha: 0e473f100baea05421763b5027e9f055411e1028
     - id: derive-range-split-at-the-last-suffix
       claim:
         lines: 1181
@@ -1322,9 +1322,9 @@ docs/src/content/docs/meta/reference/cli.mdx:
         integrity: sha256-b599a541cc52d5aa01fc44a1db4c39d4313b3077900f97cd37eb69f271889752
       source:
         file: src/meta/commands/derive.ts
-        lines: 1148-1149
+        lines: 1136-1137
         integrity: sha256-2e80414de7129dafe1a18bda94ad1461eeda3eb37c39bbcf192816773c9ed23c
-        commit-sha: cb74827009894c38f8646504ae9eb4a2745761a9
+        commit-sha: 0e473f100baea05421763b5027e9f055411e1028
     - id: meta-provenance-never-a-candidate
       claim:
         integrity: sha256-e97ae33826a7fd2a03c2ea0905b53cc5d4b695c2b4b2590a824797106312a8a7
@@ -2660,9 +2660,9 @@ docs/src/content/docs/meta/reference/cli.mdx:
         integrity: sha256-2a544753f35463c7535df024c1625419f0c32d47b268c4000555c8bf37fdd042
       source:
         file: src/meta/commands/derive.ts
-        lines: 1284-1287
+        lines: 1272-1275
         integrity: sha256-f3c1b94a7b898b59325810bd56c1b8c262df7b6d6650fbab201eefc5a29e6cf8
-        commit-sha: cb74827009894c38f8646504ae9eb4a2745761a9
+        commit-sha: 0e473f100baea05421763b5027e9f055411e1028
     - id: the-seven-derivable-fields
       claim:
         lines: 1187
@@ -2678,27 +2678,27 @@ docs/src/content/docs/meta/reference/cli.mdx:
         integrity: sha256-2a544753f35463c7535df024c1625419f0c32d47b268c4000555c8bf37fdd042
       source:
         file: src/meta/commands/derive.ts
-        lines: 363-367
+        lines: 361-365
         integrity: sha256-a543fd80e4bd14fa9e3cf5aacb77f98988e72a9c4497e87afd007cba19688825
-        commit-sha: cb74827009894c38f8646504ae9eb4a2745761a9
+        commit-sha: 0e473f100baea05421763b5027e9f055411e1028
     - id: nothing-to-derive-is-exit-2
       claim:
         lines: 1187
         integrity: sha256-2a544753f35463c7535df024c1625419f0c32d47b268c4000555c8bf37fdd042
       source:
         file: src/meta/commands/derive.ts
-        lines: 1277-1280
+        lines: 1265-1268
         integrity: sha256-2ea364edc3a89c343c159d458d62f3380edb5fc0e28a0f8230f9515437d8aa21
-        commit-sha: cb74827009894c38f8646504ae9eb4a2745761a9
+        commit-sha: 0e473f100baea05421763b5027e9f055411e1028
     - id: derive-no-config-requires-fields
       claim:
         lines: 1199
         integrity: sha256-0c6a403fcf860ce98fea5aff8dcd96e7a81f554a7dcf75356d8711ccf9853fbc
       source:
         file: src/meta/commands/derive.ts
-        lines: 337-340
+        lines: 335-338
         integrity: sha256-17c6cffed9b9b19e2018e26f45ac6953b6c9f03669a8e20fb3c5344a1ba477df
-        commit-sha: cb74827009894c38f8646504ae9eb4a2745761a9
+        commit-sha: 0e473f100baea05421763b5027e9f055411e1028
     - id: fill-offline-runs-only-a-downloaded-model
       claim:
         lines: 941

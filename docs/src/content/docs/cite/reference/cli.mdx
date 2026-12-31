@@ -772,9 +772,8 @@ output spells in the open.
 The claim's line in that first message is a file line, and it is where the
 sentence sits **after** the write. On a page whose entry went to the
 frontmatter, the new entry pushes the body down. So the number is larger than
-the one you typed, and the stored body line did not move. The exception is a
-page with no frontmatter whose first line is not empty. It also gains a blank line
-under the new block, so the stored body line moves down by one.
+the one you typed, and the stored body line did not move. That is also true of a
+page that had no frontmatter before.
 
 One notice goes to stderr while the entry is still written. It fires when the
 claim's text appears somewhere else on the page. A later move of that sentence

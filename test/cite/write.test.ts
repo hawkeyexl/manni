@@ -104,7 +104,7 @@ describe("appendFrontmatterCitation", () => {
     const out = appendFrontmatterCitation(page, "markdown", entry);
     expect(citationsOf(out)).toEqual([entry]);
     expect(out.startsWith("---\ncitations:\n")).toBe(true);
-    expect(out.endsWith("---\n\n# Limits\n\nThe fetch timeout is 10 seconds.\n")).toBe(true);
+    expect(out.endsWith("---\n# Limits\n\nThe fetch timeout is 10 seconds.\n")).toBe(true);
   });
 
   it("keeps a BOM", () => {
