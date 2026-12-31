@@ -323,7 +323,7 @@ export function appendArtifactEvals(
   const stripped = bom ? content.slice(1) : content;
 
   if (format === undefined) {
-    const eol: "\n" | "\r\n" = stripped.includes("\r\n") ? "\r\n" : "\n";
+    const eol: "\n" | "\r\n" = /\r?\n/.exec(stripped)?.[0] === "\r\n" ? "\r\n" : "\n";
     const doc = new Document({
       metadata: { evals: entries.map(entryObject) },
     });

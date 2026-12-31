@@ -270,10 +270,12 @@ describe("applyFrontmatter — JSON", () => {
 });
 
 describe("applyFrontmatter — creating a block", () => {
-  it("prepends a YAML block above a leading heading", () => {
+  // Line pins count from the first line after the block, and some of them live
+  // in a manifest this writer never sees. So the text must not move at all.
+  it("prepends a YAML block and leaves the text's own lines where they were", () => {
     const content = fx("no-block.md");
     const out = applyFrontmatter(content, { type: "concept" });
-    expect(out).toBe(`---\ntype: concept\n---\n\n${content}`);
+    expect(out).toBe(`---\ntype: concept\n---\n${content}`);
   });
 
   it("emits the requested flavor", () => {
@@ -283,7 +285,7 @@ describe("applyFrontmatter — creating a block", () => {
     expect(out.startsWith('+++\ntype = "concept"\n+++\n')).toBe(true);
   });
 
-  it("adds no trailing blank line for empty content", () => {
+  it("adds nothing after the block for empty content", () => {
     expect(applyFrontmatter("", { type: "concept" })).toBe(
       "---\ntype: concept\n---\n",
     );
@@ -294,7 +296,7 @@ describe("applyFrontmatter — creating a block", () => {
     // front matter block.
     const content = "# Body\n\n```\nembedded\r\n```\n";
     const out = applyFrontmatter(content, { type: "concept" });
-    expect(out).toBe(`---\ntype: concept\n---\n\n${content}`);
+    expect(out).toBe(`---\ntype: concept\n---\n${content}`);
   });
 });
 
@@ -334,7 +336,7 @@ describe("applyFrontmatter — hostile input", () => {
 
   it("inserts the new block after a BOM, never before it", () => {
     const out = applyFrontmatter("﻿# Body\n", { type: "concept" });
-    expect(out).toBe("﻿---\ntype: concept\n---\n\n# Body\n");
+    expect(out).toBe("﻿---\ntype: concept\n---\n# Body\n");
   });
 
   it("preserves the absence of a trailing newline", () => {

@@ -4,6 +4,13 @@
 4.13.1. Entries below that version are docmeta releases; the repository
 history is the same one.
 
+## [4.35.3](https://github.com/hawkeyexl/manni/compare/v4.35.2...v4.35.3) (2026-12-31)
+
+
+### Bug Fixes
+
+* **meta:** keep a page's lines in place when its first frontmatter is added ([#338](https://github.com/hawkeyexl/manni/issues/338)) ([d126ab2](https://github.com/hawkeyexl/manni/commit/d126ab2bf22c14950545fc9a8cbf1ec7687b0890))
+
 ## [4.35.2](https://github.com/hawkeyexl/manni/compare/v4.35.1...v4.35.2) (2026-12-31)
 
 
