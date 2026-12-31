@@ -118,6 +118,23 @@ describe("a Confluence page as a source", () => {
     expect(sourceOf(await check()).status).toBe("current");
   });
 
+  it("reads a page's versions once, however many entries cite it, and past one it cannot read", async () => {
+    await add("confluence:12345:2");
+    await add("confluence:12345:3", { id: "team", pageLines: undefined });
+    site.pages["12345"]?.versions.push("<p>broken", body(90).replace("600", "900"));
+    site.requests.length = 0;
+    const run = await check();
+    expect(run.pages.flatMap((p) => p.citations.map((c) => [c.source.status, c.source.baselineVersion]))).toEqual([
+      ["changed", "3"],
+      ["changed", "3"],
+    ]);
+    // The page as it is, then one list that carries every version's text.
+    expect(site.requests.map((r) => r.replace(/^.*\/pages\//, "").split(" ")[0])).toEqual([
+      "12345?body-format=storage",
+      "12345/versions?body-format=storage&limit=25",
+    ]);
+  });
+
   it("follows a line that moved on the page", async () => {
     await add("confluence:12345:2");
     site.pages["12345"]?.versions.push(`<p>New first line.</p>${body(60)}`);

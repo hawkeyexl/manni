@@ -152,6 +152,16 @@ describe("a page's history", () => {
     expect(await git.showFile("9", "")).toEqual({ missing: "unreadable" });
   });
 
+  it("says the same when a version is asked for before the list", async () => {
+    const { site, read } = await reader();
+    site.pages["12345"] = { title: "T", versions: ["<p>Ten.</p>", "<p>broken", "<p>Thirty.</p>"] };
+    expect(await read.history("12345").showFile("2", "")).toEqual({ missing: "unreadable" });
+    expect(await read.history("12345").showFile("1", "")).toEqual({ text: "Ten." });
+    // An outage is still an outage, not a version nobody can read.
+    site.failures = [{ status: 503 }, { status: 503 }];
+    await expect(read.history("12345").showFile("3", "")).rejects.toThrow("confluence:12345 could not be read: HTTP 503.");
+  });
+
   it("reads at most 25 versions, and says the list was cut", async () => {
     const { site, read } = await reader();
     site.pages["12345"] = { title: "Long", versions: Array.from({ length: 30 }, (_, i) => `<p>${String(i + 1)}</p>`) };
