@@ -647,9 +647,9 @@ docs/src/content/docs/cite/fix/index.mdx:
         integrity: sha256-39a7362377e381b4cb03a8356b8207b017d579abc55ec3e1c1f5593951d84e2d
       source:
         file: src/cite/core/config.ts
-        lines: 389-404
+        lines: 391-406
         integrity: sha256-362ae92d841ad81966b0fb1b3dc2244598d44dcee097e98dd57650ad52a50ed0
-        commit-sha: 75de4fa053ab0245d4ca8f900ef1a15d130a65d4
+        commit-sha: e9dcd6a20596d87d59c17c35120f00549e274a6d
     - id: no-config-no-sidecar
       claim:
         lines: 747-748
@@ -674,9 +674,9 @@ docs/src/content/docs/cite/fix/index.mdx:
         integrity: sha256-045efe64a562de93f7bf62d08ababbce49159b7992227362e697e0941bed547f
       source:
         file: src/cite/commands/check.ts
-        lines: 443-445
+        lines: 455-457
         integrity: sha256-d51b978f9fa088753d24578d22c1dbbd55f75f157ec76b756d82b78ad164740e
-        commit-sha: 56a11419bf71450868df00180ed25fc556aa214d
+        commit-sha: e9dcd6a20596d87d59c17c35120f00549e274a6d
     - id: exit-table-one-update
       claim:
         lines: 756

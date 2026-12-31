@@ -141,9 +141,9 @@ docs/src/content/docs/key/set-up/index.mdx:
         integrity: sha256-8371aae72036debefa3d6a991bef512665abcd4c5a84416b459b0584e1f4cb96
       source:
         file: src/key/commands/rotate.ts
-        lines: 729-734
+        lines: 733-738
         integrity: sha256-5e9d429885c50bf125fcb5ec3ed862f7337ace9eeaef13d5642ad77027a9488f
-        commit-sha: 56a11419bf71450868df00180ed25fc556aa214d
+        commit-sha: e9dcd6a20596d87d59c17c35120f00549e274a6d
     - id: env-key-replaced-by-you
       claim:
         integrity: sha256-8371aae72036debefa3d6a991bef512665abcd4c5a84416b459b0584e1f4cb96

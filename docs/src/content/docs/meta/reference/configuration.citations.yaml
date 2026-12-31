@@ -750,9 +750,9 @@ docs/src/content/docs/meta/reference/configuration.mdx:
         integrity: sha256-8080f58b9c4bc4e7a2422781b43bb79a468899bbd06483534b79568f22a69405
       source:
         file: src/shared/http.ts
-        lines: 73-77
+        lines: 76-80
         integrity: sha256-700adc41b17abd084b6d495b4fee137db9c61cee1312b150fbbb52021b65d837
-        commit-sha: 14d3dbdea83553f42aa42d6c6ab8024612799d07
+        commit-sha: e9dcd6a20596d87d59c17c35120f00549e274a6d
     - id: manifest-body-cap-message
       claim:
         lines: 820

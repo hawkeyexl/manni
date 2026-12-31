@@ -33,9 +33,9 @@ docs/src/content/docs/cite/get-started/index.mdx:
         integrity: sha256-ebb876f939c27df3f6d82751d2fb89d27c065f610bee15f81baf79ce6d208694
       source:
         file: src/cite/commands/check.ts
-        lines: 383-394
+        lines: 395-406
         integrity: sha256-f5d72b7b89c8460408018e6f8979dfcc7d57a25f66d11ccea8b17ac59a2d9be7
-        commit-sha: 56a11419bf71450868df00180ed25fc556aa214d
+        commit-sha: e9dcd6a20596d87d59c17c35120f00549e274a6d
     - id: no-git-notice
       claim:
         lines: 26
@@ -194,9 +194,9 @@ docs/src/content/docs/cite/get-started/index.mdx:
         integrity: sha256-b7b0efde6dec3badb6eebbd57de35a21097d1fc6215167c7ed38597d6961e07c
       source:
         file: src/cite/core/config.ts
-        lines: 389-404
+        lines: 391-406
         integrity: sha256-362ae92d841ad81966b0fb1b3dc2244598d44dcee097e98dd57650ad52a50ed0
-        commit-sha: 75de4fa053ab0245d4ca8f900ef1a15d130a65d4
+        commit-sha: e9dcd6a20596d87d59c17c35120f00549e274a6d
     - id: one-row-per-citation
       claim:
         integrity: sha256-90702f030711b7eb8082ab66cedfaf540d13df1a13dc94bc18e5e27747f82816

@@ -201,9 +201,9 @@ docs/src/content/docs/cite/index.mdx:
         integrity: sha256-c00db02fefcbc92a7d3ba0c7277fc77c07c8a02ff927d7cf84ce8222808bd8a8
       source:
         file: src/cite/core/config.ts
-        lines: 366-372
+        lines: 368-374
         integrity: sha256-b150b31775d046124767d408d54b9051ecf245ea9eb430008e8ed8d2389b4ca9
-        commit-sha: 56a11419bf71450868df00180ed25fc556aa214d
+        commit-sha: e9dcd6a20596d87d59c17c35120f00549e274a6d
     - id: marker-edit-claim-changed
       claim:
         integrity: sha256-3c334acf66c513f2b73cc29805693432ae81ed0a3a606ea17e2e04cf5c534136
