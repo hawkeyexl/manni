@@ -15,9 +15,9 @@ docs/src/content/docs/cite/set-up/index.mdx:
         integrity: sha256-01ac0c6ae336cc9228561aa3cac460f74a037dd0280f6b646aa520df3136dc04
       source:
         file: src/cite/commands/add.ts
-        lines: 701
+        lines: 692
         integrity: sha256-2018bfcbdee1a809b08f071e6fa0e7a3e8d7c90078b5da437c99bd34a8ea3410
-        commit-sha: c3b1e71b4d3d623fe94ffb4c5159204821c25b89
+        commit-sha: 0e473f100baea05421763b5027e9f055411e1028
     - id: default-severities
       claim:
         lines: 25
@@ -186,9 +186,9 @@ docs/src/content/docs/cite/set-up/index.mdx:
         integrity: sha256-0a983049f2ef33fe50fb803b60faaf67673d973649f50d58b87d857c747b2dbd
       source:
         file: src/cite/commands/add.ts
-        lines: 726-727
+        lines: 717-718
         integrity: sha256-70e326fb7c7de4521eb9fdfb8fc00f18bf9a27208b42847f9ee6f8a90048f525
-        commit-sha: eba4c9bca25a858b6d6abe0225dc6e7af1caf136
+        commit-sha: 0e473f100baea05421763b5027e9f055411e1028
     - id: add-report-names-both-pins
       claim:
         lines: 107-108
@@ -204,9 +204,9 @@ docs/src/content/docs/cite/set-up/index.mdx:
         integrity: sha256-a6825d1cfb9a16569f817ce6d493d6a7800b0d67f79341019effe1e6f7a2749b
       source:
         file: src/cite/commands/add.ts
-        lines: 702-722
+        lines: 693-713
         integrity: sha256-3cae35e17f0e7edb52f6abad05bf846443f7d1c3b1a85a06533421a5e86f118a
-        commit-sha: eba4c9bca25a858b6d6abe0225dc6e7af1caf136
+        commit-sha: 0e473f100baea05421763b5027e9f055411e1028
     - id: claim-stored-as-body-lines
       claim:
         lines: 115-117
@@ -254,9 +254,9 @@ docs/src/content/docs/cite/set-up/index.mdx:
         integrity: sha256-8b133590d3d3304ede7ee0c9566716a6cb6bd1447daf8503dcd973de8e03e052
       source:
         file: src/cite/commands/add.ts
-        lines: 701
+        lines: 692
         integrity: sha256-2018bfcbdee1a809b08f071e6fa0e7a3e8d7c90078b5da437c99bd34a8ea3410
-        commit-sha: c3b1e71b4d3d623fe94ffb4c5159204821c25b89
+        commit-sha: 0e473f100baea05421763b5027e9f055411e1028
     - id: sources-walk-without-git
       claim:
         lines: 78-79

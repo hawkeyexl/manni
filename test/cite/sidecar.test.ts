@@ -18,7 +18,7 @@
  * of a sidecar is that the page is not touched.
  */
 import { afterEach, describe, expect, it } from "vitest";
-import { cpSync, mkdirSync, mkdtempSync, readFileSync, rmSync } from "node:fs";
+import { cpSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -34,6 +34,7 @@ import { CiteError } from "../../src/cite/errors.js";
 import { renderCheckGithub } from "../../src/cite/reporters/github.js";
 import { renderCheckPretty } from "../../src/cite/reporters/pretty.js";
 import { runKeyRotate } from "../../src/key/index.js";
+import { runQuery } from "../../src/meta/commands/query.js";
 import type { CheckRun } from "../../src/cite/types.js";
 import { makeTempRepo, removeTempRepo } from "../helpers/temp-repo.js";
 
@@ -556,5 +557,34 @@ describe("key rotate over a manifest", () => {
     expect(again.reencrypted).toBe(0);
     expect(again.skipped).toBe(0);
     expect(read(cwd, "citations.yaml")).toBe(manifest);
+  });
+});
+
+describe("a page that gets its first frontmatter from another command", () => {
+  it("keeps the claims its manifest pins, because the text's lines do not move", async () => {
+    const dir = mkdtempSync(join(tmpdir(), "manni-cite-sidecar-"));
+    temps.push(dir);
+    writeFileSync(join(dir, "limits.ts"), "export const TIMEOUT = 30;\n");
+    writeFileSync(join(dir, "pins.yaml"), "{}\n");
+    writeFileSync(join(dir, "page.md"), "# Limits\n\nRequests time out after 30 seconds.\n");
+    writeFileSync(
+      join(dir, "manni.config.yaml"),
+      'collections:\n  - name: site\n    paths: ["*.md"]\n    externalMetadata:\n      - file: pins.yaml\n        keys: [citations]\n',
+    );
+    await runAdd({
+      cwd: dir,
+      page: "page.md",
+      src: "limits.ts:1",
+      pageLines: { start: 3, end: 3 },
+      id: "timeout",
+      gitClient: noGit(),
+      env: {},
+    });
+
+    await runQuery({ cwd: dir, inputs: ["page.md"], sql: "UPDATE docs SET title = 'Limits'" });
+
+    expect(read(dir, "page.md")).toMatch(/^---\ntitle: Limits\n---\n# Limits\n/);
+    const report = pageOf(await check(dir, ["page.md"]), "page.md");
+    expect(report.citations.map((c) => c.claim?.status)).toEqual(["current"]);
   });
 });

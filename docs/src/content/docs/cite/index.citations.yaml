@@ -54,9 +54,9 @@ docs/src/content/docs/cite/index.mdx:
         integrity: sha256-d80931c2bd65b98036903d77f9f1e9f89b88d645e5b0c1a3a2d763366f1e1777
       source:
         file: src/cite/commands/add.ts
-        lines: 701
+        lines: 692
         integrity: sha256-2018bfcbdee1a809b08f071e6fa0e7a3e8d7c90078b5da437c99bd34a8ea3410
-        commit-sha: c3b1e71b4d3d623fe94ffb4c5159204821c25b89
+        commit-sha: 0e473f100baea05421763b5027e9f055411e1028
     - id: check-meta-formats
       claim:
         lines: 59
