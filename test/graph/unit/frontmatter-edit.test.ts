@@ -194,6 +194,18 @@ describe("applyGraphFields", () => {
       },
     );
 
+    it("keeps a byte-order mark at the start of the file, ahead of a new block", () => {
+      const bom = String.fromCharCode(0xfeff);
+      const result = applyGraphFields(`${bom}# Title\n`, "a.md", { label: "X" });
+      expect(result.content).toBe(`${bom}---\ngraph:\n  label: X\n---\n# Title\n`);
+    });
+
+    it("takes a new block's line ending from the first one in the file, not a stray CRLF", () => {
+      const content = "# Title\n\n```\npasted\r\n```\n";
+      const result = applyGraphFields(content, "a.md", { label: "X" });
+      expect(result.content).toBe(`---\ngraph:\n  label: X\n---\n${content}`);
+    });
+
     it("creates a block carrying both keys when the file has no frontmatter", () => {
       const result = applyGraphFields(
         "# Title\n\nBody.\n",

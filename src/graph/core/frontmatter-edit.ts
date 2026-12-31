@@ -145,7 +145,10 @@ export function applyGraphFields(
   if (split === null) {
     // No frontmatter — create a block holding only the graph key. Dotted
     // names nest here too, or `sections.intro.type` would become a literal key.
-    const eol: "\n" | "\r\n" = content.includes("\r\n") ? "\r\n" : "\n";
+    // The mark stays first in the file, and the first line ending decides, so
+    // a stray CRLF in pasted code does not, as meta's `createBlock` has it.
+    const bom = content.charCodeAt(0) === 0xfeff ? content.slice(0, 1) : "";
+    const eol = /\r?\n/.exec(content)?.[0] === "\r\n" ? "\r\n" : "\n";
     const nested: Record<string, unknown> = {};
     for (const [field, value] of entries) {
       const segments = field.split(".");
@@ -167,7 +170,7 @@ export function applyGraphFields(
     let block = doc.toString({ lineWidth: 0 });
     if (eol === "\r\n") block = block.replace(/(?<!\r)\n/g, "\r\n");
     return {
-      content: `---${eol}${block}---${eol}${content}`,
+      content: `${bom}---${eol}${block}---${eol}${content.slice(bom.length)}`,
       applied: entries.map(([k]) => k),
       skipped: [],
     };
