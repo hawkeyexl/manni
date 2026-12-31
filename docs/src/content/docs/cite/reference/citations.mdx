@@ -548,7 +548,9 @@ works as it does for a file, with these differences:
 
 - **A change names a version.** A Confluence source reads
   `changed since version 14, 2 versions`. The `json` report carries it as
-  `source.baselineVersion`. A system read by a command has no versions, so its
+  `source.baselineVersion`. Past the 25 versions manni reads, it reads
+  `changed, more than 25 versions ago`. A pin no version ever held reads
+  `never true: the pin held at no version of confluence:12345`. A system read by a command has no versions, so its
   source reads `changed`.
 - **A page that is not there** is `source-missing`, and the message names the token
   as the other explanation. A refused token or an outage stops the run (exit 2).

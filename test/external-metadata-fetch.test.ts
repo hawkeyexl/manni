@@ -104,6 +104,18 @@ describe("manifest URLs: fetching", () => {
     expect(auth).toBeUndefined();
   });
 
+  it("sends a token saved with a line break after it, and refuses one with a break inside, unsaid and at once", async () => {
+    server = await startSchemaServer({ "/m.yaml": { body: MANIFEST, contentType: "text/plain" } });
+    const from = (token: string): Promise<string> =>
+      fetchExternalMetadata(`${server?.url ?? ""}/m.yaml`, { tokenEnv: "PRIVATE_DOCS_TOKEN", env: { PRIVATE_DOCS_TOKEN: token } });
+    expect(await from("saved-token\r\n")).toBe(MANIFEST);
+    const started = Date.now();
+    const said = await from("saved\ntoken").catch((e: unknown) => String(e));
+    expect(said).toContain("could not be fetched: the credential is not a valid header value");
+    expect(said).not.toContain("saved");
+    expect(Date.now() - started).toBeLessThan(400);
+  });
+
   it("sends the bearer token tokenEnv names, and nothing about it in a failure", async () => {
     server = await startSchemaServer({
       "/m.yaml": { body: MANIFEST, contentType: "text/plain" },

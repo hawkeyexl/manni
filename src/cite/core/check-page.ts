@@ -326,7 +326,11 @@ export async function checkCitations(
       const end = await hidingSource(range, () => classifyCitation(entry, { ...classifyOpts, root, index: files, git }));
       source = asSystemEnd(end, checkout, range.encrypted);
       // A diff's header names the file, and an encrypted source is never named.
-      if (range.encrypted && source.diff !== undefined) source.diff = source.diff.slice(Math.max(0, source.diff.search(/^@@ /m)));
+      // One with no hunk, as git gives a binary file, is nothing but that header.
+      if (range.encrypted && source.diff !== undefined) {
+        const hunk = source.diff.search(/^@@ /m);
+        source.diff = hunk < 0 ? "" : source.diff.slice(hunk);
+      }
       const reader = end.status === "changed" ? checkout.reader?.(end.resolvedPath ?? "") : undefined;
       if (reader !== undefined) readers.add(reader);
     }

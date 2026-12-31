@@ -107,6 +107,11 @@ export const NEXT: Readonly<Record<Domain, string>> = {
 export const NO_FILES = "no collection holds pages it reads";
 export const NO_FILES_NEXT = "Add a collection of pages such as Markdown or HTML.";
 
+/** Whether each collection names only pages in another system. */
+export function namesNoFiles(family: Family): boolean {
+  return family.collections.length > 0 && family.collections.every((c) => c.paths.length === 0);
+}
+
 /**
  * Whether `domain` has nothing to read. Only `cite` reads a page another
  * system holds, a Word file, or a file a reader in `tools:` takes.

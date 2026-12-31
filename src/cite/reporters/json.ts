@@ -42,7 +42,7 @@ export interface PublicClaimEnd {
 
 export interface PublicSourceEnd {
   src: string;
-  /** The checkout the source is in, by its `cite.repos` name; present only for a repo entry. */
+  /** The checkout the source is in, by its `cite.repos` name, or the system whose page it is (0138). */
   repo?: string;
   status: string;
   newLines?: string;

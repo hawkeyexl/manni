@@ -208,12 +208,19 @@ describe("a Confluence page as a source", () => {
 
     put(PAGE, `---\ntitle: Limits\n---\n\n# Limits\n\n${CLAIM}\n`);
     put("lib/secret-limits.txt", `${FACT}\n`);
-    commitAll(dir, "a private file");
+    commitAll(dir, "add secret-limits.txt");
     await add("lib/secret-limits.txt:1", { env: keyed });
     put("lib/secret-limits.txt", `${FACT.replace("60", "90")}\n`);
+    commitAll(dir, "raise secret-limits.txt");
     const file = await shown();
     expect(file).toContain("+Free accounts get 90 requests a minute.");
+    expect(file).toContain("1 commit");
     expect(file).not.toContain("secret-limits");
+    // Git prints no hunk for a file it holds to be binary, only its name.
+    put(".gitattributes", "lib/*.txt -diff\n");
+    const binary = await shown();
+    expect(binary).toContain("changed since");
+    expect(binary).not.toContain("secret-limits");
   });
 
   it("is encrypted under a key, never named, and rotates", async () => {
