@@ -44,7 +44,11 @@ export interface CitationClaim {
    * record only (proposal 0108). Never set beside `lines`.
    */
   pointer?: string;
-  /** `sha256-<64 hex>` over the claimed lines, or over the value's RFC 8785 JSON. Always plain. */
+  /**
+   * `sha256-<64 hex>` over the claimed lines, or over the value's RFC 8785
+   * JSON. Or `hmac-sha256-<64 hex>` over the lines, where the author asked for
+   * an encrypted hash (proposal 0138).
+   */
   integrity: string;
 }
 
@@ -62,7 +66,7 @@ export interface CitationSource {
   "commit-sha"?: string;
 }
 
-/** One entry of `citations`, as the schema (`manni:citations:1.2.0`) spells it. */
+/** One entry of `citations`, as the schema (`manni:citations:1.4.0`) spells it. */
 export interface Citation {
   id?: string;
   claim?: CitationClaim;
@@ -112,7 +116,10 @@ export type ClaimStatus =
   | "moved-ambiguous"
   | "reanchored"
   | "changed"
-  /** A pointer claim whose value is gone, or holds another entry's value (proposal 0108). */
+  /**
+   * A pointer claim whose value is gone, or holds another entry's value
+   * (proposal 0108). Or a claim with an encrypted hash and no key to check it.
+   */
   | "missing"
   | "skipped";
 
@@ -182,6 +189,8 @@ export interface ClaimEnd {
   /** Where the claim is judged, in file lines: the recorded lines, or what the marker anchors. */
   fileLines?: string;
   status: ClaimStatus;
+  /** Why a body claim is `missing`: its hash is encrypted, and there is no key. */
+  missingReason?: "no-key";
   /** For `moved`: the new body lines. */
   newLines?: string;
   /** For `moved-ambiguous`: every candidate, in body lines, or as pointers for a pointer claim. */
@@ -695,10 +704,15 @@ export interface AddOptions {
   /**
    * `--encrypt`: write `file` encrypted, with a keyed pin, even when no key is
    * available yet, in which case `confirm` is asked whether to generate one.
-   * An available key encrypts every add without it, so `false` and absent
-   * are the same.
+   * Absent, an available key encrypts the source. `false` is `--no-encrypt`:
+   * the source stays plain whether or not there is a key.
    */
   encrypt?: boolean;
+  /**
+   * `--encrypt-claim`: pin the claim's lines with a keyed hash, asking for a
+   * key as `encrypt` does. Absent, the claim's hash is plain (proposal 0138).
+   */
+  encryptClaim?: boolean;
   /** `false` records no `commit-sha`. */
   commitSha?: boolean;
   dryRun?: boolean;
@@ -941,12 +955,14 @@ export interface RemoveRun {
 
 /** One citation `reencryptCitations` rewrote: where it sits, and its source before and after. */
 export interface ReencryptedCitation {
+  /** `claim` for a claim's hash. Absent for the source, whose `from` and `to` are its paths. */
+  end?: "claim";
   id?: string;
   /** Index in `citations`. */
   index?: number;
   /** File line of the entry. */
   line?: number;
-  /** `file` and its line suffix, under the old key and under the new. */
+  /** `file` and its line suffix, under the old key and under the new. For a claim, its pin. */
   from: string;
   to: string;
 }

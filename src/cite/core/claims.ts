@@ -19,6 +19,7 @@ import type {
 } from "../types.js";
 import {
   findWindows,
+  isKeyedPin,
   parseLines,
   pinOfLines,
   spellLines,
@@ -92,6 +93,11 @@ export function claimLinesNow(claim: ClaimEnd): PageLines | undefined {
   return spec === undefined ? undefined : parseLines(spec);
 }
 
+/** The key a claim's pin was taken under: the run's for a keyed pin, none for a plain one. */
+export function claimKey(pin: string, runKey: string | undefined): string | undefined {
+  return isKeyedPin(pin) ? runKey : undefined;
+}
+
 /**
  * Classify one entry's claim end against the page. `lines` is the page under
  * the hashing rule (`splitLines`). `null` for an entry with no `claim`: a
@@ -102,17 +108,32 @@ export function claimEnd(
   entry: PageCitation,
   lines: readonly string[],
   misplaced?: MisplacedMarker,
+  runKey?: string,
 ): ClaimEnd | null {
   const { citation, marker } = entry;
   const claim = citation.claim;
   if (claim === undefined) return null;
   const body = page.bodyLine;
+  const key = claimKey(claim.integrity, runKey);
   // A metadata value (proposal 0108). With a marker beside it the entry is
   // `anchor-invalid`, and neither anchor is judged.
   if (claim.pointer !== undefined) {
     return marker === undefined
       ? pointerClaimEnd(page, entry, claim.pointer)
       : { pointer: claim.pointer, status: "skipped" };
+  }
+
+  // A keyed pin says nothing without its key, so the claim is not judged. It
+  // is reported, because an unchecked claim must not read as a held one.
+  if (key === undefined && isKeyedPin(claim.integrity)) {
+    const recorded = claim.lines === undefined ? undefined : parseLines(claim.lines);
+    return {
+      ...(recorded === undefined
+        ? {}
+        : { lines: spellLines(recorded), fileLines: spellLines(toFileLines(recorded, body)) }),
+      status: "missing",
+      missingReason: "no-key",
+    };
   }
 
   if (claim.lines !== undefined) {
@@ -127,10 +148,10 @@ export function claimEnd(
     };
     // Lines and a marker both: `anchor-invalid`, and neither anchor is judged.
     if (marker !== undefined) return { ...end, status: "skipped" };
-    if (pinOfLines(lines, file) === claim.integrity) return { ...end, status: "current" };
+    if (pinOfLines(lines, file, key) === claim.integrity) return { ...end, status: "current" };
 
     const width = recorded.end - recorded.start + 1;
-    const found = findWindows(lines.slice(body - 1), width, claim.integrity, undefined, {
+    const found = findWindows(lines.slice(body - 1), width, claim.integrity, key, {
       around: recorded.start,
     });
     const spans = found.starts.map((start) => ({ start, end: start + width - 1 }));
@@ -162,6 +183,7 @@ export function claimEnd(
       entry,
       lines,
       misplaced ?? misplacedMarkerAt(page, lines, marker.line, entry),
+      key,
     );
   }
 
@@ -181,9 +203,10 @@ export function otherClaimSpans(
   pageLines: PageLines,
   pin: string,
   bodyLine: number,
+  key?: string,
 ): PageLines[] {
   const width = pageLines.end - pageLines.start + 1;
-  const found = findWindows(lines.slice(bodyLine - 1), width, pin, undefined, {
+  const found = findWindows(lines.slice(bodyLine - 1), width, pin, key, {
     around: toBodyLines(pageLines, bodyLine).start,
   });
   return found.starts

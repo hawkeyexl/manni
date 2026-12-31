@@ -1390,6 +1390,7 @@ describe("OPTIONAL_FIELD_PREDECESSORS (proposal 0098)", () => {
       ["manni:citations-strict:1.1.0", "manni:citations-strict:1.0.0"],
       ["manni:citations:1.2.0", "manni:citations:1.1.0"],
       ["manni:citations:1.3.0", "manni:citations:1.2.0"],
+      ["manni:citations:1.4.0", "manni:citations:1.3.0"],
       ["manni:terminology:1.3.0", "manni:terminology:1.2.0"],
     ]);
     expect(documents.length).toBeGreaterThan(50);

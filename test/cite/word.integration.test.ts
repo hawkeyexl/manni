@@ -31,8 +31,9 @@ afterEach(() => {
   removeTempRepo(dir);
 });
 
-function run(args: string[]): { status: number | null; stdout: string; stderr: string } {
-  const { MANNI_ENCRYPTION_KEY: _key, ...env } = process.env;
+function run(args: string[], key?: string): { status: number | null; stdout: string; stderr: string } {
+  const { MANNI_ENCRYPTION_KEY: _key, ...rest } = process.env;
+  const env = key === undefined ? rest : { ...rest, MANNI_ENCRYPTION_KEY: key };
   const r = spawnSync(process.execPath, [manni, "cite", ...args], { cwd: dir, encoding: "utf8", input: "", env });
   return { status: r.status, stdout: r.stdout, stderr: r.stderr };
 }
@@ -60,6 +61,20 @@ describe("manni cite, on a Word document (built bin)", () => {
     const failed = run(["check"]);
     expect(failed.status).toBe(1);
     expect(failed.stdout).toContain("lib/limits.ts:2 changed");
+  });
+
+  it("encrypts the claim's hash on request, beside a source kept plain", () => {
+    const key = "integration-key-0123456789abcdef01234567";
+    const flags = ["--id", "timeout", "--encrypt-claim", "--no-encrypt"];
+    const added = run(["add", `${PAGE}:2`, "lib/limits.ts:2", ...flags], key);
+    expect(added.stdout).toMatch(/claim at line 2, hmac-sha256-[0-9a-f]{8}…; source lib\/limits\.ts:2 "/);
+    expect(run(["check"], key).stdout).toContain(":2 current");
+    const without = run(["check"]);
+    expect(without.status).toBe(0);
+    expect(without.stdout).toContain(":2 missing");
+    expect(run(["add", `${PAGE}:1`, "lib/limits.ts:2", "--encrypt-claim"]).stderr).toContain(
+      `The claim at ${PAGE}:1 must be encrypted, and no encryption key is available. Run \`manni key set\`, or set MANNI_ENCRYPTION_KEY.`,
+    );
   });
 
   it.each([

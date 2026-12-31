@@ -158,8 +158,10 @@ interface AddCliOptions {
   id?: string;
   marker?: boolean;
   quote?: boolean;
-  /** `--encrypt`. */
+  /** `--encrypt`, or `false` for `--no-encrypt`. */
   encrypt?: boolean;
+  /** `--encrypt-claim`. */
+  encryptClaim?: boolean;
   /** `--no-commit-sha`. */
   commitSha: boolean;
   dryRun?: boolean;
@@ -442,6 +444,11 @@ export function buildProgram(): Command {
       "--encrypt",
       "write source.file encrypted, with an hmac-sha256- pin; with no key, offer to create one (an available key encrypts without the flag)",
     )
+    .option("--no-encrypt", "write source.file plain, even when an encryption key is available")
+    .option(
+      "--encrypt-claim",
+      "write the claim's hash encrypted, as an hmac-sha256- pin; with no key, offer to create one",
+    )
     .option("--no-commit-sha", "do not record HEAD")
     .option("--dry-run", "print the diff; write nothing")
     .option("--as <format>", "force the page format")
@@ -463,6 +470,7 @@ export function buildProgram(): Command {
         "  manni cite add docs/limits.md:30 lib/limits.ts:8-12 --id timeouts --marker",
         "  manni cite add docs/limits.md:14-18 lib/limits.ts:1-3 --quote",
         "  manni cite add docs/personas/theo.md#/pains/0 notes/2026-09-12.md:3-4 --id terse-messages",
+        "  manni cite add handbook/spec.docx:7 lib/limits.ts:2 --id limit --encrypt-claim --no-encrypt",
         "  manni cite add docs/limits.md lib/limits.ts --dry-run",
         "  cat page.md | manni cite add -:9 lib/limits.ts:2 --as markdown > out.md",
       ].join("\n"),
@@ -482,9 +490,10 @@ export function buildProgram(): Command {
           id: options.id,
           marker: options.marker ? true : undefined,
           quote: options.quote ? true : undefined,
-          // `undefined` when absent, so the key decides: an available one
-          // encrypts without the flag.
-          encrypt: options.encrypt ? true : undefined,
+          // `undefined` when neither flag is given, so the key decides: an
+          // available one encrypts without the flag.
+          encrypt: options.encrypt,
+          encryptClaim: options.encryptClaim ? true : undefined,
           commitSha: explicitFalse(options.commitSha),
           dryRun,
           as: options.as,

@@ -122,7 +122,7 @@ the entry's own line, in the manifest when a sidecar owns it.
 | [`claim-moved-ambiguous`](#claim-moved-ambiguous) | warning | The pinned page text now occurs in more than one place. The pinned metadata value now occurs at more than one pointer. | Re-add over a range that occurs once, or `remove` and re-add the pointer |
 | [`claim-reanchored`](#claim-reanchored) | notice | The pinned words are unchanged, and only the layout around them moved. | `manni cite update` |
 | [`claim-changed`](#claim-changed) | warning | The sentence was edited since it was pinned. The metadata value was edited since it was pinned. | Read it, then `update --accept --only <id>` |
-| [`claim-missing`](#claim-missing) | warning | The pinned metadata value is gone from the record. | `manni cite remove --only <id>` |
+| [`claim-missing`](#claim-missing) | warning | The claim's hash is encrypted, and there is no key to check it. The pinned metadata value is gone from the record. | Set the key, or `manni cite remove --only <id>` |
 | [`marker-orphan`](#marker-orphan) | error | A marker names an id no entry has. | Fix the id, or add the entry |
 | [`marker-invalid`](#marker-invalid) | error | A marker the tool cannot read, including one carrying JSON. | Write an id, and keep the entry out of the body |
 | [`marker-repeated`](#marker-repeated) | warning | Two markers name one id. | Delete one, or give the second entry its own id |
@@ -542,8 +542,8 @@ A team that wants every edit to a cited sentence reviewed sets
 
 The value a pointer claim pins is gone from the record. Either the pointer
 names no value, or it names the value another entry pins. The second is a
-deleted item whose neighbour shifted up into its index. A body-line claim
-never reads `missing`. This is a **warning**, and the exit code stays `0`.
+deleted item whose neighbour shifted up into its index. This is a **warning**,
+and the exit code stays `0`.
 
 **Fix.** `update` skips the entry and names the remedy. Remove the entry:
 
@@ -553,6 +553,18 @@ manni cite remove --only unknown-schema records/personas/theo.md
 
 If the claim still stands somewhere in the record, pin it at its pointer
 now with `cite add`.
+
+A body-line claim reads `missing` for one reason only. Its
+[hash is encrypted](/manni/cite/reference/citations/#encrypted-claim-hashes),
+and the run has no key to check it:
+
+```
+⚠ handbook/spec.docx   handbook/spec.citations.yaml
+    ↕ retries   :3 missing   lib/retry.ts:8 current
+      Set MANNI_ENCRYPTION_KEY, or encryptionKey: at the top of manni.config.yaml.
+```
+
+**Fix.** Set the key where the check runs. The source is checked either way.
 
 ## Anchor and entry rules
 

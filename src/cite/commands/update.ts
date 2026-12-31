@@ -27,6 +27,7 @@ import { STDIN_LABEL } from "../../meta/internal.js";
 import { remedyFor } from "../core/adapt.js";
 import { checkCitations } from "../core/check-page.js";
 import {
+  claimKey,
   noUnitAt,
   normalizeWhitespace,
   otherClaimSpans,
@@ -809,12 +810,27 @@ function anchoredNow(
   lines: readonly string[],
   markerLine: number,
   quote: boolean,
+  key: string | undefined,
 ): { span: PageLines; pin: string } | undefined {
   const at = offsetOfLine(content, markerLine) + (lines[markerLine - 1]?.length ?? 0);
   const span = anchoredLines(content, at, format, quote);
   if (span === undefined) return undefined;
-  const pin = pinOfLines(lines, span);
+  const pin = pinOfLines(lines, span, key);
   return pin === undefined ? undefined : { span, pin };
+}
+
+/**
+ * Whether a changed claim's encrypted hash was found on no version of the
+ * page. An HMAC under the wrong key looks just like an edited page, and a
+ * blanket accept would then re-pin every such claim under that key.
+ */
+function unconfirmed(claim: ClaimEnd, key: string | undefined): boolean {
+  return key !== undefined && claim.commitSha === undefined;
+}
+
+function unconfirmedWhy(id: string | undefined): string {
+  const anyway = id === undefined ? "" : ` Re-run with --only ${id} to accept it anyway.`;
+  return `Not re-pinned: no version of the page holds this encrypted hash, so the key may be the wrong one.${anyway}`;
 }
 
 /** The errno a failed write carries, when it carries one. */
@@ -1005,6 +1021,8 @@ export async function runUpdate(opts: UpdateOptions): Promise<UpdateRun> {
   ): Promise<Plan[]> => {
     const out: Plan[] = [];
     const claim = result.claim;
+    // An encrypted hash is re-taken under the key it was read with.
+    const pinKey = claimKey(entry?.citation.claim?.integrity ?? "", run.key);
     // A metadata value that moved keeps its pin; only its pointer moves (0108).
     if (claim?.pointer !== undefined && claim.status === "moved" && claim.newPointer !== undefined) {
       out.push({ kind: "claim-pointer-moved", result, from: claim.pointer, to: claim.newPointer });
@@ -1050,7 +1068,7 @@ export async function runUpdate(opts: UpdateOptions): Promise<UpdateRun> {
     ) {
       const at = parseLines(claim.newLines);
       const file = at === undefined ? undefined : toFileLines(at, page.bodyLine);
-      const pin = file === undefined ? undefined : pinOfLines(lines, file);
+      const pin = file === undefined ? undefined : pinOfLines(lines, file, pinKey);
       const to =
         file === undefined ? undefined : { start: lineNow(file.start), end: lineNow(file.end) };
       if (
@@ -1217,7 +1235,7 @@ export async function runUpdate(opts: UpdateOptions): Promise<UpdateRun> {
       const unit: ClaimUnit | undefined =
         at === undefined ? undefined : unitAt(page, at, lines, held, named);
       const wantsBlock = entry.citation.quote === true && !isLinePerBlock(page.format);
-      const pin = unit === undefined ? undefined : pinOfLines(lines, unit.lines);
+      const pin = unit === undefined ? undefined : pinOfLines(lines, unit.lines, pinKey);
       // A unit past the range limit would pin more than a citation may hold.
       const wide = unit === undefined ? undefined : tooWide(unit.lines);
       if (unit !== undefined && wide !== undefined) {
@@ -1242,12 +1260,14 @@ export async function runUpdate(opts: UpdateOptions): Promise<UpdateRun> {
           rule: "claim-changed",
           why: "Not re-pinned: quote: true, and the line no longer opens a fenced block.",
         });
+      } else if (!named && unconfirmed(claim, pinKey)) {
+        declined.set(result.origin.index, { rule: "claim-changed", why: unconfirmedWhy(result.citation.id) });
       } else if (pin !== undefined) {
         // Where else the same text sits. A pin cannot tell two copies apart,
         // so re-pinning over one of them writes a claim that is
         // `moved-ambiguous` the moment anything above it shifts. `add` refuses
         // the same pin for the same reason, before it is ever written.
-        const elsewhere = named ? [] : otherClaimSpans(lines, unit.lines, pin, page.bodyLine);
+        const elsewhere = named ? [] : otherClaimSpans(lines, unit.lines, pin, page.bodyLine, pinKey);
         const replaced = replacementAt(claim, unit.text, page.format);
         // The order of these two matters, and it is the baseline that goes
         // first. Both refusals stop the same re-pin, but they do not carry the
@@ -1430,7 +1450,8 @@ export async function runUpdate(opts: UpdateOptions): Promise<UpdateRun> {
         result.claim !== null
       ) {
         const quote = entry?.citation.quote === true;
-        const now = anchoredNow(after, format, afterLines, lineNow(marker.line), quote);
+        const pinKey = claimKey(recorded, run.key);
+        const now = anchoredNow(after, format, afterLines, lineNow(marker.line), quote, pinKey);
         const status = result.claim.status;
         if (now !== undefined && now.pin !== recorded) {
           // A `current` claim already covers the unit the marker belongs to,
@@ -1465,6 +1486,11 @@ export async function runUpdate(opts: UpdateOptions): Promise<UpdateRun> {
               declined.set(result.origin.index, {
                 rule: "claim-changed",
                 why: `Not re-pinned: the ${kind} ${wide}.`,
+              });
+            } else if (only === undefined && unconfirmed(result.claim, pinKey)) {
+              declined.set(result.origin.index, {
+                rule: "claim-changed",
+                why: unconfirmedWhy(result.citation.id),
               });
             } else {
               const replaced = replacementAt(result.claim, unitText, format);

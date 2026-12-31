@@ -371,6 +371,12 @@ export async function runAdd(opts: AddOptions): Promise<AddResult> {
   if (marker && pageLines === undefined) {
     throw new CiteError(`--marker needs the page lines to anchor: ${label}:L.`);
   }
+  if (opts.encryptClaim === true && pointer !== undefined) {
+    throw new CiteError("--encrypt-claim covers page lines, not a pointer. A record's values are read in the open.");
+  }
+  if (opts.encryptClaim === true && pageLines === undefined) {
+    throw new CiteError(`--encrypt-claim needs the claim's lines: ${label}:L.`);
+  }
   if (marker && opts.id === undefined) {
     throw new CiteError("--marker needs --id: the marker names the entry.");
   }
@@ -635,13 +641,16 @@ export async function runAdd(opts: AddOptions): Promise<AddResult> {
       ...(key === undefined ? {} : { key }),
     });
 
-  // Encryption follows the key: an available one encrypts every add, with no
-  // flag to remember, and `--encrypt` asks for one when there is none. With a
-  // key in hand this mint is the citation written. Without one it is plain,
-  // and settles every refusal that needs no key before the question is put,
-  // so a refused add never leaves a key behind.
-  const needsKey = opts.encrypt === true && run.key === undefined;
-  let citation = await mint(run.key, run.key !== undefined);
+  // The source's encryption follows the key: an available one encrypts it,
+  // with no flag to remember. `--encrypt` asks for a key when there is none,
+  // and `--no-encrypt` leaves the source plain. A claim's hash is encrypted
+  // only on request, whatever key there is (proposal 0138). With a key in hand
+  // this mint is the citation written. Without one it is plain, and settles
+  // every refusal that needs no key before the question is put, so a refused
+  // add never leaves a key behind.
+  const encryptClaim = opts.encryptClaim === true;
+  const needsKey = (opts.encrypt === true || encryptClaim) && run.key === undefined;
+  let citation = await mint(run.key, run.key !== undefined && opts.encrypt !== false);
 
   if (quote && claimSpan !== undefined) {
     // The lines inside the fences are what the source has to match.
@@ -652,9 +661,10 @@ export async function runAdd(opts: AddOptions): Promise<AddResult> {
     }
   }
 
+  let key = run.key;
   if (needsKey) {
-    const { key } = await ensureEncryptionKey({
-      subject: opts.src,
+    ({ key } = await ensureEncryptionKey({
+      subject: opts.encrypt === true ? opts.src : `The claim at ${at}`,
       cwd,
       file: run.configFile ?? null,
       env: opts.env,
@@ -663,8 +673,15 @@ export async function runAdd(opts: AddOptions): Promise<AddResult> {
         opts.onNotice?.(message);
       },
       toError: (message) => new CiteError(message),
-    });
-    citation = await mint(key, true);
+    }));
+    // A key made for the claim alone does not reach the source.
+    if (opts.encrypt === true) citation = await mint(key, true);
+  }
+  if (encryptClaim && claim !== undefined && claimSpan !== undefined) {
+    const keyed = pinOfLines(splitLines(body), claimSpan, key);
+    if (keyed === undefined) throw new CiteError(`${at} is past the end of the page (${String(lines.length)} lines).`);
+    claim = { ...claim, integrity: keyed };
+    citation = { ...citation, claim };
   }
 
   // The first pinned source line, so the report shows what the range caught

@@ -3,7 +3,7 @@
  *
  * Entries come from the frontmatter (via meta's extractor for the format), or
  * from `CheckPageOptions.citations` when a manifest owns them; either way each
- * one is validated against the registered `manni:citations:1.2.0` schema and
+ * one is validated against the registered `manni:citations:1.4.0` schema and
  * carries where it sits.
  * Markers are `cite <id> [<id>…]` comments in the body, resolved to the
  * entries they name, so each citation knows what anchors it. Every id one
@@ -17,7 +17,7 @@ import { extname } from "node:path";
 import * as Ajv2020Ns from "ajv/dist/2020.js";
 import type { ValidateFunction } from "ajv/dist/2020.js";
 import citationsSchema from "../../meta/schemas/citations/1.2.0.json" with { type: "json" };
-import recordCitationsSchema from "../../meta/schemas/citations/1.3.0.json" with { type: "json" };
+import currentCitationsSchema from "../../meta/schemas/citations/1.4.0.json" with { type: "json" };
 import { RECORD_TYPES } from "../../strategy/types.js";
 import {
   extractorForExtension,
@@ -109,12 +109,13 @@ export function isStrategyRecord(data: Record<string, unknown>): boolean {
 
 /**
  * Ajv validation of one entry object against `$defs.citationEntry`; the first
- * error text, or undefined. A strategy record's entries are read under
- * `manni:citations:1.3.0`, which adds `claim.pointer` (proposal 0108). Every
- * other page's are read under 1.2.0, as before.
+ * error text, or undefined. Entries are read under `manni:citations:1.4.0`.
+ * A pointer claim belongs on a strategy record (proposal 0108), so on any
+ * other page an entry with one is read under 1.2.0, which has no such key.
  */
 export function validateEntry(entry: unknown, record = false): string | undefined {
-  const validate = compileEntryValidator(record ? recordCitationsSchema : citationsSchema);
+  const pointed = isRecord(entry) && isRecord(entry.claim) && entry.claim.pointer !== undefined;
+  const validate = compileEntryValidator(pointed && !record ? citationsSchema : currentCitationsSchema);
   if (validate(entry)) return undefined;
   const first = validate.errors?.[0];
   if (!first) return "invalid entry";

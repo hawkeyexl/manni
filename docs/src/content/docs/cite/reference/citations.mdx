@@ -67,16 +67,15 @@ field by field, or to look up a status or a rule.
 A citation pins a sentence on a page to the source lines it was written from.
 Both ends are pinned the same way, by a line range and a hash. This page is
 the vocabulary as the tool ships it. The schema it implements is the built-in
-`manni:citations:1.2.0`, which pins the claim, encrypts `source.file` as a
-value, and names the checkout a source is in. `manni meta schemas` lists it with the family's other vocabularies, and
-manni cite checks each entry against the same file. The vocabulary's own
-reference page is
-[`manni:citations:1.2.0`](/manni/meta/reference/schemas/manni-citations/). It
-also documents the strict overlay, `manni:citations-strict:1.2.0`.
+`manni:citations:1.4.0`. `manni meta schemas` lists it with the family's other
+vocabularies, and manni cite checks each entry against the same file. The
+vocabulary's own reference page is
+[`manni:citations`](/manni/meta/reference/schemas/manni-citations/). It
+also documents the strict overlays.
 
-A [strategy record](#claims-on-records) is the one exception. cite checks a
-record's entries against `manni:citations:1.3.0`, which adds a claim that is
-a metadata value.
+A claim that is a metadata value belongs on a
+[strategy record](#claims-on-records). On any other page, cite checks an entry
+with one against `manni:citations:1.2.0`, which has no such key.
 
 ## Where citations live
 
@@ -141,7 +140,7 @@ block is the other end, and both carry a line range and a hash.
 | `claim` | block | no | The page text or, on a record, the metadata value the citation supports. Absent, the entry is a bare pin, or a marker with no drift check on its sentence. |
 | `claim.lines` | `L` or `"L1-L2"` | yes, unless a marker names the entry or `claim.pointer` is set | Lines of the page **body**. See [Body lines and file lines](#body-lines-and-file-lines). |
 | `claim.pointer` | a JSON Pointer, such as `/pains/0` | no; on a record only | One value in the page's own metadata, in place of `lines`. A claim takes one of the two, never both. See [Claims on records](#claims-on-records). |
-| `claim.integrity` | `sha256-` and 64 lowercase hex digits | yes, inside `claim` | The claimed lines hashed under [the one rule](#the-hashing-rule). With a marker, the lines the marker anchors. With a pointer, the [value's hash](#a-values-hash). Always plain, never keyed, because the page is public. |
+| `claim.integrity` | `sha256-` and 64 lowercase hex digits | yes, inside `claim` | The claimed lines hashed under [the one rule](#the-hashing-rule). With a marker, the lines the marker anchors. With a pointer, the [value's hash](#a-values-hash). Or `hmac-sha256-` and 64 digits, where the author asked for an [encrypted hash](#encrypted-claim-hashes). |
 | `source` | block | yes | The lines the claim rests on. |
 | `source.repo` | `^[a-z0-9][a-z0-9-]*$` | no | The checkout `file` is in, by a name [`cite.repos`](/manni/cite/reference/configuration/#more-than-one-checkout) or `--repo` maps to a directory. Absent, `file` is in the root. See [sources in other checkouts](#sources-in-other-checkouts). |
 | `source.file` | root-relative posix path, or `~` and 82 or more base64url characters | yes | The file. A `~` value is the path encrypted with the family key. See [the file grammar](#the-file-grammar). |
@@ -213,10 +212,10 @@ records/personas/theo.md:
   keeps is not in the page's own metadata. A record's `type` must be on the
   page too, or the page is not a record.
 - **Which vocabulary reads it.** cite validates a record's entries against
-  `manni:citations:1.3.0`, and every other page's against
+  `manni:citations:1.4.0`, and a pointer entry on any other page against
   `manni:citations:1.2.0`. So a pointer entry on a site page is
   `entry-invalid`, as `/claim must NOT have additional properties`. A
-  record's override names `manni:citations:1.3.0` so that `meta validate`
+  record's override names `manni:citations:1.3.0` or later so that `meta validate`
   reads it the same way.
 
 ### A value's hash
@@ -358,6 +357,46 @@ Without the key, `check` reports an encrypted citation `missing`, an error,
 unless `--no-check-sources` skips it. Under another key it is `missing` too,
 because the ciphertext does not decrypt.
 
+### Encrypted claim hashes
+
+A plain hash of a short sentence can be guessed. Anyone with the entry can hash
+a likely sentence and compare. That matters only when the page is private and
+the entry is not, such as a public repository that cites an internal handbook.
+Whether it matters to you is your call, so cite never decides it.
+
+Pass `--encrypt-claim` to [`cite add`](/manni/cite/reference/cli/#cite-add), and
+the claim's hash is keyed, as an encrypted source's is:
+
+```yaml
+- id: retries
+  claim:
+    lines: 3
+    integrity: hmac-sha256-a69810da77ae49d08f3c2d2f03424c245d90e3edaa6dc5c1918eeb3f37edcc95
+  source:
+    file: lib/retry.ts
+    lines: 8
+    integrity: sha256-78af1d3321f9cbb177a7e4c958e39be56fd14cb93c1e441778bc4232e0fe4b1f
+```
+
+The two ends are separate. A key encrypts every source by default, and
+`--no-encrypt` keeps one plain. The hash's prefix records the choice, so
+`check` needs no setting and `update` keeps each hash as it is. To switch one,
+remove the entry and add it again.
+
+- **Without the key**, the claim reads
+  [`claim-missing`](/manni/cite/fix/#claim-missing), a warning, and `update`
+  leaves it alone. The source is still checked.
+- **Under the wrong key**, the claim reads `claim-changed`, because a keyed hash
+  cannot tell a wrong key from an edited page. So `update --accept` re-pins a
+  claim that no version of the page confirms only when `--only` names it.
+- **On a page `meta validate` reads**, list
+  [`manni:citations:1.4.0`](/manni/meta/reference/schemas/manni-citations/#version-140)
+  under `meta.schemas`. The default version accepts a plain claim hash only. A
+  Word document needs nothing, because `meta validate` does not read it.
+
+The page's name, the line number and the entry's id stay readable. A plain hash
+that was already committed stays in the repository's history.
+
 ## The hashing rule
 
 {/* cite hashing-rule-schema */}
@@ -376,9 +415,10 @@ once for both ends:
 
 {/* cite claim-pin-plain */}
 {/* cite pin-prefix-mismatch */}
-A claim is always pinned `sha256-`, because the page is public and there is
-nothing to hide. The prefix follows `source.file`, and any other pairing is
-`entry-invalid`. A pointer claim's pin is [a value's hash](#a-values-hash):
+A claim is pinned `sha256-`, or `hmac-sha256-` where its author asked for an
+[encrypted hash](#encrypted-claim-hashes). A source's prefix follows
+`source.file`, and any other pairing is `entry-invalid`. A pointer claim's pin
+is [a value's hash](#a-values-hash), and is always plain:
 
 ```
 fetch-timeout: an encrypted source is pinned with hmac-sha256-, not sha256-.
@@ -800,7 +840,7 @@ before the pin held, in a shallow clone or at the cap, reads
 | <span id="claim-moved-ambiguous">`claim-moved-ambiguous`</span> | The pinned text is found verbatim at several places. `update` skips it. For a pointer claim, the value sits at several pointers, and the message names each. | `fetch-timeout: the claim at line 9 now appears at lines 11 and 30. Pin a range that occurs once, or anchor the claim with a marker.` | `warning` |
 | <span id="claim-reanchored">`claim-reanchored`</span> | The words the pin covered are unchanged since the claim's [baseline](#the-claims-baseline), and only the layout moved. Three changes reach it. A rewrapped paragraph, a hoisted marker, and a marker line the anchor rule stopped counting. A plain `update` re-pins it, with no `--accept`. | `retries: the claim at lines 15-17 was reanchored since 3f9c2a1. Its words are unchanged. Run manni cite update.` | `notice` |
 | <span id="claim-changed">`claim-changed`</span> | The words the pin covered were edited. The message says since when, where the claim has a [baseline](#the-claims-baseline). `update --accept` re-pins it, and a blanket accept refuses a line that shares no sentence with the claim at its baseline. Naming the id with `--only` accepts that line too. For a pointer claim, the value at the pointer was edited and the pinned value is nowhere else in the record. | `fetch-timeout: the claim at line 9 has changed since 3f9c2a1, 2 commits. Check it still matches the source, then run manni cite update --accept --only fetch-timeout.` | `warning` |
-| <span id="claim-missing">`claim-missing`</span> | A pointer claim's value is gone. The pointer names no value, or names the value another entry's pointer claim pins, which is a deleted item whose neighbour shifted up. A body-line claim never reads it. `update` skips it. | `unknown-schema: the value pinned at #/pains/0 is gone. Run manni cite remove --only unknown-schema. If the claim still stands, cite add it at its pointer now.` | `warning` |
+| <span id="claim-missing">`claim-missing`</span> | A pointer claim's value is gone. The pointer names no value, or names the value another entry's pointer claim pins, which is a deleted item whose neighbour shifted up. A body-line claim reads it when its hash is encrypted and there is no key. `update` skips it. | `unknown-schema: the value pinned at #/pains/0 is gone. Run manni cite remove --only unknown-schema. If the claim still stands, cite add it at its pointer now.` | `warning` |
 
 {/* cite claim-changed-warning */}
 {/* cite claim-changed-scope-lines */}

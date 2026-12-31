@@ -287,8 +287,8 @@ export async function checkCitations(
   for (const entry of read.citations) {
     const split = entry.marker === undefined ? undefined : misplacedAt.get(entry.marker.line);
     const claim = await withClaimHistory(
-      { page: read, entry, claim: claimEnd(read, entry, lines, split), lines },
-      { path: read.file, git: pageGit, ...(opts.pageCommitCap === undefined ? {} : { cap: opts.pageCommitCap }), ...(opts.owned === undefined ? {} : { manifest: opts.owned.file }) },
+      { page: read, entry, claim: claimEnd(read, entry, lines, split, opts.key), lines },
+      { path: read.file, git: pageGit, ...(opts.pageCommitCap === undefined ? {} : { cap: opts.pageCommitCap }), ...(opts.owned === undefined ? {} : { manifest: opts.owned.file }), ...(opts.key === undefined ? {} : { key: opts.key }) },
     );
     const repo = entry.citation.source.repo;
     const checkout = classifyOpts === undefined ? undefined : await checkoutOf(repo);
@@ -445,7 +445,7 @@ async function withClaimHistory(
     claim: ClaimEnd | null;
     lines: readonly string[];
   },
-  read: { path: string; git: GitClient; cap?: number; manifest?: string },
+  read: { path: string; git: GitClient; cap?: number; manifest?: string; key?: string },
 ): Promise<ClaimEnd | null> {
   const { claim } = now;
   if (claim === null || claim.status !== "changed") return claim;

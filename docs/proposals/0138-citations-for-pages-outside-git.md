@@ -206,11 +206,11 @@ The flags combine, and work on any page. `--no-encrypt` is new because encryptin
 
 - **The hash's prefix records the choice**, so `check` needs no setting and `update` keeps each entry as it is. To switch one, remove it and add it again.
 - **Checking an encrypted claim needs the key.** Without it the claim is a `claim-missing` warning that names the key, never a pass. `update` leaves it alone. The source is still checked.
-- **A wrong key looks like a changed page**, because a keyed hash can't tell the two apart. When no version of the page holds the hash, the message says to check the key.
+- **A wrong key looks like a changed page**, because a keyed hash can't tell the two apart. When no version of the page holds the hash, the message says to check the key. `update --accept` then re-pins it only when `--only` names it, or one wrong key would re-pin every private claim.
 - **`manni key rotate` re-keys these claims**, so it fetches those pages and needs their token. Its rule is unchanged: one claim that no longer holds is skipped, and nothing is written.
 - **Three things stay readable.** They are the page's id, the line number and the entry's id. A plain hash that was already committed stays in git history.
 
-This is `manni:citations:1.4.0` and its strict overlay. `cite` reads ordinary pages' entries under 1.2.0 today, so it moves to 1.4.0 with this. The only change is that `claim.integrity` also accepts `hmac-sha256-`, beside `lines` and not beside `pointer`. Every 1.3.0 entry stays valid.
+This is `manni:citations:1.4.0` and its strict overlay. `cite` reads ordinary pages' entries under 1.2.0 today, so it moves to 1.4.0 with this. The default set keeps 1.2.0, as [0108](0108-a-claim-can-be-a-metadata-value.md) settled for 1.3.0. So a page `meta validate` reads needs 1.4.0 listed before its claims can have encrypted hashes. The only change is that `claim.integrity` also accepts `hmac-sha256-`, beside `lines` and not beside `pointer`. Every 1.3.0 entry stays valid.
 
 ## Configuration
 

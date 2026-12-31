@@ -274,7 +274,9 @@ Two things are left alone.
   Rotation reaches no network. Rotate the file at its source, then update the
   key.
 - The `citations` key belongs to `manni cite`, which re-keys a citation's
-  source together with its pin. Re-encrypting the source on its own would
+  source together with its pin, and a claim's
+  [encrypted hash](/manni/cite/reference/citations/#encrypted-claim-hashes).
+  A claim is hashed again from the page's text, so a Word file is read too. Re-encrypting the source on its own would
   break the pin, so rotation does not touch that key in a manifest or on a
   page.
 

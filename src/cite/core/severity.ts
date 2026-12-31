@@ -57,7 +57,7 @@ export const RULE_DESCRIPTIONS: Readonly<Record<CiteRule, string>> = {
   "claim-moved-ambiguous": "The pinned page text now occurs in more than one place.",
   "claim-reanchored": "The pinned words are unchanged, and only the layout around them moved.",
   "claim-changed": "The sentence was edited since it was pinned.",
-  "claim-missing": "The pinned metadata value is gone from the record.",
+  "claim-missing": "The claim's hash is encrypted, and there is no key to check it.",
   "marker-orphan": "A marker names an id no entry has.",
   "marker-invalid": "A marker the tool cannot read, including one carrying JSON.",
   "marker-repeated": "Two markers name one id.",
@@ -76,6 +76,7 @@ export const POINTER_RULE_DESCRIPTIONS: Readonly<Partial<Record<CiteRule, string
   "claim-moved": "The pinned metadata value sits at another pointer.",
   "claim-moved-ambiguous": "The pinned metadata value now occurs at more than one pointer.",
   "claim-changed": "The metadata value was edited since it was pinned.",
+  "claim-missing": "The pinned metadata value is gone from the record.",
 };
 
 /** The rule behind a finding: what it means, and its section of the fix page. `pointer` is a pointer claim's finding. */
