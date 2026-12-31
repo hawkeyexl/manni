@@ -231,9 +231,9 @@ docs/src/content/docs/cite/set-up/public-docs-private-code.mdx:
         integrity: sha256-ffb213af7c16d3ea22998c1f8a03fd725ffa38dddc7fe2a83caf96e3a3a84c07
       source:
         file: src/cite/commands/add.ts
-        lines: 748-752
+        lines: 739-743
         integrity: sha256-d49001b72610d0c6519e0c93c0c2dab455068930f76f7e34739aeb1290d3cbd8
-        commit-sha: 56a11419bf71450868df00180ed25fc556aa214d
+        commit-sha: fe1726769d2b0bf1f5df4aa5866cc892cea0f9a2
     - id: encrypt-flag-only-without-key
       claim:
         lines: 237-239
