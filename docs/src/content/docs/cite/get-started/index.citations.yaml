@@ -336,9 +336,9 @@ docs/src/content/docs/cite/get-started/index.mdx:
         integrity: sha256-11a457e8757129bfb540a40dbe01d3322d9b9fe95fc5f0f2857420efb46e8c40
       source:
         file: src/cite/commands/update.ts
-        lines: 1184
+        lines: 1187
         integrity: sha256-de841594adab28bb83281b817a782fc6f17d7a5ac2ac28f58d44966ff4c3a887
-        commit-sha: 598d818a478f4f6b9e59a89f679a305afbb82781
+        commit-sha: 8be4fe843592c2edc7941a22fc231aec1029bd6d
     - id: plain-update-reports-skipped
       claim:
         integrity: sha256-11a457e8757129bfb540a40dbe01d3322d9b9fe95fc5f0f2857420efb46e8c40
@@ -352,17 +352,17 @@ docs/src/content/docs/cite/get-started/index.mdx:
         integrity: sha256-11a457e8757129bfb540a40dbe01d3322d9b9fe95fc5f0f2857420efb46e8c40
       source:
         file: src/cite/commands/update.ts
-        lines: 1454-1461
+        lines: 1457-1464
         integrity: sha256-535aac257ddceae27e75edc0057e31215e9a9b59ed606733a44d108745141df5
-        commit-sha: 598d818a478f4f6b9e59a89f679a305afbb82781
+        commit-sha: 8be4fe843592c2edc7941a22fc231aec1029bd6d
     - id: accept-repins-source-at-head
       claim:
         integrity: sha256-b451d14c8d062f2c2c150b6d4bfea6ca1107ae55a1f98d0666686646e9899d11
       source:
         file: src/cite/commands/update.ts
-        lines: 1267-1286
+        lines: 1270-1289
         integrity: sha256-a3a604f9d8af555e55cebf2cd138c6b7a2bf8768f2981ae3bd63977d3c3998bd
-        commit-sha: 598d818a478f4f6b9e59a89f679a305afbb82781
+        commit-sha: 8be4fe843592c2edc7941a22fc231aec1029bd6d
     - id: accept-repins-claim
       claim:
         integrity: sha256-b451d14c8d062f2c2c150b6d4bfea6ca1107ae55a1f98d0666686646e9899d11
