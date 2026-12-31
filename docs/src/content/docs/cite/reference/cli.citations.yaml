@@ -313,8 +313,8 @@ docs/src/content/docs/cite/reference/cli.mdx:
         commit-sha: f56bf8179b825dbd6648e367e00232eb38b5aa60
     - id: add-page-arg-trailing-lines
       claim:
-        lines: 604
-        integrity: sha256-ded3334f82a7727fea4f52ab53a4c937afb790ad722f9015d52a28fd38148895
+        lines: 606
+        integrity: sha256-371f59cb5172199bf8ed37152f6f89e76a0bc96c53dd785de3205cd74636a22c
       source:
         file: src/shared/pin.ts
         lines: 288-302
