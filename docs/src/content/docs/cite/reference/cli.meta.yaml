@@ -293,9 +293,6 @@ docs/src/content/docs/cite/reference/cli.mdx:
     - generated-by: Claude Fable 5.1
       lines: 598-605
       integrity: sha256-716ae0591d2069b95119a9b84ed713d9eb133dc13e83260c21513d221913cefc
-    - generated-by: Claude Opus 5.5
-      lines: 607
-      integrity: sha256-f69a9ee33a192f05fbc6f0e72e8e6f643179940b9664e7f093bcdf676d0bbd77
     - generated-by: Claude Fable 5.1
       lines: 609-612
       integrity: sha256-c37808fff24b5e798350c69f617f64940f5b9e6353f2843428ec576c32164178
