@@ -1,0 +1,583 @@
+[
+  {
+    "type": "paragraph",
+    "paragraph": {
+      "rich_text": [
+        {
+          "type": "text",
+          "plain_text": "A test page for manni, the documentation checker. Nothing here is real."
+        }
+      ]
+    }
+  },
+  {
+    "type": "heading_2",
+    "heading_2": {
+      "rich_text": [
+        {
+          "type": "text",
+          "plain_text": "Timeouts"
+        }
+      ],
+      "is_toggleable": false
+    }
+  },
+  {
+    "type": "paragraph",
+    "paragraph": {
+      "rich_text": [
+        {
+          "type": "text",
+          "plain_text": "Requests time out after "
+        },
+        {
+          "type": "text",
+          "plain_text": "10 seconds",
+          "annotations": {
+            "bold": true
+          }
+        },
+        {
+          "type": "text",
+          "plain_text": "."
+        }
+      ]
+    }
+  },
+  {
+    "type": "heading_2",
+    "heading_2": {
+      "rich_text": [
+        {
+          "type": "text",
+          "plain_text": "Retries"
+        }
+      ],
+      "is_toggleable": false
+    }
+  },
+  {
+    "type": "paragraph",
+    "paragraph": {
+      "rich_text": [
+        {
+          "type": "text",
+          "plain_text": "A failed request is retried 3 times."
+        }
+      ]
+    }
+  },
+  {
+    "type": "bulleted_list_item",
+    "bulleted_list_item": {
+      "rich_text": [
+        {
+          "type": "text",
+          "plain_text": "Each wait doubles."
+        }
+      ]
+    },
+    "children": [
+      {
+        "type": "bulleted_list_item",
+        "bulleted_list_item": {
+          "rich_text": [
+            {
+              "type": "text",
+              "plain_text": "The longest wait is 8 seconds."
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "type": "numbered_list_item",
+    "numbered_list_item": {
+      "rich_text": [
+        {
+          "type": "text",
+          "plain_text": "Read the "
+        },
+        {
+          "type": "text",
+          "plain_text": "limits page",
+          "href": "https://example.com/limits"
+        },
+        {
+          "type": "text",
+          "plain_text": "."
+        }
+      ]
+    }
+  },
+  {
+    "type": "to_do",
+    "to_do": {
+      "rich_text": [
+        {
+          "type": "text",
+          "plain_text": "Raise the limit"
+        }
+      ],
+      "checked": false
+    }
+  },
+  {
+    "type": "toggle",
+    "toggle": {
+      "rich_text": [
+        {
+          "type": "text",
+          "plain_text": "More detail"
+        }
+      ]
+    },
+    "children": [
+      {
+        "type": "paragraph",
+        "paragraph": {
+          "rich_text": [
+            {
+              "type": "text",
+              "plain_text": "Uploads are exempt from the timeout."
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "type": "quote",
+    "quote": {
+      "rich_text": [
+        {
+          "type": "text",
+          "plain_text": "Limits are per workspace."
+        }
+      ]
+    }
+  },
+  {
+    "type": "callout",
+    "callout": {
+      "rich_text": [
+        {
+          "type": "text",
+          "plain_text": "Limits apply to every plan."
+        }
+      ],
+      "icon": {
+        "type": "emoji",
+        "emoji": "💡"
+      }
+    }
+  },
+  {
+    "type": "code",
+    "code": {
+      "caption": [],
+      "rich_text": [
+        {
+          "type": "text",
+          "plain_text": "export const TIMEOUT = 10;\n\n  export const RETRIES = 3;"
+        }
+      ],
+      "language": "typescript"
+    }
+  },
+  {
+    "type": "table",
+    "table": {
+      "table_width": 2,
+      "has_column_header": true,
+      "has_row_header": false,
+      "merged_cells": []
+    },
+    "children": [
+      {
+        "type": "table_row",
+        "table_row": {
+          "cells": [
+            [
+              {
+                "type": "text",
+                "plain_text": "Plan"
+              }
+            ],
+            [
+              {
+                "type": "text",
+                "plain_text": "Requests per minute"
+              }
+            ]
+          ]
+        }
+      },
+      {
+        "type": "table_row",
+        "table_row": {
+          "cells": [
+            [
+              {
+                "type": "text",
+                "plain_text": "Free"
+              }
+            ],
+            [
+              {
+                "type": "text",
+                "plain_text": "60"
+              }
+            ]
+          ]
+        }
+      },
+      {
+        "type": "table_row",
+        "table_row": {
+          "cells": [
+            [
+              {
+                "type": "text",
+                "plain_text": "Team"
+              }
+            ],
+            [
+              {
+                "type": "text",
+                "plain_text": "600"
+              }
+            ]
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "type": "divider",
+    "divider": {}
+  },
+  {
+    "type": "equation",
+    "equation": {
+      "expression": "e = mc^2"
+    }
+  },
+  {
+    "type": "bookmark",
+    "bookmark": {
+      "caption": [
+        {
+          "type": "text",
+          "plain_text": "The limits page"
+        }
+      ],
+      "url": "https://example.com/limits"
+    }
+  },
+  {
+    "type": "paragraph",
+    "paragraph": {
+      "rich_text": [
+        {
+          "type": "text",
+          "plain_text": "Reviewed on "
+        },
+        {
+          "type": "mention",
+          "plain_text": "2026-12-01"
+        },
+        {
+          "type": "text",
+          "plain_text": "."
+        }
+      ]
+    }
+  },
+  {
+    "type": "paragraph",
+    "paragraph": {
+      "rich_text": []
+    }
+  },
+  {
+    "type": "paragraph",
+    "paragraph": {
+      "rich_text": [
+        {
+          "type": "text",
+          "plain_text": "Line one.\nLine two."
+        }
+      ]
+    }
+  },
+  {
+    "type": "heading_4",
+    "heading_4": {
+      "rich_text": [
+        {
+          "type": "text",
+          "plain_text": "A toggle heading"
+        }
+      ],
+      "is_toggleable": true
+    },
+    "children": [
+      {
+        "type": "paragraph",
+        "paragraph": {
+          "rich_text": [
+            {
+              "type": "text",
+              "plain_text": "Inside a toggle heading."
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "type": "paragraph",
+    "paragraph": {
+      "rich_text": [
+        {
+          "type": "text",
+          "plain_text": "Spaces   and no-break\tspaces  become one."
+        }
+      ]
+    }
+  },
+  {
+    "type": "column_list",
+    "column_list": {},
+    "children": [
+      {
+        "type": "column",
+        "column": {},
+        "children": [
+          {
+            "type": "paragraph",
+            "paragraph": {
+              "rich_text": [
+                {
+                  "type": "text",
+                  "plain_text": "First column."
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "type": "column",
+        "column": {},
+        "children": [
+          {
+            "type": "paragraph",
+            "paragraph": {
+              "rich_text": [
+                {
+                  "type": "text",
+                  "plain_text": "Second column."
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "type": "synced_block",
+    "synced_block": {
+      "synced_from": {
+        "type": "block_id",
+        "block_id": "x"
+      }
+    },
+    "children": [
+      {
+        "type": "paragraph",
+        "paragraph": {
+          "rich_text": [
+            {
+              "type": "text",
+              "plain_text": "Synced text."
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "type": "tab",
+    "tab": {},
+    "children": [
+      {
+        "type": "paragraph",
+        "paragraph": {
+          "rich_text": [
+            {
+              "type": "text",
+              "plain_text": "Tab title"
+            }
+          ]
+        },
+        "children": [
+          {
+            "type": "paragraph",
+            "paragraph": {
+              "rich_text": [
+                {
+                  "type": "text",
+                  "plain_text": "Inside a tab."
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "type": "table",
+    "table": {
+      "table_width": 2
+    },
+    "children": [
+      {
+        "type": "table_row",
+        "table_row": {
+          "cells": [
+            [
+              {
+                "type": "text",
+                "plain_text": "Kept"
+              }
+            ],
+            []
+          ]
+        }
+      },
+      {
+        "type": "table_row",
+        "table_row": {
+          "cells": [
+            [],
+            []
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "type": "code",
+    "code": {
+      "language": "plain text",
+      "caption": [
+        {
+          "type": "text",
+          "plain_text": "A dropped caption"
+        }
+      ],
+      "rich_text": [
+        {
+          "type": "text",
+          "plain_text": "\n\n  indented\r\n\ttabbed  \n\n"
+        }
+      ]
+    }
+  },
+  {
+    "type": "image",
+    "image": {
+      "type": "external",
+      "external": {
+        "url": "https://example.com/a.png"
+      },
+      "caption": [
+        {
+          "type": "text",
+          "plain_text": "A dropped caption"
+        }
+      ]
+    }
+  },
+  {
+    "type": "child_page",
+    "child_page": {
+      "title": "A page of its own"
+    },
+    "children": [
+      {
+        "type": "paragraph",
+        "paragraph": {
+          "rich_text": [
+            {
+              "type": "text",
+              "plain_text": "Another page's text."
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "type": "child_database",
+    "child_database": {
+      "title": "A database"
+    },
+    "children": [
+      {
+        "type": "paragraph",
+        "paragraph": {
+          "rich_text": [
+            {
+              "type": "text",
+              "plain_text": "A database's text."
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "type": "meeting_notes",
+    "meeting_notes": {
+      "title": [
+        {
+          "type": "text",
+          "plain_text": "Weekly sync"
+        }
+      ]
+    },
+    "children": [
+      {
+        "type": "paragraph",
+        "paragraph": {
+          "rich_text": [
+            {
+              "type": "text",
+              "plain_text": "A generated transcript."
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "type": "table_of_contents",
+    "table_of_contents": {}
+  },
+  {
+    "type": "breadcrumb",
+    "breadcrumb": {}
+  },
+  {
+    "type": "unsupported",
+    "unsupported": {
+      "block_type": "form"
+    }
+  }
+]

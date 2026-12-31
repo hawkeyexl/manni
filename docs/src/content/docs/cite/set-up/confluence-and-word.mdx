@@ -1,10 +1,11 @@
 ---
-title: Cite from Confluence and Word
+title: Cite from Confluence, Notion and Word
 description: Pin the sentences in a Confluence runbook or a Word handbook to the code they describe, so a pull request that changes the code names the page it makes wrong.
 type: how-to
 id: cite-set-up-confluence-and-word
 keywords:
   - Confluence
+  - Notion
   - Word document
   - runbooks
   - offline check
@@ -12,7 +13,7 @@ language: en
 audiences:
   - docs-engineers
   - ci-engineers
-intent: Connect a Confluence site or a folder of Word files, pin their claims to code, and gate the code's pull requests without a token.
+intent: Connect a Confluence site, a Notion workspace or a folder of Word files, pin their claims to code, and gate the code's pull requests without a token.
 lifecycle: published
 applies-to:
   - domain:cite
@@ -23,12 +24,14 @@ sample-questions:
   - How do I check that a Confluence page still matches the code?
   - Does the pull request job need a Confluence token?
   - How do I cite a line in a Word document?
+  - How do I cite a Notion page?
 graph:
-  label: Cite from Confluence and Word
+  label: Cite from Confluence, Notion and Word
   type: task
 tags:
   - ci
   - confluence
+  - notion
   - word
 action: develop
 prerequisites:
@@ -41,12 +44,12 @@ last-updated: 2026-12-31
 
 import { Aside, LinkCard, CardGrid } from '@astrojs/starlight/components';
 
-Your runbooks are in Confluence and your handbook is a Word file. Both repeat
+Your runbooks are in Confluence or Notion, and your handbook is a Word file. They repeat
 timeouts and limits that live in code. When the code changes, nothing tells you
 those pages are now wrong, and you find out from an incident.
 
 Pin those sentences to the code, and the pull request that changes a cited line
-fails and names the page. That job needs no Confluence token.
+fails and names the page. That job needs no token.
 
 manni only reads these pages. The pins live in a manifest in your code
 repository, so a read-only token is enough.
@@ -88,9 +91,36 @@ A job that holds the token reads any page the manifest names. Use a token that
 sees only the spaces you cite.
 </Aside>
 
+## Connect Notion
+
+Name the token's variable, and give the pages a collection and an empty manifest,
+as above:
+
+```yaml title="manni.config.yaml"
+tools:
+  notion:
+    tokenEnv: NOTION_TOKEN
+collections:
+  - name: handbook
+    paths: ["notion:**"]
+    externalMetadata:
+      - file: handbook.citations.yaml
+        keys: [citations]
+```
+
+Create an internal connection in
+[Notion's integration settings](https://www.notion.so/profile/integrations). It
+needs only the **Read content** capability. Put its token in `NOTION_TOKEN`. Then
+share each page you cite with the connection, from the page's **•••** menu. A
+page shares its inner pages too.
+
+The rest of this page works the same way for Notion, by the page's address or as
+`notion:<id>`. Notion's API gives no earlier versions, so a changed sentence reads
+`changed` without saying since when.
+
 ## Pin a sentence
 
-A Confluence page has no line numbers, so print it as manni reads it. Paste the
+A Confluence or Notion page has no line numbers, so print it as manni reads it. Paste the
 address from your browser:
 
 ```
@@ -124,7 +154,8 @@ Add one step to the job that runs on the code:
 - run: npx @hawkeyexl/manni cite check --offline -f github
 ```
 
-`--offline` checks every source and asks Confluence for nothing. So the step
+`--offline` checks every source in the checkout, and asks no other system for
+anything. So the step
 works on a fork's pull request, which has no secrets.
 
 When someone changes the timeout, the annotation lands on the line they

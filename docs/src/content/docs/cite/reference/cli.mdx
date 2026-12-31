@@ -87,9 +87,10 @@ tool's [input model](/manni/meta/reference/cli/#shared-input-model); `add`
 takes one page and one source, and `show` takes one page.
 
 A page may be any [format](/manni/meta/reference/formats/) manni meta reads,
-a [Word document](/manni/cite/reference/citations/#word-documents), or a
-[Confluence page](/manni/cite/reference/citations/#confluence-pages). The verbs
-that write never change the last two. They write its manifest.
+a [Word document](/manni/cite/reference/citations/#word-documents), a
+[Confluence page](/manni/cite/reference/citations/#confluence-pages) or a
+[Notion page](/manni/cite/reference/citations/#notion-pages). The verbs that
+write never change the last three. They write its manifest.
 
 ```sh
 manni cite [options] <command> [command options] [arguments]
@@ -160,7 +161,7 @@ were edited reads `claim-changed`, and says since when.
 
 | Argument | Description |
 |---|---|
-| `[paths...]` | Files, directories, or globs to check. Use `-` to read a page from stdin, with `--as`. A page in another system is `confluence:<id>` or its address; see [Confluence pages](/manni/cite/reference/citations/#confluence-pages). Optional. Without paths the run covers every configured [collection](/manni/meta/reference/configuration/#collections), or the ones `--collection` names. No paths and no collections is an error (exit 2). See the [shared input model](/manni/meta/reference/cli/#shared-input-model). |
+| `[paths...]` | Files, directories, or globs to check. Use `-` to read a page from stdin, with `--as`. A page in another system is `<system>:<id>` or its address; see [Confluence pages](/manni/cite/reference/citations/#confluence-pages) and [Notion pages](/manni/cite/reference/citations/#notion-pages). Optional. Without paths the run covers every configured [collection](/manni/meta/reference/configuration/#collections), or the ones `--collection` names. No paths and no collections is an error (exit 2). See the [shared input model](/manni/meta/reference/cli/#shared-input-model). |
 
 ### Options
 
@@ -663,8 +664,8 @@ manni cite add <page>[:L|:L1-L2] <src> [options]
 
 | Argument | Description |
 |---|---|
-| `<page>[:L\|:L1-L2]` or `<record>#<pointer>` | The page to cite from, relative to the working directory, with the claim. `page:L` or `page:L1-L2` names body lines as an editor numbers them. Only a trailing `:L` or `:L1-L2` is read as lines, so a path that carries a colon keeps it. A page in another system is `confluence:<id>` or its address; see [Confluence pages](/manni/cite/reference/citations/#confluence-pages). `record#/pointer` names a value on an audience, persona or journey record, such as `theo.md#/pains/0`. The text after the first `#/` is the pointer, and it is read only when the file before it is a record. On any other page the whole argument is a path. Without lines or a pointer, the entry is a bare pin. `-` reads the page from stdin and writes the rewritten page to stdout, with the report on stderr; that needs `--as`, and `-:L` carries lines. |
-| `<src>` | The source: `path`, `path:L` or `path:L1-L2`, relative to the [root](#where-sources-resolve-from). Or `repo:path` with the same line forms, for a checkout in `cite.repos` or `--repo`. Or an encrypted `~source` with the same line forms. Or [a page in another system](/manni/cite/reference/citations/#a-source-in-another-system), as `confluence:<id>` or its address, with the same line forms. A bare path pins the whole file. `L2` before `L1`, a range longer than 5,000 lines and a line past the end of the file are refused (exit 2). So is a path that no checkout tracks, and an encrypted source that the current key can't decrypt. A plain path the root lacks is looked up in each declared repo. When one repo tracks it the entry gets that `repo`, and when several do `add` refuses. |
+| `<page>[:L\|:L1-L2]` or `<record>#<pointer>` | The page to cite from, relative to the working directory, with the claim. `page:L` or `page:L1-L2` names body lines as an editor numbers them. Only a trailing `:L` or `:L1-L2` is read as lines, so a path that carries a colon keeps it. A page in another system is `<system>:<id>` or its address; see [Confluence pages](/manni/cite/reference/citations/#confluence-pages) and [Notion pages](/manni/cite/reference/citations/#notion-pages). `record#/pointer` names a value on an audience, persona or journey record, such as `theo.md#/pains/0`. The text after the first `#/` is the pointer, and it is read only when the file before it is a record. On any other page the whole argument is a path. Without lines or a pointer, the entry is a bare pin. `-` reads the page from stdin and writes the rewritten page to stdout, with the report on stderr; that needs `--as`, and `-:L` carries lines. |
+| `<src>` | The source: `path`, `path:L` or `path:L1-L2`, relative to the [root](#where-sources-resolve-from). Or `repo:path` with the same line forms, for a checkout in `cite.repos` or `--repo`. Or an encrypted `~source` with the same line forms. Or [a page in another system](/manni/cite/reference/citations/#a-source-in-another-system), as `<system>:<id>` or its address, with the same line forms. A bare path pins the whole file. `L2` before `L1`, a range longer than 5,000 lines and a line past the end of the file are refused (exit 2). So is a path that no checkout tracks, and an encrypted source that the current key can't decrypt. A plain path the root lacks is looked up in each declared repo. When one repo tracks it the entry gets that `repo`, and when several do `add` refuses. |
 
 ### Options
 
@@ -866,7 +867,7 @@ working tree so the rewrite is easy to review.
 
 | Argument | Description |
 |---|---|
-| `[paths...]` | Files, directories, or globs to update. Use `-` to read a page from stdin, with `--as`. A page in another system is `confluence:<id>` or its address; see [Confluence pages](/manni/cite/reference/citations/#confluence-pages). Optional. Without paths the run covers every configured [collection](/manni/meta/reference/configuration/#collections), or the ones `--collection` names. |
+| `[paths...]` | Files, directories, or globs to update. Use `-` to read a page from stdin, with `--as`. A page in another system is `<system>:<id>` or its address; see [Confluence pages](/manni/cite/reference/citations/#confluence-pages) and [Notion pages](/manni/cite/reference/citations/#notion-pages). Optional. Without paths the run covers every configured [collection](/manni/meta/reference/configuration/#collections), or the ones `--collection` names. |
 
 ### Options
 
@@ -1133,7 +1134,7 @@ removal is easy to review.
 
 | Argument | Description |
 |---|---|
-| `[paths...]` | Files, directories, or globs to remove from. Use `-` to read a page from stdin, with `--as`; the rewritten page goes to stdout and the report to stderr. A page in another system is `confluence:<id>` or its address; see [Confluence pages](/manni/cite/reference/citations/#confluence-pages). Removing an entry reads its manifest and never asks for the page. Optional. Without paths the run covers every configured [collection](/manni/meta/reference/configuration/#collections), or the ones `--collection` names. |
+| `[paths...]` | Files, directories, or globs to remove from. Use `-` to read a page from stdin, with `--as`; the rewritten page goes to stdout and the report to stderr. A page in another system is `<system>:<id>` or its address; see [Confluence pages](/manni/cite/reference/citations/#confluence-pages) and [Notion pages](/manni/cite/reference/citations/#notion-pages). Removing an entry reads its manifest and never asks for the page. Optional. Without paths the run covers every configured [collection](/manni/meta/reference/configuration/#collections), or the ones `--collection` names. |
 
 ### Options
 
@@ -1424,8 +1425,8 @@ scheduled job to the number.
 ## `cite show`
 
 Print a page as `cite` reads it, with the line numbers [`add`](#cite-add)
-takes. A Word document or a Confluence page has no line numbers of its own, so
-this is where you find them. A Markdown page or a source prints with its file lines.
+takes. A Word document, a Confluence page or a Notion page has no line numbers of
+its own, so this is where you find them. A Markdown page or a source prints with its file lines.
 
 ```sh
 manni cite show <page>[:L|:L1-L2] [options]
@@ -1446,7 +1447,7 @@ config, which names the site.
 
 | Argument | Description |
 |---|---|
-| `<page>[:L\|:L1-L2]` | The file to print, relative to the working directory, or `confluence:<id>`, or a Confluence page's address. `page:L` or `page:L1-L2` prints those lines alone, under their own numbers. `-` reads stdin, and needs `--as`. A Word document can't be read from stdin. |
+| `<page>[:L\|:L1-L2]` | The file to print, relative to the working directory, or a page in another system as `<system>:<id>` or its address. `page:L` or `page:L1-L2` prints those lines alone, under their own numbers. `-` reads stdin, and needs `--as`. A Word document can't be read from stdin. |
 
 ### Options
 
@@ -1480,6 +1481,7 @@ manni: confluence:12345 is not there, or CONFLUENCE_TOKEN cannot see it.
 manni cite show handbook/spec.docx
 manni cite show handbook/spec.docx:2-3
 manni cite show confluence:12345
+manni cite show https://app.notion.com/p/Service-limits-4472dc6740bc8159a139d142577ef202
 manni cite show handbook/spec.docx:2 -f json | jq -r '.lines[0]'
 cat page.md | manni cite show -:1-9 --as markdown -f json
 ```

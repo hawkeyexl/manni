@@ -180,6 +180,50 @@ manni: confluence: the site refused CONFLUENCE_TOKEN (HTTP 401).
 manni: confluence:12345 could not be read: HTTP 503.
 ```
 
+### Notion
+
+A [Notion page](/manni/cite/reference/citations/#notion-pages) needs a token, and
+a collection that names it:
+
+```yaml title="manni.config.yaml"
+tools:
+  notion:
+    tokenEnv: NOTION_TOKEN
+collections:
+  - name: handbook
+    paths: ["notion:**"]
+    externalMetadata:
+      - file: handbook.citations.yaml
+        keys: [citations]
+```
+
+| Key | Type | Required | Default | Description |
+|---|---|---|---|---|
+| `tools.notion.tokenEnv` | `string` | yes | none | The environment variable that holds the token of a Notion connection. |
+
+The connection needs the **Read content** capability, and each page has to be
+shared with it. The token goes to `api.notion.com` and nowhere else, and no
+message holds it.
+
+`notion:**` is every Notion page the manifest cites. The collection works as
+[Confluence's](#confluence) does, and a Notion page can be
+[a source](/manni/cite/reference/citations/#a-source-in-another-system) with no
+collection. To read Notion with
+[a command of your own](#a-reader-of-your-own) instead, set
+`tools.notion.command` and leave out `tokenEnv`.
+
+These stop a run (exit 2):
+
+```
+manni: manni.config.yaml: tools.notion.tokenEnv is required.
+manni: notion: the environment variable NOTION_TOKEN named by "tokenEnv" is not set. Set it, or pass --offline to skip what needs it.
+manni: notion: Notion refused NOTION_TOKEN (HTTP 401). It may have expired.
+manni: notion: the connection NOTION_TOKEN belongs to cannot read content (HTTP 403). Give it the "Read content" capability.
+manni: notion:1f0c9d2e is not a page id. Notion's is 32 hexadecimal digits, written here without dashes.
+manni: notion:4472dc6740bc8159a139d142577ef202 names a block or a database, not a page.
+manni: notion:4472dc6740bc8159a139d142577ef202 could not be read: HTTP 503.
+```
+
 A `file` without `{page}`, such as `docs-citations.yaml`, keeps every page's
 entries in one manifest for the collection instead.
 
@@ -213,18 +257,18 @@ letter and has at least two characters:
 tools:
   odt:
     command: [pandoc, --to, plain, --wrap=none, "{input}"]
-  notion:
-    command: [node, scripts/notion.mjs, "{input}"]
+  jira:
+    command: [node, scripts/jira.mjs, "{input}"]
 collections:
   - name: handbook
     paths: ["handbook/**/*.odt"]
     externalMetadata:
       - file: "{page}.citations.yaml"
         keys: [citations]
-  - name: wiki
-    paths: ["notion:**"]
+  - name: issues
+    paths: ["jira:**"]
     externalMetadata:
-      - file: wiki.citations.yaml
+      - file: issues.citations.yaml
         keys: [citations]
 ```
 
@@ -241,13 +285,13 @@ says how its output is read.
 a page, such as `md`, can't be replaced. These stop a run (exit 2):
 
 ```
-manni: manni.config.yaml: tools has unknown key "confluense". Supported keys: vale, dita-ot, doc-detective, claude-cli, flare, confluence. A reader of your own needs a command.
+manni: manni.config.yaml: tools has unknown key "confluense". Supported keys: vale, dita-ot, doc-detective, claude-cli, flare, confluence, notion. A reader of your own needs a command.
 manni: manni.config.yaml: tools has unknown key ".odt". Write the extension without its dot: odt.
 manni: manni.config.yaml: tools.md cannot be set. manni reads md pages itself.
 manni: manni.config.yaml: tools.ODT cannot name a reader. Use lowercase letters, digits and dashes, starting with a letter or digit.
 manni: manni.config.yaml: tools.odt.command must hold {input} exactly once.
 manni: handbook/spec.odt: pandoc --to plain --wrap=none exited 1: pandoc: spec.odt: couldn't unpack
-manni: notion:1f0c9d2e: node scripts/notion.mjs printed no text.
+manni: jira:DOCS-12: node scripts/jira.mjs printed no text.
 ```
 
 ## Keys

@@ -13,8 +13,9 @@ import { isWholeSystem, systemOf, systemPage } from "../../shared/systems.js";
 import { configuredSystems, readerExtensions, readerOf, type ToolsConfig } from "../../shared/tools.js";
 import { CiteError } from "../errors.js";
 import { commandText } from "../readers/command.js";
-import { confluenceReader, type ConfluenceReader } from "../readers/confluence.js";
-import type { GitClient, PageLines, SystemPageState } from "../types.js";
+import { confluenceReader } from "../readers/confluence.js";
+import { notionReader } from "../readers/notion.js";
+import type { GitClient, PageLines, SystemPageState, SystemReader } from "../types.js";
 
 export function unconfiguredSystem(name: string): string {
   return `No system named ${name} is configured. Set tools.${name} in manni.config.yaml.`;
@@ -22,7 +23,8 @@ export function unconfiguredSystem(name: string): string {
 
 export class Systems {
   private readonly names: readonly string[];
-  private readonly confluence: ConfluenceReader | undefined;
+  /** The systems manni reads itself, by name. */
+  private readonly builtIn = new Map<string, SystemReader>();
   private readonly held = new Map<string, Promise<SystemPageState>>();
 
   constructor(
@@ -31,7 +33,8 @@ export class Systems {
     private readonly opts: { env: NodeJS.ProcessEnv; offline: boolean; cwd: string; unset?: string },
   ) {
     this.names = configuredSystems(tools);
-    this.confluence = tools.confluence === undefined ? undefined : confluenceReader(tools.confluence, opts);
+    if (tools.confluence !== undefined) this.builtIn.set("confluence", confluenceReader(tools.confluence, opts));
+    if (tools.notion !== undefined) this.builtIn.set("notion", notionReader(tools.notion, opts));
   }
 
   has(name: string): boolean {
@@ -48,14 +51,14 @@ export class Systems {
     return this.opts.offline;
   }
 
-  /** Whether a system is read by a command, so its pages have no versions. */
-  runsCommand(name: string): boolean {
-    return Object.hasOwn(this.tools.readers ?? {}, name);
+  /** Whether a system's earlier versions can be read. A command prints the page as it is, and Notion gives no other. */
+  keepsVersions(name: string): boolean {
+    return this.builtIn.get(name)?.history !== undefined;
   }
 
   /** The variable a system's token comes from. */
   tokenEnv(name: string): string | undefined {
-    return name === "confluence" ? this.tools.confluence?.tokenEnv : undefined;
+    return this.builtIn.get(name)?.tokenEnv;
   }
 
   /** Every extension a reader takes, with its dot. */
@@ -70,11 +73,12 @@ export class Systems {
 
   /** `<system>:<id>` for the address of a page on a configured site; anything else as it was. */
   named(input: string): string {
-    const site = this.tools.confluence?.url;
-    if (site === undefined || !input.startsWith(`${site}/`)) return input;
-    const id = this.confluence?.idOf(input);
-    if (id === undefined) throw new CiteError(`${input} does not name a page manni can read. Use the page's own address.`);
-    return `confluence:${id}`;
+    for (const [name, reader] of this.builtIn) {
+      const id = reader.idOf(input);
+      if (id === null) throw new CiteError(`${input} does not name a page manni can read. Use the page's own address.`);
+      if (id !== undefined) return `${name}:${id}`;
+    }
+    return input;
   }
 
   /** Whether an input names pages of a system, rather than a file. */
@@ -115,7 +119,7 @@ export class Systems {
   /** The page's earlier versions, asked for only when a walk reads them. */
   history(label: string): GitClient | undefined {
     const page = systemPage(label);
-    return page?.system === "confluence" ? this.confluence?.history(page.id) : undefined;
+    return page === undefined ? undefined : this.builtIn.get(page.system)?.history?.(page.id);
   }
 
   private async load(label: string, path: string | undefined): Promise<SystemPageState> {
@@ -131,15 +135,14 @@ export class Systems {
     if (reader !== undefined && command !== undefined && input !== undefined) {
       return { content: await commandText(label, command, input, this.opts.cwd), reader };
     }
-    if (page?.system !== "confluence" || this.confluence === undefined) {
-      throw new CiteError(unconfiguredSystem(systemOf(label) ?? label));
-    }
-    const tokenEnv = this.tools.confluence?.tokenEnv;
-    const token = tokenEnv === undefined ? {} : { tokenEnv };
-    const read = await this.confluence.page(page.id);
+    const system = page === undefined ? undefined : this.builtIn.get(page.system);
+    if (page === undefined || system === undefined) throw new CiteError(unconfiguredSystem(systemOf(label) ?? label));
+    const token = system.tokenEnv === undefined ? {} : { tokenEnv: system.tokenEnv };
+    const read = await system.page(page.id);
     if (read === undefined) return { content: "", unread: "not-found", ...token };
-    const { text, title, version, url } = read;
-    return { content: text, title, version, url, history: this.confluence.history(page.id), ...token };
+    const { text, ...about } = read;
+    const history = system.history?.(page.id);
+    return { content: text, ...about, ...(history === undefined ? { reader: page.system } : { history }), ...token };
   }
 }
 
@@ -148,8 +151,14 @@ export function noVersionsNotice(reader: string): string {
   return `${reader} keeps no earlier versions manni can read, so its pages are checked without history: no reanchored claims, no diffs.`;
 }
 
-/** `<page> is not there, or <VARIABLE> cannot see it`. */
-export function notThere(label: string, tokenEnv: string | undefined): string {
+/**
+ * `<page> is not there, or <VARIABLE> cannot see it`. Notion gives one answer
+ * for a deleted page and for one nobody shared, and sharing it is the usual fix.
+ */
+export function notThere(label: string, tokenEnv: string | undefined, system = systemOf(label)): string {
+  if (system === "notion" && tokenEnv !== undefined) {
+    return `${label} is not there, or is not shared with the connection ${tokenEnv} belongs to`;
+  }
   return `${label} is not there, or ${tokenEnv ?? "an anonymous request"} cannot see it`;
 }
 

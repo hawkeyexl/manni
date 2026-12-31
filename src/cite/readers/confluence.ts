@@ -16,10 +16,11 @@
  * Atlassian's gateway for a token that only works there.
  */
 import { DOMParser } from "@xmldom/xmldom";
-import { HTTP_MAX_BYTES, get, isHeaderValue, readCapped } from "../../shared/http.js";
+import { get, readCapped } from "../../shared/http.js";
 import type { ConfluenceToolConfig } from "../../shared/tools.js";
 import { CiteError, PageReadError } from "../errors.js";
-import type { GitClient, PageCommit } from "../types.js";
+import type { GitClient, PageCommit, SystemReader } from "../types.js";
+import { answerTo, codeLines, field, list, oneLine, parse, rowLines, text, tokenFrom } from "./answers.js";
 
 /** How many versions one walk reads before it says the history ended. */
 export const MAX_PAGE_VERSIONS = 25;
@@ -41,11 +42,6 @@ const DROPPED = new Set([
   "parameter", "image", "emoticon", "placeholder", "task-id", "task-uuid", "task-status", "adf-attribute", "adf-fallback",
   "colgroup", "script", "style",
 ]);
-
-/** Every run of whitespace, a no-break space included, as one space. */
-function oneLine(text: string): string {
-  return text.replace(/\s+/g, " ").trim();
-}
 
 function children(el: XmlElement): XmlElement[] {
   return Array.from(el.childNodes).filter((node): node is XmlElement => node.nodeType === 1);
@@ -71,11 +67,9 @@ function linesOf(container: XmlElement): string[] {
     open = "";
     if (line !== "") lines.push(line);
   };
-  /** Code keeps its whitespace and its blank lines, without the ones around it. */
   const code = (text: string): void => {
     close();
-    const kept = text.replace(/\r\n?/g, "\n").replace(/^\n+/, "").trimEnd();
-    if (kept !== "") lines.push(...kept.split("\n"));
+    lines.push(...codeLines(text));
   };
   const walk = (el: XmlElement): void => {
     for (const node of Array.from(el.childNodes)) {
@@ -102,8 +96,7 @@ function linesOf(container: XmlElement): string[] {
       } else if (name === "table") {
         close();
         for (const row of rowsOf(child)) {
-          const cells = children(row).map((cell) => oneLine(linesOf(cell).join(" ")));
-          if (cells.some((cell) => cell !== "")) lines.push(cells.join(" | "));
+          lines.push(...rowLines(children(row).map((cell) => oneLine(linesOf(cell).join(" ")))));
         }
       } else if (BLOCKS.has(name)) {
         close();
@@ -136,33 +129,10 @@ export function storageText(storage: string): string | undefined {
   }
 }
 
-/** One page as it is, or as it was. */
-export interface ConfluencePage {
-  text: string;
-  title: string;
-  version: string;
-  url: string;
-}
+type ConfluencePage = Awaited<ReturnType<SystemReader["page"]>>;
 
-export interface ConfluenceReader {
-  /** The page, or undefined when the site has none the token can see. */
-  page(id: string): Promise<ConfluencePage | undefined>;
-  /** The page's versions, in the shape the history walk reads commits in. */
-  history(id: string): GitClient;
-  /** `<id>` for an address of a page on this site, undefined for any other address. */
-  idOf(url: string): string | undefined;
-}
-
-function isMapping(value: unknown): value is Record<string, unknown> {
-  return typeof value === "object" && value !== null && !Array.isArray(value);
-}
-
-/** The value at `path` in a parsed answer, whatever shape it turned out to have. */
-function field(value: unknown, ...path: string[]): unknown {
-  return path.reduce<unknown>((at, key) => (isMapping(at) ? at[key] : undefined), value);
-}
-
-const text = (value: unknown): string => (typeof value === "string" || typeof value === "number" ? String(value) : "");
+/** Confluence keeps every version of a page. */
+export type ConfluenceReader = SystemReader & Required<Pick<SystemReader, "history">>;
 
 /**
  * Whether a 404 is the site declining the token rather than missing the page.
@@ -170,9 +140,7 @@ const text = (value: unknown): string => (typeof value === "string" || typeof va
  * page it does not have with `Cannot find a page with id […]`.
  */
 function declined(body: unknown): boolean {
-  const errors = field(body, "errors");
-  const title = Array.isArray(errors) ? text(field(errors[0], "title")) : "";
-  return !title.startsWith("Cannot find");
+  return !text(field(list(body, "errors")[0], "title")).startsWith("Cannot find");
 }
 
 export function confluenceReader(
@@ -190,16 +158,7 @@ export function confluenceReader(
 
   const authorization = (): string | undefined => {
     if (tokenEnv === undefined) return undefined;
-    const token = opts.env[tokenEnv]?.trim();
-    if (token === undefined || token === "") {
-      throw new CiteError(
-        `confluence: the environment variable ${tokenEnv} named by "tokenEnv" is not set. ${opts.unset ?? "Set it."}`,
-      );
-    }
-    // Named by its variable alone. Whatever is wrong with the value, it is not said.
-    if (!isHeaderValue(token)) {
-      throw new CiteError(`confluence: ${tokenEnv} holds a character a token cannot, such as a line break. Set it again.`);
-    }
+    const token = tokenFrom("confluence", tokenEnv, opts);
     return token.includes(":") ? `Basic ${Buffer.from(token).toString("base64")}` : `Bearer ${token}`;
   };
 
@@ -217,20 +176,11 @@ export function confluenceReader(
   const ask = async (label: string, path: string): Promise<unknown> => {
     const auth = authorization();
     const request = async (base: string): Promise<{ body: unknown } | { missing: true } | { refused: number }> => {
-      const res = await get(`${base}${path}`, {
-        accept: "application/json",
-        retryLimited: true,
-        ...(auth === undefined ? {} : { authorization: auth }),
-      });
-      if (res instanceof Error) throw new PageReadError(`${label} could not be read: ${res.message}.`);
-      const read = await readCapped(res);
-      if (read === undefined) {
-        throw new PageReadError(`${label} is too large: the response exceeds the ${String(HTTP_MAX_BYTES)}-byte limit.`);
-      }
-      if (res.status === 401 || res.status === 403) return { refused: res.status };
-      if (res.status === 404) return auth !== undefined && declined(parse(read)) ? { refused: 404 } : { missing: true };
-      if (!res.ok) throw new PageReadError(`${label} could not be read: HTTP ${String(res.status)}.`);
-      return { body: parse(read) };
+      const { status, ok, body } = await answerTo(label, `${base}${path}`, auth === undefined ? {} : { authorization: auth });
+      if (status === 401 || status === 403) return { refused: status };
+      if (status === 404) return auth !== undefined && declined(body) ? { refused: 404 } : { missing: true };
+      if (!ok) throw new PageReadError(`${label} could not be read: HTTP ${String(status)}.`);
+      return { body };
     };
     let answer = await request(api);
     if ("refused" in answer && auth !== undefined && !settled) {
@@ -259,7 +209,7 @@ export function confluenceReader(
     return read;
   };
 
-  const load = async (id: string): Promise<ConfluencePage | undefined> => {
+  const load = async (id: string): Promise<ConfluencePage> => {
     const label = `confluence:${id}`;
     const answer = await ask(label, `/pages/${id}?body-format=storage`);
     if (answer === undefined) return undefined;
@@ -271,8 +221,8 @@ export function confluenceReader(
     };
   };
 
-  const pages = new Map<string, Promise<ConfluencePage | undefined>>();
-  const page = (id: string): Promise<ConfluencePage | undefined> => {
+  const pages = new Map<string, Promise<ConfluencePage>>();
+  const page = (id: string): Promise<ConfluencePage> => {
     const held = pages.get(id) ?? load(id);
     pages.set(id, held);
     return held;
@@ -293,11 +243,10 @@ export function confluenceReader(
     const hold = (version: string, storage: unknown): void => {
       bodies.set(version, typeof storage === "string" ? storageText(storage) : undefined);
     };
-    const list = async (cap: number): Promise<{ commits: PageCommit[]; shallow: boolean; truncated: boolean }> => {
+    const versions = async (cap: number): Promise<{ commits: PageCommit[]; shallow: boolean; truncated: boolean }> => {
       const limit = Math.min(cap, MAX_PAGE_VERSIONS);
       const answer = await ask(`confluence:${id}`, `/pages/${id}/versions?body-format=storage&limit=${String(limit)}`);
-      const results = field(answer, "results");
-      const commits = (Array.isArray(results) ? (results as unknown[]) : []).slice(0, limit).map((item): PageCommit => {
+      const commits = list(answer, "results").slice(0, limit).map((item): PageCommit => {
         const sha = text(field(item, "number"));
         const storage = field(item, "page", "body", "storage", "value");
         if (typeof storage === "string") hold(sha, storage);
@@ -323,26 +272,19 @@ export function confluenceReader(
       },
       subjectsSince: () => Promise.resolve([]),
       diffSince: () => Promise.resolve(""),
-      pageCommits: (_path, cap) => (listed ??= list(cap)),
+      pageCommits: (_path, cap) => (listed ??= versions(cap)),
     };
   };
 
-  const idOf = (address: string): string | undefined => {
+  const idOf: SystemReader["idOf"] = (address) => {
     if (!address.startsWith(`${site}/`)) return undefined;
     const parsed = new URL(address);
     return (
       /\/pages\/(?:edit(?:-v2)?\/)?(\d+)(?:\/|$)/.exec(parsed.pathname)?.[1] ??
-      /^\d+$/.exec(parsed.searchParams.get("pageId") ?? "")?.[0]
+      /^\d+$/.exec(parsed.searchParams.get("pageId") ?? "")?.[0] ??
+      null
     );
   };
 
-  return { page, history, idOf };
-}
-
-function parse(json: string | undefined): unknown {
-  try {
-    return JSON.parse(json ?? "");
-  } catch {
-    return undefined;
-  }
+  return { ...(tokenEnv === undefined ? {} : { tokenEnv }), page, history, idOf };
 }

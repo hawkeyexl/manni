@@ -1,0 +1,33 @@
+A test page for manni, the documentation checker. Nothing here is real.
+Timeouts
+Requests time out after 10 seconds.
+Retries
+A failed request is retried 3 times.
+Each wait doubles.
+The longest wait is 8 seconds.
+Read the limits page.
+Raise the limit
+More detail
+Uploads are exempt from the timeout.
+Limits are per workspace.
+Limits apply to every plan.
+export const TIMEOUT = 10;
+
+  export const RETRIES = 3;
+Plan | Requests per minute
+Free | 60
+Team | 600
+e = mc^2
+Reviewed on 2026-12-01.
+Line one. Line two.
+A toggle heading
+Inside a toggle heading.
+Spaces and no-break spaces become one.
+First column.
+Second column.
+Synced text.
+Tab title
+Inside a tab.
+Kept | 
+  indented
+	tabbed

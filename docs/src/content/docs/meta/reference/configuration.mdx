@@ -166,7 +166,7 @@ collections:
 | Key | Type | Required | Default | Description |
 |---|---|---|---|---|
 | `name` | `string` | yes | none | What [`--collection`](#selecting-collections-on-the-command-line), [`overrides[].collection`](#overrides) and `FROM <name>` in SQL refer to. Non-blank, unique case-insensitively, never `docs`, `derived`, `_derived_rows` or `resolved` in any case, and never starting `sqlite_`. |
-| `paths` | `string[]` | yes | none | Files, directories, or globs, relative to the config file's directory. A non-empty list of non-empty strings. `confluence:**` or `confluence:<id>` names pages of the site under [`tools.confluence`](#tools). A [reader of your own](/manni/cite/reference/configuration/#a-reader-of-your-own) names its system the same way. Only [`manni cite`](/manni/cite/reference/citations/#confluence-pages) reads those pages. |
+| `paths` | `string[]` | yes | none | Files, directories, or globs, relative to the config file's directory. A non-empty list of non-empty strings. `confluence:**` or `confluence:<id>` names pages of the site under [`tools.confluence`](#tools), and `notion:` names Notion's the same way. A [reader of your own](/manni/cite/reference/configuration/#a-reader-of-your-own) names its system the same way. Only [`manni cite`](/manni/cite/reference/citations/#confluence-pages) reads those pages. |
 | `exclude` | `string[]` | no | `[]` | Globs that remove a file from the collection, same base. Membership only. See [Membership](#membership). An explicit `[]` is accepted. |
 | `url` | `string` | no | none | One `http:` or `https:` root, where the collection is published. [`manni a11y check`](/manni/a11y/reference/cli/) seeds from it. See [Where a collection is published](#where-a-collection-is-published). |
 | `externalMetadata` | `ExternalMetadata[]` | no | `[]` | Manifests joined to this collection's members. See [External metadata](#external-metadata). An explicit `[]` is accepted. |
@@ -1472,6 +1472,8 @@ tools:
   confluence:
     url: https://acme.atlassian.net/wiki
     tokenEnv: CONFLUENCE_TOKEN
+  notion:
+    tokenEnv: NOTION_TOKEN
 ```
 
 | Key | Type | Required | Default | Description |
@@ -1486,6 +1488,7 @@ tools:
 | `tools.flare.home` | `string` | no | none | The folder holding MadCap Flare's `madbuild.exe`, relative to `manni.config.yaml`, or absolute. |
 | `tools.confluence.url` | `string` | yes | none | The Confluence Cloud site's base URL, `https` only. |
 | `tools.confluence.tokenEnv` | `string` | no | none | The environment variable that holds the token. Absent, requests are anonymous. |
+| `tools.notion.tokenEnv` | `string` | yes | none | The environment variable that holds the token of a Notion connection. |
 | `tools.<name>.command` | `string[]` | yes | none | A [reader of your own](/manni/cite/reference/configuration/#a-reader-of-your-own) for `manni cite`. `<name>` is a file extension without its dot, or a system's name. |
 
 - **Who reads it.** [`manni term lint`](/manni/term/reference/cli/#term-lint)
@@ -1498,7 +1501,8 @@ tools:
   read a MadCap Flare topic as `tools.flare.target` builds it. The
   [Flare guide](/manni/family/flare/#pick-the-target) shows how.
   [`manni cite`](/manni/cite/reference/configuration/#confluence) reads pages from
-  `tools.confluence`, and any other format through `tools.<name>.command`.
+  `tools.confluence` and `tools.notion`, and any other format through
+  `tools.<name>.command`.
   `manni meta` starts no outside tool, and never uses a value.
 - **The key counts for discovery.** A `manni.config.yaml` carrying `tools:` and
   no `meta:` section is still this tool's config, and stops the
@@ -1508,7 +1512,7 @@ tools:
   nothing:
 
 ```
-manni: manni.config.yaml: tools has unknown key "prettier". Supported keys: vale, dita-ot, doc-detective, claude-cli, flare, confluence. A reader of your own needs a command.
+manni: manni.config.yaml: tools has unknown key "prettier". Supported keys: vale, dita-ot, doc-detective, claude-cli, flare, confluence, notion. A reader of your own needs a command.
 manni: manni.config.yaml: tools.vale has unknown key "ini". Supported keys: config.
 manni: manni.config.yaml: tools.vale.config must be a non-empty string.
 manni: manni.config.yaml: tools.claude-cli has unknown key "turns". Supported keys: model, maxTurns, mcpConfig.
@@ -1516,6 +1520,7 @@ manni: manni.config.yaml: tools.claude-cli.maxTurns must be a positive integer.
 manni: manni.config.yaml: tools.flare has unknown key "targets". Supported keys: target, home.
 manni: manni.config.yaml: tools.flare.target must be a non-empty string.
 manni: manni.config.yaml: tools.confluence.url is required.
+manni: manni.config.yaml: tools.notion.tokenEnv is required.
 ```
 
 - **A config file must exist when its tool runs.** A path to a missing file is
