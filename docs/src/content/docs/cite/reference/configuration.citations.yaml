@@ -678,6 +678,6 @@ docs/src/content/docs/cite/reference/configuration.mdx:
         integrity: sha256-32e04d8b6c6640a44eca79f44945bfed9c60f4e4e25705ee6d4fb419f238661a
       source:
         file: src/cite/commands/update.ts
-        lines: 1705-1707
+        lines: 1708-1710
         integrity: sha256-a72f6e4dccba8aa92f8c7f17eeed54649d4e1142dce160698b1a13abbface56a
-        commit-sha: 96a9b90fac43c135bd4bf196bdb851aa481df9b6
+        commit-sha: 3d33722e58f7123777bc2e6479de660bd9a5dd9e
