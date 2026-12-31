@@ -135,7 +135,7 @@ docs/src/content/docs/meta/set-up/derived-metadata.mdx:
         file: src/meta/commands/derive.ts
         lines: 1264-1269
         integrity: sha256-77b27b0712c4c796364fc555f68d55c5a55bdb99460af1efa045a9a389bceedc
-        commit-sha: 0e473f100baea05421763b5027e9f055411e1028
+        commit-sha: d126ab2bf22c14950545fc9a8cbf1ec7687b0890
     - id: gitlab-source-uses-glab-cli
       claim:
         integrity: sha256-a399ea787da201cbd5edf1dca1902f1c9dde90bbbe17b920d51c9c56db90f7d7
@@ -152,7 +152,7 @@ docs/src/content/docs/meta/set-up/derived-metadata.mdx:
         file: src/meta/commands/derive.ts
         lines: 278-279
         integrity: sha256-dea21b268082ac7ebf2b1141a110e8cd12fe3879660a3bdf8b5537800d40f311
-        commit-sha: 0e473f100baea05421763b5027e9f055411e1028
+        commit-sha: d126ab2bf22c14950545fc9a8cbf1ec7687b0890
     - id: no-half-derived-source
       claim:
         lines: 488
@@ -187,7 +187,7 @@ docs/src/content/docs/meta/set-up/derived-metadata.mdx:
         file: src/meta/commands/derive.ts
         lines: 367-369
         integrity: sha256-981fb645fedeb07aab26e9a09918ac55253af99e04e2707f20ad765f9c7cb139
-        commit-sha: 0e473f100baea05421763b5027e9f055411e1028
+        commit-sha: d126ab2bf22c14950545fc9a8cbf1ec7687b0890
     - id: action-invokes-meta-validate
       claim:
         integrity: sha256-c72fd8cb855bb89c63cf9ffb07cfeb841bc5b23b3dc989eeaaa021af415ae8d6
@@ -470,7 +470,7 @@ docs/src/content/docs/meta/set-up/derived-metadata.mdx:
         file: src/meta/commands/derive.ts
         lines: 367-369
         integrity: sha256-981fb645fedeb07aab26e9a09918ac55253af99e04e2707f20ad765f9c7cb139
-        commit-sha: 0e473f100baea05421763b5027e9f055411e1028
+        commit-sha: d126ab2bf22c14950545fc9a8cbf1ec7687b0890
     - id: dry-run-reports-without-writing
       claim:
         integrity: sha256-cffe998a0ba42b923990cadd97e14e80495b05cb85d393b1b9cf628a9b17c396
@@ -518,7 +518,7 @@ docs/src/content/docs/meta/set-up/derived-metadata.mdx:
         file: src/meta/commands/derive.ts
         lines: 323-326
         integrity: sha256-d2aadf728a7ed73961cfd664e581c9a21cdc5751f171da1e23ae705b283b4cad
-        commit-sha: 0e473f100baea05421763b5027e9f055411e1028
+        commit-sha: d126ab2bf22c14950545fc9a8cbf1ec7687b0890
     - id: derive-summary-line-counts-files-changes-fields
       claim:
         integrity: sha256-af07df8e40e48c15f5c7de717ddf4da5d09379cca6f594d24e2f455442063d12
@@ -580,7 +580,7 @@ docs/src/content/docs/meta/set-up/derived-metadata.mdx:
         file: src/meta/commands/derive.ts
         lines: 1283-1287
         integrity: sha256-653d473176df9471c4e167769cd167ef1e377d50592459021fa1bf7403fb3421
-        commit-sha: 0e473f100baea05421763b5027e9f055411e1028
+        commit-sha: d126ab2bf22c14950545fc9a8cbf1ec7687b0890
     - id: only-derive-fields-are-stamped-and-compared
       claim:
         lines: 74

@@ -193,7 +193,7 @@ docs/src/content/docs/meta/reference/output-and-exit-codes.mdx:
         file: src/meta/commands/derive.ts
         lines: 1232-1243
         integrity: sha256-67743f0987fd80adcdeecfe7b5645f4f1bb229bffbb4e9c0ff43c6b020b59fa3
-        commit-sha: 0e473f100baea05421763b5027e9f055411e1028
+        commit-sha: d126ab2bf22c14950545fc9a8cbf1ec7687b0890
     - id: output-fill-exit-1
       claim:
         lines: 839
@@ -210,7 +210,7 @@ docs/src/content/docs/meta/reference/output-and-exit-codes.mdx:
         file: src/meta/commands/derive.ts
         lines: 1232-1243
         integrity: sha256-67743f0987fd80adcdeecfe7b5645f4f1bb229bffbb4e9c0ff43c6b020b59fa3
-        commit-sha: 0e473f100baea05421763b5027e9f055411e1028
+        commit-sha: d126ab2bf22c14950545fc9a8cbf1ec7687b0890
     - id: output-a-baseline-relaxes-no-schema
       claim:
         integrity: sha256-ce933b1d1a858c5ce9a0a418feda1c68c47c217c00cb0b7220db6455d87ddd1f

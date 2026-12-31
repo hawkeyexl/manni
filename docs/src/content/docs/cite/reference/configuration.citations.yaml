@@ -224,7 +224,7 @@ docs/src/content/docs/cite/reference/configuration.mdx:
         file: src/cite/commands/add.ts
         lines: 744-748
         integrity: sha256-2e9e155a78a4e1571809ecb97cd125a13925a661c01306bd947a9c93cb8d8c4f
-        commit-sha: 0e473f100baea05421763b5027e9f055411e1028
+        commit-sha: d126ab2bf22c14950545fc9a8cbf1ec7687b0890
     - id: unknown-keys-error
       claim:
         integrity: sha256-37ca0fb41356b8c08b12aeb6216c5c73b58c1fd289843f4eb28a415aafbb0910

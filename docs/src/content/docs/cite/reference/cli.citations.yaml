@@ -382,7 +382,7 @@ docs/src/content/docs/cite/reference/cli.mdx:
         file: src/cite/commands/add.ts
         lines: 692
         integrity: sha256-2018bfcbdee1a809b08f071e6fa0e7a3e8d7c90078b5da437c99bd34a8ea3410
-        commit-sha: 0e473f100baea05421763b5027e9f055411e1028
+        commit-sha: d126ab2bf22c14950545fc9a8cbf1ec7687b0890
     - id: add-exit-0
       claim:
         lines: 648
@@ -407,7 +407,7 @@ docs/src/content/docs/cite/reference/cli.mdx:
         file: src/cite/commands/add.ts
         lines: 692-713
         integrity: sha256-f08211bdd5b40f6d8f5abff6e17cafb6210ec73fad42fc76b8265655d86791fe
-        commit-sha: 0e473f100baea05421763b5027e9f055411e1028
+        commit-sha: d126ab2bf22c14950545fc9a8cbf1ec7687b0890
     - id: refuse-marker-needs
       claim:
         lines: 729-730
@@ -1017,4 +1017,4 @@ docs/src/content/docs/cite/reference/cli.mdx:
         file: src/meta/extractors/frontmatter-write.ts
         lines: 198-201
         integrity: sha256-814b040485915a468e9dde44f3e23d4704eeb1402003b57eec53567668b41bff
-        commit-sha: 0e473f100baea05421763b5027e9f055411e1028
+        commit-sha: d126ab2bf22c14950545fc9a8cbf1ec7687b0890
