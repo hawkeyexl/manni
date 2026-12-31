@@ -77,13 +77,19 @@ docs/src/content/docs/cite/set-up/index.mdx:
       lines: 199
       integrity: sha256-aaecc2fa31f785763ecdbfe7eb8824644e1a9ac6daa95f9b77ee5e45ed86c12e
     - generated-by: Claude Fable 5.1
-      lines: 200-231
-      integrity: sha256-1bae5f3a28e710a0d48ec5b1c920eb32536e88447093e552a9021ea77318a35b
+      lines: 200
+      integrity: sha256-329420a8adc5de717df009b1c6beb1e32c39e080d0579602373af52edac4b8e6
+    - generated-by: Claude Fable 5.1
+      lines: 204-219
+      integrity: sha256-f411fde2d7e360816279e44110d72bfc72c81f710b2d69b81e582d13a54f0e46
+    - generated-by: Claude Fable 5.1
+      lines: 225-237
+      integrity: sha256-5cbc00cb6a8d2472954cbe9695e6a80edc7a3a1d9a9bf8f7b6e9ee059c89f717
     - generated-by: Claude Opus 5
-      lines: 232
+      lines: 238
       integrity: sha256-c6e0a43739b2b08dd7937381a5a254d628c1b57c5b6f7efe61987b19c53201b8
     - generated-by: Claude Fable 5.1
-      lines: 233-237
+      lines: 239-243
       integrity: sha256-7ac9eab0ded80d34f636e6f6ba19aa8b219c54c406304b19689b5c8079dccb94
   owner:
     - "@hawkeyexl"
