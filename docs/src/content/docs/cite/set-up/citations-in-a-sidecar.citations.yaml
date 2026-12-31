@@ -50,9 +50,9 @@ docs/src/content/docs/cite/set-up/citations-in-a-sidecar.mdx:
         integrity: sha256-ce3ca41f20885edc437fb252412f3526187520fcb91bed6f063594664bc80654
       source:
         file: src/cite/core/adapt.ts
-        lines: 253-258
+        lines: 254-259
         integrity: sha256-1990730de907a35fe4e5f322b4f677fcc435b72d60de5d7b00ec2be2753317eb
-        commit-sha: 75de4fa053ab0245d4ca8f900ef1a15d130a65d4
+        commit-sha: 598d818a478f4f6b9e59a89f679a305afbb82781
     - id: github-annotates-manifest
       claim:
         integrity: sha256-61a11c5018754b3f2d307d40b3fba67bf1fed5a1f69d6504c519485ee212ff81
@@ -66,18 +66,18 @@ docs/src/content/docs/cite/set-up/citations-in-a-sidecar.mdx:
         integrity: sha256-3b3c3c3d3cf616d332e2e2b1bd97e774320547d6f877706190813c91f3712b39
       source:
         file: src/cite/core/adapt.ts
-        lines: 367
+        lines: 368
         integrity: sha256-16c9304298a87e3fe04b2518f4a8d721fd1a1ef10bee2635b11c48c085a629da
-        commit-sha: 56a11419bf71450868df00180ed25fc556aa214d
+        commit-sha: 598d818a478f4f6b9e59a89f679a305afbb82781
     - id: pretty-row-ends-only
       claim:
         lines: 232-236
         integrity: sha256-b023d62f0bc096333c4a53b95916e136bfa540d00f6306b94964dd4df3ccbaf5
       source:
         file: src/cite/reporters/pretty.ts
-        lines: 382-391
+        lines: 383-392
         integrity: sha256-8843326726d40fe6b5ae4860e2fdd5c8968aa3e30dda0ca809a8397aee77d131
-        commit-sha: 56a11419bf71450868df00180ed25fc556aa214d
+        commit-sha: 598d818a478f4f6b9e59a89f679a305afbb82781
     - id: half-moved-entry-invalid
       claim:
         integrity: sha256-f90d3f4101561cdf11c4eb17ff96aaf0cb3acb931128d11021db5346d491d9a0
@@ -224,15 +224,15 @@ docs/src/content/docs/cite/set-up/citations-in-a-sidecar.mdx:
         integrity: sha256-a34eb068a9f71820c76b4a867b3a23ec8057c82cc134864d6940540a998fa90f
       source:
         file: src/cite/reporters/pretty.ts
-        lines: 349-353
+        lines: 350-354
         integrity: sha256-3412d73c8c411e9faea83f22b8e5ab9aa99e26bbdf98f16b959c37980895ee7d
-        commit-sha: 75de4fa053ab0245d4ca8f900ef1a15d130a65d4
+        commit-sha: 598d818a478f4f6b9e59a89f679a305afbb82781
     - id: manifest-column-empty-for-frontmatter
       claim:
         lines: 189-192
         integrity: sha256-d15710a4fb1699556d70903c8a1b04996d6215b897187249a989f0f8202bad79
       source:
         file: src/cite/reporters/pretty.ts
-        lines: 422-425
+        lines: 423-426
         integrity: sha256-be4f3b638888dabcbbd4bc74e30b118dbd22e55f905de5ce1294adc81ea3bfe8
-        commit-sha: 56a11419bf71450868df00180ed25fc556aa214d
+        commit-sha: 598d818a478f4f6b9e59a89f679a305afbb82781

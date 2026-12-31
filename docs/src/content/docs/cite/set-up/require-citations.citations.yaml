@@ -229,18 +229,18 @@ docs/src/content/docs/cite/set-up/require-citations.mdx:
         integrity: sha256-94a93b6f4a18b735eaff11605f427eeedb9de248d34b7ba5261cbc5c4d2ab6ee
       source:
         file: src/cite/core/adapt.ts
-        lines: 393
+        lines: 394
         integrity: sha256-56ad03779fb150193dca286c00722f162ece887a7ca9c16970b1e7fbdcc7e43e
-        commit-sha: 56a11419bf71450868df00180ed25fc556aa214d
+        commit-sha: 598d818a478f4f6b9e59a89f679a305afbb82781
     - id: level-notice-passes
       claim:
         lines: 214
         integrity: sha256-36a40bc929282842c2ea93c24573695b786b0d5951f99a2c1d912690c6515fd8
       source:
         file: src/cite/core/adapt.ts
-        lines: 393
+        lines: 394
         integrity: sha256-56ad03779fb150193dca286c00722f162ece887a7ca9c16970b1e7fbdcc7e43e
-        commit-sha: 56a11419bf71450868df00180ed25fc556aa214d
+        commit-sha: 598d818a478f4f6b9e59a89f679a305afbb82781
     - id: level-off-not-reported
       claim:
         lines: 215

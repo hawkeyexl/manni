@@ -177,6 +177,11 @@ export interface ClaimHistoryInput {
   git: GitClient;
   /** The manifest that owns the entry, at the path the config declares now. */
   manifest?: string;
+  /**
+   * The history is a page's numbered versions in another system (0138). Its
+   * entry was never on the page, so no version can show the entry's birth.
+   */
+  versions?: boolean;
   /** Commits to read. Defaults to `MAX_PAGE_COMMITS`. */
   cap?: number;
   /** The encryption key, for a keyed claim pin. */
@@ -436,6 +441,7 @@ export async function claimHistory(input: ClaimHistoryInput): Promise<ClaimHisto
     examined.push(then);
     const found = anchorHeldAt(input, then);
     if (found.kind === "found") return baselineAt(i, then, found);
+    if (input.versions === true) continue;
     const written = await stillWritten(input, commit.sha, shown.text);
     if (written.born) born = true;
     if (written.stop) {

@@ -305,7 +305,7 @@ export async function checkCitations(
           })
         : system.unread !== undefined
           ? unreadClaim(entry, read.file, system)
-          : versioned(await withClaimHistory(now, { path: read.file, git: pageGit, cap: MAX_PAGE_VERSIONS, ...key }));
+          : versioned(await withClaimHistory(now, { path: read.file, git: pageGit, cap: MAX_PAGE_VERSIONS, versions: true, ...key }));
     const repo = entry.citation.source.repo;
     const checkout = classifyOpts === undefined ? undefined : await checkoutOf(repo);
     if (checkout !== undefined) used.set(repo, checkout);
@@ -468,7 +468,7 @@ async function withClaimHistory(
     claim: ClaimEnd | null;
     lines: readonly string[];
   },
-  read: { path: string; git: GitClient; cap?: number; manifest?: string; key?: string },
+  read: { path: string; git: GitClient; cap?: number; manifest?: string; key?: string; versions?: boolean },
 ): Promise<ClaimEnd | null> {
   const { claim } = now;
   if (claim === null || claim.status !== "changed") return claim;

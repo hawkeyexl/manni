@@ -116,9 +116,9 @@ docs/src/content/docs/cite/reference/configuration.mdx:
         integrity: sha256-d31b9fe4c51ef69850638b7ebb055a82bfa12253c482f9c9f600794fa85a0a7f
       source:
         file: src/cite/core/check-page.ts
-        lines: 529-535
+        lines: 530-536
         integrity: sha256-3849602b3122eb1b1b5b858d50850009800c2d3de6fd03fd5c74c397e3736a23
-        commit-sha: 56a11419bf71450868df00180ed25fc556aa214d
+        commit-sha: 598d818a478f4f6b9e59a89f679a305afbb82781
     - id: key-severity
       claim:
         lines: 160
@@ -447,9 +447,9 @@ docs/src/content/docs/cite/reference/configuration.mdx:
         integrity: sha256-f095ba949ddf8352526dd7989dcc22ba76c78e63804ad82f33f8df0d90073b4a
       source:
         file: src/cite/core/adapt.ts
-        lines: 286-287
+        lines: 287-288
         integrity: sha256-4a0c6351558f7e298199d08c30e17c24bd5f5dbe190edbde1b31abc11ebe1e03
-        commit-sha: 56a11419bf71450868df00180ed25fc556aa214d
+        commit-sha: 598d818a478f4f6b9e59a89f679a305afbb82781
     - id: fourteen-rules
       claim:
         integrity: sha256-e7bb947e3c16588551e3f379b99452d5c91d0f12ae7afaeffe6d947782e0c313
@@ -678,6 +678,6 @@ docs/src/content/docs/cite/reference/configuration.mdx:
         integrity: sha256-32e04d8b6c6640a44eca79f44945bfed9c60f4e4e25705ee6d4fb419f238661a
       source:
         file: src/cite/commands/update.ts
-        lines: 1705-1707
+        lines: 1708-1710
         integrity: sha256-a72f6e4dccba8aa92f8c7f17eeed54649d4e1142dce160698b1a13abbface56a
-        commit-sha: 96a9b90fac43c135bd4bf196bdb851aa481df9b6
+        commit-sha: 598d818a478f4f6b9e59a89f679a305afbb82781
