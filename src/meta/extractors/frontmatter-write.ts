@@ -195,10 +195,10 @@ function createBlock(
   verify(flavor, "", body, patch);
 
   const block = [fence, ...body.split("\n"), fence].join(eol) + eol;
-  // One blank line between the block and the document, unless the document is
-  // empty or already starts with one.
-  const gap = rest === "" || rest.startsWith("\n") || rest.startsWith("\r\n") ? "" : eol;
-  return bom + block + gap + rest;
+  // Nothing goes between the block and the document. A blank line there would be
+  // the body's first line, and every pin on a body line would be one short,
+  // including the ones in manifests this writer never sees.
+  return bom + block + rest;
 }
 
 // ---------------------------------------------------------------------------

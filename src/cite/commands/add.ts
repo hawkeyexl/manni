@@ -19,7 +19,7 @@
 import { existsSync } from "node:fs";
 import { readFile } from "node:fs/promises";
 import { relative, resolve } from "node:path";
-import { locateFrontmatter, writeFileAtomic } from "../../meta/index.js";
+import { writeFileAtomic } from "../../meta/index.js";
 import { STDIN_LABEL, STDIN_TOKEN } from "../../meta/internal.js";
 import { ensureEncryptionKey } from "../../shared/prompt.js";
 import { isEncryptedValue } from "../../shared/encryption.js";
@@ -35,7 +35,7 @@ import { resolveCiteRun } from "../core/config.js";
 import { GIT_UNAVAILABLE_COMMIT, checkoutNotice, gitClient } from "../core/git.js";
 import { sliceLines, splitLines } from "../core/hash.js";
 import { mintSource } from "../core/mint.js";
-import { bodyLineOf, isStrategyRecord, pickExtractor, readPage } from "../core/page.js";
+import { isStrategyRecord, pickExtractor, readPage } from "../core/page.js";
 import { isPointer, pointerAtLine, underCitations, valueAt } from "../core/pointer.js";
 import { valuePin } from "../../shared/pin.js";
 import {
@@ -689,15 +689,6 @@ export async function runAdd(opts: AddOptions): Promise<AddResult> {
     };
   }
 
-  // A page with no frontmatter also gains a blank line between the new block
-  // and its text. That line is the body's, so stored claim lines move with it.
-  if (owner === undefined && claim?.lines !== undefined && pageLines !== undefined) {
-    const placed = appendFrontmatterCitation(body, format, citation, label);
-    const gained = bodyLength(placed) - bodyLength(body);
-    const { start, end } = toBodyLines(pageLines, page.bodyLine);
-    const lines = lineSpec({ start: start + gained, end: end + gained });
-    citation = { ...citation, claim: { ...claim, lines } };
-  }
   const after = owner === undefined ? appendFrontmatterCitation(body, format, citation, label) : body;
   // The append only adds lines above the text, so every body line moves by
   // exactly what the page grew. The marker sits in `body` already, so it is
@@ -756,9 +747,4 @@ export async function runAdd(opts: AddOptions): Promise<AddResult> {
     opts.onNotice?.(checkoutNotice(checkout.repo, GIT_UNAVAILABLE_COMMIT));
   }
   return result;
-}
-
-/** How many lines a page's body has, from the first line after its frontmatter. */
-function bodyLength(content: string): number {
-  return splitLines(content).length - bodyLineOf(content, locateFrontmatter(content)?.closeEnd ?? 0) + 1;
 }
