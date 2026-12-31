@@ -431,6 +431,11 @@ export async function claimHistory(input: ClaimHistoryInput): Promise<ClaimHisto
     if (!("text" in shown)) {
       // It is no sign of the page's birth either, so the walk goes past it.
       if (shown.missing === "unreadable") {
+        // One from before the entry was written cannot have held its pin.
+        if (input.manifest !== undefined && (await stillWritten(input, commit.sha, "")).stop) {
+          ended = "birth";
+          break;
+        }
         unreadable = true;
         continue;
       }
@@ -464,14 +469,15 @@ export async function claimHistory(input: ClaimHistoryInput): Promise<ClaimHisto
     if (found.kind === "found") return baselineAt(i, then, found);
   }
 
-  if (unreadable) return { kind: "unreadable" };
   // Only a walk that reached the entry's birth can say the pin never held; a
   // cut-short one says the history is not all there. A walk that read a page
   // the entry was not on yet has reached that birth, wherever in the list it
   // sat, which is what `born` records.
-  if (ended === "birth" || born) return { kind: "none" };
-  if (ended === "unavailable") return { kind: "unavailable" };
-  return history.truncated || history.shallow ? { kind: "unavailable" } : { kind: "none" };
+  const complete = ended === "birth" || born;
+  if (!complete && (ended === "unavailable" || history.truncated || history.shallow)) {
+    return { kind: "unavailable" };
+  }
+  return { kind: unreadable ? "unreadable" : "none" };
 }
 
 /** A unified diff of the claim's lines, from the baseline to now, with file-line labels. */

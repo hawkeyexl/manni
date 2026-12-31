@@ -200,16 +200,25 @@ describe("check and update", () => {
     expect(stored().claim?.integrity).toBe(KEYED);
   });
 
-  it.skipIf(!gitAvailable())("in a shallow clone, names the missing history and not the key", async () => {
+  const EDITED = docx(["Service limits", "Requests time out after 60 seconds."]);
+  /** What Git LFS commits in place of a document. `n` tells two apart. */
+  const pointer = (n: number): string => `version https://git-lfs.github.com/spec/v1\nsize ${String(n)}\n`;
+
+  // A version nobody can read must not hide that older ones are missing.
+  it.skipIf(!gitAvailable()).each([
+    ["a readable version", EDITED],
+    ["a pointer", pointer(1)],
+  ])("in a shallow clone holding %s, names the missing history and not the key", async (_, committed) => {
     repo({ key: KEY, init: true });
     commitAll(dir, "first");
     await add({ encryptClaim: true, encrypt: false });
     commitAll(dir, "cite it");
-    put(WORD, docx(["Service limits", "Requests time out after 60 seconds."]));
+    put(WORD, committed);
     commitAll(dir, "reword");
     const full = dir;
     dir = mkdtempSync(join(tmpdir(), "manni-shallow-"));
     execFileSync("git", ["clone", "-q", "--depth", "1", pathToFileURL(full).href, dir], { stdio: "pipe" });
+    put(WORD, EDITED);
     try {
       const { result, findings } = await check();
       expect(result.claim).toMatchObject({ status: "changed", historyAvailable: false });
@@ -226,11 +235,16 @@ describe("check and update", () => {
 
   it.skipIf(!gitAvailable())("where no version can be read, names that and not the key", async () => {
     repo({ key: KEY, init: true });
-    put(WORD, "version https://git-lfs.github.com/spec/v1\nsize 1\n");
+    put(WORD, pointer(1));
     commitAll(dir, "a pointer");
     put(WORD, docx(TEXT));
     await add({ encryptClaim: true, encrypt: false });
-    put(WORD, docx(["Service limits", "Requests time out after 60 seconds."]));
+    // That version is older than the citation, so it could not have held it.
+    put(WORD, EDITED);
+    expect((await check()).findings[0]?.message).toContain("MANNI_ENCRYPTION_KEY");
+    put(WORD, pointer(2));
+    commitAll(dir, "cite it");
+    put(WORD, EDITED);
     expect((await check()).findings[0]?.message).not.toContain("MANNI_ENCRYPTION_KEY");
     const blanket = JSON.stringify(await update({ accept: true }));
     expect(blanket).toContain("Not re-pinned: a version of the page cannot be read, so nothing confirms this encrypted hash. Re-run with --only timeout");
