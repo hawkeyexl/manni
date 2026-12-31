@@ -180,6 +180,8 @@ export type CiteSeverity = Severity | "off";
 
 /** The claim end of a classified citation. Line specs are `"L"` or `"L1-L2"`. */
 export interface ClaimEnd {
+  /** For `changed` with no baseline: a version of the page was there and could not be read. Pretty-only. */
+  unreadableHistory?: boolean;
   /** The entry's body lines. Absent when a marker anchors the claim, or a pointer places it. */
   lines?: string;
   /** A pointer claim's recorded pointer (proposal 0108). Its `fileLines` is the value's line. */

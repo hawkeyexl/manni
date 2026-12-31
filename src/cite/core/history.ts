@@ -209,6 +209,8 @@ export function heldClaim(
 export type ClaimHistory =
   | { kind: "unavailable" }
   | { kind: "none" }
+  /** No version read held the pin, and one that could not be read may have. */
+  | { kind: "unreadable" }
   | {
       kind: "baseline";
       /** The newest commit whose page held the pin, as the full hash. */
@@ -417,13 +419,17 @@ export async function claimHistory(input: ClaimHistoryInput): Promise<ClaimHisto
   let ended: "birth" | "unavailable" | "cap" = "cap";
   /** Whether any commit the walk read was older than the entry. */
   let born = false;
+  let unreadable = false;
   for (let i = 0; i < commits.length; i++) {
     const commit = commits[i];
     if (commit === undefined) continue;
     const shown = await git.showFile(commit.sha, path);
     if (!("text" in shown)) {
       // It is no sign of the page's birth either, so the walk goes past it.
-      if (shown.missing === "unreadable") continue;
+      if (shown.missing === "unreadable") {
+        unreadable = true;
+        continue;
+      }
       // A commit git cannot show is a shallow boundary; a path absent there
       // is the page's own birth.
       ended = shown.missing === "commit" ? "unavailable" : "birth";
@@ -453,6 +459,7 @@ export async function claimHistory(input: ClaimHistoryInput): Promise<ClaimHisto
     if (found.kind === "found") return baselineAt(i, then, found);
   }
 
+  if (unreadable) return { kind: "unreadable" };
   // Only a walk that reached the entry's birth can say the pin never held; a
   // cut-short one says the history is not all there. A walk that read a page
   // the entry was not on yet has reached that birth, wherever in the list it
@@ -507,6 +514,7 @@ export interface RefineClaimInput extends Omit<ClaimHistoryInput, "git" | "cap" 
 export function refineClaim(input: RefineClaimInput): ClaimEnd {
   const { claim, history, entry, page, lines } = input;
   if (history.kind === "unavailable") return { ...claim, historyAvailable: false };
+  if (history.kind === "unreadable") return { ...claim, unreadableHistory: true };
   if (history.kind === "none") return claim;
   const format = page.format;
   const base: ClaimEnd = {

@@ -216,12 +216,25 @@ describe("check and update", () => {
       expect(findings[0]?.message).toContain("history unavailable; fetch-depth: 0");
       expect(findings[0]?.message).not.toContain("MANNI_ENCRYPTION_KEY");
       const blanket = JSON.stringify(await update({ accept: true }));
-      expect(blanket).toContain("Not re-pinned: the page's history is cut short, so nothing confirms this encrypted hash. Fetch it all with fetch-depth: 0. Re-run with --only timeout");
+      expect(blanket).toContain("Not re-pinned: the page's history is cut short, so nothing confirms this encrypted hash. In a shallow clone, fetch it all with fetch-depth: 0. Re-run with --only timeout");
       expect(blanket).not.toContain("wrong one");
       expect(stored().claim?.integrity).toBe(KEYED);
     } finally {
       removeTempRepo(full);
     }
+  });
+
+  it.skipIf(!gitAvailable())("where no version can be read, names that and not the key", async () => {
+    repo({ key: KEY, init: true });
+    put(WORD, "version https://git-lfs.github.com/spec/v1\nsize 1\n");
+    commitAll(dir, "a pointer");
+    put(WORD, docx(TEXT));
+    await add({ encryptClaim: true, encrypt: false });
+    put(WORD, docx(["Service limits", "Requests time out after 60 seconds."]));
+    expect((await check()).findings[0]?.message).not.toContain("MANNI_ENCRYPTION_KEY");
+    const blanket = JSON.stringify(await update({ accept: true }));
+    expect(blanket).toContain("Not re-pinned: a version of the page cannot be read, so nothing confirms this encrypted hash. Re-run with --only timeout");
+    expect(stored().claim?.integrity).toBe(KEYED);
   });
 
   it.skipIf(!gitAvailable())("finds the baseline in git, so a confirmed edit needs no name", async () => {
