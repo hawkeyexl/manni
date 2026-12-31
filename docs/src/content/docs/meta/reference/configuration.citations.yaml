@@ -1177,8 +1177,8 @@ docs/src/content/docs/meta/reference/configuration.mdx:
         commit-sha: 56a11419bf71450868df00180ed25fc556aa214d
     - id: term-starts-vale-with-the-configured-file
       claim:
-        lines: 1432-1447
-        integrity: sha256-405550c11eb8d8a19b094675160fc7c334a6c1e3daf48ecec3e05403b17ab1b0
+        lines: 1437-1454
+        integrity: sha256-bd00aa4ec855cce721655e6fe1a62c070c0e70b182168bd51900027488152f2e
       source:
         file: src/term/commands/run.ts
         lines: 112-120
