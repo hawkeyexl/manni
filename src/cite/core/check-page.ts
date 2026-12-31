@@ -167,7 +167,7 @@ async function quoteFindings(
     block = span;
   }
 
-  if (!input.checkSources || result.source.status === "missing") return [];
+  if (!input.checkSources || result.source.status === "missing" || result.source.status === "skipped") return [];
   const key = sourceRange(citation.source).encrypted ? input.key : undefined;
   const now = await citedNow(input, result.source, entry);
   const inside = insideOf(input.lines, block, page.format);
@@ -325,6 +325,8 @@ export async function checkCitations(
       const range = sourceRange(entry.citation.source);
       const end = await hidingSource(range, () => classifyCitation(entry, { ...classifyOpts, root, index: files, git }));
       source = asSystemEnd(end, checkout, range.encrypted);
+      // A diff's header names the file, and an encrypted source is never named.
+      if (range.encrypted && source.diff !== undefined) source.diff = source.diff.slice(Math.max(0, source.diff.search(/^@@ /m)));
       const reader = end.status === "changed" ? checkout.reader?.(end.resolvedPath ?? "") : undefined;
       if (reader !== undefined) readers.add(reader);
     }

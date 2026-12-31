@@ -157,7 +157,9 @@ The site serves both ends. A page on it can hold a claim, or be
 claim needs the collection.
 
 `confluence:**` is every Confluence page the manifest cites, and
-`confluence:12345` is one page. `exclude` takes both. The manifest is one named
+`confluence:12345` is one page. `exclude` takes both. A run whose only inputs are
+system pages, none of them cited, stops as an empty glob does (exit 2), unless
+`--allow-empty` is given. The manifest is one named
 file, because these pages have no path for `{page}` to stand for.
 
 The token goes to the site. When an `atlassian.net` site refuses it, manni
@@ -173,6 +175,7 @@ manni: manni.config.yaml: collections[1].paths names confluence, which tools: do
 manni: manni.config.yaml: collections[1].externalMetadata[0].file uses {page}, and confluence pages have no path. Name one file.
 manni: manni.config.yaml: cite.repos.confluence is also a system under tools. Rename the repo.
 manni: confluence: the environment variable CONFLUENCE_TOKEN named by "tokenEnv" is not set. Set it, or pass --offline to skip what needs it.
+manni: confluence: CONFLUENCE_TOKEN holds a character a token cannot, such as a line break. Set it again.
 manni: confluence: the site refused CONFLUENCE_TOKEN (HTTP 401).
 manni: confluence:12345 could not be read: HTTP 503.
 ```
@@ -202,7 +205,9 @@ manni.config.yaml: "exclude" is no longer a cite key. Document sets are declared
 ### A reader of your own
 
 `cite` reads any other format or system through a command you give it. The key
-under `tools:` is the file extension without its dot, or the system's name:
+under `tools:` is the file extension without its dot, or the system's name. It is
+lowercase, and it matches an extension in any case. A system's name starts with a
+letter and has at least two characters:
 
 ```yaml title="manni.config.yaml"
 tools:
@@ -239,6 +244,7 @@ a page, such as `md`, can't be replaced. These stop a run (exit 2):
 manni: manni.config.yaml: tools has unknown key "confluense". Supported keys: vale, dita-ot, doc-detective, claude-cli, flare, confluence. A reader of your own needs a command.
 manni: manni.config.yaml: tools has unknown key ".odt". Write the extension without its dot: odt.
 manni: manni.config.yaml: tools.md cannot be set. manni reads md pages itself.
+manni: manni.config.yaml: tools.ODT cannot name a reader. Use lowercase letters, digits and dashes, starting with a letter or digit.
 manni: manni.config.yaml: tools.odt.command must hold {input} exactly once.
 manni: handbook/spec.odt: pandoc --to plain --wrap=none exited 1: pandoc: spec.odt: couldn't unpack
 manni: notion:1f0c9d2e: node scripts/notion.mjs printed no text.

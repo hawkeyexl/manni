@@ -81,7 +81,6 @@ import {
   provenanceEntries,
   provenanceFindings,
   rangeResults,
-  readProvenancePage,
   type ProvenanceComparison,
   type ProvenanceDerivation,
   type ProvenanceEntry,
@@ -124,7 +123,6 @@ import {
   type MetaHeldManifest,
   type MetaManifestOp,
 } from "../core/manifest-writes.js";
-import { lineSpec, parseLines } from "../../shared/pin.js";
 import { pinStatements } from "../core/statements.js";
 import {
   compareDerived,
@@ -1123,23 +1121,13 @@ export async function runDerive(opts: DeriveOptions): Promise<DeriveRun> {
               : f.derived;
           }
           const apply = doc.apply;
-          const write = (value: MetadataPatch): string =>
-            apply(doc.content, value, {
+          let next: string;
+          try {
+            next = apply(doc.content, patch, {
               filePath: label,
               elements: doc.elements,
               ...(deletions.length > 0 ? { deletions } : {}),
             });
-          let next: string;
-          try {
-            next = write(patch);
-            // A page with no block yet gets one, and the writer may leave a
-            // blank line after it: the body then starts a line later, and every
-            // body line the stamp names moves with it.
-            const plan = patch[PROVENANCE_FIELD];
-            const shift = bodyShift(doc.content, next);
-            if (shift > 0 && Array.isArray(plan)) {
-              next = write({ ...patch, [PROVENANCE_FIELD]: shiftEntries(provenanceEntries(plan), shift) });
-            }
           } catch (err) {
             results.push(errorResult(label, doc.format, errorMessage(err), check, shown()));
             continue;
@@ -1425,25 +1413,4 @@ function judgeProvenance(
     },
     judged: { derivation, comparisons, plan },
   };
-}
-
-/**
- * How many lines further down the body starts after a write: a writer that
- * adds a block may leave a blank line after it. Zero when the body is the
- * same, and when it changed in some other way.
- */
-function bodyShift(before: string, after: string): number {
-  const was = readProvenancePage(before).body;
-  const now = readProvenancePage(after).body;
-  const shift = now.length - was.length;
-  if (shift <= 0) return 0;
-  return now.slice(shift).join("\n") === was.join("\n") ? shift : 0;
-}
-
-function shiftEntries(entries: readonly ProvenanceEntry[], shift: number): ProvenanceEntry[] {
-  return entries.map((e) => {
-    const span = parseLines(e.lines);
-    if (span === undefined) return e;
-    return { ...e, lines: lineSpec({ start: span.start + shift, end: span.end + shift }) };
-  });
 }

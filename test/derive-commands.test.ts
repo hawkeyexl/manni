@@ -1317,6 +1317,19 @@ describe("provenance in validate, get and query (0046)", () => {
     expect((await runValidate({ inputs: [], cwd: dir, derive: false })).summary.failed).toBe(0);
   });
 
+  it("stamps the lines the text had, on a page whose first frontmatter the stamp creates", async () => {
+    const dir = repo({ ...provenanceFiles(), [LIMITS]: `# Rate limits\n\n${HUMAN}\n` });
+    writeFile(dir, LIMITS, page(dir).replace(HUMAN, AGENT));
+    await runDerive({ inputs: [], cwd: dir, generatedBy: FABLE, env: {} });
+    expect(page(dir).endsWith(`---\n# Rate limits\n\n${AGENT}\n`)).toBe(true);
+    const [asserted] = await runGet({ fields: ["provenance"], inputs: [LIMITS], cwd: dir });
+    expect(asserted?.values.provenance).toEqual([{ "generated-by": FABLE, lines: "3-5", integrity: PIN }]);
+    // The stamp holds where it says, so a second run has nothing to correct.
+    commit(dir, "docs: rewrite the limits", { authorDate: D_EDIT });
+    const again = await runDerive({ inputs: [], cwd: dir, generatedBy: FABLE, env: {}, check: true });
+    expect(again.results.flatMap((result) => result.findings ?? [])).toEqual([]);
+  });
+
   it("validate files an unset finding for machine lines no record covers", async () => {
     const dir = repo(provenanceFiles());
     writeFile(dir, LIMITS, page(dir).replace(HUMAN, AGENT));

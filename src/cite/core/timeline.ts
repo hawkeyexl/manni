@@ -64,6 +64,8 @@ export interface TimelineInput {
   format?: string;
   /** Whether a reader's command takes this source, so no commit's copy of it can be read (0138). */
   reads?: (path: string) => boolean;
+  /** Whether `source.repo` names a system rather than a checkout (0138). */
+  isSystem?: (repo: string) => boolean;
   /** Read only commits within this many seconds of `HEAD`'s committer time. */
   within?: number;
 }
@@ -101,6 +103,8 @@ export interface Timeline {
   repos: string[];
   /** Citations left out because a reader's command takes their source (0138), named the same way. */
   readers: string[];
+  /** Citations left out because a system holds their source (0138), named the same way. */
+  systems: string[];
   /** Set when an older commit's config did not load: the walk read nothing before `start`. */
   unread: boolean;
 }
@@ -199,6 +203,7 @@ export async function buildTimeline(input: TimelineInput): Promise<Timeline> {
       encrypted: walk.encrypted.size,
       repos: [...walk.repos].sort(),
       readers: [...walk.readers].sort(),
+      systems: [...walk.systems].sort(),
       unread,
     };
   } finally {
@@ -219,6 +224,7 @@ class Walk {
   readonly encrypted = new Set<string>();
   readonly repos = new Set<string>();
   readonly readers = new Set<string>();
+  readonly systems = new Set<string>();
   private readonly open = new Map<string, OpenWindow>();
   private closed: TimelineWindow[] = [];
   private readonly states = new Map<string, PinState>();
@@ -249,6 +255,7 @@ class Walk {
     this.encrypted.clear();
     this.repos.clear();
     this.readers.clear();
+    this.systems.clear();
     this.configBlob = null;
   }
 
@@ -426,7 +433,8 @@ class Walk {
         // The walk reads one repository's history, so an entry in another
         // checkout is left out before anything opens it.
         if (source.repo !== undefined) {
-          this.repos.add(entry.citation.id ?? spellSource(source));
+          const left = this.input.isSystem?.(source.repo) === true ? this.systems : this.repos;
+          left.add(entry.citation.id ?? spellSource(source));
           continue;
         }
         const range = sourceRange(source);

@@ -115,6 +115,18 @@ describe("reading a page", () => {
     expect(seen).toEqual([undefined]);
   });
 
+  it.each([
+    ["a line break", "abc\ndef-secret"],
+    ["a null", "abc\u0000def-secret"],
+    ["a character no header can hold", "abc\u201cdef-secret"],
+  ])("never repeats a token that holds %s", async (_, token) => {
+    const { site, read } = await reader(token);
+    const said = await read.page("12345").catch((e: unknown) => String(e));
+    expect(said).toContain("confluence: CONFLUENCE_TOKEN holds a character a token cannot, such as a line break. Set it again.");
+    expect(said).not.toContain("secret");
+    expect(site.requests).toEqual([]);
+  });
+
   it("names the variable when it is empty, and asks nothing", async () => {
     const { site, read } = await reader("");
     await expect(read.page("12345")).rejects.toThrow(

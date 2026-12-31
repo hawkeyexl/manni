@@ -276,18 +276,18 @@ describe("runAdd", () => {
     });
   });
 
-  // Creating the block puts a blank line between it and a body that does not
-  // start with one, so the body itself gains a line.
+  // The new block goes above the text and nothing goes between them, so a
+  // stored body line is the line the text had before.
   describe("a page with no frontmatter", () => {
     const BODY = ["# Limits", "", CLAIM];
     /** The file line the claim's text is on, as an editor numbers it. */
     const lineOf = (content: string): number => content.split(/\r?\n/).indexOf(CLAIM) + 1;
 
     it.each([
-      ["starts with text", BODY, "\n", 3, 4],
+      ["starts with text", BODY, "\n", 3, 3],
       ["starts with a blank line", ["", ...BODY], "\n", 4, 4],
-      ["is CRLF", BODY, "\r\n", 3, 4],
-      ["starts with a byte-order mark", ["\uFEFF# Limits", "", CLAIM], "\n", 3, 4],
+      ["is CRLF", BODY, "\r\n", 3, 3],
+      ["starts with a byte-order mark", ["\uFEFF# Limits", "", CLAIM], "\n", 3, 3],
     ])("stores the line the claim lands on when the page %s", async (_, body, eol, at, stored) => {
       const label = write("bare.md", []);
       writeFileSync(join(cwd, label), body.join(eol) + eol, "utf8");
@@ -309,7 +309,7 @@ describe("runAdd", () => {
       const asked = { page: label, src: "src/limits.ts:2", pageLines: { start: 3, end: 4 } };
       const dry = await add({ ...asked, dryRun: true });
       expect(onDisk(label)).toBe(before);
-      expect(dry.citation.claim).toEqual({ lines: "4-5", integrity: WRAPPED_PIN });
+      expect(dry.citation.claim).toEqual({ lines: "3-4", integrity: WRAPPED_PIN });
       const first = dry.content.split("\n").indexOf("The fetch timeout is 10 seconds. It is") + 1;
       expect(dry.claimLines).toEqual({ start: first, end: first + 1 });
       const result = await add(asked);

@@ -117,6 +117,13 @@ describe("appendPageEvals", () => {
     expect(idsOf(frontmatterOf(out))).toEqual(["has-overview"]);
   });
 
+  it("takes a new block's line ending from the first one in the file, not a stray CRLF", () => {
+    const page = "# Body\n\n```\npasted\r\n```\n";
+    const out = appendPageEvals(page, PATH, [ENTRY]);
+    expect(out.endsWith(`---\n${page}`)).toBe(true);
+    expect(out.slice(0, -page.length)).not.toContain("\r");
+  });
+
   it("refuses to append to the single-assertion string shorthand", () => {
     // Appending would have to rewrite the existing declaration into a list.
     // That is the author's call, not a silent side effect of adding one eval.

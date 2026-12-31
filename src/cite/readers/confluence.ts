@@ -16,7 +16,7 @@
  * Atlassian's gateway for a token that only works there.
  */
 import { DOMParser } from "@xmldom/xmldom";
-import { HTTP_MAX_BYTES, get, readCapped } from "../../shared/http.js";
+import { HTTP_MAX_BYTES, get, isHeaderValue, readCapped } from "../../shared/http.js";
 import type { ConfluenceToolConfig } from "../../shared/tools.js";
 import { CiteError, PageReadError } from "../errors.js";
 import type { GitClient, PageCommit } from "../types.js";
@@ -74,7 +74,7 @@ function linesOf(container: XmlElement): string[] {
   /** Code keeps its whitespace and its blank lines, without the ones around it. */
   const code = (text: string): void => {
     close();
-    const kept = text.replace(/\r\n?/g, "\n").replace(/^\n+|\s+$/g, "");
+    const kept = text.replace(/\r\n?/g, "\n").replace(/^\n+/, "").trimEnd();
     if (kept !== "") lines.push(...kept.split("\n"));
   };
   const walk = (el: XmlElement): void => {
@@ -195,6 +195,10 @@ export function confluenceReader(
       throw new CiteError(
         `confluence: the environment variable ${tokenEnv} named by "tokenEnv" is not set. ${opts.unset ?? "Set it."}`,
       );
+    }
+    // Named by its variable alone. Whatever is wrong with the value, it is not said.
+    if (!isHeaderValue(token)) {
+      throw new CiteError(`confluence: ${tokenEnv} holds a character a token cannot, such as a line break. Set it again.`);
     }
     return token.includes(":") ? `Basic ${Buffer.from(token).toString("base64")}` : `Bearer ${token}`;
   };

@@ -70,6 +70,15 @@ export function withReaders(checkout: Checkout, systems: Systems): Checkout {
       ...git,
       showFile: (commit, path) =>
         systems.readerOf(path) === undefined ? git.showFile(commit, path) : Promise.resolve({ missing: "unreadable" }),
+      // Its commits are named, and none can be shown. Fetching more would not help.
+      ...(git.pageCommits === undefined
+        ? {}
+        : {
+            pageCommits: async (path, cap) => {
+              const found = await git.pageCommits?.(path, cap) ?? { commits: [], shallow: false, truncated: false };
+              return systems.readerOf(path) === undefined ? found : { ...found, shallow: false, truncated: false };
+            },
+          }),
       diffSince: (commit, path) =>
         systems.readerOf(path) === undefined ? git.diffSince(commit, path) : Promise.resolve(""),
       // A search for where text went does not start a converter on every file

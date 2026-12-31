@@ -228,9 +228,20 @@ export async function prepareRun(
       onNotice: opts.onNotice,
     }),
   });
+  const refuseEmpty = (found: readonly string[]): void => {
+    assertNonEmpty({
+      files: [...found],
+      inputs: [...fileInputs, ...run.systemInputs],
+      usingStdin,
+      allowEmpty,
+      exclude,
+      exts,
+      gitignoreSkipped,
+      action,
+    });
+  };
   // Pages other systems hold are found in the manifests below, not by a walk.
-  const onlySystems = inputs.length === 0;
-  if (!onlySystems) assertNonEmpty({ files, inputs: fileInputs, usingStdin, allowEmpty, exclude, exts, gitignoreSkipped, action });
+  if (run.systemInputs.length === 0) refuseEmpty(files);
 
   // Git is used whenever it is there: on PATH, with the root inside a work
   // tree. Where it is not, the index is a walk and history is off, and a page
@@ -267,6 +278,7 @@ export async function prepareRun(
       .flatMap((input) => (isWholeSystem(input) ? cited.filter((label) => systemPatternCovers(input, label)) : [input]))
       .filter((label) => !(opts.exclude ?? []).some((pattern) => systemPatternCovers(pattern, label))),
   );
+  if (run.systemInputs.length > 0) refuseEmpty([...files, ...systemFiles]);
   /** Each page another system holds, once this run has read it. */
   const states = new Map<string, SystemPageState>();
   const formatOf = (label: string): string | undefined => 

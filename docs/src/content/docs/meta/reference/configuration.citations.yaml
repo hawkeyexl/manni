@@ -750,9 +750,9 @@ docs/src/content/docs/meta/reference/configuration.mdx:
         integrity: sha256-8080f58b9c4bc4e7a2422781b43bb79a468899bbd06483534b79568f22a69405
       source:
         file: src/shared/http.ts
-        lines: 73-77
+        lines: 76-80
         integrity: sha256-700adc41b17abd084b6d495b4fee137db9c61cee1312b150fbbb52021b65d837
-        commit-sha: 14d3dbdea83553f42aa42d6c6ab8024612799d07
+        commit-sha: e9dcd6a20596d87d59c17c35120f00549e274a6d
     - id: manifest-body-cap-message
       claim:
         lines: 820
@@ -876,9 +876,9 @@ docs/src/content/docs/meta/reference/configuration.mdx:
         integrity: sha256-94ce3fb976c1ad5855fa17c353559ec0f0e259716a991bde9d7685d7cd94032c
       source:
         file: src/meta/commands/derive.ts
-        lines: 757-761
+        lines: 755-759
         integrity: sha256-004224898f6808c8518a4796f9627337ffddd3f81548b2a89818842bef561ff9
-        commit-sha: cb74827009894c38f8646504ae9eb4a2745761a9
+        commit-sha: d126ab2bf22c14950545fc9a8cbf1ec7687b0890
     - id: relocate-moves-values-between-page-and-manifest
       claim:
         lines: 896
@@ -1172,9 +1172,9 @@ docs/src/content/docs/meta/reference/configuration.mdx:
         integrity: sha256-37884aceebadf79a78d801577742cd7f54ce5064943a7ebbd08ae3a192df6e20
       source:
         file: src/shared/tools.ts
-        lines: 343-347
+        lines: 348-352
         integrity: sha256-b248aaca8b99cb46607d73bde9edc4de970ee17c88ab0cb232ad5ed6992116ed
-        commit-sha: 6c2320c9c64c8e91593ffafb502b9b720a7c525a
+        commit-sha: 39820eb8fb6c870700be8734e2d36a0196aa3772
     - id: term-starts-vale-with-the-configured-file
       claim:
         lines: 1438-1455
@@ -1900,9 +1900,9 @@ docs/src/content/docs/meta/reference/configuration.mdx:
         integrity: sha256-61415eab460d51465c974f67d241779a48e61b1dbb41d0164e52f55aedada74e
       source:
         file: src/meta/commands/derive.ts
-        lines: 757-761
+        lines: 755-759
         integrity: sha256-004224898f6808c8518a4796f9627337ffddd3f81548b2a89818842bef561ff9
-        commit-sha: cb74827009894c38f8646504ae9eb4a2745761a9
+        commit-sha: d126ab2bf22c14950545fc9a8cbf1ec7687b0890
     - id: url-manifest-owned-derive-field-refused
       claim:
         integrity: sha256-a9ecfcd364407463a9f25649da67103bf224f3d1053781cd5ebfc60c345c9bac
@@ -2275,18 +2275,18 @@ docs/src/content/docs/meta/reference/configuration.mdx:
         integrity: sha256-4eb521321521d2cb1a84bae55d4e529e73f08c214e168dba3614b4b67c01c126
       source:
         file: src/meta/commands/derive.ts
-        lines: 1012-1021
+        lines: 1010-1019
         integrity: sha256-07a16813526c9d286becabb3f272fdf73e31898bc3fa298b930ff84a72405c85
-        commit-sha: cb74827009894c38f8646504ae9eb4a2745761a9
+        commit-sha: d126ab2bf22c14950545fc9a8cbf1ec7687b0890
     - id: emptied-provenance-record-is-removed
       claim:
         lines: 2609-2612
         integrity: sha256-438a6b6da74653ed7e80b361ebfb95cc999f9037e2c8f6700f8ba1c9a52b88f3
       source:
         file: src/meta/commands/derive.ts
-        lines: 1115-1119
+        lines: 1113-1117
         integrity: sha256-0fbf7ca7ad3f34fe22c23e64a2ec1cb97b8029cf3440c113849d51fb67e44db7
-        commit-sha: cb74827009894c38f8646504ae9eb4a2745761a9
+        commit-sha: d126ab2bf22c14950545fc9a8cbf1ec7687b0890
     - id: validate-compares-managed-fields
       claim:
         lines: 2618
@@ -2302,9 +2302,9 @@ docs/src/content/docs/meta/reference/configuration.mdx:
         integrity: sha256-81b24dc882d29844e448a34fcc439024350eda7b3ada6ed496b11d49de7e97b6
       source:
         file: src/meta/commands/derive.ts
-        lines: 964-970
+        lines: 962-968
         integrity: sha256-0d70085e6621acd0e9a89003da4fe63f59b70717fddc3eed16789d80cce5ca7c
-        commit-sha: cb74827009894c38f8646504ae9eb4a2745761a9
+        commit-sha: d126ab2bf22c14950545fc9a8cbf1ec7687b0890
     - id: get-shows-origin-on-the-same-line
       claim:
         lines: 2620
@@ -2496,9 +2496,9 @@ docs/src/content/docs/meta/reference/configuration.mdx:
         integrity: sha256-ddbe3e4b13538d4722912c9fc9c8aab7c81099106ce48bcf7b93b06c9f03df54
       source:
         file: src/shared/tools.ts
-        lines: 343-347
+        lines: 348-352
         integrity: sha256-b248aaca8b99cb46607d73bde9edc4de970ee17c88ab0cb232ad5ed6992116ed
-        commit-sha: 6c2320c9c64c8e91593ffafb502b9b720a7c525a
+        commit-sha: 39820eb8fb6c870700be8734e2d36a0196aa3772
     - id: override-globs-match-the-config-relative-path
       claim:
         lines: 2857
@@ -2620,9 +2620,9 @@ docs/src/content/docs/meta/reference/configuration.mdx:
         integrity: sha256-ad1c128084b2d0f18b8e003dc5ae3ed76d559d1d21e8310d7c466dad1ef847b6
       source:
         file: src/shared/tools.ts
-        lines: 205-219
-        integrity: sha256-3aa2a301e6f5ce4cb06d4ffa4e5ba75e6fbb88858452816e1fb44a12103aa324
-        commit-sha: 6c2320c9c64c8e91593ffafb502b9b720a7c525a
+        lines: 205-225
+        integrity: sha256-6fb3304d30302a7313bde27243f1de712c68631222181bcf720d1e72261f768f
+        commit-sha: 39820eb8fb6c870700be8734e2d36a0196aa3772
     - id: missing-vale-config-refused-when-vale-runs
       claim:
         lines: 1452-1455

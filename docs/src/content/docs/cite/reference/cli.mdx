@@ -774,9 +774,8 @@ output spells in the open.
 The claim's line in that first message is a file line, and it is where the
 sentence sits **after** the write. On a page whose entry went to the
 frontmatter, the new entry pushes the body down. So the number is larger than
-the one you typed, and the stored body line did not move. The exception is a
-page with no frontmatter whose first line is not empty. It also gains a blank line
-under the new block, so the stored body line moves down by one.
+the one you typed, and the stored body line did not move. That is also true of a
+page that had no frontmatter before.
 
 One notice goes to stderr while the entry is still written. It fires when the
 claim's text appears somewhere else on the page. A later move of that sentence
@@ -1242,11 +1241,12 @@ the page was wrong. The output says "stale", never "wrong", and
 `history` is a report, not a gate. It exits `0` whatever it finds, so a
 scheduled job can keep its output. `manni check` does not run it.
 
-`history` walks one repository. An entry with `source.repo` is left out, and
-one notice on stderr names each one left out:
+`history` walks one repository. An entry whose source is in another checkout or
+another system is left out. One notice for each on stderr names what was left out:
 
 ```
 manni: cite history walks one repository, so 2 citations that name a repo are left out: retries, timeout.
+manni: cite history walks git, so 1 citation of a page in another system is left out: limit.
 ```
 
 <Aside type="note" title="It needs the full history">

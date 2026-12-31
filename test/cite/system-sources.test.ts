@@ -4,9 +4,11 @@
  * elsewhere. Confluence is a local stand-in, so no test uses the network.
  */
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
-import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { execFileSync } from "node:child_process";
+import { mkdirSync, mkdtempSync, readFileSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
-import { fileURLToPath } from "node:url";
+import { fileURLToPath, pathToFileURL } from "node:url";
 import { runAdd } from "../../src/cite/commands/add.js";
 import { runCheck } from "../../src/cite/commands/check.js";
 import { runHistory } from "../../src/cite/commands/history.js";
@@ -174,6 +176,46 @@ describe("a Confluence page as a source", () => {
     expect(site.requests).toEqual([]);
   });
 
+  it("is not judged by its quote where it was skipped", async () => {
+    put(PAGE, text(PAGE).replace(CLAIM, `\`\`\`text\n${FACT}\n\`\`\``));
+    await add("confluence:12345:2", { pageLines: { start: 7, end: 9 }, quote: true });
+    // The block was copied again from the changed page, and not re-pinned.
+    site.pages["12345"]?.versions.push(body(90));
+    put(PAGE, text(PAGE).replace(FACT, FACT.replace("60", "90")));
+    expect(findings(await check()).map((f) => f.rule)).not.toContain("quote-drift");
+    expect(findings(await check({ offline: true })).map((f) => f.rule)).not.toContain("quote-drift");
+  });
+
+  it.skipIf(!gitAvailable())("is left out of cite history as a page, not as a repo", async () => {
+    await add("confluence:12345:2");
+    commitAll(dir, "cite it");
+    const notices: string[] = [];
+    await runHistory({ cwd: dir, inputs: [], env: env(), onNotice: (m) => notices.push(m) });
+    expect(notices).toEqual(["cite history walks git, so 1 citation of a page in another system is left out: limit."]);
+  });
+
+  it.skipIf(!gitAvailable())("has no name in the diff of an encrypted source, in a system or in git", async () => {
+    const keyed = env({ MANNI_ENCRYPTION_KEY: KEY });
+    const shown = async (): Promise<string> => {
+      const run = await check({ env: keyed, showDiff: true });
+      return renderCheckPretty(run, { color: false, showDiff: true }) + renderCheckJson(run);
+    };
+    await add("confluence:12345:2", { env: keyed });
+    site.pages["12345"]?.versions.push(body(90));
+    const page = await shown();
+    expect(page).toContain("+Free accounts get 90 requests a minute.");
+    expect(page).not.toContain("12345");
+
+    put(PAGE, `---\ntitle: Limits\n---\n\n# Limits\n\n${CLAIM}\n`);
+    put("lib/secret-limits.txt", `${FACT}\n`);
+    commitAll(dir, "a private file");
+    await add("lib/secret-limits.txt:1", { env: keyed });
+    put("lib/secret-limits.txt", `${FACT.replace("60", "90")}\n`);
+    const file = await shown();
+    expect(file).toContain("+Free accounts get 90 requests a minute.");
+    expect(file).not.toContain("secret-limits");
+  });
+
   it("is encrypted under a key, never named, and rotates", async () => {
     const keyed = env({ MANNI_ENCRYPTION_KEY: KEY });
     await add("confluence:12345:2", { env: keyed });
@@ -249,6 +291,23 @@ describe("an .odt file as a source", () => {
     expect(notices.join("\n")).toContain("odt keeps no earlier versions manni can read");
     await update({ accept: true });
     expect(sourceOf(await check()).status).toBe("current");
+  });
+
+  it.skipIf(!gitAvailable())("reads the same in a shallow clone, which has nothing more to fetch", async () => {
+    await add("specs/plans.odt:2");
+    commitAll(dir, "cite it");
+    put("specs/plans.odt", odt(["Plans", "Free accounts get 90 requests a minute."]));
+    commitAll(dir, "raise it");
+    const clone = mkdtempSync(join(tmpdir(), "manni-shallow-"));
+    try {
+      execFileSync("git", ["clone", "--quiet", "--depth", "1", pathToFileURL(dir).href, clone]);
+      const run = await check({ cwd: clone });
+      expect(sourceOf(run).status).toBe("changed");
+      expect(sourceOf(run).historyAvailable).not.toBe(false);
+      expect(renderCheckPretty(run, { color: false }) + findings(run).map((f) => f.message).join()).not.toMatch(/fetch-depth|history unavailable/);
+    } finally {
+      removeTempRepo(clone);
+    }
   });
 
   it.skipIf(!gitAvailable())("is left out of cite history by name", async () => {
