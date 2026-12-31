@@ -71,9 +71,9 @@ docs/src/content/docs/key/set-up/index.mdx:
         integrity: sha256-a4a3401452df4b7ed54c76d411b76502d481bd9ba2e9a1f902b6021420f81b1d
       source:
         file: src/key/reporters/pretty.ts
-        lines: 26-31
+        lines: 27-32
         integrity: sha256-cc09b5b5f0c6d5515acefe729c3c71cfd0b23cf5b6336002b19badadda1d1520
-        commit-sha: e104d8893a42fb936959cae6314e775b8f5a88d7
+        commit-sha: 6c17c033eb8b602cd1fd0776cad46004ff82b304
     - id: dry-run-git-warning
       claim:
         lines: 56
@@ -98,18 +98,18 @@ docs/src/content/docs/key/set-up/index.mdx:
         integrity: sha256-299c85036401970e50bef03d7b7d4d780dba011ef22602c119edb19116e89363
       source:
         file: src/key/reporters/pretty.ts
-        lines: 28-29
+        lines: 29-30
         integrity: sha256-472ae7f230822e4061763c698f66300ef8f5ceb5789b821734992723ad50608a
-        commit-sha: e104d8893a42fb936959cae6314e775b8f5a88d7
+        commit-sha: 6c17c033eb8b602cd1fd0776cad46004ff82b304
     - id: set-written-message
       claim:
         lines: 71
         integrity: sha256-d376505e1367604dbb823edade70ee049243bb76223cf010eb7268291c4a793f
       source:
         file: src/key/reporters/pretty.ts
-        lines: 29-30
+        lines: 30-31
         integrity: sha256-1ffbdd7290b2dd962901faa7af722fdb31d82e16f158d73db675007338ac067d
-        commit-sha: e104d8893a42fb936959cae6314e775b8f5a88d7
+        commit-sha: 6c17c033eb8b602cd1fd0776cad46004ff82b304
     - id: key-lands-top-level
       claim:
         integrity: sha256-e86498ea05a783ee85d0ce72ccdf460d913645968e4f2c22f5094c2a85ebf14b
@@ -141,17 +141,17 @@ docs/src/content/docs/key/set-up/index.mdx:
         integrity: sha256-8371aae72036debefa3d6a991bef512665abcd4c5a84416b459b0584e1f4cb96
       source:
         file: src/key/commands/rotate.ts
-        lines: 676-681
+        lines: 706-711
         integrity: sha256-5e9d429885c50bf125fcb5ec3ed862f7337ace9eeaef13d5642ad77027a9488f
-        commit-sha: 3735df74674b6a8935d9bd1d445b93f8102a82f8
+        commit-sha: 6c17c033eb8b602cd1fd0776cad46004ff82b304
     - id: env-key-replaced-by-you
       claim:
         integrity: sha256-8371aae72036debefa3d6a991bef512665abcd4c5a84416b459b0584e1f4cb96
       source:
         file: src/key/commands/rotate.ts
-        lines: 482
+        lines: 505
         integrity: sha256-d5e1fc9f01fa9e06e6b5e3685957b987ba7770881d8333f822983a13cccd6dd5
-        commit-sha: 3735df74674b6a8935d9bd1d445b93f8102a82f8
+        commit-sha: 6c17c033eb8b602cd1fd0776cad46004ff82b304
     - id: maya-no-key-nothing-fails
       claim:
         lines: 136
@@ -167,9 +167,9 @@ docs/src/content/docs/key/set-up/index.mdx:
         integrity: sha256-51c0a7e6864fb35b61948b1aba9d2133c6383cb2cc42a7533dabd9754cdb68e8
       source:
         file: src/key/commands/rotate.ts
-        lines: 469
+        lines: 492
         integrity: sha256-ea09b213d678bc8b0ce802b2d88944e023680d8f3cbdadcb7ea0700dbc61c239
-        commit-sha: 3735df74674b6a8935d9bd1d445b93f8102a82f8
+        commit-sha: 6c17c033eb8b602cd1fd0776cad46004ff82b304
     - id: no-key-validate-row
       claim:
         lines: 152
@@ -203,27 +203,27 @@ docs/src/content/docs/key/set-up/index.mdx:
         integrity: sha256-89c39b8a6e53c0d82da49502577c776499284b268c34967c95ed10a259f4a2cb
       source:
         file: src/cite/core/adapt.ts
-        lines: 78-80
+        lines: 79-81
         integrity: sha256-49cabacd2bb212dddfa6a1e584681a12284940d1e940ea11537116c292350687
-        commit-sha: 74e30a3fef91f66c8c437dd5871e44d47477b5fb
+        commit-sha: 6c17c033eb8b602cd1fd0776cad46004ff82b304
     - id: no-key-rotate-row
       claim:
         lines: 156
         integrity: sha256-1e4d5dc51de09f4c9af3b85874ec53c736205ae21eff8c328fc4047f0926ee1d
       source:
         file: src/key/commands/rotate.ts
-        lines: 112-113
+        lines: 114-115
         integrity: sha256-599a401053717f92c7ca599bf6ba334a10a730cab799c6cd6876b5fa91bd3a9c
-        commit-sha: 3735df74674b6a8935d9bd1d445b93f8102a82f8
+        commit-sha: 6c17c033eb8b602cd1fd0776cad46004ff82b304
     - id: no-key-rotate-row-check
       claim:
         lines: 156
         integrity: sha256-1e4d5dc51de09f4c9af3b85874ec53c736205ae21eff8c328fc4047f0926ee1d
       source:
         file: src/key/commands/rotate.ts
-        lines: 469
+        lines: 492
         integrity: sha256-ea09b213d678bc8b0ce802b2d88944e023680d8f3cbdadcb7ea0700dbc61c239
-        commit-sha: 3735df74674b6a8935d9bd1d445b93f8102a82f8
+        commit-sha: 6c17c033eb8b602cd1fd0776cad46004ff82b304
     - id: warning-counts-values
       claim:
         integrity: sha256-f4a8a2e924e3f64c26d73d939e06b5df0e1fa04f12c9854daa8b5f9a3550c385
@@ -256,9 +256,9 @@ docs/src/content/docs/key/set-up/index.mdx:
         integrity: sha256-6ec47af4d60676c67c0f0c15b1158d0190a3e084b43283d6de9bb319c10746c4
       source:
         file: src/cite/core/adapt.ts
-        lines: 78-80
+        lines: 79-81
         integrity: sha256-49cabacd2bb212dddfa6a1e584681a12284940d1e940ea11537116c292350687
-        commit-sha: 74e30a3fef91f66c8c437dd5871e44d47477b5fb
+        commit-sha: 6c17c033eb8b602cd1fd0776cad46004ff82b304
     - id: query-refusal-message
       claim:
         lines: 233
@@ -282,9 +282,9 @@ docs/src/content/docs/key/set-up/index.mdx:
         integrity: sha256-d98bd90a010051a355ca4c55da5e9aa61e7c299b2b4a5ee53c559e527bb4757a
       source:
         file: src/key/commands/rotate.ts
-        lines: 469
+        lines: 492
         integrity: sha256-ea09b213d678bc8b0ce802b2d88944e023680d8f3cbdadcb7ea0700dbc61c239
-        commit-sha: 3735df74674b6a8935d9bd1d445b93f8102a82f8
+        commit-sha: 6c17c033eb8b602cd1fd0776cad46004ff82b304
     - id: write-offers-on-terminal
       claim:
         integrity: sha256-e40f565920e7f6b46bf45b7b6f233258bea1a8ddaf7e5b2904b1cbf6d51b4ca2
@@ -306,6 +306,6 @@ docs/src/content/docs/key/set-up/index.mdx:
         integrity: sha256-2163aff8d9d07248d59fa7a519cab79b4e9950a7f12e26dc58442ef67ecd7c30
       source:
         file: src/key/commands/rotate.ts
-        lines: 469
+        lines: 492
         integrity: sha256-ea09b213d678bc8b0ce802b2d88944e023680d8f3cbdadcb7ea0700dbc61c239
-        commit-sha: 3735df74674b6a8935d9bd1d445b93f8102a82f8
+        commit-sha: 6c17c033eb8b602cd1fd0776cad46004ff82b304

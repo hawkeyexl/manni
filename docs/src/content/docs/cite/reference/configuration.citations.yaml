@@ -125,9 +125,9 @@ docs/src/content/docs/cite/reference/configuration.mdx:
         integrity: sha256-05cede8a3617c4b205539adf6c87f09481b3b6bf800ee6ff6220dba1ca8e487e
       source:
         file: src/cite/core/severity.ts
-        lines: 100-105
+        lines: 101-106
         integrity: sha256-d87765678d8b1752c333febde6f649a7e8c5f10211deb77833cf05fbc0bbf1b4
-        commit-sha: 74e30a3fef91f66c8c437dd5871e44d47477b5fb
+        commit-sha: 6c17c033eb8b602cd1fd0776cad46004ff82b304
     - id: section-mapping-empty
       claim:
         integrity: sha256-dfa0bb8bb5b77351724583ab211df1a296bed18e8f87aeb68229f744e928480f
@@ -214,17 +214,17 @@ docs/src/content/docs/cite/reference/configuration.mdx:
         integrity: sha256-32e04d8b6c6640a44eca79f44945bfed9c60f4e4e25705ee6d4fb419f238661a
       source:
         file: src/key/commands/rotate.ts
-        lines: 637
+        lines: 667
         integrity: sha256-3b30a733a0353dc8e6e61975ff787ea3204ab57d2b8331fb96c59dbf932e4119
-        commit-sha: 3735df74674b6a8935d9bd1d445b93f8102a82f8
+        commit-sha: 6c17c033eb8b602cd1fd0776cad46004ff82b304
     - id: commit-notice-add
       claim:
         integrity: sha256-32e04d8b6c6640a44eca79f44945bfed9c60f4e4e25705ee6d4fb419f238661a
       source:
         file: src/cite/commands/add.ts
-        lines: 770-774
+        lines: 787-791
         integrity: sha256-2e9e155a78a4e1571809ecb97cd125a13925a661c01306bd947a9c93cb8d8c4f
-        commit-sha: 3735df74674b6a8935d9bd1d445b93f8102a82f8
+        commit-sha: 6c17c033eb8b602cd1fd0776cad46004ff82b304
     - id: unknown-keys-error
       claim:
         integrity: sha256-37ca0fb41356b8c08b12aeb6216c5c73b58c1fd289843f4eb28a415aafbb0910
@@ -321,9 +321,9 @@ docs/src/content/docs/cite/reference/configuration.mdx:
         integrity: sha256-f69b4affd25ede614ddd795a6624864016e7ad9eb1fd889099e5b3036d630f19
       source:
         file: src/cite/cli.ts
-        lines: 375
+        lines: 377
         integrity: sha256-69b334a1f042cccb2050c6fd91eb383ed6c01f4f3ad2fbf47557f707eaa8eb8c
-        commit-sha: 3735df74674b6a8935d9bd1d445b93f8102a82f8
+        commit-sha: 6c17c033eb8b602cd1fd0776cad46004ff82b304
     - id: machine-formats
       claim:
         integrity: sha256-f69b4affd25ede614ddd795a6624864016e7ad9eb1fd889099e5b3036d630f19
@@ -396,7 +396,7 @@ docs/src/content/docs/cite/reference/configuration.mdx:
         commit-sha: 3735df74674b6a8935d9bd1d445b93f8102a82f8
     - id: env-key-wins
       claim:
-        integrity: sha256-8a44e634704e00d6e35a37b49441f79c1912905e7d55e2b5012677a067c8cab8
+        integrity: sha256-843a46e6a090b80709a152e44d1a5a17fb0f1b45c38112e7e9195045700a0a57
       source:
         file: src/shared/encryption-key.ts
         lines: 57-69
@@ -404,15 +404,15 @@ docs/src/content/docs/cite/reference/configuration.mdx:
         commit-sha: a589e08250dee7efaee7ed0f58df01986fad8d1d
     - id: add-encrypts-with-key
       claim:
-        integrity: sha256-8a44e634704e00d6e35a37b49441f79c1912905e7d55e2b5012677a067c8cab8
+        integrity: sha256-843a46e6a090b80709a152e44d1a5a17fb0f1b45c38112e7e9195045700a0a57
       source:
         file: src/cite/commands/add.ts
-        lines: 638-644
-        integrity: sha256-38e382c7d00ac5ed995437d77ccd64b63eef323ddaef18f95486cd4537a6ef31
-        commit-sha: 3735df74674b6a8935d9bd1d445b93f8102a82f8
+        lines: 644-653
+        integrity: sha256-182fc73d9ab45f9a5b0a528e5a7d7ec878013c27e5d225345063f81dd85027be
+        commit-sha: 6c17c033eb8b602cd1fd0776cad46004ff82b304
     - id: check-decrypts
       claim:
-        integrity: sha256-8a44e634704e00d6e35a37b49441f79c1912905e7d55e2b5012677a067c8cab8
+        integrity: sha256-843a46e6a090b80709a152e44d1a5a17fb0f1b45c38112e7e9195045700a0a57
       source:
         file: src/cite/core/sources.ts
         lines: 152-156
@@ -420,47 +420,47 @@ docs/src/content/docs/cite/reference/configuration.mdx:
         commit-sha: 3735df74674b6a8935d9bd1d445b93f8102a82f8
     - id: rotate-frontmatter
       claim:
-        integrity: sha256-8a44e634704e00d6e35a37b49441f79c1912905e7d55e2b5012677a067c8cab8
+        integrity: sha256-843a46e6a090b80709a152e44d1a5a17fb0f1b45c38112e7e9195045700a0a57
       source:
         file: src/key/commands/rotate.ts
-        lines: 600-615
-        integrity: sha256-0e9b128feb17df3556f5c7944866221885f9e8b3dbd50633f673b876332a7dec
-        commit-sha: 3735df74674b6a8935d9bd1d445b93f8102a82f8
+        lines: 629-645
+        integrity: sha256-7a1d51bcca5f3982c7eed73b1eb29641be43359241cd23a3cf7cd4f4cc39e1f8
+        commit-sha: 6c17c033eb8b602cd1fd0776cad46004ff82b304
     - id: rotate-manifest
       claim:
-        integrity: sha256-8a44e634704e00d6e35a37b49441f79c1912905e7d55e2b5012677a067c8cab8
+        integrity: sha256-843a46e6a090b80709a152e44d1a5a17fb0f1b45c38112e7e9195045700a0a57
       source:
         file: src/key/commands/rotate.ts
-        lines: 233-239
-        integrity: sha256-721b3db08284b7c87c7ee859c9df38f6a3bf1e859708c512afbe722345af5677
-        commit-sha: 3735df74674b6a8935d9bd1d445b93f8102a82f8
+        lines: 241-249
+        integrity: sha256-d79fe8e25f392572b94e1569b25462451d27cedab875d1110327b5c193a8eebc
+        commit-sha: 6c17c033eb8b602cd1fd0776cad46004ff82b304
     - id: exit-code-errors-only
       claim:
         integrity: sha256-f095ba949ddf8352526dd7989dcc22ba76c78e63804ad82f33f8df0d90073b4a
       source:
         file: src/cite/cli.ts
-        lines: 419-421
+        lines: 421-423
         integrity: sha256-42f037380b39026477e3aefbac0ae3d2c2c9313cf89892466286592059657b49
-        commit-sha: 3735df74674b6a8935d9bd1d445b93f8102a82f8
+        commit-sha: 6c17c033eb8b602cd1fd0776cad46004ff82b304
     - id: severity-off-dropped
       claim:
         integrity: sha256-f095ba949ddf8352526dd7989dcc22ba76c78e63804ad82f33f8df0d90073b4a
       source:
         file: src/cite/core/adapt.ts
-        lines: 279-280
+        lines: 282-283
         integrity: sha256-4a0c6351558f7e298199d08c30e17c24bd5f5dbe190edbde1b31abc11ebe1e03
-        commit-sha: 74e30a3fef91f66c8c437dd5871e44d47477b5fb
+        commit-sha: 6c17c033eb8b602cd1fd0776cad46004ff82b304
     - id: fourteen-rules
       claim:
         integrity: sha256-e7bb947e3c16588551e3f379b99452d5c91d0f12ae7afaeffe6d947782e0c313
       source:
         file: src/cite/types.ts
-        lines: 147-165
+        lines: 154-172
         integrity: sha256-b60c89c73c21f81884b4851c63d4dea14c3f7c9096e54131bcb1cebe3bbb7b08
-        commit-sha: e9388316c721185044c2c16f35a31b957c3e1d41
+        commit-sha: 6c17c033eb8b602cd1fd0776cad46004ff82b304
     - id: default-source-moved
       claim:
-        lines: 350
+        lines: 351
         integrity: sha256-8124e80360bf47324ac98dcc549182607c80c0638bba0967cac8bfcc5c58cd27
       source:
         file: src/cite/core/severity.ts
@@ -469,7 +469,7 @@ docs/src/content/docs/cite/reference/configuration.mdx:
         commit-sha: 99ba4b5a814756e6128e04857976d798ac6e3560
     - id: default-source-moved-ambiguous
       claim:
-        lines: 351
+        lines: 352
         integrity: sha256-8cf861d715db4d30caa733439b1ea296183c2fca96e9f37463c0d3b31037660f
       source:
         file: src/cite/core/severity.ts
@@ -478,7 +478,7 @@ docs/src/content/docs/cite/reference/configuration.mdx:
         commit-sha: 99ba4b5a814756e6128e04857976d798ac6e3560
     - id: default-source-changed
       claim:
-        lines: 352
+        lines: 353
         integrity: sha256-168fdbe08669d3b097382e21d6818b8851791cc1d64489954f12df7e73dd0c17
       source:
         file: src/cite/core/severity.ts
@@ -487,7 +487,7 @@ docs/src/content/docs/cite/reference/configuration.mdx:
         commit-sha: 99ba4b5a814756e6128e04857976d798ac6e3560
     - id: default-source-never-true
       claim:
-        lines: 353
+        lines: 354
         integrity: sha256-181a54bae4c0aa18ca6b6caf84a4b2d56744a2d631448d14963cc44240bb24c5
       source:
         file: src/cite/core/severity.ts
@@ -496,7 +496,7 @@ docs/src/content/docs/cite/reference/configuration.mdx:
         commit-sha: 99ba4b5a814756e6128e04857976d798ac6e3560
     - id: default-source-missing
       claim:
-        lines: 354
+        lines: 355
         integrity: sha256-e7eadc492b7c44c9f688b0a3a733b559f4c73658e7f34a2410b04c92a2f73ea2
       source:
         file: src/cite/core/severity.ts
@@ -505,7 +505,7 @@ docs/src/content/docs/cite/reference/configuration.mdx:
         commit-sha: 99ba4b5a814756e6128e04857976d798ac6e3560
     - id: default-claim-moved
       claim:
-        lines: 355
+        lines: 356
         integrity: sha256-ad390617b2e44f240fe038e54a3d4d9e898244dfd32c03a4eb2ec20f1d14c27b
       source:
         file: src/cite/core/severity.ts
@@ -514,7 +514,7 @@ docs/src/content/docs/cite/reference/configuration.mdx:
         commit-sha: 99ba4b5a814756e6128e04857976d798ac6e3560
     - id: default-claim-moved-ambiguous
       claim:
-        lines: 356
+        lines: 357
         integrity: sha256-c835ce83b665f74a354e46b7ba13d4933e461557bf0befc0c1e1e96d9d413105
       source:
         file: src/cite/core/severity.ts
@@ -523,7 +523,7 @@ docs/src/content/docs/cite/reference/configuration.mdx:
         commit-sha: 99ba4b5a814756e6128e04857976d798ac6e3560
     - id: default-marker-orphan
       claim:
-        lines: 360
+        lines: 361
         integrity: sha256-ceb8f6b19b3c150b5cd395802faeb40287ff2be298379ed605f1512cefdfb83c
       source:
         file: src/cite/core/severity.ts
@@ -532,7 +532,7 @@ docs/src/content/docs/cite/reference/configuration.mdx:
         commit-sha: 74e30a3fef91f66c8c437dd5871e44d47477b5fb
     - id: default-marker-invalid
       claim:
-        lines: 361
+        lines: 362
         integrity: sha256-99df0a09e88f6746c6441675c12baaf6fac2c508b3acc7891d6c26b2349f0cdb
       source:
         file: src/cite/core/severity.ts
@@ -541,7 +541,7 @@ docs/src/content/docs/cite/reference/configuration.mdx:
         commit-sha: 74e30a3fef91f66c8c437dd5871e44d47477b5fb
     - id: default-marker-repeated
       claim:
-        lines: 362
+        lines: 363
         integrity: sha256-0b06a1412c7e9c9913c50ee6298bfdb99d6200f8fc61c0ba464016417c949caf
       source:
         file: src/cite/core/severity.ts
@@ -550,7 +550,7 @@ docs/src/content/docs/cite/reference/configuration.mdx:
         commit-sha: 74e30a3fef91f66c8c437dd5871e44d47477b5fb
     - id: default-anchor-invalid
       claim:
-        lines: 364
+        lines: 365
         integrity: sha256-29ba32cfb8b9d48921fb3f6c9a3db4dbb516332aa936e8ccb30e810dc7d2d0ba
       source:
         file: src/cite/core/severity.ts
@@ -559,7 +559,7 @@ docs/src/content/docs/cite/reference/configuration.mdx:
         commit-sha: 74e30a3fef91f66c8c437dd5871e44d47477b5fb
     - id: default-entry-invalid
       claim:
-        lines: 365
+        lines: 366
         integrity: sha256-7b442a51280ce153dc75a8abe4ebb3a4eb36ebf3b7910f3076bf269c6cc5c6ce
       source:
         file: src/cite/core/severity.ts
@@ -568,7 +568,7 @@ docs/src/content/docs/cite/reference/configuration.mdx:
         commit-sha: 74e30a3fef91f66c8c437dd5871e44d47477b5fb
     - id: default-quote-drift
       claim:
-        lines: 366
+        lines: 367
         integrity: sha256-515cb8bb16e82019b68bb64c0ff8f65a3c9bbe41a0f7676f521d3774c9d83896
       source:
         file: src/cite/core/severity.ts
@@ -617,8 +617,8 @@ docs/src/content/docs/cite/reference/configuration.mdx:
         commit-sha: a13745cefe15407b4f1c5cb2ba70d5638605c04b
     - id: default-claim-changed
       claim:
-        lines: 357-366
-        integrity: sha256-58a3d35c4e19e57fca9b591a4d1b466f06e80a21cb43906382fa62a7abfeaa37
+        lines: 358-367
+        integrity: sha256-da0c0fc68a4c2db91a77a33c2561b6e2262e2593a972d60265544ff30b1522d5
       source:
         file: src/cite/core/severity.ts
         lines: 30
@@ -678,6 +678,6 @@ docs/src/content/docs/cite/reference/configuration.mdx:
         integrity: sha256-32e04d8b6c6640a44eca79f44945bfed9c60f4e4e25705ee6d4fb419f238661a
       source:
         file: src/cite/commands/update.ts
-        lines: 1676-1678
+        lines: 1702-1704
         integrity: sha256-a72f6e4dccba8aa92f8c7f17eeed54649d4e1142dce160698b1a13abbface56a
-        commit-sha: 74e30a3fef91f66c8c437dd5871e44d47477b5fb
+        commit-sha: 6c17c033eb8b602cd1fd0776cad46004ff82b304

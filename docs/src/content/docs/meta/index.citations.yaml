@@ -32,9 +32,9 @@ docs/src/content/docs/meta/index.mdx:
         integrity: sha256-3f8f42097a77837e671211c54e5bdd0e157b71314976b3c209255910758c986c
       source:
         file: src/meta/core/schema-registry.ts
-        lines: 100-150
+        lines: 102-152
         integrity: sha256-b70ffb8c7c31cf749ddc88c0c2f42d247087fa2bc804f8efa873264a6215c179
-        commit-sha: 69d5a1ba7fba21d27b2f67bfdf37dea650412e15
+        commit-sha: 6c17c033eb8b602cd1fd0776cad46004ff82b304
     - id: error-line-names-field-line-and-schema
       claim:
         integrity: sha256-6e24a2751ad70c15d7e6a0c643456d631350f32d19020526786cb196d44968af

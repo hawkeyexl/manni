@@ -313,7 +313,8 @@ whichever directory the command ran from.
 Encrypted sources and their keyed pins use the family encryption key, which is
 not a `cite:` key. It is the top-level `encryptionKey:` of `manni.config.yaml`,
 or `MANNI_ENCRYPTION_KEY`, which wins over it. With a key available, `add`
-encrypts every source it writes, and `check` decrypts each one to check it.
+encrypts every source it writes, unless `--no-encrypt` is given, and `check`
+decrypts each one to check it.
 The [configuration reference](/manni/meta/reference/configuration/#encryption-key)
 has the key itself, and [`manni key`](/manni/key/) sets and rotates it.
 Rotation re-encrypts every `source.file` and re-keys its pin with it, in frontmatter and in a citations manifest alike.
