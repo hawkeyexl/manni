@@ -3,7 +3,7 @@
  * file extension and for a system, through every command that reads a page.
  */
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
-import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { mkdirSync, readFileSync, realpathSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { parse as parseYaml } from "yaml";
@@ -141,7 +141,7 @@ describe("a reader's command", () => {
     put("handbook/a & echo b.odt", odt(TEXT));
     const shown = await runShow({ cwd: join(dir, "docs"), configPath: "../manni.config.yaml", env: {}, page: "../handbook/a & echo b.odt" });
     expect(shown.lines).toHaveLength(2);
-    expect(shown.lines[0]?.endsWith("docs")).toBe(false);
+    expect(realpathSync(shown.lines[0] ?? "")).toBe(realpathSync(dir));
     expect(shown.lines[1]).toMatch(/a & echo b\.odt$/);
   });
 

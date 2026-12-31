@@ -16,7 +16,7 @@
  * Atlassian's gateway for a token that only works there.
  */
 import { DOMParser } from "@xmldom/xmldom";
-import { HTTP_MAX_BYTES, get, readCapped } from "../../shared/http.js";
+import { HTTP_MAX_BYTES, get, isHeaderValue, readCapped } from "../../shared/http.js";
 import type { ConfluenceToolConfig } from "../../shared/tools.js";
 import { CiteError } from "../errors.js";
 import type { GitClient, PageCommit } from "../types.js";
@@ -74,7 +74,7 @@ function linesOf(container: XmlElement): string[] {
   /** Code keeps its whitespace and its blank lines, without the ones around it. */
   const code = (text: string): void => {
     close();
-    const kept = text.replace(/\r\n?/g, "\n").replace(/^\n+|\s+$/g, "");
+    const kept = text.replace(/\r\n?/g, "\n").replace(/^\n+/, "").trimEnd();
     if (kept !== "") lines.push(...kept.split("\n"));
   };
   const walk = (el: XmlElement): void => {
@@ -196,6 +196,10 @@ export function confluenceReader(
         `confluence: the environment variable ${tokenEnv} named by "tokenEnv" is not set. ${opts.unset ?? "Set it."}`,
       );
     }
+    // Named by its variable alone. Whatever is wrong with the value, it is not said.
+    if (!isHeaderValue(token)) {
+      throw new CiteError(`confluence: ${tokenEnv} holds a character a token cannot, such as a line break. Set it again.`);
+    }
     return token.includes(":") ? `Basic ${Buffer.from(token).toString("base64")}` : `Bearer ${token}`;
   };
 
@@ -255,10 +259,9 @@ export function confluenceReader(
     return read;
   };
 
-  const load = async (id: string, version?: string): Promise<ConfluencePage | undefined> => {
+  const load = async (id: string): Promise<ConfluencePage | undefined> => {
     const label = `confluence:${id}`;
-    const at = version === undefined ? "" : `&version=${version}`;
-    const answer = await ask(label, `/pages/${id}?body-format=storage${at}`);
+    const answer = await ask(label, `/pages/${id}?body-format=storage`);
     if (answer === undefined) return undefined;
     return {
       text: bodyText(label, field(answer, "body", "storage", "value")),
@@ -275,10 +278,21 @@ export function confluenceReader(
     return held;
   };
 
+  /** Each page's history, made once, so every citation of it reads the versions already fetched. */
+  const histories = new Map<string, GitClient>();
   const history = (id: string): GitClient => {
+    const held = histories.get(id) ?? versionsOf(id);
+    histories.set(id, held);
+    return held;
+  };
+
+  const versionsOf = (id: string): GitClient => {
     let listed: ReturnType<NonNullable<GitClient["pageCommits"]>> | undefined;
-    /** The bodies the list carried, by version; undefined for one that does not parse. */
+    /** The bodies read so far, by version; undefined for one that does not parse, or is gone. */
     const bodies = new Map<string, string | undefined>();
+    const hold = (version: string, storage: unknown): void => {
+      bodies.set(version, typeof storage === "string" ? storageText(storage) : undefined);
+    };
     const list = async (cap: number): Promise<{ commits: PageCommit[]; shallow: boolean; truncated: boolean }> => {
       const limit = Math.min(cap, MAX_PAGE_VERSIONS);
       const answer = await ask(`confluence:${id}`, `/pages/${id}/versions?body-format=storage&limit=${String(limit)}`);
@@ -286,7 +300,7 @@ export function confluenceReader(
       const commits = (Array.isArray(results) ? (results as unknown[]) : []).slice(0, limit).map((item): PageCommit => {
         const sha = text(field(item, "number"));
         const storage = field(item, "page", "body", "storage", "value");
-        if (typeof storage === "string") bodies.set(sha, storageText(storage));
+        if (typeof storage === "string") hold(sha, storage);
         return { sha, subject: text(field(item, "message")) };
       });
       const oldest = commits[commits.length - 1]?.sha;
@@ -298,7 +312,11 @@ export function confluenceReader(
       lsFiles: () => Promise.resolve([]),
       showFile: async (version) => {
         // A version nobody can read, or one since deleted, says nothing about a pin.
-        const read = bodies.has(version) ? bodies.get(version) : (await load(id, version))?.text;
+        if (!bodies.has(version)) {
+          const answer = await ask(`confluence:${id}`, `/pages/${id}?body-format=storage&version=${version}`);
+          hold(version, field(answer, "body", "storage", "value"));
+        }
+        const read = bodies.get(version);
         return read === undefined ? { missing: "unreadable" } : { text: read };
       },
       subjectsSince: () => Promise.resolve([]),

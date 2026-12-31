@@ -45,7 +45,9 @@ describe("a reader of the operator's own (proposal 0138)", () => {
   it.each([
     ["an extension with its dot", { ".odt": { command: ["x", "{input}"] } }, 'tools has unknown key ".odt". Write the extension without its dot: odt.'],
     ["a misspelled tool", { confluense: { url: "https://x" } }, 'tools has unknown key "confluense". Supported keys: vale, dita-ot, doc-detective, claude-cli, flare, confluence. A reader of your own needs a command.'],
-    ["a key that is no name", { "My Reader": { command: ["x", "{input}"] } }, 'tools has unknown key "My Reader".'],
+    ["a key with a capital", { ODT: { command: ["x", "{input}"] } }, "tools.ODT cannot name a reader. Use lowercase letters, digits and dashes, starting with a letter or digit."],
+    ["a key with an underscore", { my_wiki: { command: ["x", "{input}"] } }, "tools.my_wiki cannot name a reader. Use lowercase letters, digits and dashes, starting with a letter or digit."],
+    ["a key that is no name and has no command", { "My Reader": {} }, 'tools has unknown key "My Reader".'],
     ["another key", { odt: { command: ["x", "{input}"], url: "y" } }, 'tools.odt has unknown key "url". Supported keys: command.'],
     ["a string", { odt: { command: "pandoc {input}" } }, "tools.odt.command must be a list of strings: the program, then its arguments."],
     ["no {input}", { odt: { command: ["pandoc"] } }, "tools.odt.command must hold {input} exactly once."],

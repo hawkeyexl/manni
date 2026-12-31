@@ -63,6 +63,9 @@ async function requestWithRedirects(url: string, opts: GetOptions): Promise<Resp
     const sameOrigin = new URL(current).origin === origin;
     const headers: Record<string, string> = { accept: opts.accept };
     if (opts.authorization !== undefined && sameOrigin) headers.authorization = opts.authorization;
+    // Checked apart from the request, because the runtime's own refusal quotes
+    // the value, and the value is the credential.
+    if (!isHeaderValue(headers.authorization ?? "")) return new Error("the credential is not a valid header value");
     let res: Response;
     try {
       res = await fetch(current, {
@@ -86,6 +89,11 @@ async function requestWithRedirects(url: string, opts: GetOptions): Promise<Resp
     return res;
   }
   return new Error(`more than ${MAX_REDIRECTS} redirects`);
+}
+
+/** Whether a header can hold `value`: Latin-1, and no control character but a tab. */
+export function isHeaderValue(value: string): boolean {
+  return /^[\t\x20-\x7e\x80-\xff]*$/.test(value);
 }
 
 /** A body as text, or undefined once it exceeds `maxBytes`; content-length is advisory. */

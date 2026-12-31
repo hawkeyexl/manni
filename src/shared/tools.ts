@@ -214,8 +214,13 @@ function parseReader(
   if (PAGE_EXTENSIONS.includes(key.toLowerCase())) {
     throw toError(`${source}: tools.${key} cannot be set. manni reads ${key} pages itself.`);
   }
-  if (!isMapping(raw) || !Object.hasOwn(raw, "command") || !READER_KEY.test(key)) {
+  if (!isMapping(raw) || !Object.hasOwn(raw, "command")) {
     throw toError(`${unknown} Supported keys: ${TOOL_KEYS.join(", ")}. A reader of your own needs a command.`);
+  }
+  if (!READER_KEY.test(key)) {
+    throw toError(
+      `${source}: tools.${key} cannot name a reader. Use lowercase letters, digits and dashes, starting with a letter or digit.`,
+    );
   }
   rejectUnknownKeys(raw, ["command"], `tools.${key}`, source, toError);
   const { command } = raw;

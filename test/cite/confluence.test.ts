@@ -115,6 +115,18 @@ describe("reading a page", () => {
     expect(seen).toEqual([undefined]);
   });
 
+  it.each([
+    ["a line break", "abc\ndef-secret"],
+    ["a null", "abc\u0000def-secret"],
+    ["a character no header can hold", "abc\u201cdef-secret"],
+  ])("never repeats a token that holds %s", async (_, token) => {
+    const { site, read } = await reader(token);
+    const said = await read.page("12345").catch((e: unknown) => String(e));
+    expect(said).toContain("confluence: CONFLUENCE_TOKEN holds a character a token cannot, such as a line break. Set it again.");
+    expect(said).not.toContain("secret");
+    expect(site.requests).toEqual([]);
+  });
+
   it("names the variable when it is empty, and asks nothing", async () => {
     const { site, read } = await reader("");
     await expect(read.page("12345")).rejects.toThrow(
@@ -150,6 +162,16 @@ describe("a page's history", () => {
     expect(await git.showFile("2", "")).toEqual({ missing: "unreadable" });
     expect(await git.showFile("1", "")).toEqual({ text: "Ten." });
     expect(await git.showFile("9", "")).toEqual({ missing: "unreadable" });
+  });
+
+  it("says the same when a version is asked for before the list", async () => {
+    const { site, read } = await reader();
+    site.pages["12345"] = { title: "T", versions: ["<p>Ten.</p>", "<p>broken", "<p>Thirty.</p>"] };
+    expect(await read.history("12345").showFile("2", "")).toEqual({ missing: "unreadable" });
+    expect(await read.history("12345").showFile("1", "")).toEqual({ text: "Ten." });
+    // An outage is still an outage, not a version nobody can read.
+    site.failures = [{ status: 503 }, { status: 503 }];
+    await expect(read.history("12345").showFile("3", "")).rejects.toThrow("confluence:12345 could not be read: HTTP 503.");
   });
 
   it("reads at most 25 versions, and says the list was cut", async () => {

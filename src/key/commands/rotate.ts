@@ -556,16 +556,19 @@ export async function runKeyRotate(opts: KeyRotateOptions): Promise<KeyRotateRes
     allowEmpty: opts.allowEmpty,
     ...gitignoreOptions({ flag: opts.respectGitignore, onNotice: opts.onNotice }),
   });
-  if (inputs.length > 0) assertNonEmpty({
-    files,
-    inputs,
-    usingStdin: false,
-    allowEmpty: opts.allowEmpty,
-    exclude,
-    exts,
-    gitignoreSkipped,
-    action: "re-encrypted",
-  });
+  const refuseEmpty = (found: readonly string[]): void => {
+    assertNonEmpty({
+      files: [...found],
+      inputs: [...inputs, ...systemInputs],
+      usingStdin: false,
+      allowEmpty: opts.allowEmpty,
+      exclude,
+      exts,
+      gitignoreSkipped,
+      action: "re-encrypted",
+    });
+  };
+  if (systemInputs.length === 0) refuseEmpty(files);
 
   const cite = citeSection(file);
   const { root, fellBack } = rootFor(opts.root, cite, file, cwd);
@@ -616,6 +619,7 @@ export async function runKeyRotate(opts: KeyRotateOptions): Promise<KeyRotateRes
       systemInputs.some((input) => systemPatternCovers(input, label)) &&
       !(opts.exclude ?? []).some((pattern) => systemPatternCovers(pattern, label)),
   );
+  if (systemInputs.length > 0) refuseEmpty([...files, ...systemFiles]);
 
   const planned: Planned[] = [];
   let wantsHistory = false;
