@@ -101,6 +101,13 @@ describe("appendArtifactEvals", () => {
     expect(evals).toHaveLength(2);
   });
 
+  it("takes a new block's line ending from the first one in the file, not a stray CRLF", () => {
+    const body = "# Rules\n\n```\npasted\r\n```\n";
+    const result = appendArtifactEvals(body, "CLAUDE.md", ONE);
+    expect(result.endsWith(`---\n${body}`)).toBe(true);
+    expect(result.slice(0, -body.length)).not.toContain("\r");
+  });
+
   it("preserves a BOM and CRLF line endings", () => {
     // Built as a literal: this repo has no .gitattributes, so a fixture's
     // line endings would depend on the runner's core.autocrlf.
